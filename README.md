@@ -15,7 +15,7 @@ Each page is self-contained: one HTML file with its styles, scripts, libraries a
   - The TypeScript compiler `tsc` on your PATH (`npm install -g typescript`).
   - A POSIX shell (`sh`) and `cmp`.
 
-No network access is needed. The tests block or stand in for every outside request.
+No network access is needed. The tests block or stand in for every outside request. The one exception is the separate live check (below), which is not part of `npm test`.
 
 ## Build
 
@@ -50,6 +50,22 @@ Options (environment variables):
 - `REF_WORKBENCH=<page>` and `REF_INCIDENT_LOG=<page>` compare against other reference pages.
 - `NETDIR=<folder>` runs the ten-network part on other `s01.json` to `s10.json` files.
 
+## Live check (separate from the tests)
+
+```sh
+npm run test:live                     # = node tests/live/live_check.js, outputs in a new temporary folder
+node tests/live/live_check.js out/    # outputs in out/
+SCEN=1,5 npm run test:live            # only some scenarios
+```
+
+The tests above are offline and byte-exact on purpose. The live check answers a different question: does the workbench still load live NCDOT data, and what has NCDOT changed since the stored networks were taken? It needs a connection to `gis11.services.ncdot.gov`, and only that host: every other outside request (map tiles, CDN) is blocked. All its requests are reads.
+
+For each stored network (`tests/fixtures/networks/s01.json` to `s10.json`), it runs the page's own live load with that file's settings, keeps the fresh network in `out/live/`, and puts both networks through the same page code. It then lists what differs: the features NCDOT returned (road segments, devices, bridges) and the results (graph, quick routes, courses). It waits for each scenario's requests to finish before starting the next.
+
+A difference is information to review, not a failure. NCDOT republishes its data, and a moved temporary sign or a re-digitized segment will show up here. The run exits 0 when every scenario loaded live, and 1 when one could not be loaded (NCDOT unreachable, blocked, or an error). Options: `SCEN=<list>`, `NETDIR=<folder>` for other stored networks, and `PAGE=<page>` to run another page instead of one built from this source.
+
+To use fresh networks in the tests, run `NETDIR=out/live npm test`. To replace the stored ones, review the differences first, then copy `out/live/s*.json` over `tests/fixtures/networks/` in its own change.
+
 ## Layout
 
 ```
@@ -64,6 +80,7 @@ workbench/                and incident_log/ have the same shape:
   src/                    the scripts, one file per section, numbered in page order
 tests/
   run_all.sh              every test
+  live/live_check.js      the live check against NCDOT (npm run test:live), not part of run_all.sh
   reference/              the reference pages, plus an earlier incident log release for the carry-over checks
   fixtures/               networks, saved entries, variant logs and their recordings
   graphlib/graph.ts       the independent graph library used by the cross-check
