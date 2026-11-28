@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>TMC Incident Log</title>
+  <!-- Build 2026-11-25 (proposed/incident_log_2026-11-25): the Shift Update Template v32 page over the incident log of 20 Nov (05a421fa6c86). -->
+  <style>
+
+@@include(css/shift_update_v32.css)@@
+@@include(css/added.css)@@
+
+  </style>
+</head>
+<body>
+
+  <div id="entryForm">
+    <div class="pageHeading">TMC Incident Log</div>
+    <hr>
+    <div id="entries"></div>
+  </div>
+
+  <div id="pageControls">
+  </div>
+
+  <div id="outputArea" contenteditable="true" spellcheck="false">
+  </div>
+
+  <div id="bar" role="alertdialog" aria-live="assertive"></div>
+  <input type="file" id="file" accept="application/json,.json" hidden>
+<dialog id="help">
+@@include(src/help_intro.html)@@
+  <p>Exit hints and the exit list come from the NC interstate exit lists snapshot built into this file (Wikipedia, retrieved 2026-11-04). They are a cross-check, not a live closure feed.</p>
+  <p><strong>Exit list.</strong> With an interstate route chosen, “near Exit” is a list in travel order for the direction you pick. Closed or unopened exits, and exits whose notes say there is no exit for that direction of travel, are hidden with a count (tick “show” to see them). Choosing an exit fills the county. Pick “Other exit…” to type one. For I-40 the shared I-85 exits (I-85 numbering, 131 to 163) are listed in their own group.</p>
+  <p><strong>Directions.</strong> One- and two-digit interstates offer only their own axis (even numbers east/west, odd north/south; I-26 is east/west), plus Both Directions. Inner/Outer Loop is offered only for I-277 and I-485 (SOP 14.3.8). Other routes offer the four compass directions, Both Directions, Inbound and Outbound. A value already stored that the route does not allow stays visible and is flagged.</p>
+  <p><strong>Detection source.</strong> Log how the incident was first detected, not how it was confirmed (SOP 15.4.2). Hover an option for what it means.</p>
+  <p><strong>Dismissed report.</strong> A civilian-reported event that could not be verified or is not on a covered roadway, and was not responded to. Choose it as the incident Type. It stays in the list, the chronologies and the export, and is left out of the Shift Update.</p>
+  <p><strong>Mini-Update draft</strong> (output tab) builds the subject line (SOP 14.3.8) and a body outline from the selected incident. Items the log cannot know are shown in [brackets]. It is a starting point for the operator and a supervisor review, not a finished update.</p>
+  <p><button class="btn" id="helpClose" type="button">Close</button></p>
+</dialog>
+<script id="exit-index" type="application/json">@@include(data/exit_index.json)@@</script>
+<script>
+@@include(src/log/00_opening.js)@@
+@@include(src/log/01_config.js)@@
+@@include(src/log/02_small_helpers.js)@@
+@@include(src/log/03_time_handling.js)@@
+@@include(src/log/04_state.js)@@
+@@include(src/log/05_incident_state_from_chronology.js)@@
+@@include(src/log/06_exit_lookup.js)@@
+@@include(src/log/07_composing.js)@@
+@@include(src/log/08_event_descriptions_chronology_text.js)@@
+@@include(src/log/09_carried_from_the_log.js)@@
+@@include(src/log/10_event_forms.js)@@
+@@include(src/log/11_mini_update_draft.js)@@
+@@include(src/log/12_ncdot_lookups.js)@@
+@@include(src/log/13_lane_impact.js)@@
+@@include(src/log/14_v32_interface.js)@@
+@@include(src/log/15_page_wiring.js)@@
+@@include(src/log/16_public_api.js)@@
+</script>
+
+</body>
+</html>

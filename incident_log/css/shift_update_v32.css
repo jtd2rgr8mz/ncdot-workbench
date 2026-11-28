@@ -1,0 +1,166 @@
+/* -------------------------------------------------------------------------- */
+/* GENERAL FORMATTING                                                         */
+/* -------------------------------------------------------------------------- */
+
+body {
+  background-color: #f7f7f7;  /* same as EntryLine.unHighlight() method */
+  font-family:      Calibri, sans-serif;
+  font-size:        12pt;
+}
+
+.pageHeading {
+  text-align:  center;
+  font-weight: bold;
+  font-size:   1.5em;
+}
+
+.shiftUpdate, #outputArea {  /* output shift update in 11pt Calibri */
+  font-family: Calibri;
+  font-size:   11pt;
+}
+
+#outputArea {
+  min-height:       35em;
+  background-color: #fcfcfc;
+  border:           0.15em solid #808080;
+  outline:          none;
+  margin-top:       0.6em;
+  padding:          0.5em 0.75em;
+}
+
+.error {
+  color: #ff1818;
+}
+
+.bold {
+  font-weight: bold;
+  color:       #3a3a3a;
+}
+
+/* -------------------------------------------------------------------------- */
+/* FORM FIELD FORMATTING                                                      */
+/* -------------------------------------------------------------------------- */
+
+input, select {
+  border:        0.1em solid #acacac;
+  border-radius: 0.5em;
+}
+
+input:hover, select:hover {
+  border: 0.1em solid #282828;  /* change border color on hover */
+}
+
+input {
+  background-color: white;  /* same as InputField.unHighlight() method */
+}
+
+.digitField   { width:  2.50em; }
+.numberField  { width:  4.75em; }
+.decimalField { width:  4.50em; }
+.timeField    { width:  4.75em; }
+
+.nameField    { width: 14.00em; }
+.exitField    { width:  4.00em; }
+.timsField    { width:  5.40em; }
+.atmsField    { width:  8.10em; }
+
+/* -------------------------------------------------------------------------- */
+/* ENTRY FORM FORMATTING                                                      */
+/* -------------------------------------------------------------------------- */
+
+.entryTable {
+  width:           100%;
+  border-collapse: collapse;
+  margin:          0;
+  padding:         0;
+}
+
+.entryTable td {
+  vertical-align: top;
+  padding:        0;
+}
+
+.entryTable td div {
+  display:       inline-block;
+  margin-top:    0.2em;
+  margin-bottom: 0.7em;
+}
+
+.entryTable td div div {
+  margin: 0;  /* no margins for <div> inside other <div> */
+}
+
+@keyframes highlightEntryNumber {
+  from { background-color: #ccccff; }  /* same as bg color for .entryNumber */
+  to   { background-color: #8888ff; }  /* color to temporarily highlight */
+}
+
+.entryNumber {
+  background-color:     #ccccff;
+  border:               0.07em solid black;
+  font-weight:          bold;
+  font-size:            1.3em;
+  margin:               0.2em 0.4em 0.2em 0.2em;
+  padding:              0.7em 0.9em 0.9em 0.7em;
+  animation-name:       highlightEntryNumber;
+  animation-duration:   0.6s;
+  animation-play-state: paused;  /* don't play when first loading */
+}
+
+.hiddenRow {
+  display: none;
+}
+
+.concurrentRoute {
+  text-align: right;
+  width:      7em;
+}
+
+.entryButton, .removeButton {
+  height:        1.7em;
+  font-weight:   bold;
+  padding-left:  0.5em;
+  padding-right: 0.5em;
+}
+
+.entryButton {
+  background-color: #ffffcc;
+}
+
+.removeButton {
+  background-color: #d0d0ff;
+}
+
+hr {
+  color: #c0c0c0;
+}
+
+/* -------------------------------------------------------------------------- */
+/* PAGE CONTROL FORMATTING                                                    */
+/* -------------------------------------------------------------------------- */
+
+.pageControls {
+  display: inline-block;
+}
+
+.pageControls div {
+  display: inline-block;
+  margin:  0.4em 0.2em;
+}
+
+.composeButton, .controlButton {
+  font-weight:   bold;
+  height:        2.6em;
+  border-radius: 0.7em;
+  padding:       0.0em 0.8em 0.2em 0.5em;
+}
+
+.composeButton {
+  background-color: #88dd99;
+}
+
+.controlButton {
+  background-color: #ffffcc;
+}
+
+/* -------------------------------------------------------------------------- */

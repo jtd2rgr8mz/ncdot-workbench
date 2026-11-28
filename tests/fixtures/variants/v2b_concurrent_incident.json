@@ -1,0 +1,347 @@
+{
+ "v": 1,
+ "shift": {
+  "date": "2026-11-26",
+  "crossesMidnight": false
+ },
+ "fmt24": true,
+ "autoIcm": true,
+ "nextN": 4,
+ "publishedAt": null,
+ "incidents": [
+  {
+   "id": "wsaf3k7wnf1",
+   "n": 1,
+   "base": {
+    "prefix": "I-",
+    "number": "40",
+    "suffix": "",
+    "direction": "East",
+    "conc": [],
+    "routeName": "",
+    "exit": "293A",
+    "exitKey": "I-40|Wake",
+    "crossStreet": "",
+    "county": "Wake",
+    "atms": "12345678901",
+    "tims": "",
+    "icmZone": 0,
+    "countyBy": "exit",
+    "exitBy": "",
+    "snap": {
+     "x": 2078361.3,
+     "y": 734043.7,
+     "method": "coordinates typed by the operator",
+     "missing": [],
+     "lon": -78.735853,
+     "lat": 35.766608,
+     "offsetFt": 0,
+     "lrs": 10.11,
+     "carriageway": "EB",
+     "county": "Wake",
+     "structures": [
+      {
+       "no": "0920584",
+       "kind": "bridge",
+       "ft": 90
+      },
+      {
+       "no": "0920582",
+       "kind": "bridge",
+       "ft": 116
+      },
+      {
+       "no": "0920751",
+       "kind": "sign structure",
+       "ft": 145
+      },
+      {
+       "no": "0920585",
+       "kind": "bridge",
+       "ft": 150
+      },
+      {
+       "no": "0920743",
+       "kind": "sign structure",
+       "ft": 176
+      },
+      {
+       "no": "0920583",
+       "kind": "bridge",
+       "ft": 212
+      }
+     ],
+     "cameras": [
+      {
+       "no": "CCTV05-I40-293W_US1",
+       "ft": 263
+      },
+      {
+       "no": "CCTV05-US1-101S_WALNUT",
+       "ft": 2874
+      },
+      {
+       "no": "PCCTV05-I440-1M_JONESFRANKLIN",
+       "ft": 4048
+      },
+      {
+       "no": "CCTV05-I40-291E_CARYTOWNE",
+       "ft": 6348
+      }
+     ],
+     "signs": [
+      {
+       "no": "NCDIV04-DMS-I-95 SB MM 158",
+       "ft": 4119
+      },
+      {
+       "no": "D05 CMS-18 U-2719 I-40 EB MM 291",
+       "ft": 4121
+      },
+      {
+       "no": "DMS05-US1-100S",
+       "ft": 7332
+      }
+     ],
+     "key": "I-|40||East|293A|Wake|",
+     "taken": "14:03 on 2026-11-26"
+    }
+   },
+   "events": [
+    {
+     "id": "6bejqw8wnf1",
+     "type": "detected",
+     "at": "2026-11-26T13:45",
+     "logged": "2026-11-26T18:54:59.725Z",
+     "patch": {
+      "source": "Radio Traffic",
+      "kind": "crash"
+     },
+     "text": ""
+    },
+    {
+     "id": "g7m26u6xlcw",
+     "type": "lanes",
+     "at": "2026-11-26T13:45",
+     "logged": "2026-11-26T18:55:46.792Z",
+     "patch": {
+      "lanesClosed": "1",
+      "lanesTotal": "3",
+      "affecting": "primary"
+     },
+     "text": "",
+     "src": "row"
+    },
+    {
+     "id": "hcx1sa6xvyb",
+     "type": "queue",
+     "at": "2026-11-26T13:45",
+     "logged": "2026-11-26T18:55:57.443Z",
+     "patch": {
+      "queue": "0.25"
+     },
+     "text": "",
+     "src": "row"
+    },
+    {
+     "id": "hjnkpc9y84h",
+     "type": "cond",
+     "at": "2026-11-26T13:56",
+     "logged": "2026-11-26T18:56:13.218Z",
+     "patch": {
+      "imap": true
+     },
+     "text": "",
+     "src": "row"
+    },
+    {
+     "id": "dxj8vimyn82",
+     "type": "lanes",
+     "at": "2026-11-26T13:56",
+     "logged": "2026-11-26T18:56:32.786Z",
+     "patch": {
+      "affecting": "primary",
+      "lanesClosed": "1",
+      "lanesTotal": "3",
+      "layout": {
+       "ls": true,
+       "rs": true,
+       "names": [
+        "Inner Left",
+        "Center",
+        "Inner Right"
+       ]
+      },
+      "blocked": [
+       "L0",
+       "LS"
+      ],
+      "special": "",
+      "specialOther": ""
+     },
+     "text": ""
+    },
+    {
+     "id": "vo7l7jhyxxp",
+     "type": "cond",
+     "at": "2026-11-26T13:56",
+     "logged": "2026-11-26T18:56:46.669Z",
+     "patch": {
+      "weather": "Heavy rain",
+      "road": "Wet"
+     },
+     "text": ""
+    },
+    {
+     "id": "e7f6y1nzt6a",
+     "type": "lanes",
+     "at": "2026-11-26T13:57",
+     "logged": "2026-11-26T18:57:27.154Z",
+     "patch": {
+      "affecting": "shoulder",
+      "lanesClosed": "0",
+      "lanesTotal": "3",
+      "layout": {
+       "ls": true,
+       "rs": true,
+       "names": [
+        "Inner Left",
+        "Center",
+        "Inner Right"
+       ]
+      },
+      "blocked": [
+       "LS"
+      ],
+      "special": "",
+      "specialOther": ""
+     },
+     "text": ""
+    },
+    {
+     "id": "apmlzp3zwov",
+     "type": "lanes",
+     "at": "2026-11-26T13:57",
+     "logged": "2026-11-26T18:57:31.711Z",
+     "patch": {
+      "lanesClosed": "0",
+      "lanesTotal": "3",
+      "affecting": "primary"
+     },
+     "text": "",
+     "src": "row"
+    },
+    {
+     "id": "uhbua3x2vwf",
+     "type": "lanes",
+     "at": "2026-11-26T13:59",
+     "logged": "2026-11-26T18:59:50.655Z",
+     "patch": {
+      "lanesClosed": "0",
+      "lanesTotal": "3",
+      "affecting": "shoulder"
+     },
+     "text": "",
+     "src": "row"
+    },
+    {
+     "id": "28la73a4gfj",
+     "type": "lanes",
+     "at": "2026-11-26T14:00",
+     "logged": "2026-11-26T19:01:03.919Z",
+     "patch": {
+      "affecting": "primary",
+      "lanesClosed": "0",
+      "lanesTotal": "3",
+      "layout": {
+       "ls": true,
+       "rs": true,
+       "names": [
+        "Inner Left",
+        "Center",
+        "Inner Right"
+       ]
+      },
+      "blocked": [
+       "LS"
+      ],
+      "special": "",
+      "specialOther": ""
+     },
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "v2binc",
+   "n": 3,
+   "base": {
+    "prefix": "I-",
+    "number": "540",
+    "suffix": "",
+    "direction": "East",
+    "conc": [],
+    "routeName": "",
+    "exit": "16",
+    "exitKey": "I-540|Wake",
+    "crossStreet": "",
+    "county": "Wake",
+    "atms": "12345678902",
+    "tims": "",
+    "icmZone": 0,
+    "countyBy": "exit",
+    "exitBy": ""
+   },
+   "events": [
+    {
+     "id": "v2b1",
+     "type": "detected",
+     "at": "2026-11-26T14:10",
+     "logged": "2026-11-26T19:10:20.000Z",
+     "patch": {
+      "source": "CCTV",
+      "kind": "crash"
+     },
+     "text": ""
+    },
+    {
+     "id": "v2b2",
+     "type": "lanes",
+     "at": "2026-11-26T14:10",
+     "logged": "2026-11-26T19:10:40.000Z",
+     "patch": {
+      "affecting": "primary",
+      "lanesClosed": "1",
+      "lanesTotal": "3",
+      "layout": {
+       "ls": true,
+       "rs": true,
+       "names": [
+        "Inner Left",
+        "Center",
+        "Inner Right"
+       ]
+      },
+      "blocked": [
+       "L0"
+      ],
+      "special": "",
+      "specialOther": ""
+     },
+     "text": ""
+    },
+    {
+     "id": "v2b3",
+     "type": "queue",
+     "at": "2026-11-26T14:20",
+     "logged": "2026-11-26T19:20:20.000Z",
+     "patch": {
+      "queue": "1"
+     },
+     "text": "",
+     "src": "row"
+    }
+   ]
+  }
+ ]
+}

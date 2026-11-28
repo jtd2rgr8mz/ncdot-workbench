@@ -1,0 +1,2576 @@
+{
+ "composeAll": {
+  "html": "<span class='shiftUpdate'><b>TRIANGLE (DIVISION 5)</b><br><br>1:45 PM, I-40 East near Exit 293A - Wake County, 1 of 3 Lanes Closed, Detected via Radio Traffic, Lane Reopened at 1:57 PM, Incident Ongoing, Queue of less than a mile, ATMS U12345678901, IMAP Responded. Updates: 1:56 PM 1 of 3 Lanes Closed (Inner Left), Left Shoulder Closed; 1:57 PM All Lanes Open, Left Shoulder Closed.<br><br><b>METRO (DIVISION 10/12)</b><br><br>2:05 PM, I-485 Inner Loop near Exit 23 - Mecklenburg County, 1 of 3 Lanes Closed, Detected via CCTV, Incident Ongoing, Queue of less than a mile, ATMS U12345678904.</span>",
+  "list": [
+   {
+    "html": "1:45 PM, I-40 East near Exit 293A - Wake County, 1 of 3 Lanes Closed, Detected via Radio Traffic, Lane Reopened at 1:57 PM, Incident Ongoing, Queue of less than a mile, ATMS U12345678901, IMAP Responded. Updates: 1:56 PM 1 of 3 Lanes Closed (Inner Left), Left Shoulder Closed; 1:57 PM All Lanes Open, Left Shoulder Closed.",
+    "problems": [
+     {
+      "field": "crossStreet",
+      "msg": "Cross street is empty",
+      "level": "warn"
+     }
+    ]
+   },
+   {
+    "html": "2:05 PM, I-485 Inner Loop near Exit 23 - Mecklenburg County, 1 of 3 Lanes Closed, Detected via CCTV, Incident Ongoing, Queue of less than a mile, ATMS U12345678904.",
+    "problems": [
+     {
+      "field": "crossStreet",
+      "msg": "Cross street is empty",
+      "level": "warn"
+     }
+    ]
+   }
+  ]
+ },
+ "inc1.fold": {
+  "startAt": "2026-11-26T13:45",
+  "source": "Radio Traffic",
+  "affecting": "primary",
+  "lanesClosed": "0",
+  "lanesTotal": "3",
+  "queue": "0.25",
+  "status": "reopened",
+  "reopenedAt": "2026-11-26T13:57",
+  "clearedAt": null,
+  "kind": "crash",
+  "maxQueue": "0.25",
+  "peak": {
+   "at": "2026-11-26T13:45",
+   "affecting": "primary",
+   "lanesClosed": "1",
+   "lanesTotal": "3",
+   "main": 1,
+   "w": 1
+  },
+  "autoReopen": true,
+  "everMarked": true,
+  "layout": {
+   "ls": true,
+   "rs": true,
+   "names": [
+    "Inner Left",
+    "Center",
+    "Inner Right"
+   ]
+  },
+  "blocked": [
+   "LS"
+  ],
+  "special": "",
+  "specialOther": "",
+  "wx": {
+   "weather": "Heavy rain",
+   "road": "Wet"
+  },
+  "cond": {
+   "imap": true
+  },
+  "icm": {
+   "inZone": "",
+   "part": "",
+   "queried": false,
+   "sign": "",
+   "signDeact": false,
+   "signReason": "",
+   "signal": "",
+   "signalDeact": false,
+   "signalReason": ""
+  },
+  "lastAt": "2026-11-26T14:00",
+  "reclosed": false
+ },
+ "inc1.composeIncident": {
+  "html": "1:45 PM, I-40 East near Exit 293A - Wake County, 1 of 3 Lanes Closed, Detected via Radio Traffic, Lane Reopened at 1:57 PM, Incident Ongoing, Queue of less than a mile, ATMS U12345678901, IMAP Responded. Updates: 1:56 PM 1 of 3 Lanes Closed (Inner Left), Left Shoulder Closed; 1:57 PM All Lanes Open, Left Shoulder Closed.",
+  "problems": [
+   {
+    "field": "crossStreet",
+    "msg": "Cross street is empty",
+    "level": "warn"
+   }
+  ],
+  "hasError": false,
+  "start": "2026-11-26T13:45",
+  "state": {
+   "startAt": "2026-11-26T13:45",
+   "source": "Radio Traffic",
+   "affecting": "primary",
+   "lanesClosed": "0",
+   "lanesTotal": "3",
+   "queue": "0.25",
+   "status": "reopened",
+   "reopenedAt": "2026-11-26T13:57",
+   "clearedAt": null,
+   "kind": "crash",
+   "maxQueue": "0.25",
+   "peak": {
+    "at": "2026-11-26T13:45",
+    "affecting": "primary",
+    "lanesClosed": "1",
+    "lanesTotal": "3",
+    "main": 1,
+    "w": 1
+   },
+   "autoReopen": true,
+   "everMarked": true,
+   "layout": {
+    "ls": true,
+    "rs": true,
+    "names": [
+     "Inner Left",
+     "Center",
+     "Inner Right"
+    ]
+   },
+   "blocked": [
+    "LS"
+   ],
+   "special": "",
+   "specialOther": "",
+   "wx": {
+    "weather": "Heavy rain",
+    "road": "Wet"
+   },
+   "cond": {
+    "imap": true
+   },
+   "icm": {
+    "inZone": "",
+    "part": "",
+    "queried": false,
+    "sign": "",
+    "signDeact": false,
+    "signReason": "",
+    "signal": "",
+    "signalDeact": false,
+    "signalReason": ""
+   },
+   "lastAt": "2026-11-26T14:00",
+   "reclosed": false
+  },
+  "location": "I-40 East near Exit 293A - Wake County",
+  "lanesText": "1 of 3 Lanes Closed"
+ },
+ "inc1.chronologyText": {
+  "text": "#1 Vehicle crash — I-40 East near Exit 293A - Wake County  (ATMS U12345678901)\n    Ongoing since 13:45. Lanes reopened at 13:57. Queue of less than a mile.\n    13:45  Heard on responder radio traffic.\n           1 of 3 lanes closed.\n           Queue of less than a mile.\n    13:56  IMAP responded.\n           Left shoulder closed; 1 of 3 lanes closed (Inner Left).\n           Weather heavy rain; road wet.\n    13:57  Left shoulder closed; all 3 lanes open.\n           0 of 3 lanes closed.\n    13:59  Shoulder closed.\n    14:00  Left shoulder closed; all 3 lanes open.",
+  "count": 10
+ },
+ "inc1.chronologyTextSince": {
+  "text": "#1 Vehicle crash — I-40 East near Exit 293A - Wake County  (ATMS U12345678901)\n    Ongoing since 13:45. Lanes reopened at 13:57. Queue of less than a mile.\n    13:57  Left shoulder closed; all 3 lanes open.\n           0 of 3 lanes closed.\n    13:59  Shoulder closed.\n    14:00  Left shoulder closed; all 3 lanes open.",
+  "count": 4
+ },
+ "inc1.chronologyTextFields": {
+  "text": "#1 I-40 East · Exit 293A · Wake Co.  (ATMS U12345678901)\n  13:45  Detected via Radio Traffic; Vehicle crash\n  13:45  Affecting: Primary Lanes; 1 of 3 lanes closed\n  13:45  Queue of less than a mile\n  13:56  IMAP Responded\n  13:56  Blocked: Left Shoulder, Inner Left; Affecting: Primary Lanes; 1 of 3 lanes closed\n  13:56  Weather: Heavy rain; Road: Wet\n  13:57  Blocked: Left Shoulder; Affecting: Shoulder Closed; 0 of 3 lanes closed\n  13:57  Affecting: Primary Lanes; 0 of 3 lanes closed\n  13:59  Affecting: Shoulder Closed; 0 of 3 lanes closed\n  14:00  Blocked: Left Shoulder; Affecting: Primary Lanes; 0 of 3 lanes closed",
+  "count": 10
+ },
+ "inc1.narrativeText": {
+  "heading": "Vehicle crash on I-40 East near Exit 293A, Wake County",
+  "text": "Heard on responder radio traffic at 13:45, with 1 of 3 lanes closed; queue of less than a mile. At 13:56, IMAP responded; left shoulder closed; 1 of 3 lanes closed (Inner Left); weather: heavy rain; road: wet. At 13:57, left shoulder closed; all 3 lanes open; 0 of 3 lanes closed. At 13:59, shoulder closed. At 14:00, left shoulder closed; all 3 lanes open. It is still ongoing. (ATMS U12345678901)",
+  "count": 10
+ },
+ "inc1.miniUpdateText": "SUBJECT\nMini-Update: Crash – I-40 East – Wake County\n\nINITIAL MINI-UPDATE (brief; send as soon as it is decided one is needed, within 30 minutes of the trigger)\nI-40 East near Exit 293A - Wake County. 1 of 3 Lanes Closed, reopened at 1:57 PM (crash). STOC is responding to this incident and will send additional details in the next Mini-Update.\n\nFOLLOW-UP OUTLINE (what the log knows)\nLocation: I-40 East near Exit 293A - Wake County\nLanes: 1 of 3 Lanes Closed, reopened at 1:57 PM\nStarted: 1:45 PM (2026-11-26), detected via Radio Traffic, ATMS U12345678901\nMaximum observed queue: Queue of less than a mile\nConditions: IMAP Responded\n\nTIMELINE FROM THIS LOG\n  1:45 PM  Heard on responder radio traffic (vehicle crash).\n           1 of 3 lanes closed.\n           Queue of less than a mile.\n  1:56 PM  IMAP responded.\n           Left shoulder closed; 1 of 3 lanes closed (Inner Left).\n           Weather heavy rain; road wet.\n  1:57 PM  Left shoulder closed; all 3 lanes open.\n           0 of 3 lanes closed.\n  1:59 PM  Shoulder closed.\n  2:00 PM  Left shoulder closed; all 3 lanes open.\n\nTO ADD BY THE OPERATOR (the log does not hold these)\nReported vs. actual lane status: [how SHP/LE reported it, then what was confirmed, with times]\nResponse measures and times: [detection, verification and confirmation; IMAP or NCDOT on scene; Special/County Alerts; detours or alternate routes with route instructions]\nCoordination: [name, title and Division/Agency of each person contacted]\nObstacles or irregular communication: [or “none”]\nITS devices used: [CCTV, DMS, CMS]   ITS devices needed but not working: [device IDs and why, or “none”]\n\nWritten by: [operator]     Reviewed by: [supervisor or operator]   (required above the signature, SOP 14.1.5)\n\nREMINDERS (SOP 14.3): send from the STOC account to the Statewide Mini-Update list; send within 30 minutes of a Special Alert or an ICM response; follow up at least hourly up to 4 hours, then every 2 hours, and at the start and end of each shift for multi-day incidents; send a final one when conditions return to normal; reply on the same thread. An incident with a Mini-Update must also appear in the Shift Update.",
+ "inc1.zoneIndex": 0,
+ "inc1.allowedDirections": [
+  "-(direction)-",
+  "East",
+  "West",
+  "in Both Directions"
+ ],
+ "inc1.lookupExit": [
+  {
+   "route": "I-40",
+   "shared": false,
+   "row": [
+    "293A",
+    "292.6",
+    "Wake",
+    "Raleigh",
+    "US 1 south / US 64 west – Cary, Asheboro",
+    "Western end of US 64 overlap",
+    ""
+   ]
+  }
+ ],
+ "inc1.exitGroups": {
+  "groups": [
+   {
+    "label": "I-40",
+    "items": [
+     {
+      "val": "I-40|7|Haywood",
+      "route": "I-40",
+      "exit": "7",
+      "mile": "6.7",
+      "county": "Haywood",
+      "loc": "Cold Springs Creek Road – Harmon Den",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|15|Haywood",
+      "route": "I-40",
+      "exit": "15",
+      "mile": "14.8",
+      "county": "Haywood",
+      "loc": "Fines Creek Road",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|20|Haywood",
+      "route": "I-40",
+      "exit": "20",
+      "mile": "20.5",
+      "county": "Haywood",
+      "loc": "Cove Creek",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|24|Haywood",
+      "route": "I-40",
+      "exit": "24",
+      "mile": "24.2",
+      "county": "Haywood",
+      "loc": "NC 209 – Lake Junaluska, Hot Springs",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|27|Haywood",
+      "route": "I-40",
+      "exit": "27",
+      "mile": "27.3",
+      "county": "Haywood",
+      "loc": "US 19 / US 23 / US 74 west – Clyde, Waynesville",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|31|Haywood",
+      "route": "I-40",
+      "exit": "31",
+      "mile": "31.2",
+      "county": "Haywood",
+      "loc": "Canton",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|33|Haywood",
+      "route": "I-40",
+      "exit": "33",
+      "mile": "33.2",
+      "county": "Haywood",
+      "loc": "Canton",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|37|Buncombe",
+      "route": "I-40",
+      "exit": "37",
+      "mile": "37.4",
+      "county": "Buncombe",
+      "loc": "Wiggins Road – Candler, East Canton",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|42|Buncombe",
+      "route": "I-40",
+      "exit": "42",
+      "mile": "41.9",
+      "county": "Buncombe",
+      "loc": "Liberty Road",
+      "hidden": "closed or unopened",
+      "isCur": false
+     },
+     {
+      "val": "I-40|44|Buncombe",
+      "route": "I-40",
+      "exit": "44",
+      "mile": "44.3",
+      "county": "Buncombe",
+      "loc": "Asheville",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|46A|Buncombe",
+      "route": "I-40",
+      "exit": "46A",
+      "mile": "45.9",
+      "county": "Buncombe",
+      "loc": "Asheville",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|46B|Buncombe",
+      "route": "I-40",
+      "exit": "46B",
+      "mile": "45.9",
+      "county": "Buncombe",
+      "loc": "Asheville",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|47|Buncombe",
+      "route": "I-40",
+      "exit": "47",
+      "mile": "46.7",
+      "county": "Buncombe",
+      "loc": "Asheville",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|50|Buncombe",
+      "route": "I-40",
+      "exit": "50",
+      "mile": "50.2",
+      "county": "Buncombe",
+      "loc": "Asheville",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|51|Buncombe",
+      "route": "I-40",
+      "exit": "51",
+      "mile": "51.3",
+      "county": "Buncombe",
+      "loc": "Asheville",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|53A|Buncombe",
+      "route": "I-40",
+      "exit": "53A",
+      "mile": "52.8",
+      "county": "Buncombe",
+      "loc": "Asheville",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|53B|Buncombe",
+      "route": "I-40",
+      "exit": "53B",
+      "mile": "52.8",
+      "county": "Buncombe",
+      "loc": "Asheville",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|55|Buncombe",
+      "route": "I-40",
+      "exit": "55",
+      "mile": "55.1",
+      "county": "Buncombe",
+      "loc": "Asheville",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|59|Buncombe",
+      "route": "I-40",
+      "exit": "59",
+      "mile": "58.8",
+      "county": "Buncombe",
+      "loc": "Patton Cove Road – Swannanoa",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|64|Buncombe",
+      "route": "I-40",
+      "exit": "64",
+      "mile": "63.8",
+      "county": "Buncombe",
+      "loc": "Black Mountain",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|65|Buncombe",
+      "route": "I-40",
+      "exit": "65",
+      "mile": "64.8",
+      "county": "Buncombe",
+      "loc": "Black Mountain",
+      "hidden": "no exit for this direction of travel",
+      "isCur": false
+     },
+     {
+      "val": "I-40|66|Buncombe",
+      "route": "I-40",
+      "exit": "66",
+      "mile": "65.7",
+      "county": "Buncombe",
+      "loc": "Dunsmore Avenue – Ridgecrest",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|72|McDowell",
+      "route": "I-40",
+      "exit": "72",
+      "mile": "71.4",
+      "county": "McDowell",
+      "loc": "Old Fort",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|73|McDowell",
+      "route": "I-40",
+      "exit": "73",
+      "mile": "72.4",
+      "county": "McDowell",
+      "loc": "Old Fort",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|75|McDowell",
+      "route": "I-40",
+      "exit": "75",
+      "mile": "74.8",
+      "county": "McDowell",
+      "loc": "Old Fort",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|79|McDowell",
+      "route": "I-40",
+      "exit": "79",
+      "mile": "79",
+      "county": "McDowell",
+      "loc": "Nix Creek Road",
+      "hidden": "closed or unopened",
+      "isCur": false
+     },
+     {
+      "val": "I-40|81|McDowell",
+      "route": "I-40",
+      "exit": "81",
+      "mile": "81.2",
+      "county": "McDowell",
+      "loc": "Marion",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|83|McDowell",
+      "route": "I-40",
+      "exit": "83",
+      "mile": "83.4",
+      "county": "McDowell",
+      "loc": "Marion",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|85|McDowell",
+      "route": "I-40",
+      "exit": "85",
+      "mile": "84.6",
+      "county": "McDowell",
+      "loc": "Marion",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|86|McDowell",
+      "route": "I-40",
+      "exit": "86",
+      "mile": "86.3",
+      "county": "McDowell",
+      "loc": "Marion",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|90|McDowell",
+      "route": "I-40",
+      "exit": "90",
+      "mile": "89.8",
+      "county": "McDowell",
+      "loc": "Harmony Grove Road – Nebo, Lake James",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|94|Burke",
+      "route": "I-40",
+      "exit": "94",
+      "mile": "94.1",
+      "county": "Burke",
+      "loc": "Dysartsville Road",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|96|Burke",
+      "route": "I-40",
+      "exit": "96",
+      "mile": "95.8",
+      "county": "Burke",
+      "loc": "Kathy Road",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|98|Burke",
+      "route": "I-40",
+      "exit": "98",
+      "mile": "97.5",
+      "county": "Burke",
+      "loc": "Glen Alpine",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|100|Burke",
+      "route": "I-40",
+      "exit": "100",
+      "mile": "99.5",
+      "county": "Burke",
+      "loc": "Glen Alpine",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|103|Burke",
+      "route": "I-40",
+      "exit": "103",
+      "mile": "102.9",
+      "county": "Burke",
+      "loc": "Morganton",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|104|Burke",
+      "route": "I-40",
+      "exit": "104",
+      "mile": "104.1",
+      "county": "Burke",
+      "loc": "Morganton",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|105|Burke",
+      "route": "I-40",
+      "exit": "105",
+      "mile": "105.1",
+      "county": "Burke",
+      "loc": "Morganton",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|106|Burke",
+      "route": "I-40",
+      "exit": "106",
+      "mile": "106.2",
+      "county": "Burke",
+      "loc": "Bethel Road",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|107|Burke",
+      "route": "I-40",
+      "exit": "107",
+      "mile": "107.4",
+      "county": "Burke",
+      "loc": "NC 114 – Drexel",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|111|Burke",
+      "route": "I-40",
+      "exit": "111",
+      "mile": "110.7",
+      "county": "Burke",
+      "loc": "Valdese",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|112|Burke",
+      "route": "I-40",
+      "exit": "112",
+      "mile": "111.4",
+      "county": "Burke",
+      "loc": "Valdese",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|113|Burke",
+      "route": "I-40",
+      "exit": "113",
+      "mile": "112.3",
+      "county": "Burke",
+      "loc": "Rutherford College",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|116|Burke",
+      "route": "I-40",
+      "exit": "116",
+      "mile": "116.2",
+      "county": "Burke",
+      "loc": "Icard",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|118|Burke",
+      "route": "I-40",
+      "exit": "118",
+      "mile": "117.9",
+      "county": "Burke",
+      "loc": "Hildebran",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|119|Burke",
+      "route": "I-40",
+      "exit": "119",
+      "mile": "118.8",
+      "county": "Burke",
+      "loc": "Hildebran",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|121|Catawba",
+      "route": "I-40",
+      "exit": "121",
+      "mile": "120.6",
+      "county": "Catawba",
+      "loc": "Long View",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|123A|Catawba",
+      "route": "I-40",
+      "exit": "123A",
+      "mile": "122.8",
+      "county": "Catawba",
+      "loc": "Hickory",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|123B|Catawba",
+      "route": "I-40",
+      "exit": "123B",
+      "mile": "122.8",
+      "county": "Catawba",
+      "loc": "Hickory",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|125|Catawba",
+      "route": "I-40",
+      "exit": "125",
+      "mile": "125.1",
+      "county": "Catawba",
+      "loc": "Hickory",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|126|Catawba",
+      "route": "I-40",
+      "exit": "126",
+      "mile": "126.2",
+      "county": "Catawba",
+      "loc": "Hickory",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|128|Catawba",
+      "route": "I-40",
+      "exit": "128",
+      "mile": "128.1",
+      "county": "Catawba",
+      "loc": "Conover",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|130|Catawba",
+      "route": "I-40",
+      "exit": "130",
+      "mile": "130.2",
+      "county": "Catawba",
+      "loc": "Conover",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|131|Catawba",
+      "route": "I-40",
+      "exit": "131",
+      "mile": "131.1",
+      "county": "Catawba",
+      "loc": "Conover",
+      "hidden": "closed or unopened",
+      "isCur": false
+     },
+     {
+      "val": "I-40|132|Catawba",
+      "route": "I-40",
+      "exit": "132",
+      "mile": "131.6",
+      "county": "Catawba",
+      "loc": "Conover",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|133|Catawba",
+      "route": "I-40",
+      "exit": "133",
+      "mile": "132.6",
+      "county": "Catawba",
+      "loc": "Conover",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|135|Catawba",
+      "route": "I-40",
+      "exit": "135",
+      "mile": "134.3",
+      "county": "Catawba",
+      "loc": "Claremont",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|138|Catawba",
+      "route": "I-40",
+      "exit": "138",
+      "mile": "138.1",
+      "county": "Catawba",
+      "loc": "Catawba",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|141|Iredell",
+      "route": "I-40",
+      "exit": "141",
+      "mile": "140.4",
+      "county": "Iredell",
+      "loc": "Sharon School Road",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|144|Iredell",
+      "route": "I-40",
+      "exit": "144",
+      "mile": "144.0",
+      "county": "Iredell",
+      "loc": "Old Mountain Road – West Iredell",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|146|Iredell",
+      "route": "I-40",
+      "exit": "146",
+      "mile": "145.4",
+      "county": "Iredell",
+      "loc": "Stamey Farm Road",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|148|Iredell",
+      "route": "I-40",
+      "exit": "148",
+      "mile": "147.7",
+      "county": "Iredell",
+      "loc": "Statesville",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|150|Iredell",
+      "route": "I-40",
+      "exit": "150",
+      "mile": "149.5",
+      "county": "Iredell",
+      "loc": "Statesville",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|151|Iredell",
+      "route": "I-40",
+      "exit": "151",
+      "mile": "151.2",
+      "county": "Iredell",
+      "loc": "Statesville",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|152|Iredell",
+      "route": "I-40",
+      "exit": "152",
+      "mile": "152.0",
+      "county": "Iredell",
+      "loc": "Statesville",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|153|Iredell",
+      "route": "I-40",
+      "exit": "153",
+      "mile": "152.9",
+      "county": "Iredell",
+      "loc": "Statesville",
+      "hidden": "closed or unopened",
+      "isCur": false
+     },
+     {
+      "val": "I-40|154|Iredell",
+      "route": "I-40",
+      "exit": "154",
+      "mile": "153.7",
+      "county": "Iredell",
+      "loc": "Statesville",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|162|Iredell",
+      "route": "I-40",
+      "exit": "162",
+      "mile": "161.8",
+      "county": "Iredell",
+      "loc": "US 64",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|168|Davie",
+      "route": "I-40",
+      "exit": "168",
+      "mile": "167.8",
+      "county": "Davie",
+      "loc": "Mocksville",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|170|Davie",
+      "route": "I-40",
+      "exit": "170",
+      "mile": "169.5",
+      "county": "Davie",
+      "loc": "Mocksville",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|174|Davie",
+      "route": "I-40",
+      "exit": "174",
+      "mile": "173.5",
+      "county": "Davie",
+      "loc": "Farmington Road",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|180|Davie",
+      "route": "I-40",
+      "exit": "180",
+      "mile": "179.8",
+      "county": "Davie",
+      "loc": "NC 801 – Bermuda Run, Tanglewood",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|182|Forsyth",
+      "route": "I-40",
+      "exit": "182",
+      "mile": "182.1",
+      "county": "Forsyth",
+      "loc": "Clemmons",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|184|Forsyth",
+      "route": "I-40",
+      "exit": "184",
+      "mile": "183.5",
+      "county": "Forsyth",
+      "loc": "Clemmons",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|188|Forsyth",
+      "route": "I-40",
+      "exit": "188",
+      "mile": "187.7",
+      "county": "Forsyth",
+      "loc": "Winston-Salem",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|189|Forsyth",
+      "route": "I-40",
+      "exit": "189",
+      "mile": "188.6",
+      "county": "Forsyth",
+      "loc": "Winston-Salem",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|190|Forsyth",
+      "route": "I-40",
+      "exit": "190",
+      "mile": "189.3",
+      "county": "Forsyth",
+      "loc": "Winston-Salem",
+      "hidden": "no exit for this direction of travel",
+      "isCur": false
+     },
+     {
+      "val": "I-40|192|Forsyth",
+      "route": "I-40",
+      "exit": "192",
+      "mile": "191.3",
+      "county": "Forsyth",
+      "loc": "Winston-Salem",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|193C|Forsyth",
+      "route": "I-40",
+      "exit": "193C",
+      "mile": "192.5",
+      "county": "Forsyth",
+      "loc": "Winston-Salem",
+      "hidden": "no exit for this direction of travel",
+      "isCur": false
+     },
+     {
+      "val": "I-40|193A|Forsyth",
+      "route": "I-40",
+      "exit": "193A",
+      "mile": "193.2",
+      "county": "Forsyth",
+      "loc": "Winston-Salem",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|193B|Forsyth",
+      "route": "I-40",
+      "exit": "193B",
+      "mile": "193.2",
+      "county": "Forsyth",
+      "loc": "Winston-Salem",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|195|Forsyth",
+      "route": "I-40",
+      "exit": "195",
+      "mile": "194.3",
+      "county": "Forsyth",
+      "loc": "Winston-Salem",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|196|Forsyth",
+      "route": "I-40",
+      "exit": "196",
+      "mile": "195.9",
+      "county": "Forsyth",
+      "loc": "Winston-Salem",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|198|Forsyth",
+      "route": "I-40",
+      "exit": "198",
+      "mile": "",
+      "county": "Forsyth",
+      "loc": "I-74 (Winston-Salem Beltway) – High Point, Wytheville",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|201|Forsyth",
+      "route": "I-40",
+      "exit": "201",
+      "mile": "200.7",
+      "county": "Forsyth",
+      "loc": "Kernersville",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|203|Forsyth",
+      "route": "I-40",
+      "exit": "203",
+      "mile": "203.5",
+      "county": "Forsyth",
+      "loc": "Kernersville",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|206|Guilford",
+      "route": "I-40",
+      "exit": "206",
+      "mile": "206.4",
+      "county": "Guilford",
+      "loc": "Colfax",
+      "hidden": "no exit for this direction of travel",
+      "isCur": false
+     },
+     {
+      "val": "I-40|208|Guilford",
+      "route": "I-40",
+      "exit": "208",
+      "mile": "207.4",
+      "county": "Guilford",
+      "loc": "Greensboro",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|210|Guilford",
+      "route": "I-40",
+      "exit": "210",
+      "mile": "209.7",
+      "county": "Guilford",
+      "loc": "Greensboro",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|211|Guilford",
+      "route": "I-40",
+      "exit": "211",
+      "mile": "210.7",
+      "county": "Guilford",
+      "loc": "Greensboro",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|212A|Guilford",
+      "route": "I-40",
+      "exit": "212A",
+      "mile": "212.1",
+      "county": "Guilford",
+      "loc": "Greensboro",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|212B|Guilford",
+      "route": "I-40",
+      "exit": "212B",
+      "mile": "212.1",
+      "county": "Guilford",
+      "loc": "Greensboro",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|213|Guilford",
+      "route": "I-40",
+      "exit": "213",
+      "mile": "213.0",
+      "county": "Guilford",
+      "loc": "Greensboro",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|214|Guilford",
+      "route": "I-40",
+      "exit": "214",
+      "mile": "213.8",
+      "county": "Guilford",
+      "loc": "Greensboro",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|216|Guilford",
+      "route": "I-40",
+      "exit": "216",
+      "mile": "215.3",
+      "county": "Guilford",
+      "loc": "Greensboro",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|217|Guilford",
+      "route": "I-40",
+      "exit": "217",
+      "mile": "216.8",
+      "county": "Guilford",
+      "loc": "Greensboro",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|218|Guilford",
+      "route": "I-40",
+      "exit": "218",
+      "mile": "218.2",
+      "county": "Guilford",
+      "loc": "Greensboro",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|219|Guilford",
+      "route": "I-40",
+      "exit": "219",
+      "mile": "219.0",
+      "county": "Guilford",
+      "loc": "Greensboro",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|220|Guilford",
+      "route": "I-40",
+      "exit": "220",
+      "mile": "219.3",
+      "county": "Guilford",
+      "loc": "Greensboro",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|221|Guilford",
+      "route": "I-40",
+      "exit": "221",
+      "mile": "219.9",
+      "county": "Guilford",
+      "loc": "Greensboro",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|222|Guilford",
+      "route": "I-40",
+      "exit": "222",
+      "mile": "221.0",
+      "county": "Guilford",
+      "loc": "Greensboro",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|223|Guilford",
+      "route": "I-40",
+      "exit": "223",
+      "mile": "221.1",
+      "county": "Guilford",
+      "loc": "Greensboro",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|224|Guilford",
+      "route": "I-40",
+      "exit": "224",
+      "mile": "223.3",
+      "county": "Guilford",
+      "loc": "Greensboro",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|226|Guilford",
+      "route": "I-40",
+      "exit": "226",
+      "mile": "225.7",
+      "county": "Guilford",
+      "loc": "Greensboro",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|227|Guilford",
+      "route": "I-40",
+      "exit": "227",
+      "mile": "226.5",
+      "county": "Guilford",
+      "loc": "Greensboro",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|259|Orange",
+      "route": "I-40",
+      "exit": "259",
+      "mile": "258.3",
+      "county": "Orange",
+      "loc": "Hillsborough",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|261|Orange",
+      "route": "I-40",
+      "exit": "261",
+      "mile": "260.8",
+      "county": "Orange",
+      "loc": "Hillsborough",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|263|Orange",
+      "route": "I-40",
+      "exit": "263",
+      "mile": "262.9",
+      "county": "Orange",
+      "loc": "Hillsborough",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|266|Orange",
+      "route": "I-40",
+      "exit": "266",
+      "mile": "265.8",
+      "county": "Orange",
+      "loc": "Hillsborough",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|270|Durham",
+      "route": "I-40",
+      "exit": "270",
+      "mile": "269.9",
+      "county": "Durham",
+      "loc": "Chapel Hill",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|273|Durham",
+      "route": "I-40",
+      "exit": "273",
+      "mile": "272.7",
+      "county": "Durham",
+      "loc": "Chapel Hill",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|274|Durham",
+      "route": "I-40",
+      "exit": "274",
+      "mile": "274.2",
+      "county": "Durham",
+      "loc": "Durham",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|276|Durham",
+      "route": "I-40",
+      "exit": "276",
+      "mile": "275.6",
+      "county": "Durham",
+      "loc": "Durham",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|278|Durham",
+      "route": "I-40",
+      "exit": "278",
+      "mile": "277.8",
+      "county": "Durham",
+      "loc": "Durham",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|279A|Durham",
+      "route": "I-40",
+      "exit": "279A",
+      "mile": "279.1",
+      "county": "Durham",
+      "loc": "Research Triangle Park",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|279B|Durham",
+      "route": "I-40",
+      "exit": "279B",
+      "mile": "279.1",
+      "county": "Durham",
+      "loc": "Research Triangle Park",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|280|Durham",
+      "route": "I-40",
+      "exit": "280",
+      "mile": "280.1",
+      "county": "Durham",
+      "loc": "Research Triangle Park",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|281|Durham",
+      "route": "I-40",
+      "exit": "281",
+      "mile": "280.8",
+      "county": "Durham",
+      "loc": "Durham",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|282|Durham",
+      "route": "I-40",
+      "exit": "282",
+      "mile": "281.4",
+      "county": "Durham",
+      "loc": "Durham",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|283|Durham",
+      "route": "I-40",
+      "exit": "283",
+      "mile": "282.3",
+      "county": "Durham",
+      "loc": "Durham",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|284|Wake",
+      "route": "I-40",
+      "exit": "284",
+      "mile": "283.5",
+      "county": "Wake",
+      "loc": "Morrisville",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|285|Wake",
+      "route": "I-40",
+      "exit": "285",
+      "mile": "284.7",
+      "county": "Wake",
+      "loc": "Cary",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|287|Wake",
+      "route": "I-40",
+      "exit": "287",
+      "mile": "287.0",
+      "county": "Wake",
+      "loc": "Cary",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|289|Wake",
+      "route": "I-40",
+      "exit": "289",
+      "mile": "288.6",
+      "county": "Wake",
+      "loc": "Raleigh",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|290|Wake",
+      "route": "I-40",
+      "exit": "290",
+      "mile": "290.5",
+      "county": "Wake",
+      "loc": "Raleigh",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|291|Wake",
+      "route": "I-40",
+      "exit": "291",
+      "mile": "291.4",
+      "county": "Wake",
+      "loc": "Raleigh",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|293A|Wake",
+      "route": "I-40",
+      "exit": "293A",
+      "mile": "292.6",
+      "county": "Wake",
+      "loc": "Raleigh",
+      "hidden": "",
+      "isCur": true
+     },
+     {
+      "val": "I-40|293B|Wake",
+      "route": "I-40",
+      "exit": "293B",
+      "mile": "292.6",
+      "county": "Wake",
+      "loc": "Raleigh",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|295|Wake",
+      "route": "I-40",
+      "exit": "295",
+      "mile": "295.0",
+      "county": "Wake",
+      "loc": "Raleigh",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|297|Wake",
+      "route": "I-40",
+      "exit": "297",
+      "mile": "297.1",
+      "county": "Wake",
+      "loc": "Raleigh",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|298|Wake",
+      "route": "I-40",
+      "exit": "298",
+      "mile": "298.0",
+      "county": "Wake",
+      "loc": "Raleigh",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|299|Wake",
+      "route": "I-40",
+      "exit": "299",
+      "mile": "298.8",
+      "county": "Wake",
+      "loc": "Raleigh",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|300|Wake",
+      "route": "I-40",
+      "exit": "300",
+      "mile": "300.3",
+      "county": "Wake",
+      "loc": "Raleigh",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|301|Wake",
+      "route": "I-40",
+      "exit": "301",
+      "mile": "301.1",
+      "county": "Wake",
+      "loc": "Raleigh",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|303|Wake",
+      "route": "I-40",
+      "exit": "303",
+      "mile": "303.5",
+      "county": "Wake",
+      "loc": "Jones Sausage Road",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|306|Wake",
+      "route": "I-40",
+      "exit": "306",
+      "mile": "305.6",
+      "county": "Wake",
+      "loc": "Garner",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|309|Wake",
+      "route": "I-40",
+      "exit": "309",
+      "mile": "309.6",
+      "county": "Wake",
+      "loc": "Garner",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|310|Wake",
+      "route": "I-40",
+      "exit": "310",
+      "mile": "309.8",
+      "county": "Wake",
+      "loc": "Garner",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|312A|Johnston",
+      "route": "I-40",
+      "exit": "312A",
+      "mile": "311.8",
+      "county": "Johnston",
+      "loc": "NC 36 – Clayton, Fuquay-Varina",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|312B|Johnston",
+      "route": "I-40",
+      "exit": "312B",
+      "mile": "312.4",
+      "county": "Johnston",
+      "loc": "Cleveland Road",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|319|Johnston",
+      "route": "I-40",
+      "exit": "319",
+      "mile": "318.6",
+      "county": "Johnston",
+      "loc": "McGee's Crossroads",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|325|Johnston",
+      "route": "I-40",
+      "exit": "325",
+      "mile": "325.4",
+      "county": "Johnston",
+      "loc": "Benson",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|328|Johnston",
+      "route": "I-40",
+      "exit": "328",
+      "mile": "327.8",
+      "county": "Johnston",
+      "loc": "Benson",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|334|Johnston",
+      "route": "I-40",
+      "exit": "334",
+      "mile": "333.6",
+      "county": "Johnston",
+      "loc": "NC 96 – Meadow",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|341|Sampson",
+      "route": "I-40",
+      "exit": "341",
+      "mile": "341.0",
+      "county": "Sampson",
+      "loc": "Newton Grove",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|343|Sampson",
+      "route": "I-40",
+      "exit": "343",
+      "mile": "343.3",
+      "county": "Sampson",
+      "loc": "Newton Grove",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|348|Sampson",
+      "route": "I-40",
+      "exit": "348",
+      "mile": "348.0",
+      "county": "Sampson",
+      "loc": "Suttontown Road",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|355|Sampson",
+      "route": "I-40",
+      "exit": "355",
+      "mile": "355.4",
+      "county": "Sampson",
+      "loc": "NC 403 – Faison",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|364|Duplin",
+      "route": "I-40",
+      "exit": "364",
+      "mile": "364.5",
+      "county": "Duplin",
+      "loc": "Warsaw",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|369|Duplin",
+      "route": "I-40",
+      "exit": "369",
+      "mile": "369.6",
+      "county": "Duplin",
+      "loc": "Warsaw",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|373|Duplin",
+      "route": "I-40",
+      "exit": "373",
+      "mile": "372.9",
+      "county": "Duplin",
+      "loc": "NC 24 east / NC 903 – Magnolia, Kenansville, Beulaville",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|380|Duplin",
+      "route": "I-40",
+      "exit": "380",
+      "mile": "380.0",
+      "county": "Duplin",
+      "loc": "Rose Hill",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|384|Duplin",
+      "route": "I-40",
+      "exit": "384",
+      "mile": "384.1",
+      "county": "Duplin",
+      "loc": "NC 11 – Wallace, Greenevers",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|385|Duplin",
+      "route": "I-40",
+      "exit": "385",
+      "mile": "385.4",
+      "county": "Duplin",
+      "loc": "NC 41 – Wallace, Beulaville",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|390|Pender",
+      "route": "I-40",
+      "exit": "390",
+      "mile": "390.2",
+      "county": "Pender",
+      "loc": "US 117 – Wallace",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|398|Pender",
+      "route": "I-40",
+      "exit": "398",
+      "mile": "398.5",
+      "county": "Pender",
+      "loc": "Burgaw",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|408|Pender",
+      "route": "I-40",
+      "exit": "408",
+      "mile": "408.1",
+      "county": "Pender",
+      "loc": "Rocky Point",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|414|New Hanover",
+      "route": "I-40",
+      "exit": "414",
+      "mile": "414.5",
+      "county": "New Hanover",
+      "loc": "Castle Hayne",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|416|New Hanover",
+      "route": "I-40",
+      "exit": "416",
+      "mile": "416.9",
+      "county": "New Hanover",
+      "loc": "Murraysville",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-40|420|New Hanover",
+      "route": "I-40",
+      "exit": "420",
+      "mile": "419.9",
+      "county": "New Hanover",
+      "loc": "Wilmington",
+      "hidden": "",
+      "isCur": false
+     }
+    ]
+   },
+   {
+    "label": "I-85 exits shared with I-40 (I-85 numbering)",
+    "items": [
+     {
+      "val": "I-85|131|Guilford",
+      "route": "I-85",
+      "exit": "131",
+      "mile": "131.9",
+      "county": "Guilford",
+      "loc": "Greensboro",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-85|132|Guilford",
+      "route": "I-85",
+      "exit": "132",
+      "mile": "132.6",
+      "county": "Guilford",
+      "loc": "Mount Hope Church Road",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-85|135|Guilford",
+      "route": "I-85",
+      "exit": "135",
+      "mile": "136.3",
+      "county": "Guilford",
+      "loc": "Whitsett",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-85|138|Guilford",
+      "route": "I-85",
+      "exit": "138",
+      "mile": "138.6",
+      "county": "Guilford",
+      "loc": "Whitsett",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-85|140|Alamance",
+      "route": "I-85",
+      "exit": "140",
+      "mile": "141.5",
+      "county": "Alamance",
+      "loc": "Burlington",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-85|141|Alamance",
+      "route": "I-85",
+      "exit": "141",
+      "mile": "142.5",
+      "county": "Alamance",
+      "loc": "Burlington",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-85|143|Alamance",
+      "route": "I-85",
+      "exit": "143",
+      "mile": "144.2",
+      "county": "Alamance",
+      "loc": "Burlington",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-85|145|Alamance",
+      "route": "I-85",
+      "exit": "145",
+      "mile": "146.3",
+      "county": "Alamance",
+      "loc": "Burlington",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-85|147|Alamance",
+      "route": "I-85",
+      "exit": "147",
+      "mile": "148.0",
+      "county": "Alamance",
+      "loc": "Graham",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-85|148|Alamance",
+      "route": "I-85",
+      "exit": "148",
+      "mile": "149.0",
+      "county": "Alamance",
+      "loc": "Graham",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-85|150|Alamance",
+      "route": "I-85",
+      "exit": "150",
+      "mile": "150.8",
+      "county": "Alamance",
+      "loc": "Haw River",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-85|152|Alamance",
+      "route": "I-85",
+      "exit": "152",
+      "mile": "153.2",
+      "county": "Alamance",
+      "loc": "Mebane",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-85|153|Alamance",
+      "route": "I-85",
+      "exit": "153",
+      "mile": "154.0",
+      "county": "Alamance",
+      "loc": "Mebane",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-85|154|Alamance",
+      "route": "I-85",
+      "exit": "154",
+      "mile": "155.5",
+      "county": "Alamance",
+      "loc": "Mebane",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-85|157|Orange",
+      "route": "I-85",
+      "exit": "157",
+      "mile": "158.2",
+      "county": "Orange",
+      "loc": "Buckhorn Road",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-85|160|Orange",
+      "route": "I-85",
+      "exit": "160",
+      "mile": "161.3",
+      "county": "Orange",
+      "loc": "Efland",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-85|161|Orange",
+      "route": "I-85",
+      "exit": "161",
+      "mile": "161.9",
+      "county": "Orange",
+      "loc": "Efland",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-85|163|Orange",
+      "route": "I-85",
+      "exit": "163",
+      "mile": "164.0",
+      "county": "Orange",
+      "loc": "Hillsborough",
+      "hidden": "",
+      "isCur": false
+     }
+    ]
+   }
+  ],
+  "hidden": 8
+ },
+ "inc1.describeEvent.6bejqw8wnf1": "Heard on responder radio traffic (vehicle crash).",
+ "inc1.describeEventFields.6bejqw8wnf1": "Detected via Radio Traffic; Vehicle crash",
+ "inc1.describeEvent.g7m26u6xlcw": "1 of 3 lanes closed.",
+ "inc1.describeEventFields.g7m26u6xlcw": "Affecting: Primary Lanes; 1 of 3 lanes closed",
+ "inc1.describeEvent.hcx1sa6xvyb": "Queue of less than a mile.",
+ "inc1.describeEventFields.hcx1sa6xvyb": "Queue of less than a mile",
+ "inc1.describeEvent.hjnkpc9y84h": "IMAP responded.",
+ "inc1.describeEventFields.hjnkpc9y84h": "IMAP Responded",
+ "inc1.describeEvent.dxj8vimyn82": "Left shoulder closed; 1 of 3 lanes closed (Inner Left).",
+ "inc1.describeEventFields.dxj8vimyn82": "Blocked: Left Shoulder, Inner Left; Affecting: Primary Lanes; 1 of 3 lanes closed",
+ "inc1.describeEvent.vo7l7jhyxxp": "Weather heavy rain; road wet.",
+ "inc1.describeEventFields.vo7l7jhyxxp": "Weather: Heavy rain; Road: Wet",
+ "inc1.describeEvent.e7f6y1nzt6a": "Left shoulder closed; all 3 lanes open.",
+ "inc1.describeEventFields.e7f6y1nzt6a": "Blocked: Left Shoulder; Affecting: Shoulder Closed; 0 of 3 lanes closed",
+ "inc1.describeEvent.apmlzp3zwov": "0 of 3 lanes closed.",
+ "inc1.describeEventFields.apmlzp3zwov": "Affecting: Primary Lanes; 0 of 3 lanes closed",
+ "inc1.describeEvent.uhbua3x2vwf": "Shoulder closed.",
+ "inc1.describeEventFields.uhbua3x2vwf": "Affecting: Shoulder Closed; 0 of 3 lanes closed",
+ "inc1.describeEvent.28la73a4gfj": "Left shoulder closed; all 3 lanes open.",
+ "inc1.describeEventFields.28la73a4gfj": "Blocked: Left Shoulder; Affecting: Primary Lanes; 0 of 3 lanes closed",
+ "inc3.fold": {
+  "startAt": "2026-11-26T14:05",
+  "source": "CCTV",
+  "affecting": "primary",
+  "lanesClosed": "1",
+  "lanesTotal": "3",
+  "queue": "0.25",
+  "status": "active",
+  "reopenedAt": null,
+  "clearedAt": null,
+  "kind": "crash",
+  "maxQueue": "0.25",
+  "peak": {
+   "at": "2026-11-26T14:05",
+   "affecting": "primary",
+   "lanesClosed": "1",
+   "lanesTotal": "3",
+   "main": 1,
+   "w": 1
+  },
+  "autoReopen": false,
+  "everMarked": true,
+  "layout": {
+   "ls": true,
+   "rs": true,
+   "names": [
+    "Inner Left",
+    "Center",
+    "Inner Right"
+   ]
+  },
+  "blocked": [
+   "L0"
+  ],
+  "special": "",
+  "specialOther": "",
+  "wx": {
+   "weather": "",
+   "road": ""
+  },
+  "cond": {},
+  "icm": {
+   "inZone": "",
+   "part": "",
+   "queried": false,
+   "sign": "",
+   "signDeact": false,
+   "signReason": "",
+   "signal": "",
+   "signalDeact": false,
+   "signalReason": ""
+  },
+  "lastAt": "2026-11-26T14:15",
+  "reclosed": false
+ },
+ "inc3.composeIncident": {
+  "html": "2:05 PM, I-485 Inner Loop near Exit 23 - Mecklenburg County, 1 of 3 Lanes Closed, Detected via CCTV, Incident Ongoing, Queue of less than a mile, ATMS U12345678904.",
+  "problems": [
+   {
+    "field": "crossStreet",
+    "msg": "Cross street is empty",
+    "level": "warn"
+   }
+  ],
+  "hasError": false,
+  "start": "2026-11-26T14:05",
+  "state": {
+   "startAt": "2026-11-26T14:05",
+   "source": "CCTV",
+   "affecting": "primary",
+   "lanesClosed": "1",
+   "lanesTotal": "3",
+   "queue": "0.25",
+   "status": "active",
+   "reopenedAt": null,
+   "clearedAt": null,
+   "kind": "crash",
+   "maxQueue": "0.25",
+   "peak": {
+    "at": "2026-11-26T14:05",
+    "affecting": "primary",
+    "lanesClosed": "1",
+    "lanesTotal": "3",
+    "main": 1,
+    "w": 1
+   },
+   "autoReopen": false,
+   "everMarked": true,
+   "layout": {
+    "ls": true,
+    "rs": true,
+    "names": [
+     "Inner Left",
+     "Center",
+     "Inner Right"
+    ]
+   },
+   "blocked": [
+    "L0"
+   ],
+   "special": "",
+   "specialOther": "",
+   "wx": {
+    "weather": "",
+    "road": ""
+   },
+   "cond": {},
+   "icm": {
+    "inZone": "",
+    "part": "",
+    "queried": false,
+    "sign": "",
+    "signDeact": false,
+    "signReason": "",
+    "signal": "",
+    "signalDeact": false,
+    "signalReason": ""
+   },
+   "lastAt": "2026-11-26T14:15",
+   "reclosed": false
+  },
+  "location": "I-485 Inner Loop near Exit 23 - Mecklenburg County",
+  "lanesText": "1 of 3 Lanes Closed"
+ },
+ "inc3.chronologyText": {
+  "text": "#3 Vehicle crash — I-485 Inner Loop near Exit 23 - Mecklenburg County  (ATMS U12345678904)\n    Ongoing since 14:05. 1 of 3 lanes closed (Inner Left). Queue of less than a mile.\n    14:05  Seen on camera.\n           1 of 3 lanes closed (Inner Left).\n    14:15  Queue of less than a mile.",
+  "count": 3
+ },
+ "inc3.chronologyTextSince": {
+  "text": "#3 Vehicle crash — I-485 Inner Loop near Exit 23 - Mecklenburg County  (ATMS U12345678904)\n    Ongoing since 14:05. 1 of 3 lanes closed (Inner Left). Queue of less than a mile.\n    14:05  Seen on camera.\n           1 of 3 lanes closed (Inner Left).\n    14:15  Queue of less than a mile.",
+  "count": 3
+ },
+ "inc3.chronologyTextFields": {
+  "text": "#3 I-485 Inner Loop · Exit 23 · Mecklenburg Co.  (ATMS U12345678904)\n  14:05  Detected via CCTV; Vehicle crash\n  14:05  Blocked: Inner Left; Affecting: Primary Lanes; 1 of 3 lanes closed\n  14:15  Queue of less than a mile",
+  "count": 3
+ },
+ "inc3.narrativeText": {
+  "heading": "Vehicle crash on I-485 Inner Loop near Exit 23, Mecklenburg County",
+  "text": "Seen on camera at 14:05, with 1 of 3 lanes closed (Inner Left). At 14:15, queue of less than a mile. It is still ongoing. (ATMS U12345678904)",
+  "count": 3
+ },
+ "inc3.miniUpdateText": "SUBJECT\nMini-Update: Crash – I-485 Inner – Mecklenburg County\n\nINITIAL MINI-UPDATE (brief; send as soon as it is decided one is needed, within 30 minutes of the trigger)\nI-485 Inner Loop near Exit 23 - Mecklenburg County. 1 of 3 Lanes Closed (crash). STOC is responding to this incident and will send additional details in the next Mini-Update.\n\nFOLLOW-UP OUTLINE (what the log knows)\nLocation: I-485 Inner Loop near Exit 23 - Mecklenburg County\nLanes: 1 of 3 Lanes Closed\nStarted: 2:05 PM (2026-11-26), detected via CCTV, ATMS U12345678904\nMaximum observed queue: Queue of less than a mile\n\nTIMELINE FROM THIS LOG\n  2:05 PM  Seen on camera (vehicle crash).\n           1 of 3 lanes closed (Inner Left).\n  2:15 PM  Queue of less than a mile.\n\nTO ADD BY THE OPERATOR (the log does not hold these)\nReported vs. actual lane status: [how SHP/LE reported it, then what was confirmed, with times]\nResponse measures and times: [detection, verification and confirmation; IMAP or NCDOT on scene; Special/County Alerts; detours or alternate routes with route instructions]\nCoordination: [name, title and Division/Agency of each person contacted]\nObstacles or irregular communication: [or “none”]\nITS devices used: [CCTV, DMS, CMS]   ITS devices needed but not working: [device IDs and why, or “none”]\n\nWritten by: [operator]     Reviewed by: [supervisor or operator]   (required above the signature, SOP 14.1.5)\n\nREMINDERS (SOP 14.3): send from the STOC account to the Statewide Mini-Update list; send within 30 minutes of a Special Alert or an ICM response; follow up at least hourly up to 4 hours, then every 2 hours, and at the start and end of each shift for multi-day incidents; send a final one when conditions return to normal; reply on the same thread. An incident with a Mini-Update must also appear in the Shift Update.",
+ "inc3.zoneIndex": 0,
+ "inc3.allowedDirections": [
+  "-(direction)-",
+  "North",
+  "South",
+  "East",
+  "West",
+  "in Both Directions",
+  "Inner Loop",
+  "Outer Loop"
+ ],
+ "inc3.lookupExit": [
+  {
+   "route": "I-485",
+   "shared": false,
+   "row": [
+    "23",
+    "22.0",
+    "",
+    "Huntersville",
+    "I-77 – Charlotte, Statesville",
+    "Signed as exits 23A (south) and 23B (north) outbound",
+    ""
+   ]
+  },
+  {
+   "route": "I-485",
+   "shared": false,
+   "row": [
+    "23C",
+    "23.0",
+    "",
+    "Huntersville",
+    "NC 115 (Old Statesville Road)",
+    "",
+    ""
+   ]
+  }
+ ],
+ "inc3.exitGroups": {
+  "groups": [
+   {
+    "label": "I-485",
+    "items": [
+     {
+      "val": "I-485|1|",
+      "route": "I-485",
+      "exit": "1",
+      "mile": "1.6",
+      "county": "",
+      "loc": "Charlotte",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-485|3|",
+      "route": "I-485",
+      "exit": "3",
+      "mile": "3.0",
+      "county": "",
+      "loc": "Charlotte",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-485|4|",
+      "route": "I-485",
+      "exit": "4",
+      "mile": "4.4",
+      "county": "",
+      "loc": "Charlotte",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-485|6|",
+      "route": "I-485",
+      "exit": "6",
+      "mile": "6.0",
+      "county": "",
+      "loc": "West Boulevard",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-485|9|",
+      "route": "I-485",
+      "exit": "9",
+      "mile": "9.4",
+      "county": "",
+      "loc": "US 29 / US 74 (Wilkinson Boulevard) – CLT Airport",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-485|10|",
+      "route": "I-485",
+      "exit": "10",
+      "mile": "10.0",
+      "county": "",
+      "loc": "I-85 – Greensboro, Spartanburg",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-485|12|",
+      "route": "I-485",
+      "exit": "12",
+      "mile": "11.8",
+      "county": "",
+      "loc": "Charlotte",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-485|14|",
+      "route": "I-485",
+      "exit": "14",
+      "mile": "13.0",
+      "county": "",
+      "loc": "Charlotte",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-485|16|",
+      "route": "I-485",
+      "exit": "16",
+      "mile": "15.4",
+      "county": "",
+      "loc": "Charlotte",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-485|18|",
+      "route": "I-485",
+      "exit": "18",
+      "mile": "17.2",
+      "county": "",
+      "loc": "Charlotte",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-485|21|",
+      "route": "I-485",
+      "exit": "21",
+      "mile": "20.3",
+      "county": "",
+      "loc": "Charlotte",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-485|23|",
+      "route": "I-485",
+      "exit": "23",
+      "mile": "22.0",
+      "county": "",
+      "loc": "Huntersville",
+      "hidden": "",
+      "isCur": true
+     },
+     {
+      "val": "I-485|23C|",
+      "route": "I-485",
+      "exit": "23C",
+      "mile": "23.0",
+      "county": "",
+      "loc": "Huntersville",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-485|26|",
+      "route": "I-485",
+      "exit": "26",
+      "mile": "25.4",
+      "county": "",
+      "loc": "Charlotte",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-485|28|",
+      "route": "I-485",
+      "exit": "28",
+      "mile": "28.4",
+      "county": "",
+      "loc": "Charlotte",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-485|30|",
+      "route": "I-485",
+      "exit": "30",
+      "mile": "30.6",
+      "county": "",
+      "loc": "Charlotte",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-485|32|",
+      "route": "I-485",
+      "exit": "32",
+      "mile": "32.2",
+      "county": "",
+      "loc": "Charlotte",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-485|33|",
+      "route": "I-485",
+      "exit": "33",
+      "mile": "34.2",
+      "county": "",
+      "loc": "Charlotte",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-485|36|",
+      "route": "I-485",
+      "exit": "36",
+      "mile": "37.5",
+      "county": "",
+      "loc": "Rocky River Road",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-485|39|",
+      "route": "I-485",
+      "exit": "39",
+      "mile": "38.4",
+      "county": "",
+      "loc": "Harrisburg Road",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-485|41|",
+      "route": "I-485",
+      "exit": "41",
+      "mile": "40.4",
+      "county": "",
+      "loc": "Mint Hill",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-485|43|",
+      "route": "I-485",
+      "exit": "43",
+      "mile": "42.2",
+      "county": "",
+      "loc": "Mint Hill",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-485|44|",
+      "route": "I-485",
+      "exit": "44",
+      "mile": "44.1",
+      "county": "",
+      "loc": "Mint Hill",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-485|47|",
+      "route": "I-485",
+      "exit": "47",
+      "mile": "46.3",
+      "county": "",
+      "loc": "Mint Hill",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-485|49|",
+      "route": "I-485",
+      "exit": "49",
+      "mile": "48.1",
+      "county": "",
+      "loc": "Matthews",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-485|51|",
+      "route": "I-485",
+      "exit": "51",
+      "mile": "50.4",
+      "county": "",
+      "loc": "Matthews",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-485|52|",
+      "route": "I-485",
+      "exit": "52",
+      "mile": "52.4",
+      "county": "",
+      "loc": "Matthews",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-485|54|",
+      "route": "I-485",
+      "exit": "54",
+      "mile": "54.0",
+      "county": "",
+      "loc": "Matthews",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-485|57|",
+      "route": "I-485",
+      "exit": "57",
+      "mile": "56.2",
+      "county": "",
+      "loc": "Charlotte",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-485|59|",
+      "route": "I-485",
+      "exit": "59",
+      "mile": "59.4",
+      "county": "",
+      "loc": "Charlotte",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-485|61|",
+      "route": "I-485",
+      "exit": "61",
+      "mile": "61.4",
+      "county": "",
+      "loc": "Charlotte",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-485|64|",
+      "route": "I-485",
+      "exit": "64",
+      "mile": "64.2",
+      "county": "",
+      "loc": "Pineville",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-485|65|",
+      "route": "I-485",
+      "exit": "65",
+      "mile": "65.1",
+      "county": "",
+      "loc": "Pineville",
+      "hidden": "",
+      "isCur": false
+     },
+     {
+      "val": "I-485|67|",
+      "route": "I-485",
+      "exit": "67",
+      "mile": "67.6",
+      "county": "",
+      "loc": "Charlotte",
+      "hidden": "",
+      "isCur": false
+     }
+    ]
+   }
+  ],
+  "hidden": 0
+ },
+ "inc3.describeEvent.v41": "Seen on camera (vehicle crash).",
+ "inc3.describeEventFields.v41": "Detected via CCTV; Vehicle crash",
+ "inc3.describeEvent.v42": "1 of 3 lanes closed (Inner Left).",
+ "inc3.describeEventFields.v42": "Blocked: Inner Left; Affecting: Primary Lanes; 1 of 3 lanes closed",
+ "inc3.describeEvent.v43": "Queue of less than a mile.",
+ "inc3.describeEventFields.v43": "Queue of less than a mile",
+ "parseHM": [
+  {
+   "h": 14,
+   "m": 35
+  },
+  {
+   "h": 14,
+   "m": 35
+  },
+  {
+   "h": 21,
+   "m": 0
+  },
+  {
+   "h": 0,
+   "m": 0
+  },
+  {
+   "h": 2,
+   "m": 15
+  },
+  null
+ ],
+ "dom.entries": "#1\n\t −+ ,  \n-(type)-\nI-\nUS\nNC\nSR\n   \n-(no suffix)-\nALT\nBUS\nBYP\nCONN\nEXP\nTRK\nTOLL\n  \n-(direction)-\nEast\nWest\nin Both Directions\n  (  )  near Exit  \n-(exit)-\nExit 7 · MM 6.7 · Cold Springs Creek Road – Harmon Den (Haywood)\nExit 15 · MM 14.8 · Fines Creek Road (Haywood)\nExit 20 · MM 20.5 · Cove Creek (Haywood)\nExit 24 · MM 24.2 · NC 209 – Lake Junaluska, Hot Springs (Haywood)\nExit 27 · MM 27.3 · US 19 / US 23 / US 74 west – Clyde, Waynes (Haywood)\nExit 31 · MM 31.2 · Canton (Haywood)\nExit 33 · MM 33.2 · Canton (Haywood)\nExit 37 · MM 37.4 · Wiggins Road – Candler, East Canton (Buncombe)\nExit 44 · MM 44.3 · Asheville (Buncombe)\nExit 46A · MM 45.9 · Asheville (Buncombe)\nExit 46B · MM 45.9 · Asheville (Buncombe)\nExit 47 · MM 46.7 · Asheville (Buncombe)\nExit 50 · MM 50.2 · Asheville (Buncombe)\nExit 51 · MM 51.3 · Asheville (Buncombe)\nExit 53A · MM 52.8 · Asheville (Buncombe)\nExit 53B · MM 52.8 · Asheville (Buncombe)\nExit 55 · MM 55.1 · Asheville (Buncombe)\nExit 59 · MM 58.8 · Patton Cove Road – Swannanoa (Buncombe)\nExit 64 · MM 63.8 · Black Mountain (Buncombe)\nExit 66 · MM 65.7 · Dunsmore Avenue – Ridgecrest (Buncombe)\nExit 72 · MM 71.4 · Old Fort (McDowell)\nExit 73 · MM 72.4 · Old Fort (McDowell)\nExit 75 · MM 74.8 · Old Fort (McDowell)\nExit 81 · MM 81.2 · Marion (McDowell)\nExit 83 · MM 83.4 · Marion (McDowell)\nExit 85 · MM 84.6 · Marion (McDowell)\nExit 86 · MM 86.3 · Marion (McDowell)\nExit 90 · MM 89.8 · Harmony Grove Road – Nebo, Lake James (McDowell)\nExit 94 · MM 94.1 · Dysartsville Road (Burke)\nExit 96 · MM 95.8 · Kathy Road (Burke)\nExit 98 · MM 97.5 · Glen Alpine (Burke)\nExit 100 · MM 99.5 · Glen Alpine (Burke)\nExit 103 · MM 102.9 · Morganton (Burke)\nExit 104 · MM 104.1 · Morganton (Burke)\nExit 105 · MM 105.1 · Morganton (Burke)\nExit 106 · MM 106.2 · Bethel Road (Burke)\nExit 107 · MM 107.4 · NC 114 – Drexel (Burke)\nExit 111 · MM 110.7 · Valdese (Burke)\nExit 112 · MM 111.4 · Valdese (Burke)\nExit 113 · MM 112.3 · Rutherford College (Burke)\nExit 116 · MM 116.2 · Icard (Burke)\nExit 118 · MM 117.9 · Hildebran (Burke)\nExit 119 · MM 118.8 · Hildebran (Burke)\nExit 121 · MM 120.6 · Long View (Catawba)\nExit 123A · MM 122.8 · Hickory (Catawba)\nExit 123B · MM 122.8 · Hickory (Catawba)\nExit 125 · MM 125.1 · Hickory (Catawba)\nExit 126 · MM 126.2 · Hickory (Catawba)\nExit 128 · MM 128.1 · Conover (Catawba)\nExit 130 · MM 130.2 · Conover (Catawba)\nExit 132 · MM 131.6 · Conover (Catawba)\nExit 133 · MM 132.6 · Conover (Catawba)\nExit 135 · MM 134.3 · Claremont (Catawba)\nExit 138 · MM 138.1 · Catawba (Catawba)\nExit 141 · MM 140.4 · Sharon School Road (Iredell)\nExit 144 · MM 144.0 · Old Mountain Road – West Iredell (Iredell)\nExit 146 · MM 145.4 · Stamey Farm Road (Iredell)\nExit 148 · MM 147.7 · Statesville (Iredell)\nExit 150 · MM 149.5 · Statesville (Iredell)\nExit 151 · MM 151.2 · Statesville (Iredell)\nExit 152 · MM 152.0 · Statesville (Iredell)\nExit 154 · MM 153.7 · Statesville (Iredell)\nExit 162 · MM 161.8 · US 64 (Iredell)\nExit 168 · MM 167.8 · Mocksville (Davie)\nExit 170 · MM 169.5 · Mocksville (Davie)\nExit 174 · MM 173.5 · Farmington Road (Davie)\nExit 180 · MM 179.8 · NC 801 – Bermuda Run, Tanglewood (Davie)\nExit 182 · MM 182.1 · Clemmons (Forsyth)\nExit 184 · MM 183.5 · Clemmons (Forsyth)\nExit 188 · MM 187.7 · Winston-Salem (Forsyth)\nExit 189 · MM 188.6 · Winston-Salem (Forsyth)\nExit 192 · MM 191.3 · Winston-Salem (Forsyth)\nExit 193A · MM 193.2 · Winston-Salem (Forsyth)\nExit 193B · MM 193.2 · Winston-Salem (Forsyth)\nExit 195 · MM 194.3 · Winston-Salem (Forsyth)\nExit 196 · MM 195.9 · Winston-Salem (Forsyth)\nExit 198 · MM ? · I-74 (Winston-Salem Beltway) – High Point, (Forsyth)\nExit 201 · MM 200.7 · Kernersville (Forsyth)\nExit 203 · MM 203.5 · Kernersville (Forsyth)\nExit 208 · MM 207.4 · Greensboro (Guilford)\nExit 210 · MM 209.7 · Greensboro (Guilford)\nExit 211 · MM 210.7 · Greensboro (Guilford)\nExit 212A · MM 212.1 · Greensboro (Guilford)\nExit 212B · MM 212.1 · Greensboro (Guilford)\nExit 213 · MM 213.0 · Greensboro (Guilford)\nExit 214 · MM 213.8 · Greensboro (Guilford)\nExit 216 · MM 215.3 · Greensboro (Guilford)\nExit 217 · MM 216.8 · Greensboro (Guilford)\nExit 218 · MM 218.2 · Greensboro (Guilford)\nExit 219 · MM 219.0 · Greensboro (Guilford)\nExit 220 · MM 219.3 · Greensboro (Guilford)\nExit 221 · MM 219.9 · Greensboro (Guilford)\nExit 222 · MM 221.0 · Greensboro (Guilford)\nExit 223 · MM 221.1 · Greensboro (Guilford)\nExit 224 · MM 223.3 · Greensboro (Guilford)\nExit 226 · MM 225.7 · Greensboro (Guilford)\nExit 227 · MM 226.5 · Greensboro (Guilford)\nExit 259 · MM 258.3 · Hillsborough (Orange)\nExit 261 · MM 260.8 · Hillsborough (Orange)\nExit 263 · MM 262.9 · Hillsborough (Orange)\nExit 266 · MM 265.8 · Hillsborough (Orange)\nExit 270 · MM 269.9 · Chapel Hill (Durham)\nExit 273 · MM 272.7 · Chapel Hill (Durham)\nExit 274 · MM 274.2 · Durham (Durham)\nExit 276 · MM 275.6 · Durham (Durham)\nExit 278 · MM 277.8 · Durham (Durham)\nExit 279A · MM 279.1 · Research Triangle Park (Durham)\nExit 279B · MM 279.1 · Research Triangle Park (Durham)\nExit 280 · MM 280.1 · Research Triangle Park (Durham)\nExit 281 · MM 280.8 · Durham (Durham)\nExit 282 · MM 281.4 · Durham (Durham)\nExit 283 · MM 282.3 · Durham (Durham)\nExit 284 · MM 283.5 · Morrisville (Wake)\nExit 285 · MM 284.7 · Cary (Wake)\nExit 287 · MM 287.0 · Cary (Wake)\nExit 289 · MM 288.6 · Raleigh (Wake)\nExit 290 · MM 290.5 · Raleigh (Wake)\nExit 291 · MM 291.4 · Raleigh (Wake)\nExit 293A · MM 292.6 · Raleigh (Wake)\nExit 293B · MM 292.6 · Raleigh (Wake)\nExit 295 · MM 295.0 · Raleigh (Wake)\nExit 297 · MM 297.1 · Raleigh (Wake)\nExit 298 · MM 298.0 · Raleigh (Wake)\nExit 299 · MM 298.8 · Raleigh (Wake)\nExit 300 · MM 300.3 · Raleigh (Wake)\nExit 301 · MM 301.1 · Raleigh (Wake)\nExit 303 · MM 303.5 · Jones Sausage Road (Wake)\nExit 306 · MM 305.6 · Garner (Wake)\nExit 309 · MM 309.6 · Garner (Wake)\nExit 310 · MM 309.8 · Garner (Wake)\nExit 312A · MM 311.8 · NC 36 – Clayton, Fuquay-Varina (Johnston)\nExit 312B · MM 312.4 · Cleveland Road (Johnston)\nExit 319 · MM 318.6 · McGee's Crossroads (Johnston)\nExit 325 · MM 325.4 · Benson (Johnston)\nExit 328 · MM 327.8 · Benson (Johnston)\nExit 334 · MM 333.6 · NC 96 – Meadow (Johnston)\nExit 341 · MM 341.0 · Newton Grove (Sampson)\nExit 343 · MM 343.3 · Newton Grove (Sampson)\nExit 348 · MM 348.0 · Suttontown Road (Sampson)\nExit 355 · MM 355.4 · NC 403 – Faison (Sampson)\nExit 364 · MM 364.5 · Warsaw (Duplin)\nExit 369 · MM 369.6 · Warsaw (Duplin)\nExit 373 · MM 372.9 · NC 24 east / NC 903 – Magnolia, Kenansvill (Duplin)\nExit 380 · MM 380.0 · Rose Hill (Duplin)\nExit 384 · MM 384.1 · NC 11 – Wallace, Greenevers (Duplin)\nExit 385 · MM 385.4 · NC 41 – Wallace, Beulaville (Duplin)\nExit 390 · MM 390.2 · US 117 – Wallace (Pender)\nExit 398 · MM 398.5 · Burgaw (Pender)\nExit 408 · MM 408.1 · Rocky Point (Pender)\nExit 414 · MM 414.5 · Castle Hayne (New Hanover)\nExit 416 · MM 416.9 · Murraysville (New Hanover)\nExit 420 · MM 419.9 · Wilmington (New Hanover)\nExit 131 · MM 131.9 · Greensboro (Guilford)\nExit 132 · MM 132.6 · Mount Hope Church Road (Guilford)\nExit 135 · MM 136.3 · Whitsett (Guilford)\nExit 138 · MM 138.6 · Whitsett (Guilford)\nExit 140 · MM 141.5 · Burlington (Alamance)\nExit 141 · MM 142.5 · Burlington (Alamance)\nExit 143 · MM 144.2 · Burlington (Alamance)\nExit 145 · MM 146.3 · Burlington (Alamance)\nExit 147 · MM 148.0 · Graham (Alamance)\nExit 148 · MM 149.0 · Graham (Alamance)\nExit 150 · MM 150.8 · Haw River (Alamance)\nExit 152 · MM 153.2 · Mebane (Alamance)\nExit 153 · MM 154.0 · Mebane (Alamance)\nExit 154 · MM 155.5 · Mebane (Alamance)\nExit 157 · MM 158.2 · Buckhorn Road (Orange)\nExit 160 · MM 161.3 · Efland (Orange)\nExit 161 · MM 161.9 · Efland (Orange)\nExit 163 · MM 164.0 · Hillsborough (Orange)\nOther exit… (type it)\n  show 8 hidden  (  )  -  \n-(county)-\nWake\nAll counties…\n ,  −+ of  −+  Lane(s) Closed,  Detected via  \n-(source)-\nCCTV\nRadio Traffic\nCAD Feed\nmaps\nMedia\nIMAP\nSHP\nLEO\nCitizen\nDOT\nContractor\n ,  Lane(s) Reopened at  −+ ,  Incident Cleared at  −+ ,  Queue of  −+  mile(s),  ATMS  U  .\n   |       |      \n\nLocation snapshot · 35.766608, -78.735853 · Wake County · taken 14:03 on 2026-11-26 · no map image kept\n\n Affecting  \nPrimary Lanes\nRamp Lanes\nShoulder Closed\nExit Closed\nRoad Closed\n   \n-(not in an ICM zone)-\nI-6064 I-95 Work Zone Activity (MM 10-22) - ICM\nI-5987A/B I-95 Work Zone Activity (MM 22-46) - ICM\nI-5986B I-95 Work Zone Activity (MM 52-87) - ICM\nI-40 Monitoring Zone (MM 298-319) - ICM\nI-3306 — I-40 Work Zone Activity (MM 259-270) - ICM\nI-85 Monitoring Zone Activity (MM 10-32) - ICM\nI-4700/4400 - I-26 Work Zone Activity (MM 31-54) - ICM\n    Special Conditions:   IMAP Responded   Overturned Commercial Vehicle   Fatality   Hazardous Material   DOT Responded \n Type  \n-(type)-\nVehicle crash\nDismissed report\n     \n Include in Shift Update:   Later updates (on unless unticked)  Blocked Lane(s): Inner Left  Left Shoulder Closed  Weather: Heavy rain  Road Condition: Wet  Reference Point (interchange or crossing): 35.766608, -78.735853 Shift Update reports the highest closure, 1 of 3 lanes closed (13:45). To correct a wrong one, edit it in the chronology · Lanes reopened 13:57 is taken from the lanes entry showing none closed; type another time to replace it\n#3\n\t −+ ,  \n-(type)-\nI-\nUS\nNC\nSR\n   \n-(no suffix)-\nALT\nBUS\nBYP\nCONN\nEXP\nTRK\nTOLL\n  \n-(direction)-\nNorth\nSouth\nEast\nWest\nin Both Directions\nInner Loop\nOuter Loop\n  (  )  near Exit  \n-(exit)-\nExit 1 · MM 1.6 · Charlotte\nExit 3 · MM 3.0 · Charlotte\nExit 4 · MM 4.4 · Charlotte\nExit 6 · MM 6.0 · West Boulevard\nExit 9 · MM 9.4 · US 29 / US 74 (Wilkinson Boulevard) – CLT\nExit 10 · MM 10.0 · I-85 – Greensboro, Spartanburg\nExit 12 · MM 11.8 · Charlotte\nExit 14 · MM 13.0 · Charlotte\nExit 16 · MM 15.4 · Charlotte\nExit 18 · MM 17.2 · Charlotte\nExit 21 · MM 20.3 · Charlotte\nExit 23 · MM 22.0 · Huntersville\nExit 23C · MM 23.0 · Huntersville\nExit 26 · MM 25.4 · Charlotte\nExit 28 · MM 28.4 · Charlotte\nExit 30 · MM 30.6 · Charlotte\nExit 32 · MM 32.2 · Charlotte\nExit 33 · MM 34.2 · Charlotte\nExit 36 · MM 37.5 · Rocky River Road\nExit 39 · MM 38.4 · Harrisburg Road\nExit 41 · MM 40.4 · Mint Hill\nExit 43 · MM 42.2 · Mint Hill\nExit 44 · MM 44.1 · Mint Hill\nExit 47 · MM 46.3 · Mint Hill\nExit 49 · MM 48.1 · Matthews\nExit 51 · MM 50.4 · Matthews\nExit 52 · MM 52.4 · Matthews\nExit 54 · MM 54.0 · Matthews\nExit 57 · MM 56.2 · Charlotte\nExit 59 · MM 59.4 · Charlotte\nExit 61 · MM 61.4 · Charlotte\nExit 64 · MM 64.2 · Pineville\nExit 65 · MM 65.1 · Pineville\nExit 67 · MM 67.6 · Charlotte\nOther exit… (type it)\n  (  )  -  \n-(county)-\nAlamance\nAlexander\nAlleghany\nAnson\nAshe\nAvery\nBeaufort\nBertie\nBladen\nBrunswick\nBuncombe\nBurke\nCabarrus\nCaldwell\nCamden\nCarteret\nCaswell\nCatawba\nChatham\nCherokee\nChowan\nClay\nCleveland\nColumbus\nCraven\nCumberland\nCurrituck\nDare\nDavidson\nDavie\nDuplin\nDurham\nEdgecombe\nForsyth\nFranklin\nGaston\nGates\nGraham\nGranville\nGreene\nGuilford\nHalifax\nHarnett\nHaywood\nHenderson\nHertford\nHoke\nHyde\nIredell\nJackson\nJohnston\nJones\nLee\nLenoir\nLincoln\nMacon\nMadison\nMartin\nMcDowell\nMecklenburg\nMitchell\nMontgomery\nMoore\nNash\nNew Hanover\nNorthampton\nOnslow\nOrange\nPamlico\nPasquotank\nPender\nPerquimans\nPerson\nPitt\nPolk\nRandolph\nRichmond\nRobeson\nRockingham\nRowan\nRutherford\nSampson\nScotland\nStanly\nStokes\nSurry\nSwain\nTransylvania\nTyrrell\nUnion\nVance\nWake\nWarren\nWashington\nWatauga\nWayne\nWilkes\nWilson\nYadkin\nYancey\n ,  −+ of  −+  Lane(s) Closed,  Detected via  \n-(source)-\nCCTV\nRadio Traffic\nCAD Feed\nmaps\nMedia\nIMAP\nSHP\nLEO\nCitizen\nDOT\nContractor\n ,  Lane(s) Reopened at  −+ ,  Incident Cleared at  −+ ,  Queue of  −+  mile(s),  ATMS  U  .\n   |       |      \n Affecting  \nPrimary Lanes\nRamp Lanes\nShoulder Closed\nExit Closed\nRoad Closed\n   \n-(not in an ICM zone)-\nI-6064 I-95 Work Zone Activity (MM 10-22) - ICM\nI-5987A/B I-95 Work Zone Activity (MM 22-46) - ICM\nI-5986B I-95 Work Zone Activity (MM 52-87) - ICM\nI-40 Monitoring Zone (MM 298-319) - ICM\nI-3306 — I-40 Work Zone Activity (MM 259-270) - ICM\nI-85 Monitoring Zone Activity (MM 10-32) - ICM\nI-4700/4400 - I-26 Work Zone Activity (MM 31-54) - ICM\n    Special Conditions:   IMAP Responded   Overturned Commercial Vehicle   Fatality   Hazardous Material   DOT Responded \n Type  \n-(type)-\nVehicle crash\nDismissed report\n     \n Include in Shift Update:   Blocked Lane(s): Inner Left \n#4\t −+ ,  \n-(type)-\nI-\nUS\nNC\nSR\n   \n-(no suffix)-\nALT\nBUS\nBYP\nCONN\nEXP\nTRK\nTOLL\n  \n-(direction)-\nNorth\nSouth\nEast\nWest\nin Both Directions\nInbound\nOutbound\n  (  )  near Exit    (  )  -  \n-(county)-\nAlamance\nAlexander\nAlleghany\nAnson\nAshe\nAvery\nBeaufort\nBertie\nBladen\nBrunswick\nBuncombe\nBurke\nCabarrus\nCaldwell\nCamden\nCarteret\nCaswell\nCatawba\nChatham\nCherokee\nChowan\nClay\nCleveland\nColumbus\nCraven\nCumberland\nCurrituck\nDare\nDavidson\nDavie\nDuplin\nDurham\nEdgecombe\nForsyth\nFranklin\nGaston\nGates\nGraham\nGranville\nGreene\nGuilford\nHalifax\nHarnett\nHaywood\nHenderson\nHertford\nHoke\nHyde\nIredell\nJackson\nJohnston\nJones\nLee\nLenoir\nLincoln\nMacon\nMadison\nMartin\nMcDowell\nMecklenburg\nMitchell\nMontgomery\nMoore\nNash\nNew Hanover\nNorthampton\nOnslow\nOrange\nPamlico\nPasquotank\nPender\nPerquimans\nPerson\nPitt\nPolk\nRandolph\nRichmond\nRobeson\nRockingham\nRowan\nRutherford\nSampson\nScotland\nStanly\nStokes\nSurry\nSwain\nTransylvania\nTyrrell\nUnion\nVance\nWake\nWarren\nWashington\nWatauga\nWayne\nWilkes\nWilson\nYadkin\nYancey\n ,  −+ of  −+  Lane(s) Closed,  Detected via  \n-(source)-\nCCTV\nRadio Traffic\nCAD Feed\nmaps\nMedia\nIMAP\nSHP\nLEO\nCitizen\nDOT\nContractor\n ,  Lane(s) Reopened at  −+ ,  Incident Cleared at  −+ ,  Queue of  −+  mile(s),  ATMS  U  .\n   |       |      \n Affecting  \nPrimary Lanes\nRamp Lanes\nShoulder Closed\nExit Closed\nRoad Closed\n   \n-(not in an ICM zone)-\nI-6064 I-95 Work Zone Activity (MM 10-22) - ICM\nI-5987A/B I-95 Work Zone Activity (MM 22-46) - ICM\nI-5986B I-95 Work Zone Activity (MM 52-87) - ICM\nI-40 Monitoring Zone (MM 298-319) - ICM\nI-3306 — I-40 Work Zone Activity (MM 259-270) - ICM\nI-85 Monitoring Zone Activity (MM 10-32) - ICM\nI-4700/4400 - I-26 Work Zone Activity (MM 31-54) - ICM\n    Special Conditions:   IMAP Responded   Overturned Commercial Vehicle   Fatality   Hazardous Material   DOT Responded \n Type  \n-(type)-\nVehicle crash\nDismissed report\n     ",
+ "dom.outputAfterCompose": "TRIANGLE (DIVISION 5)\n\n1:45 PM, I-40 East near Exit 293A - Wake County, 1 of 3 Lanes Closed, Detected via Radio Traffic, Lane Reopened at 1:57 PM, Incident Ongoing, Queue of less than a mile, ATMS U12345678901, IMAP Responded. Updates: 1:56 PM 1 of 3 Lanes Closed (Inner Left), Left Shoulder Closed; 1:57 PM All Lanes Open, Left Shoulder Closed.\n\nMETRO (DIVISION 10/12)\n\n2:05 PM, I-485 Inner Loop near Exit 23 - Mecklenburg County, 1 of 3 Lanes Closed, Detected via CCTV, Incident Ongoing, Queue of less than a mile, ATMS U12345678904.",
+ "pageErrors": [
+  "console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+  "console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+ ]
+}

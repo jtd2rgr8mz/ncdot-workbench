@@ -1,0 +1,83 @@
+# NCDOT Detour Workbench and TMC Incident Log: source
+
+This is the source of two single-file web pages:
+
+- **NCDOT Detour Workbench** (`ncdot_detour_workbench.html`): finds and ranks detour courses around a closed carriageway on NCDOT road data, with quick routes, a point-to-point router, an incident plan (signs and cameras), map capture, and KMZ export. It loads live NCDOT data or works offline from an embedded scenario network.
+- **TMC Incident Log** (`tmc_incident_log.html`): keeps a shift's incidents as a chronology of events and composes the Shift Update and Mini-Update text from it, with exit lookup and NCDOT location lookups.
+
+Each page is self-contained: one HTML file with its styles, scripts, libraries and data inline, opened straight from disk in a browser. The build puts the page back together from the pieces in this folder, and the result is byte-for-byte identical to the reference pages in `tests/reference/`.
+
+## Requirements
+
+- Node.js 18 or later. This is all the build needs, since it uses only Node's standard library.
+- For the tests, you also need:
+  - [Playwright](https://playwright.dev) for Node (1.45 or later) with its Chromium browser, so that `require("playwright")` works. One way to get it: `npm install --no-save playwright && npx playwright install chromium`.
+  - The TypeScript compiler `tsc` on your PATH (`npm install -g typescript`).
+  - A POSIX shell (`sh`) and `cmp`.
+
+No network access is needed. The tests block or stand in for every outside request.
+
+## Build
+
+```sh
+npm run build                 # both pages, into workbench/dist/ and incident_log/dist/
+npm run build:workbench       # one page
+npm run build:incident_log
+node build.mjs workbench out/page.html    # one page, to a path of your choice
+```
+
+The build prints each page's size and sha256, and says whether it equals `expect_sha256` in that app's `build.json`. Until you change a source file, both say IDENTICAL. After a change they say DIFFERS and exit 1. That is expected, and the tests then show what changed.
+
+## Test
+
+```sh
+npm test                      # = sh tests/run_all.sh, outputs in a new temporary folder
+sh tests/run_all.sh out/      # outputs in out/
+```
+
+The test run builds both pages into the output folder and compares each one with its reference page in `tests/reference/`. It takes about ten minutes. Every part runs even when an earlier part fails, and a summary at the end lists each part as `ok` or `FAIL`. The run exits 0 only if every part passes.
+
+| Part | What it checks |
+|---|---|
+| workbench module tests (`workbench.test.js`, `workbench_probe.js`) | Offline, with the clock fixed: the embedded network and graph (nodes, edges, feet per road, bridge splits), course search (scenario 1: 8.70 mi then 9.22 mi), quick routes (7.46 / 8.70 / 10.41 mi), the router (ramp RMP-1108 to I-40 WB, 974 ft), the incident plan, text, JSON and KML output, and the ten saved views. Every recorded output must also equal the reference page's. |
+| workbench look (`look.test.js`) | Screenshots at 1920×1080, 1366×768 and 1024×768, as loaded and on each tab. They must be pixel-identical to the reference page's. |
+| graph cross-check (`graph_crosscheck.js`, `graphlib/graph.ts`) | An independent graph library checks the workbench's road graph against `fixtures/scenario1_network.geojson`: edges, nodes, connected pieces, shortest routes, and that walked runs stay connected (5 checks). |
+| incident log trial and variants (`incident_log.test.sh`, `full_trial.js`, `record_variant.js`) | A whole shift step by step (25 checks), including entries saved by an earlier release (`reference/earlier_tmc_incident_log.html`) still opening and listing correctly. Then eight variant logs (`fixtures/variants/`) are recorded on both pages and must be identical. |
+| incident log look (`look.test.js`) | Screenshots at three sizes, empty and with `fixtures/saved_entries.json` loaded, compared with the reference page's. |
+| ten stored networks (`ten_networks.js`) | The workbench runs on ten stored live NCDOT networks (`fixtures/networks/s01.json` to `s10.json`). Bridge splits, quick routes and courses must equal the reference page's. |
+
+Options (environment variables):
+- `REF_WORKBENCH=<page>` and `REF_INCIDENT_LOG=<page>` compare against other reference pages.
+- `NETDIR=<folder>` runs the ten-network part on other `s01.json` to `s10.json` files.
+
+## Layout
+
+```
+build.mjs                 the build (one file, no dependencies)
+package.json              npm run build / npm test
+workbench/                and incident_log/ have the same shape:
+  build.json              template, output path, expected sha256 and size
+  page.template.html      the page's HTML shell, with @@include(path)@@ markers
+  css/                    styles
+  vendor/                 Leaflet 1.9.4 and html2canvas 1.4.1, exactly as embedded (workbench only)
+  data/                   embedded data: the scenario network and snap data, or the exit index
+  src/                    the scripts, one file per section, numbered in page order
+tests/
+  run_all.sh              every test
+  reference/              the reference pages, plus an earlier incident log release for the carry-over checks
+  fixtures/               networks, saved entries, variant logs and their recordings
+  graphlib/graph.ts       the independent graph library used by the cross-check
+```
+
+Include rules: a marker alone on its line is replaced by the whole file. A marker with other text on its line is replaced by the file without its final newline. Includes may nest (for example, `incident_log/src/log/14_v32_interface.js` includes the files in `log/v32_interface/`). Every source file must end with exactly one newline and contain no carriage returns. The build refuses anything else, so that ordinary editors keep the build exact.
+
+## Making a change
+
+1. Edit the files under `workbench/` or `incident_log/`. Never edit a built page directly.
+2. Run `npm run build`. The changed page reports DIFFERS.
+3. Run `npm test`. The parts that fail list the outputs that changed, and those differences are the evidence for the change. Check that they are the ones you intended and nothing else.
+4. Once the change is accepted, copy the built page over its file in `tests/reference/` and set `expect_sha256` and `expect_bytes` in that app's `build.json` to the new values. If the incident log's outputs changed on purpose, refresh `tests/fixtures/variant_recordings/` from that run's `rec_cand_*.json`. The next `npm run build` and `npm test` then pass again.
+
+## Note on the page contents
+
+The page sources keep the comments that are in the pages, including version notes and the dates of some rules. They have to stay because the build must reproduce the reference pages byte for byte.

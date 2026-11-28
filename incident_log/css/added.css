@@ -1,0 +1,144 @@
+
+/* -------------------------------------------------------------------------- */
+/* ADDED: controls the template has no place for, in its own colours and type */
+/* -------------------------------------------------------------------------- */
+
+.controlButton.small {
+  height:        2.0em;
+  border-radius: 0.5em;
+  padding:       0.0em 0.6em 0.1em 0.5em;
+}
+
+.controlButton[aria-pressed=true] {
+  border: 0.15em solid black;
+  background-color: #ccccff;
+}
+
+.hintText {
+  color:     #3a3a3a;
+  font-size: 0.9em;
+}
+
+#savemsg      { color: #3a3a3a; font-size: 0.9em; }
+#savemsg.bad  { color: #ff1818; font-weight: bold; }
+#pubInfo      { margin: 0.2em 0.2em 0 0.2em; }
+
+.entryTable td div.chronoBox,
+.entryTable td div.chronoBox div {
+  display: block;
+  margin:  0.2em 0 0.4em 0;
+}
+
+.chronoList {
+  border-collapse: collapse;
+  margin:          0.2em 0;
+}
+
+.chronoList td {
+  border-top:     0.07em solid #c0c0c0;
+  padding:        0.15em 0.5em 0.15em 0.2em;
+  vertical-align: top;
+}
+
+.chronoList td.tm { font-weight: bold; white-space: nowrap; }
+.chronoList td.ty { color: #3a3a3a; font-size: 0.85em; white-space: nowrap; }
+
+/* event forms opened from an entry's chronology */
+.evform {
+  background-color: #fcfcfc;
+  border:           0.1em solid #acacac;
+  border-radius:    0.5em;
+  padding:          0.3em 0.6em;
+  margin:           0.3em 0;
+}
+.evform h4   { margin: 0.1em 0 0.3em 0; }
+.evform .row { margin: 0.25em 0; }
+.evform .row > label { margin-right: 0.6em; }
+.btn         { font-weight: bold; height: 1.7em; padding: 0 0.5em; background-color: #ffffcc; border: 0.1em solid #808080; border-radius: 0.3em; }
+.btn.pri     { background-color: #88dd99; }
+.btn.sm      { height: 1.5em; font-size: 0.9em; }
+.btn.danger  { background-color: #d0d0ff; }
+.hint        { color: #3a3a3a; font-size: 0.9em; }
+.w-time      { width: 4.75em; }
+.w-num       { width: 4.75em; }
+.w-d         { width: 2.50em; }
+textarea.ef  { width: 100%; min-height: 5em; font-family: Calibri, sans-serif; font-size: 12pt; }
+
+/* lane diagram, in the template's colours */
+#lanediag { display: flex; gap: 3px; align-items: stretch; margin: 0.4em 0; overflow-x: auto; }
+.lnw      { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 4.4em; }
+.lnw.shw  { flex: 0.6; min-width: 3.4em; }
+.lnw select { font-size: 0.8em; width: 100%; }
+.ln       { width: 100%; flex: 1; border: 0.1em solid #808080; border-radius: 0.3em; background-color: white; padding: 0.3em 0.2em; text-align: center; cursor: pointer; font-family: Calibri, sans-serif; display: flex; flex-direction: column; align-items: center; }
+.ln.sh    { background-color: #ececec; }
+.ln .ar   { font-size: 1.1em; color: #3a3a3a; }
+.ln .nm   { font-size: 0.8em; font-weight: bold; }
+.ln .stt  { font-size: 0.75em; }
+.ln.bk    { background: repeating-linear-gradient(45deg, #ffb7b7, #ffb7b7 6px, white 6px, white 12px); border-color: #ff1818; }
+.lcfg     { margin: 0.3em 0; }
+.lcfg > label { margin-right: 0.6em; }
+.lsum     { font-size: 0.9em; margin: 0.2em 0; }
+
+/* in-page notices (in place of the browser's alert and confirm boxes) */
+#bar {
+  position:         fixed;
+  left:             50%;
+  bottom:           1em;
+  transform:        translateX(-50%);
+  z-index:          50;
+  background-color: #fcfcfc;
+  border:           0.15em solid #808080;
+  padding:          0.4em 0.7em;
+  max-width:        94vw;
+  display:          none;
+  font-weight:      bold;
+}
+#bar.on  { display: block; }
+#bar.ask { border-color: #ff1818; }
+#bar button { margin-left: 0.5em; font-weight: bold; background-color: #ffffcc; border: 0.1em solid #808080; border-radius: 0.3em; }
+
+#outputArea pre { margin: 0; font-family: Calibri, sans-serif; font-size: 11pt; white-space: pre-wrap; }
+
+dialog {
+  font-family:      Calibri, sans-serif;
+  font-size:        12pt;
+  background-color: #f7f7f7;
+  border:           0.15em solid #808080;
+  max-width:        46em;
+}
+
+/* long exit and ICM lists stay within a narrow screen */
+.entryTable select { max-width: calc(100vw - 6.5em); }
+
+/* steppers beside the counts, queue and times, in the template's button colour */
+.stepper { white-space: nowrap; }
+.stepButton {
+  font-family: Calibri, sans-serif; font-weight: bold; font-size: 11pt; line-height: 1;
+  width: 1.5em; height: 1.7em; padding: 0; margin: 0 0.1em; vertical-align: middle;
+  background-color: #ffffcc; border: 0.1em solid #808080; border-radius: 0.3em; cursor: pointer;
+}
+.stepButton:active { background-color: #ccccff; }
+.stepper input[type=number] { -moz-appearance: textfield; appearance: textfield; text-align: center; }
+.stepper input::-webkit-inner-spin-button,
+.stepper input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.entryTable td div.needNote { display: block; margin: 0 0.5em; color: #a00000; font-size: 0.9em; }
+
+/* location snapshot, and values the page filled in */
+.entryTable td div.snapBox, .entryTable td div.snapBox div { display: block; margin: 0.15em 0.5em; }
+.snapBox .snapText { font-size: 11pt; line-height: 1.35; }
+.snapBox .snapError { color: #a00000; }
+/* the small view kept on the entry while the snapshot panel is closed */
+.entryTable td div.snapBox div.snapMini { display: flex; align-items: center; gap: 0.7em; margin: 0.1em 0.5em; }
+.entryTable td div.snapBox div.snapSide { margin: 0; font-size: 11pt; }
+.snapBox .snapSide span { display: block; margin-bottom: 0.2em; }
+.snapBox img.snapThumb { width: 10.5em; height: auto; border: 0.1em solid #808080; cursor: pointer; }
+.snapBox .coordField { width: 13em; }
+.snapBox img.snapMap { display: block; max-width: min(100%, 52em); height: auto; border: 0.1em solid #808080; margin: 0.3em 0.5em; }
+.entryTable td div.filledNote { display: block; margin: 0 0.5em; font-size: 0.9em; }
+.entryTable td div.filledNote:empty { display: none; }
+.extraItem { margin-right: 10px; display: inline-block; max-width: 100%; overflow-wrap: anywhere; }
+.extraItem input { vertical-align: middle; }
+.peakNote { margin-left: 8px; font-size: 12px; color: #444; }
+/* single removal at the entry number, and Clear All waiting for its second click */
+.numRemove { display: block; margin: 0.4em auto 0; font-size: 9pt; white-space: nowrap; }
+#clearAll.armed { background-color: #ffd6d6; border-color: #ff1818; font-weight: bold; }

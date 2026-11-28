@@ -1,0 +1,7 @@
+{
+  "template": "page.template.html",
+  "output": "dist/ncdot_detour_workbench.html",
+  "expect_sha256": "3afd100cb4896efbd0ddd5e0a23a211669bebaab9b299f05774af530c9c81f0c",
+  "expect_bytes": 830111,
+  "built_from": "tests/reference/ncdot_detour_workbench.html"
+}

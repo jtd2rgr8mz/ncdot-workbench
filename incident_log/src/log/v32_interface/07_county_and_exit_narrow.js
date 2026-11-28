@@ -1,0 +1,171 @@
+/* ---- county and exit narrow each other ----
+   b.countyBy says where a county came from: "" chosen by the operator, "exit" taken from the chosen exit, "page" the only
+   one for the route. b.exitBy "page": the only listed exit in the county the operator chose. A value the page derived is
+   dropped when what it came from changes; a value the operator chose is never overwritten. */
+var LIVE_KEY="tmcNcdotCounties", LIVE={}, livePending={}, liveFailed={};
+try{LIVE=JSON.parse(localStorage.getItem(LIVE_KEY))||{};}catch(e){LIVE={};}
+function liveKeyOf(r){return /^(I-|US|NC)$/.test(r.prefix||"")&&r.number&&!r.suffix?r.prefix+"|"+parseInt(r.number,10):null;}
+function uniq(a){return a.filter(function(v,i){return v&&a.indexOf(v)===i;}).sort();}
+function wantCounties(r){
+  var k=liveKeyOf(r);
+  if(!k||LIVE[k]||livePending[k]||(liveFailed[k]&&Date.now()-liveFailed[k]<60000))return;
+  livePending[k]=true;
+  NcSnap.counties(r.prefix,r.number).then(function(codes){
+    delete livePending[k]; if(!codes.length){liveFailed[k]=Date.now();return;}
+    LIVE[k]=codes; try{localStorage.setItem(LIVE_KEY,JSON.stringify(LIVE));}catch(e){}
+    var changed=false; S.incidents.forEach(function(i){if(liveKeyOf(i.base)===k&&autofill(i))changed=true;});
+    touch(false); return changed;
+  }).catch(function(){delete livePending[k];liveFailed[k]=Date.now();});
+}
+function routeCounties(r){
+  var k=routeKey(r), lk=liveKeyOf(r), rows=(k&&IDX.routes[k])||[];
+  var listed=rows.filter(function(x){return !isBadRow(x);}).map(function(x){return x[2];}).filter(function(c){return COUNTY.items.indexOf(c)>0;});
+  var live=((lk&&LIVE[lk])||[]).map(function(n){return COUNTY.items[n];});
+  var all=uniq(listed.concat(live));
+  /* the exit list alone is only trusted as complete where every row names a county */
+  var complete=!!live.length||(rows.length>0&&rows.every(function(x){return isBadRow(x)||COUNTY.items.indexOf(x[2])>0;}));
+  return all.length&&(live.length||complete)?all:null;
+}
+function exitCounties(inc){
+  var b=inc.base; if(!b.exit)return null;
+  var key=b.exitKey; b.exitKey=""; var rows=lookupExit(inc); b.exitKey=key;
+  rows=rows.filter(function(m){return !isBadRow(m.row);});
+  if(!rows.length||rows.some(function(m){return COUNTY.items.indexOf(m.row[2])<1;}))return null;
+  return uniq(rows.map(function(m){return m.row[2];}));
+}
+function countyChoices(inc){
+  if(!inc)return null;
+  var e=inc.base.exitBy==="page"?null:exitCounties(inc);   /* a value the page filled in does not narrow what it came from */
+  if(e)return {set:e,why:"Exit "+inc.base.exit+" is in",from:"exit"};
+  var r=routeCounties(inc.base); if(r)return {set:r,why:routeText({prefix:inc.base.prefix,number:inc.base.number})+" runs in",from:"page"};
+  return null;
+}
+function narrowedExits(inc){   /* the county the operator chose, applied to the exit list */
+  var b=inc.base; return b.county&&!b.countyBy&&!ui.exitAll[inc.id]?b.county:"";
+}
+function autofill(inc){
+  var b=inc.base, changed=false, ch=countyChoices(inc);
+  if(!b.county&&ch&&ch.set.length===1&&!ui.countyCleared[inc.id]){b.county=ch.set[0];b.countyBy=ch.from;changed=true;}
+  var county=b.county&&!b.countyBy?b.county:"";
+  if(county&&!b.exit&&!ui.exitCleared[inc.id]&&routePairs(inc).length){
+    var items=[],unknown=false;
+    buildExitGroups(inc).groups.forEach(function(g){g.items.forEach(function(it){if(it.hidden)return;if(!it.county)unknown=true;else if(it.county===county)items.push(it);});});
+    if(!unknown&&uniq(items.map(function(i){return i.route+"|"+i.exit;})).length===1){var it=items[0];b.exit=it.exit;b.exitKey=it.route+"|"+it.county;b.exitBy="page";changed=true;}
+  }
+  return changed;
+}
+function filledNotes(inc){
+  var b=inc.base, out=[];
+  if(b.exitBy==="page"&&b.exit)out.push("Exit "+b.exit+" was filled in by the page: it is the only listed exit on this route in "+b.county+" County");
+  if(b.countyBy==="page"&&b.county)out.push(b.county+" County was filled in by the page: it is the only county for this route");
+  return out;
+}
+function countyMismatch(inc){
+  var b=inc.base, e=exitCounties(inc);
+  return e&&b.county&&e.indexOf(b.county)<0?"Exit "+b.exit+" is listed in "+e.join(" and ")+" County, not "+b.county:"";
+}
+function countySigRow(inc){var ch=countyChoices(inc);return (ch?ch.why+ch.set.join(","):"all")+"|"+(inc&&ui.countyAll[inc.id]?1:0)+"|"+(inc?inc.base.county:"");}
+function exitCellHtml(inc){
+  var id=inc?inc.id:"__new", b=inc?inc.base:newBase(), pairs=inc?routePairs(inc):[];
+  var txt="<input type='text' class='exitField' maxlength='5' placeholder='optional'"+fld(id,"exit")+" value='"+esc(b.exit)+"'>";
+  if(!pairs.length||ui.exitFree[id])return txt+(pairs.length?" <input type='button' class='entryButton' value='list' data-act='exitList' data-r='"+id+"' tabindex='-1'>":"");
+  var g=buildExitGroups(inc), found=false, h="<select data-exit='1'"+fld(id,"exit")+"><option value=''>-(exit)-</option>";
+  var only=narrowedExits(inc), left=0;
+  if(only&&!g.groups.some(function(gr){return gr.items.some(function(it){return it.county===only;});}))only="";   /* no listed exit there: show them all */
+  g.groups.forEach(function(gr){
+    var o="";
+    gr.items.forEach(function(it){
+      if(it.hidden&&!ui.showHidden&&!it.isCur)return;
+      if(only&&it.county&&it.county!==only&&!it.isCur){left++;return;}
+      var sel=it.isCur&&!found; if(sel)found=true;
+      o+="<option value='"+esc(it.val)+"'"+(sel?" selected":"")+">"+esc("Exit "+it.exit+" · MM "+(it.mile||"?")+" · "+String(it.loc).slice(0,42)+(it.county?" ("+it.county+")":"")+(it.hidden?" ["+it.hidden+"]":""))+"</option>";
+    });
+    if(o)h+="<optgroup label='"+esc(gr.label)+"'>"+o+"</optgroup>";
+  });
+  if(b.exit&&!found)h+="<option value='__keep' selected>"+esc(b.exit)+" (not in list)</option>";
+  if(left)h+="<option value='__allExits'>Other counties’ exits… ("+left+")</option>";
+  h+="<option value='__other'>Other exit… (type it)</option></select>";
+  if(g.hidden||ui.showHidden)h+=" <label class='hintText'><input type='checkbox' data-act='toggleHidden' "+(ui.showHidden?"checked":"")+"> show "+g.hidden+" hidden</label>";
+  return h;
+}
+function exitSigRow(inc){return inc?[exitSig(inc),narrowedExits(inc),inc.base.exit,inc.base.exitKey].join("|"):"new";}
+function countyHtml(inc){
+  var id=inc?inc.id:"__new", cur=inc?inc.base.county:"", ch=countyChoices(inc);
+  if(!ch)return "<select"+fld(id,"county")+">"+optList(COUNTY.items,cur)+"</select>";
+  var o=function(c){return "<option value='"+esc(c)+"'"+(c===cur?" selected":"")+">"+esc(c)+"</option>";};
+  var h="<select"+fld(id,"county")+"><option value=''>"+esc(COUNTY.items[0])+"</option><optgroup label='"+esc(ch.why)+"'>"+ch.set.map(o).join("")+"</optgroup>";
+  var rest=COUNTY.items.slice(1).filter(function(c){return ch.set.indexOf(c)<0;});
+  if(ui.countyAll[id])h+="<optgroup label='Other counties'>"+rest.map(o).join("")+"</optgroup>";
+  else{
+    if(cur&&ch.set.indexOf(cur)<0)h+=o(cur);
+    h+="<option value='__all'>All counties…</option>";
+  }
+  return h+"</select>";
+}
+function icmHtml(inc){
+  var id=inc?inc.id:"__new", st=inc?fold(inc):null, ic=st?st.icm:{}, z=inc?zoneIndex(inc):0;
+  var h="<div> &nbsp;<select"+fld(id,"icmZone")+(S.autoIcm?" disabled title='Selected automatically from the route and exit'":"")+">"+ICMZ.items.map(function(x,i){return "<option value='"+i+"'"+(i===z?" selected":"")+">"+esc(x)+"</option>";}).join("")+"</select>&nbsp; </div> ";
+  h+="<div class='icmQ'"+(z?"":" style='display:none'")+"> <input type='checkbox'"+fld(id,"queried")+(ic.queried?" checked":"")+" id='q_"+id+"'> <label for='q_"+id+"'>ICM Database Queried</label> </div> &nbsp;";
+  function resp(key,label){
+    return "<div> <div> &nbsp;<label>"+label+"</label> <input type='text' placeholder='N/A - Follow SOP'"+fld(id,key)+" value='"+esc(ic[key]||"")+"'>&nbsp; </div> <div> <input type='checkbox'"+fld(id,key+"Deact")+(ic[key+"Deact"]?" checked":"")+" id='"+key+"d_"+id+"'> <label for='"+key+"d_"+id+"' class='bold'>Deactivated?&nbsp;</label> </div> "+
+      "<div class='icmR'"+(ic[key+"Deact"]?"":" style='display:none'")+"> &nbsp;<label>Deactivated per:</label> <input type='text' placeholder='optional'"+fld(id,key+"Reason")+" value='"+esc(ic[key+"Reason"]||"")+"'> </div> </div>";
+  }
+  h+="<div class='icmA'"+(z&&ic.queried?"":" style='display:none'")+"> "+resp("sign","Sign Scenario: ")+"&nbsp;"+resp("signal","Signal Set: ")+"&nbsp; </div>";
+  return h;
+}
+function condHtml(inc){
+  var id=inc?inc.id:"__new", st=inc?fold(inc):null, order=["imap","overturned","fatality","hazmat","dot"];
+  return "<div> &nbsp;Special Conditions:&nbsp; "+order.map(function(k){var c=COND.filter(function(x){return x[0]===k;})[0],on=st&&(st.cond[k]||(k==="imap"&&/IMAP/i.test(st.source)));
+    return "<div> <input type='checkbox'"+fld(id,"cond_"+k)+(on?" checked":"")+" id='c"+k+"_"+id+"'> <label for='c"+k+"_"+id+"'>"+esc(c[1])+"</label>&nbsp; </div>";}).join(" ")+"</div>";
+}
+function rowHtml(inc){
+  var id=inc?inc.id:"__new", b=inc?inc.base:newBase(), st=inc?fold(inc):null, ds=inc?startEvent(inc):null, N=" </div> <div> &nbsp;";
+  var lane=function(k){return st?st[k]:"";};
+  var main="<div> &nbsp;"+stepper(id,"start","<input type='text' class='timeField' maxlength='8' placeholder='00:00'"+fld(id,"start")+" value='"+(ds?atTime(ds.at,S.fmt24):"")+"'>","start time")+" ,"+N+
+    routeHtml(id,b,"")+N+
+    "( <input type='text' class='nameField' placeholder='common name'"+fld(id,"routeName")+" value='"+esc(b.routeName)+"'> )"+N+
+    "near Exit &nbsp;<span class='exitCell'>"+exitCellHtml(inc)+"</span>"+N+
+    "( <input type='text' class='nameField' placeholder='cross street'"+fld(id,"crossStreet")+" value='"+esc(b.crossStreet)+"'> )"+N+
+    "- &nbsp;<span class='countyCell'>"+countyHtml(inc)+"</span> ,"+N+
+    ""+stepper(id,"lanesClosed","<input type='number' class='digitField' min='0' max='9' step='1' placeholder='0'"+fld(id,"lanesClosed")+" value='"+esc(lane("lanesClosed"))+"'>","lanes closed")+" of &nbsp;"+
+    ""+stepper(id,"lanesTotal","<input type='number' class='digitField' min='0' max='9' step='1' placeholder='0'"+fld(id,"lanesTotal")+" value='"+esc(lane("lanesTotal"))+"'>","total lanes")+"&nbsp; Lane(s) Closed,"+N+
+    "Detected via &nbsp;<select"+fld(id,"source")+">"+optList(DETECTION_SOURCES,st?st.source:"",DETECTION_HELP)+"</select> ,"+N+
+    "Lane(s) Reopened at &nbsp;"+stepper(id,"reopened","<input type='text' class='timeField' maxlength='8' placeholder='00:00'"+fld(id,"reopened")+" value='"+(st&&st.reopenedAt?atTime(st.reopenedAt,S.fmt24):"")+"'>","reopened time")+" ,"+N+
+    "Incident Cleared at &nbsp;"+stepper(id,"cleared","<input type='text' class='timeField' maxlength='8' placeholder='00:00'"+fld(id,"cleared")+" value='"+(st&&st.clearedAt?atTime(st.clearedAt,S.fmt24):"")+"'>","cleared time")+" ,"+N+
+    "Queue of &nbsp;"+stepper(id,"queue","<input type='number' class='decimalField' min='0' max='100' step='0.25' placeholder='0.00'"+fld(id,"queue")+" value='"+esc(st?st.queue:"")+"'>","queue")+"&nbsp; mile(s)<span class='maxQ' data-r='"+id+"'></span>"+
+    (USE_TIMS_NUMBER?","+N+"TIMS &nbsp;<input type='number' class='timsField' placeholder='123456'"+fld(id,"tims")+" value='"+esc(b.tims)+"'> ":"")+
+    (USE_ATMS_NUMBER?","+N+"ATMS &nbsp;U <input type='number' class='atmsField' placeholder='12345678910'"+fld(id,"atms")+" value='"+esc(b.atms)+"'> ":"")+
+    "<b>.</b> </div>";
+  var rows=[];
+  b.conc.forEach(function(c,i){
+    rows.push("<tr data-conc='"+i+"'> <td class='concurrentRoute'> <div> "+CONCURRENT_ROUTES[i]+":&nbsp; </div> </td> <td> <div> &nbsp;"+routeHtml(id,c,"c"+i+".")+
+      (USE_TIMS_NUMBER?" ,"+N+"TIMS &nbsp;<input type='number' class='timsField' placeholder='123456'"+fld(id,"c"+i+".tims")+" value='"+esc(c.tims)+"'>":"")+
+      "&nbsp;"+N+"<input type='button' class='removeButton' value='&minus; Remove' data-act='rmConc' data-r='"+id+"' data-i='"+i+"' tabindex='-1'> </div> </td> </tr>");
+  });
+  var full=b.conc.length>=CONCURRENT_ROUTES.length, open=inc&&ui.sel===id, n=inc?inc.events.length:0;
+  rows.push("<tr> <td colspan='2'> <div> &nbsp;<input type='button' class='entryButton' value='"+(full?"MAX ROUTES":"+ Add "+CONCURRENT_ROUTES[b.conc.length])+"' data-act='addConc' data-r='"+id+"' tabindex='-1'"+(full||!inc?" disabled":"")+">&nbsp; </div> | <div> &nbsp;"+
+    "<input type='button' class='entryButton' value='&boxbox; Duplicate Entry' data-act='dupInc' data-r='"+id+"' tabindex='-1'"+(inc?"":" disabled")+">"+N+
+    "<input type='button' class='entryButton' value='&times; Clear Entry' data-act='clearInc' data-r='"+id+"' tabindex='-1'"+(inc?"":" disabled")+">"+N+
+    "<input type='button' class='removeButton' value='&minus; Remove Entry' data-act='delInc' data-r='"+id+"' tabindex='-1'"+(inc?"":" disabled")+"> </div> | <div> &nbsp;"+
+    "<input type='button' class='entryButton' value='"+(open?"&#9650; Hide chronology":"&#9660; Chronology ("+n+")")+"' data-act='toggleChrono' data-r='"+id+"' tabindex='-1'"+(inc?"":" disabled")+">"+N+
+    "<input type='button' class='entryButton' value='Mini-Update' data-act='showMini' data-r='"+id+"' tabindex='-1'"+(inc?"":" disabled")+">"+N+
+    "<input type='button' class='entryButton' value='"+(inc&&ui.snapOpen[id]?"&#9650; Hide snapshot":"&#9660; Location snapshot")+"' data-act='snapshot' data-r='"+id+"' tabindex='-1'"+(inc?"":" disabled")+"> </div> </td> </tr>");
+  if(inc&&(ui.snapOpen[id]||snapKept(inc)))rows.push("<tr> <td colspan='2'> <div class='snapBox' data-r='"+id+"'>"+snapView(inc)+"</div> </td> </tr>");
+  rows.push("<tr> <td colspan='2'> <div> &nbsp;Affecting &nbsp;<select"+fld(id,"affecting")+">"+AFFECT.map(function(a){return "<option value='"+a[0]+"'"+(st&&st.affecting===a[0]?" selected":"")+">"+a[1]+"</option>";}).join("")+"</select>&nbsp; </div> "+icmHtml(inc)+condHtml(inc)+" </td> </tr>");
+  rows.push("<tr> <td colspan='2'> <div> &nbsp;Type &nbsp;<select"+fld(id,"kind")+"><option value=''>-(type)-</option>"+INCIDENT_TYPES.map(function(x){return "<option value='"+x[0]+"'"+(st&&st.kind===x[0]?" selected":"")+">"+esc(x[1])+"</option>";}).join("")+"</select>&nbsp; </div> <div> &nbsp;"+
+    "<input type='button' class='entryButton' value='Lanes / shoulders diagram'"+fld(id,"diagram")+" data-act='openLanes' tabindex='-1'"+(inc?"":" disabled")+">&nbsp; </div> <div class='dismissNote bold' data-r='"+id+"'></div> </td> </tr>");
+  rows.push("<tr class='extraRow' style='display:none'> <td colspan='2'> <div class='extraBox'></div> <div class='peakNote'></div> </td> </tr>");
+  rows.push("<tr class='needRow' style='display:none'> <td colspan='2'> <div class='needNote' aria-live='polite'></div> <div class='filledNote'></div> </td> </tr>");
+  if(open)rows.push("<tr> <td colspan='2'> <div class='chronoBox'>"+chronoBoxHtml(inc)+"</div> </td> </tr>");
+  return "<table class='entryTable' data-row='"+id+"'> <tr> <td rowspan='"+(rows.length+1)+"'> <div class='entryNumber' data-num='"+id+"'> #"+(inc?inc.n:S.nextN)+" </div> "+(inc?"<input type='button' class='removeButton numRemove' value='&times; Remove' title='Remove this entry only (Undo is offered)' data-act='delInc' data-r='"+id+"' tabindex='-1'> ":"")+"</td> <td colspan='2'> "+main+" </td> </tr> "+rows.join(" ")+" </table> <hr>";
+}
+function chronoBoxHtml(inc){
+  var evs=sortedEvents(inc), firstDate=evs.length?evs[0].at.slice(0,10):"";
+  var h="<table class='chronoList'>"+(evs.map(function(ev,k){var same=k>0&&evs[k-1].at===ev.at;
+    return "<tr><td class='tm'>"+(same?"":atTime(ev.at,S.fmt24)+(ev.at.slice(0,10)!==firstDate?" <small>"+ev.at.slice(0,10)+"</small>":""))+"</td><td class='ty'>"+TYPE_LABEL[ev.type]+"</td><td>"+esc(describeEvent(ev))+
+      " <span class='hintText'>logged "+stampTime(ev.logged)+"</span></td><td><input type='button' class='entryButton' value='Edit' data-edit='"+ev.id+"' tabindex='-1'> <input type='button' class='removeButton' value='Delete' data-del='"+ev.id+"' tabindex='-1'></td></tr>";}).join("")||"<tr><td class='hintText'>No entries.</td></tr>")+"</table>";
+  h+="<div> &nbsp;Log an update at another time: "+(startEvent(inc)?[]:[["detected","Detected"]]).concat([["lanes","Lanes / shoulders"],["queue","Queue"],["reopened","Lanes reopened"],["cleared","Cleared"],["cond","Conditions"],["icm","ICM"],["note","Note"]])
+    .map(function(t){return "<input type='button' class='entryButton' value='"+t[1]+"' data-new='"+t[0]+"' tabindex='-1'>";}).join(" ")+" </div><div id='evform'></div>";
+  return h;
+}
+

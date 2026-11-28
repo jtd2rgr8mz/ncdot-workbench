@@ -1,0 +1,14 @@
+@@include(src/log/v32_interface/00_interface_opening.js)@@
+@@include(src/log/v32_interface/01_maximum_observed_queue.js)@@
+@@include(src/log/v32_interface/02_chronology_as_an_account.js)@@
+@@include(src/log/v32_interface/03_recording_a_row_value.js)@@
+@@include(src/log/v32_interface/04_when_errors_show.js)@@
+@@include(src/log/v32_interface/05_steppers.js)@@
+@@include(src/log/v32_interface/06_building_a_v32_entry.js)@@
+@@include(src/log/v32_interface/07_county_and_exit_narrow.js)@@
+@@include(src/log/v32_interface/08_rendering.js)@@
+@@include(src/log/v32_interface/09_mini_update_criteria.js)@@
+@@include(src/log/v32_interface/10_page_controls.js)@@
+@@include(src/log/v32_interface/11_typing_into_a_line.js)@@
+@@include(src/log/v32_interface/12_location_snapshot.js)@@
+@@include(src/log/v32_interface/13_buttons.js)@@

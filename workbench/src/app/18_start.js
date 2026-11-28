@@ -1,0 +1,18 @@
+// ---------- start ----------
+SCEN.forEach((s, i) => $("sc").add(new Option(s.t, i)));
+document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => goTab(b.dataset.tab));
+const closeMore = () => { $("more").open = false; };
+$("bOff").onclick = () => loadOffline(); $("bLive").onclick = () => loadLive();
+$("bSaved").onclick = () => { closeMore(); showSaved(+$("sc").value, ""); };
+$("bFile").onclick = () => { closeMore(); $("file").click(); }; $("file").onchange = ev => { const f = ev.target.files[0]; if (f) loadFile(f); ev.target.value = ""; };
+$("saveNet").onclick = () => { closeMore(); try { saveFile(`ncdot_network_s${G.scen.id}_${String(G.taken).slice(0, 10)}.json`, JSON.stringify(G.wide && G.wide.raw ? Object.assign({}, G.raw, {wide: G.wide.raw}) : G.raw)); } catch (e) { flash("Saving is blocked here"); } };
+$("sc").onchange = () => { const i = +$("sc").value; if (LAST.has(i) && restore(LAST.get(i))) return; if (i === 0) loadOffline(); else showSaved(i, ""); };
+["dev", "devout", "net"].forEach(id => $(id).onchange = () => draw()); $("ncimg").onchange = setNcImg; $("ncshield").onchange = () => setNcAnn("shield"); $("ncmp").onchange = () => setNcAnn("mp");
+const syncSat = () => { $("sat").textContent = $("base").value === "imagery" ? "Street" : "Imagery"; };
+$("base").onchange = () => { setBase(); syncSat(); }; $("sat").onclick = () => { $("base").value = $("base").value === "imagery" ? "street" : "imagery"; setBase(); syncSat(); };
+document.addEventListener("click", ev => { if ($("more").open && !ev.target.closest("#more")) closeMore(); });
+$("fit").onclick = () => { const o = overlayPts(); if (o.length) fitTo(o); else fitAll(); }; $("fitall").onclick = fitAll;
+initMap();
+window.__t = {get G() { return G; }, get SV() { return SV; }, get RESULT() { return RESULT; }, get QUICK() { return QUICK; }, ROUTE, answers, SCEN, TRIES, LOG, graphFromFeatures, graphFromEmbedded, quickRoutes, search, runSearch, routeAB, nearestEdge, useGraph, render, showSaved, loadLive, loadOffline, resultJSON, summaryText, buildKml, kmzBlob, saveKmz, routeStops, get CAPTURE() { return CAPTURE; }, get MEASURE() { return MEASURE; }, snapOn, measureRoute, MEASURE_NET, NCANN, setNcAnn, planSigns, dirClash, signDirs, roadDirs, plan, planSigns, planCams, loadWide, fetchWide,
+  setTab(t) { goTab(t); }, get TAB() { return TAB; }, get WANT() { return WANT; }, SESS, LAST, get VIEWS() { return VIEWS; }, get REACHED() { return REACHED; }, get LEGEND() { return LEGEND; }, get LAY() { return LAY; }, get SCROLL() { return SCROLL; }, OPEN, stash, restore, LCC, TILES, get MAP() { return MAP; }, scr(p) { const r = $("lmap").getBoundingClientRect(), c = MAP.latLngToContainerPoint(ll(p)); return [r.left + c.x, r.top + c.y]; }};
+loadOffline().catch(e => { $("out").innerHTML = '<div class="alert">Failed to start: ' + esc(e.message) + "</div>"; });

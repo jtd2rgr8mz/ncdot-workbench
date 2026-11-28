@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NCDOT Detour Workbench</title>
+<style>@@include(css/leaflet-1.9.4.css)@@</style>
+<style>
+@@include(css/workbench.css)@@
+</style></head><body>
+<header><h1>NCDOT Detour Workbench</h1><span>Planning aid, not an official detour plan</span></header>
+<div id="bar">
+  <select id="sc" aria-label="Scenario"></select>
+  <button id="bLive" class="on">Load live</button>
+  <button id="bOff" hidden>Offline</button>
+  <span id="status"></span>
+  <details id="more"><summary>More</summary><div class="menu">
+    <div class="row"><button id="bSaved">Saved view</button><button id="bFile">Open network file</button><button id="saveNet" disabled>Save network</button><input type="file" id="file" accept=".json,application/json" hidden></div>
+    <label>Background <select id="base"><option value="street">Street map</option><option value="imagery">Imagery</option><option value="none">None</option></select></label>
+    <label>Position <select id="pos"><option value="measured">Measured</option><option value="nov2">Earlier estimate</option></select></label>
+    <label><input type="checkbox" id="sr" checked> Secondary roads in live loads</label>
+    <label><input type="checkbox" id="net" checked> Road lines</label>
+    <label><input type="checkbox" id="ncimg"> NCDOT roads image</label>
+    <label><input type="checkbox" id="ncshield"> Route shields and names (NCDOT)</label>
+    <label><input type="checkbox" id="ncmp"> Mileposts (NCDOT)</label>
+    <label><input type="checkbox" id="dev" checked> Cameras and signs</label>
+    <label><input type="checkbox" id="devout"> Devices that don't count</label>
+  </div></details>
+</div>
+<div id="wrap">
+  <div id="map"><div id="lmap" aria-label="Map"></div>
+    <div id="mapbtn"><button id="fit">Fit</button><button id="fitall">Area</button><button id="sat">Imagery</button></div>
+    <div id="pickhint"></div><div id="tilemsg"></div></div>
+  <div id="side"><div id="tabs" role="tablist">
+      <button data-tab="courses" role="tab">Courses</button><button data-tab="plan" role="tab">Plan</button>
+      <button data-tab="router" role="tab">Router</button><button data-tab="data" role="tab">Data</button></div>
+    <div id="out"></div></div>
+</div>
+<script>@@include(vendor/leaflet-1.9.4.min.js)@@</script>
+<script>@@include(vendor/html2canvas-1.4.1.min.js)@@</script>
+<script>
+@@include(src/capture.js)@@
+</script>
+<script>
+@@include(src/app/00_header.js)@@
+@@include(src/app/01_small_helpers.js)@@
+@@include(src/app/02_state.js)@@
+@@include(src/app/03_which_device_records_count.js)@@
+@@include(src/app/04_graph_finishing_step.js)@@
+@@include(src/app/05_bridge_records.js)@@
+@@include(src/app/06_graph_source_1.js)@@
+@@include(src/app/07_graph_source_2.js)@@
+@@include(src/app/08_turn_rule.js)@@
+@@include(src/app/09_course_search.js)@@
+@@include(src/app/10_quick_routes.js)@@
+@@include(src/app/11_router.js)@@
+@@include(src/app/12_incident_plan.js)@@
+@@include(src/app/13_loading.js)@@
+@@include(src/app/14_map.js)@@
+@@include(src/app/15_results_out.js)@@
+@@include(src/app/16_kmz.js)@@
+@@include(src/app/17_side_panel.js)@@
+@@include(src/app/18_start.js)@@
+</script></body></html>
