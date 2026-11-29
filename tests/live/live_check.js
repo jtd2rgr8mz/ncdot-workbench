@@ -13,6 +13,8 @@
 // gets one scenario's requests at a time, and keeps the fresh network in <out>/live/sNN.json, in the same format as
 // the page's "save network". Then both networks, stored and fresh, go through the same page code and are compared:
 // the features NCDOT returned (road segments, devices, bridges) and the results (graph, quick routes, courses).
+// It then runs the site lookup (app/lib/site.js) at each point recorded in tests/fixtures/site/ and reports differences from
+// the recording (SITE=0 skips this).
 // Only gis11.services.ncdot.gov is let through; every other outside request (map tiles, CDN) is blocked.
 // All requests are reads (ArcGIS queries).
 //
@@ -102,6 +104,31 @@ function featureDiff(stored, live) {
     r.summary = {quick: L.quick, courses: L.courses.length, edges: L.edges, devices: L.devices, bridgeSplits: L.bridgeSplits};
     results.push(r);
   }
+  // site lookups (app/lib/site.js) at the recorded points, from a page on another origin, as the app will run them
+  const sites = [], SITEDIR = path.join(HERE, "tests/fixtures/site");
+  if (process.env.SITE !== "0" && fs.existsSync(SITEDIR)) {
+    const sp = await browser.newPage();
+    sp.on("pageerror", e => errs.push(e.message));
+    await sp.route(/^https?:/, r => { const u = r.request().url();
+      if (u.startsWith("https://app.local/")) { const f = path.join(HERE, new URL(u).pathname); return fs.existsSync(f) ? r.fulfill({status: 200, contentType: "text/javascript", body: fs.readFileSync(f)}) : r.fulfill({status: 404, body: ""}); }
+      if (u.startsWith(NCDOT)) return r.continue(); blocked.add(new URL(u).host); return r.abort(); });
+    await sp.goto("https://app.local/app/lib/ncdot.js");
+    for (const f of fs.readdirSync(SITEDIR).filter(f => f.endsWith(".json")).sort()) {
+      const fx = JSON.parse(fs.readFileSync(path.join(SITEDIR, f), "utf8")), t0 = Date.now();
+      const got = await sp.evaluate(async input => { try { const {createClient} = await import("https://app.local/app/lib/ncdot.js"), {siteLookup} = await import("https://app.local/app/lib/site.js");
+        return {ok: true, result: JSON.parse(JSON.stringify((await siteLookup(input, createClient())).result))}; } catch (e) { return {ok: false, why: e.message}; } }, fx.input);
+      const s = {name: fx.name, recorded: fx.recorded, seconds: +((Date.now() - t0) / 1000).toFixed(1)};
+      if (!got.ok) { sites.push(Object.assign(s, {state: "failed", why: got.why})); continue; }
+      // what varies with the server from one run to the next is left out: the request log and how many replies were complete
+      const strip = r => { const c = JSON.parse(JSON.stringify(r)); delete c.trace; delete c.calls; delete c.identifyCheck.fullReplies; return c; };
+      const A = strip(fx.expected), B = strip(got.result), keys = [...new Set([...Object.keys(A), ...Object.keys(B)])];
+      s.differs = keys.filter(k => JSON.stringify(A[k]) !== JSON.stringify(B[k]));
+      s.state = s.differs.length ? "changed" : "same";
+      s.answers = {stored: (fx.expected.junctions || []).flatMap(j => j.movements.map(m => m.answer)).join(""), live: got.result.junctions.flatMap(j => j.movements.map(m => m.answer)).join("")};
+      fs.writeFileSync(path.join(OUT, "live", "site_" + fx.name + ".json"), JSON.stringify(got.result, null, 1));
+      sites.push(s);
+    }
+  }
   await browser.close();
 
   const lines = [`Live check of ${files.length} stored network(s) from ${NETDIR}`, `page: ${PAGE}`, ""];
@@ -112,12 +139,15 @@ function featureDiff(stored, live) {
     for (const [k, d] of Object.entries(r.features)) if (d.gone || d.added) lines.push(`          ${k}: ${d.stored} stored, ${d.live} live (${d.gone} gone, ${d.added} new)  ${d.examples.join("; ")}`);
     for (const [k, d] of Object.entries(r.results)) lines.push(`          ${k}: stored ${JSON.stringify(d.stored).slice(0, 300)}  live ${JSON.stringify(d.live).slice(0, 300)}`);
   }
-  const failed = results.filter(r => r.state === "failed").length, changed = results.filter(r => r.state === "changed").length;
-  lines.push("", `${results.length - failed} of ${results.length} loaded live; ${changed} changed since the stored network; ${failed} failed.`);
+  if (sites.length) lines.push("", `Site lookups at the ${sites.length} recorded point(s) in tests/fixtures/site/:`);
+  for (const s of sites) lines.push(s.state === "failed" ? `FAILED  site ${s.name}: ${s.why}` :
+    `${s.state === "same" ? "same   " : "CHANGED"} site ${s.name}: ${s.seconds} s; recorded ${s.recorded.slice(0, 10)}${s.differs.length ? "; differs in " + s.differs.join(", ") : ""}${s.answers.stored !== s.answers.live ? "; answers changed" : ""}`);
+  const failed = results.filter(r => r.state === "failed").length + sites.filter(s => s.state === "failed").length, changed = results.filter(r => r.state === "changed").length;
+  lines.push("", `${results.length - results.filter(r => r.state === "failed").length} of ${results.length} loaded live; ${changed} changed since the stored network; ${failed} failed.`);
   if (blocked.size) lines.push(`blocked (not NCDOT): ${[...blocked].join(", ")}`);
   if (errs.length) lines.push(`page errors: ${errs.slice(0, 5).join(" | ")}`);
   lines.push(`fresh networks in ${path.join(OUT, "live")} (NETDIR=${path.join(OUT, "live")} runs the ten-network test on them)`, `report: ${path.join(OUT, "live_report.json")}`);
-  fs.writeFileSync(path.join(OUT, "live_report.json"), JSON.stringify({page: PAGE, netdir: NETDIR, results, blocked: [...blocked], pageErrors: errs}, null, 1));
+  fs.writeFileSync(path.join(OUT, "live_report.json"), JSON.stringify({page: PAGE, netdir: NETDIR, results, sites, blocked: [...blocked], pageErrors: errs}, null, 1));
   fs.writeFileSync(path.join(OUT, "live_report.txt"), lines.join("\n") + "\n");
   console.log(lines.join("\n"));
   process.exit(failed || errs.length ? 1 : 0);

@@ -23,6 +23,7 @@ step "incident log trial and variants"  sh "$T/incident_log.test.sh" "$LREF" "$L
 step "incident log look"                node "$T/look.test.js" incident_log "$LREF" "$LC" "$OUT/look" "$T/fixtures/saved_entries.json"
 ten() { node "$T/ten_networks.js" "$NETDIR" "$WREF" > "$OUT/ten_reference.json" && node "$T/ten_networks.js" "$NETDIR" "$WC" > "$OUT/ten_candidate.json" && cmp "$OUT/ten_reference.json" "$OUT/ten_candidate.json"; }
 step "workbench on the ten stored networks" ten
+step "site lookup (recorded NCDOT replies)" node "$T/site/site.test.mjs" "$OUT/site"
 printf "%b\n" "$R" | tee "$OUT/summary.txt"
 echo "outputs in $OUT"
 ! grep -q '^FAIL' "$OUT/summary.txt"
