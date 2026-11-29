@@ -1,0 +1,3 @@
+console: [Object, Object, Object, Object, Object, Object, Object, Object, Object]
+[{"s":2,"nodes":676,"edges":807},{"s":3,"nodes":1027,"edges":1168},{"s":4,"nodes":1287,"edges":1525},{"s":5,"nodes":4709,"edges":5708},{"s":6,"nodes":878,"edges":1009},{"s":7,"nodes":459,"edges":534},{"s":8,"nodes":1076,"edges":1270},{"s":9,"nodes":1148,"edges":1417},{"s":10,"nodes":1256,"edges":1525}]
+saved ./networks_all_scenarios.json 1986399 bytes; 0.2 min; 92 NCDOT requests; blocked: server.arcgisonline.com ; page errors: 0 
