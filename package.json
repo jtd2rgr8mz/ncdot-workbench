@@ -5,10 +5,13 @@
   "description": "Source of the NCDOT detour workbench and the TMC incident log, each built into a single self-contained HTML page",
   "scripts": {
     "build": "node build.mjs workbench && node build.mjs incident_log",
+    "dev": "node dev.mjs",
     "build:workbench": "node build.mjs workbench",
     "build:incident_log": "node build.mjs incident_log",
     "test": "sh tests/run_all.sh",
-    "test:live": "node tests/live/live_check.js"
+    "test:live": "node tests/live/live_check.js",
+    "test:site": "node tests/site/site.test.mjs",
+    "build:app": "node app/build.mjs"
   },
   "engines": {
     "node": ">=18"
