@@ -3,20 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NCDOT Workbench</title>
+<title>NCDOT Operator Workbench</title>
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
 <header class="top">
-  <div class="brand"><b>NCDOT Workbench</b> <span class="sub">Planning aid, not an official detour plan</span></div>
-  <nav aria-label="Parts of the application">
-    <a class="on" href="#site" aria-current="page">Site lookup</a>
-    <a href="../workbench/dist/ncdot_detour_workbench.html" target="_blank" rel="noopener">Detour workbench ↗</a>
-    <a href="../incident_log/dist/tmc_incident_log.html" target="_blank" rel="noopener">TMC incident log ↗</a>
+  <div class="brand"><b>NCDOT Operator Workbench</b> <span class="sub">Prototype · a planning aid, not an official detour plan</span></div>
+  <nav id="tabs" aria-label="Parts of the application">
+    <a href="#incidents" data-tab="incidents">Incidents</a>
+    <a href="#site" data-tab="site">Site lookup</a>
+    <a href="#workbench" data-tab="workbench">Detour workbench</a>
+    <a href="#log" data-tab="log">Incident log</a>
   </nav>
+  <label class="mode">Data <select id="mode" aria-label="Where NCDOT data comes from"><option value="live">Live NCDOT</option><option value="demo">Demo (recorded replies)</option></select></label>
 </header>
-<main id="screen"></main>
-<footer class="foot">The detour workbench and the incident log are the single-file pages, unchanged; they open in their own tab. The site lookup asks NCDOT's public map services directly from this browser.</footer>
+<main>
+  <section id="screen-incidents" data-screen="incidents"></section>
+  <section id="screen-site" data-screen="site" hidden></section>
+  <section id="screen-workbench" data-screen="workbench" class="framed" hidden></section>
+  <section id="screen-log" data-screen="log" class="framed" hidden></section>
+</main>
+<footer class="foot">The detour workbench and the incident log are their single-file pages, unchanged, inside the app. Everything is kept in this browser. Live mode asks NCDOT's public map services directly from this browser; Demo mode answers from recorded replies.</footer>
 <script type="module" src="main.js"></script>
 </body>
 </html>

@@ -37,7 +37,7 @@ const ok = (c, text) => { n++; console.log((c ? "ok   " : "FAIL ") + text); if (
       }
       strange.push("outside request: " + u); return r.abort();
     });
-    await page.goto("https://app.local/app/");
+    await page.goto("https://app.local/app/#site");   // the Site lookup screen; the app opens on Incidents
     const ll = fx.input.lat !== undefined;
     if (ll) await page.check("input[name=mode][value=ll]");
     await page.fill("#a1", String(ll ? fx.input.lat : fx.input.x)); await page.fill("#a2", String(ll ? fx.input.lon : fx.input.y));

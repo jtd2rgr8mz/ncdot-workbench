@@ -41,3 +41,17 @@ details.checks ul { margin: 4px 0 0 16px; padding: 0; font-size: 12px; color: #3
 .warn { color: #8a4b00; }
 .recent button { height: auto; padding: 5px 9px; margin: 0 6px 6px 0; text-align: left; font-size: 12px; }
 .kv td:first-child { color: #4f5d6a; width: 34%; }
+.top .mode { color: #dfe8f1; font-size: 13px; }
+.top .mode select { height: 28px; margin-left: 4px; border-radius: 5px; border: 0; font: inherit; }
+.hub { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 12px; }
+@media (max-width: 900px) { .hub { grid-template-columns: 1fr; } }
+.hub .list .pick { display: block; width: 100%; height: auto; text-align: left; padding: 6px 9px; margin: 6px 0 0; font-size: 13px; }
+.hub .list .pick.on { border-color: #1f5fbf; background: #eef4fc; }
+.hub .list .go { width: 100%; }
+.look select { display: block; height: 34px; border: 1px solid #b9c4ce; border-radius: 6px; padding: 0 6px; font: inherit; background: #fff; }
+div.look { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; }
+div.look label { display: block; font-size: 12px; color: #4f5d6a; }
+div.look input[type=number] { display: block; width: 90px; height: 34px; border: 1px solid #b9c4ce; border-radius: 6px; padding: 0 8px; font: inherit; }
+main:has(> .framed:not([hidden])) { max-width: none; padding: 0; }
+.framed iframe.page { display: block; width: 100%; height: calc(100vh - 56px); border: 0; background: #fff; }
+.framed[hidden] { display: block; position: absolute; left: -20000px; top: 0; width: 100vw; }   /* laid out while hidden, so the workbench's map has its size */

@@ -52,7 +52,8 @@ The test run builds both pages into the output folder and compares each one with
 | incident log trial and variants (`incident_log.test.sh`, `full_trial.js`, `record_variant.js`) | A whole shift step by step (25 checks), including entries saved by an earlier release (`reference/earlier_tmc_incident_log.html`) still opening and listing correctly. Then eight variant logs (`fixtures/variants/`) are recorded on both pages and must be identical. |
 | incident log look (`look.test.js`) | Screenshots at three sizes, empty and with `fixtures/saved_entries.json` loaded, compared with the reference page's. |
 | ten stored networks (`ten_networks.js`) | The workbench runs on ten stored live NCDOT networks (`fixtures/networks/s01.json` to `s10.json`). Bridge splits, quick routes and courses must equal the reference page's. |
-| site lookup (`site/site.test.mjs`) | The site lookup (`app/lib/site.js`) runs on recorded NCDOT replies (`fixtures/site/`) for three points. Every request must equal the recorded one, in order; the result must equal the recorded result; and named movements must have their known answers (`npm run test:site` runs this part alone, in under a second). |
+| site lookup (`site/site.test.mjs`) | The site lookup (`app/lib/site.js`) runs on recorded NCDOT replies (`fixtures/site/`) for four points. Every request must equal the recorded one, in order; the result must equal the recorded result; and named movements must have their known answers (`npm run test:site` runs this part alone, in under a second). |
+| app: one incident through the single-file app (`app/app.test.js`) | `npm run build:app`, then the file opened from disk in Demo mode with every outside request refused. A new incident at the recorded scenario 1 point gets its road (I-40 Eastbound, Wake). SHP without and with a unit on scene gives verified, then confirmed. The incident log entry has I-40, East, Wake and SHP, in the log's storage. The workbench opens at scenario 1 with its courses and its map at the incident's scale. Everything is kept across a reload, and asking again opens the same entry. Site details runs. Export gives the incident with its links. There are no page errors, and the app's incident kinds and sources must equal the log's. |
 | app: site lookup screen (`site/screen.test.js`) | The app's Site lookup screen, served offline with NCDOT's replies from the recordings: the lookup runs from the form, every junction and a named answer are shown, the map (not in the recordings) is reported as not drawn while the results stay, the lookup is remembered, and Export JSON gives the recorded result. |
 
 Options (environment variables):
@@ -77,18 +78,27 @@ To use fresh networks in the tests, run `NETDIR=out/live npm test`. To replace t
 
 ## The application (`app/`)
 
+A prototype of a tool for TMC operators, to be proposed to supervisors. It carries one incident through one app. It hones the existing tools: the detour workbench and the incident log are inside it as their single-file pages, unchanged.
+
 ```sh
+npm run build:app             # = node app/build.mjs: one self-contained file, app/dist/ncdot_operator_app.html
 npm run dev                   # = node dev.mjs: builds both pages, then serves this folder at http://127.0.0.1:8080/
 PORT=9000 npm run dev
 ```
 
-Open `http://127.0.0.1:8080/` (it goes to `/app/`). The launcher has the **Site lookup** screen, and links to the detour workbench and the incident log, which are the single-file pages, unchanged. Site lookup:
-- takes a point (State Plane x/y in feet, or latitude/longitude);
-- shows the primary road and its milepost, the junctions with each movement answered from road data and its checks, the map, and one close-up per junction;
-- shows the roadway runs and the structures;
-- exports the result as JSON, and remembers recent lookups in this browser.
+**The single file** opens from disk with no install and no server. It holds the app, both pages and the demo recordings (about 2.7 MB), and it starts in **Demo** mode, which answers NCDOT requests from the recordings (`app/demo/recordings.json` names them). **Live** mode asks NCDOT's services directly from the browser; NCDOT answers a page opened from disk. Under `npm run dev`, the same app opens at `http://127.0.0.1:8080/` and starts in Live mode.
 
-It asks NCDOT's services directly from the browser. `dev.mjs` only serves files, uses only Node's standard library, and listens on this computer only. It is the beginning of the move to an application (`AGENDA.md`); who uses it, where it is reached and what it stores are still to be decided.
+The screens:
+- **Incidents** (`screens/incident.js`): the incident being worked.
+  1. *Where*: a point (State Plane x/y, latitude/longitude, or a recorded point in Demo mode). The site lookup gives the road, direction, county, milepost, nearby roads, junctions and structures.
+  2. *What, and how sure*: the incident, how it was first detected (the incident log's sources), lanes closed and expected duration. It shows whether that makes it confirmed or verified (SOP 4.3, 4.4).
+  3. *Hand on*: **Enter it in the incident log** makes the log entry with the road, direction, county and detection source, in the log's own storage. **Plan the detour** opens the workbench at the scenario for that location, where it holds one.
+
+  Incidents are kept in this browser and export as JSON.
+- **Site lookup** (`screens/site.js`): what is at a point. It shows the road and milepost, the junctions with each movement answered from road data, the map, a close-up per junction, the roadway runs and the structures. Results export as JSON, and recent lookups are remembered.
+- **Detour workbench** and **Incident log**: the built pages in a frame (`screens/embedded.js`), with the app's origin, so the app hands an incident on through the pages' own interfaces (`IncidentLog`, the workbench's scenario list).
+
+`dev.mjs` only serves files, uses only Node's standard library, and listens on this computer only. `app/build.mjs` joins the app's ES modules into one module, each in its own scope. It accepts only `import {…} from "./…";` and `export function|const|let|class`, and stops on any other form.
 
 ## Site lookup (`app/lib/`)
 
@@ -109,8 +119,9 @@ CONTRIBUTING.md           how changes reach main: branches, pull requests, never
 DECISIONS.md              every decision about this repository, and the questions still open
 AGENDA.md                 the work decided as next; each item's plan, inputs and checks are in agenda/
 dev.mjs                   serves the application locally (npm run dev)
-app/                      the application: index.html (launcher), main.js, app.css, screens/site.js (Site lookup screen)
-app/lib/                  the site lookup as ES modules: ncdot.js (NCDOT client), site.js (lookup), site_draw.js (drawing)
+app/                      the application: index.html, main.js, app.css, build.mjs (the single file), demo/recordings.json
+app/screens/              incident.js (Incidents), site.js (Site lookup), embedded.js (the two pages in frames)
+app/lib/                  ES modules: ncdot.js (NCDOT client), site.js (lookup), site_draw.js (drawing), incident.js (the incident), demo.js (Demo mode)
 .githooks/pre-push        the push check (git config core.hooksPath .githooks)
 .github/                  the "test" check (npm test on every pull request) and the pull request template
 workbench/                and incident_log/ have the same shape:
@@ -128,6 +139,7 @@ tests/
   fixtures/               networks, saved entries, variant logs and their recordings
   graphlib/graph.ts       the independent graph library used by the cross-check
   site/                   the site lookup's tests (site.test.mjs, screen.test.js) and recorder (record.mjs); recordings in fixtures/site/
+  app/app.test.js         the single-file app, offline in Demo mode
 ```
 
 Include rules: a marker alone on its line is replaced by the whole file. A marker with other text on its line is replaced by the file without its final newline. Includes may nest (for example, `incident_log/src/log/14_v32_interface.js` includes the files in `log/v32_interface/`). Every source file must end with exactly one newline and contain no carriage returns. The build refuses anything else, so that ordinary editors keep the build exact.
