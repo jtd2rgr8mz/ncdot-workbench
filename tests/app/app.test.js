@@ -43,7 +43,25 @@ const shot = async (page, name) => { if (OUT) { fs.mkdirSync(OUT, {recursive: tr
   await page.check("#iunit");
   ok(/CONFIRMED/.test(await page.textContent("[data-testid=confirmation]")), "2. SHP with a unit on scene: confirmed");
   await page.fill("#iclosed", "2"); await page.press("#iclosed", "Tab"); await page.fill("#itotal", "3"); await page.press("#itotal", "Tab");
+  const opts = await page.$$eval("#icrosslist option", o => o.map(x => x.value));
+  ok(opts.includes("Wade Ave (SR 1728)"), "2. cross streets offered from the junctions: " + opts.join(", "));
+  await page.fill("#icross", "Wade Ave (SR 1728)"); await page.press("#icross", "Tab");
+  const tims = () => page.$$eval("[data-testid=tims] tr", rows => Object.fromEntries(rows.map(r => [r.cells[0].textContent, r.cells[1].textContent])));
+  let t = await tims();
+  ok(t["Incident type"] === "Vehicle Accident" && t["Impact level"] === "HIGH" && t["Condition"] === "Lanes Closed" && t["Reason"] === "2 of 3 lanes are closed near Wade Ave (SR 1728) due to a crash." && t["DOT Notes"] === "Detected via SHP. Confirmed via SHP (unit on scene). [initials]",
+    "3. TIMS draft for 2 of 3 lanes on I-40, confirmed: " + JSON.stringify(t));
+  const badge = id => page.textContent(`[data-testid=${id}] .ans`).catch(() => "");
+  ok(await badge("rule-route") === "NONE" && await badge("rule-alert") === "NO", "3. no detour and no Special Alert for 2 of 3 lanes off peak");
+  await page.fill("#iclosed", "3"); await page.press("#iclosed", "Tab"); await page.fill("#iroad", "150"); await page.press("#iroad", "Tab");
+  await page.check("[data-feat=overturnedCommercial]");
+  const cls = await badge("rule-class"), route = await badge("rule-route"), alert = await badge("rule-alert");
+  t = await tims();
+  ok(cls === "MAJOR" && route === "DETOUR" && alert === "YES" && t["Condition"] === "Road Closed" && /^All lanes are closed/.test(t["Reason"]),
+    `3. all 3 lanes for 150 min with an overturned truck: major, detour, Special Alert, ${t["Condition"]}`);
   await shot(page, "1_incident");
+  await page.fill("#iclosed", "0"); await page.press("#iclosed", "Tab");
+  ok((await tims())["Impact level"] === "HIGH", "3. lanes reopened: the impact level stays HIGH (SOP 5.9.2)");
+  await page.fill("#iclosed", "2"); await page.press("#iclosed", "Tab"); await page.uncheck("[data-feat=overturnedCommercial]"); await page.fill("#iroad", ""); await page.press("#iroad", "Tab");
 
   await page.click("#tolog");
   await page.waitForSelector("[data-screen=log]:not([hidden])");
@@ -85,7 +103,7 @@ const shot = async (page, name) => { if (OUT) { fs.mkdirSync(OUT, {recursive: tr
 
   const [dl] = await Promise.all([page.waitForEvent("download"), (async () => { await page.click("#tabs a[data-tab=incidents]"); await page.click("#iexp"); })()]);
   const exp = JSON.parse(fs.readFileSync(await dl.path(), "utf8"));
-  ok(exp.where.road === "I-40" && exp.what.source === "SHP" && exp.what.lanesClosed === 2 && exp.links.log && exp.links.workbench, "Export gives the incident with its links: " + dl.suggestedFilename());
+  ok(exp.where.road === "I-40" && exp.what.source === "SHP" && exp.what.lanesClosed === 2 && exp.links.log && exp.links.workbench && exp.assessment && exp.assessment.tims.condition === "Lanes Closed" && exp.timsImpact === "HIGH", "Export gives the incident with its links: " + dl.suggestedFilename());
   ok(!errs.length, `no page errors${errs.length ? " (" + errs.slice(0, 2).join("; ") + ")" : ""}; ${outside} outside requests refused`);
   await browser.close();
   console.log(fail ? `FAILED ${fail} of ${n}` : `ALL PASS ${n}`);

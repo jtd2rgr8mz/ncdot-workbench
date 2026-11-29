@@ -55,3 +55,10 @@ div.look input[type=number] { display: block; width: 90px; height: 34px; border:
 main:has(> .framed:not([hidden])) { max-width: none; padding: 0; }
 .framed iframe.page { display: block; width: 100%; height: calc(100vh - 56px); border: 0; background: #fff; }
 .framed[hidden] { display: block; position: absolute; left: -20000px; top: 0; width: 100vw; }   /* laid out while hidden, so the workbench's map has its size */
+fieldset.feats { border: 0; padding: 0; margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; }
+fieldset.feats legend { padding: 0; margin-bottom: 4px; }
+.rules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 1100px) { .rules { grid-template-columns: 1fr; } }
+ul.why { margin: 6px 0 0 16px; padding: 0; font-size: 12px; color: #33414e; }
+button.copy { height: 26px; padding: 0 8px; font-size: 12px; }
+div.look input[type=text] { display: block; width: 230px; height: 34px; border: 1px solid #b9c4ce; border-radius: 6px; padding: 0 8px; font: inherit; }

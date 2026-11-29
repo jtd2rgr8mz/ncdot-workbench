@@ -1,6 +1,6 @@
 # Item 2: the operator app prototype, for supervisors
 
-**Status:** prototype 1 is on `main` (#9, D25). The next pieces are listed under "Next" below.
+**Status:** prototype 1 is on `main` (#9, D25). Prototype 2, the rule-based drafts, is in review. The next pieces are listed under "Next" below.
 
 ## Why
 
@@ -124,7 +124,7 @@ Where existing code already decides something, the prototype keeps the code's be
 | R3 | Detour viability | Leave before, rejoin after, road-class rule, turns counted | Also avoid tolls (unless coordinated with NCTA), roundabouts, rail crossings and town centres; travel time must beat staying | 7.3.1; `workbench/src/app/09_course_search.js` |
 | R4 | Detection method | The 15.4 codes 1–11 | 15.5 and 15.7 list different "Detected Via" names | 15.4, 15.5, 15.7; incident log |
 | R5 | Inner/Outer in the log | Allowed on I-277 and I-485 | Not listed for logs (only N, S, E, W, Both) | 5.4.1, 14.3.8, 15.5; incident log |
-| R6 | Incident class | Only the 15.12.2 major test, used for Mini-Update criteria | Intermediate and minor are defined too. 15.12.4 prints "120 minutes or less", which needs a ruling | 15.12; `incident_log/src/log/v32_interface/09_mini_update_criteria.js` |
+| R6 | Incident class | The incident log's 15.12.2 major test, used for its Mini-Update criteria (kept). **Ruled 29 Nov (D29):** the app's class (`app/lib/rules.js`) reads 15.12.4 as the band between minor and major | Intermediate and minor are defined too. 15.12.4 prints "120 minutes or less" | 15.12; `incident_log/src/log/v32_interface/09_mini_update_criteria.js` |
 | R7 | Shift Update layout | Lines in the 14.2.8 format | Division sections (14.2.7). A concurrent interstate is one line with both TIMS numbers (14.2.9) | 14.2.7, 14.2.9; incident log |
 | R8 | Mini-Update follow-ups | Reminder text only | Follow-up due hourly up to 4 h, then every 2 h | 14.3.5; `incident_log/src/log/11_mini_update_draft.js` |
 
@@ -134,7 +134,7 @@ These are listed in the manifest that came with the SOP files. Under the 29 Nov 
 
 1. **Detection codes 1–11 (15.4) and "Detected Via" names (15.5, 15.7)** don't map one to one. The incident log uses 15.4 (kept, R4).
 2. **Inner and Outer** are allowed for TIMS and Mini-Updates (5.4.1, 14.3.8) but aren't listed for logs (15.5). The incident log allows them on I-277 and I-485 (kept, R5).
-3. **The intermediate test (15.12.4)** prints "120 minutes or less". Read as printed, almost every lane-closing crash qualifies. The code doesn't classify intermediate incidents, so this still needs a ruling before it does (R6).
+3. **The intermediate test (15.12.4)** prints "120 minutes or less". Read as printed, almost every lane-closing crash qualifies. Ruled on 29 Nov: read as the band between minor and major, an expected clearance over 30 minutes that doesn't reach the major thresholds (R6, D29).
 4. **"NA" in the IM log (15.7.2) and "don't enter NA" (15.8.2)** only matter for the IMAP log, which is not in the prototype.
 
 ## Done
@@ -144,22 +144,25 @@ These are listed in the manifest that came with the SOP files. Under the 29 Nov 
   - The Incidents screen covers flow steps 1 to 3 in part: where (the site lookup), what and how sure (confirmed or verified), and hand-on to the incident log entry and the workbench scenario.
   - The workbench and the incident log are inside the app, unchanged.
 
+- **Prototype 2**, the rule-based drafts (`app/lib/rules.js`), shown on the Incidents screen as step 3, "What the rules say":
+  - the 15.12 class (6), with intermediate as ruled in D29;
+  - the TIMS incident type, impact level (never lowered), condition, Reason and DOT Notes, each with a Copy button (7);
+  - whether a detour or an alternate route is called for (10);
+  - the Special Alert check (16).
+
+  Each shows its reasons with the SOP sections. Step 2 gains the expected times, queue, peak hours, the cross street (offered from the site's junctions), and what is involved.
+
 ## Next (each its own pull request)
 
-1. The rule-based drafts from the duty map:
-   - the 15.12 class: major, as the code tests it; intermediate and minor wait on R6;
-   - TIMS impact level, condition, Reason and DOT Notes (7);
-   - the detour or alternate-route triggers (10);
-   - the Special Alert check (16).
-2. DMS: the selection the workbench makes today (kept, R1, R2), and message drafts from the templates (9). Then the detour written as TIMS sentences (12).
-3. While it runs, and when it's over:
+1. DMS: the selection the workbench makes today (kept, R1, R2), and message drafts from the templates (9). Then the detour written as TIMS sentences (12).
+2. While it runs, and when it's over:
    - Mini-Update and CAD-feed call timers (15, 17);
    - the "over" check and the list of what to undo (20);
    - the timeline (21);
    - the Shift Update line (19);
    - the shift view (1, 22).
-4. Demo mode with the map drawn: record the drawing as well.
-5. Before showing supervisors: tag `demo-v1`, then check Vercel hosting. Nothing is deployed without the user's go-ahead.
+3. Demo mode with the map drawn: record the drawing as well.
+4. Before showing supervisors: tag `demo-v1`, then check Vercel hosting. Nothing is deployed without the user's go-ahead.
 
 ## How much of the SOP was read for this map
 

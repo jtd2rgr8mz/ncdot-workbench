@@ -4,7 +4,8 @@
 //
 //   mountIncidents(element, {makeClient, demoPoints, toLog, toWorkbench, showSite})
 import {siteLookup} from "../lib/site.js";
-import {LOG_KINDS, LOG_SOURCES, newIncident, whereFromLookup, confirmation, label, loadIncidents, saveIncidents} from "../lib/incident.js";
+import {LOG_KINDS, LOG_SOURCES, FEATURES, newIncident, whereFromLookup, confirmation, label, loadIncidents, saveIncidents} from "../lib/incident.js";
+import {assess} from "../lib/rules.js";
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 const SOURCE_NAMES = {maps: "Traffic map (HERE, Google)"};
@@ -55,19 +56,41 @@ export function mountIncidents(root, {makeClient, demoPoints = () => [], toLog, 
         ${wh.source === "SHP" || wh.source === "LEO" ? `<div><label><input type="checkbox" id="iunit"${wh.unitOnScene ? " checked" : ""}> A unit is on scene</label></div>` : ""}
         <div><label for="iclosed">Lanes closed</label><input id="iclosed" class="short" type="number" min="0" max="12" value="${wh.lanesClosed ?? ""}"></div>
         <div><label for="itotal">of lanes</label><input id="itotal" class="short" type="number" min="1" max="12" value="${wh.lanesTotal ?? ""}"></div>
-        <div><label for="idur">Expected duration (min)</label><input id="idur" class="short" type="number" min="0" max="10000" value="${wh.expectedMin ?? ""}"></div>
+        <div><label for="iroad">Lanes reopen in (min)</label><input id="iroad" class="short" type="number" min="0" max="10000" value="${wh.roadMin ?? ""}"></div>
+        <div><label for="idur">Cleared in (min)</label><input id="idur" class="short" type="number" min="0" max="10000" value="${wh.expectedMin ?? ""}"></div>
+        <div><label for="iqueue">Queue (mi)</label><input id="iqueue" class="short" type="number" min="0" max="100" step="0.25" value="${wh.queueMi ?? ""}"></div>
+        <div><label><input type="checkbox" id="ipeak"${wh.peak ? " checked" : ""}> Peak hours</label></div>
+        <div><label for="icross">Cross street (for TIMS)</label><input id="icross" type="text" list="icrosslist" placeholder="Wade Ave (Exit 289)" value="${esc(wh.crossStreet)}">
+          <datalist id="icrosslist">${(w && w.crossOptions || []).map(o => `<option value="${esc(o)}">`).join("")}</datalist></div>
       </div>
+      <fieldset class="feats" aria-label="What is involved"><legend class="muted">Involved (as confirmed)</legend>${FEATURES.map(([k, t]) => `<label><input type="checkbox" data-feat="${k}"${wh.features[k] ? " checked" : ""}> ${esc(t)}</label>`).join("")}</fieldset>
       <p data-testid="confirmation">${c ? `<span class="ans ${c.status === "confirmed" ? "yes" : "open"}">${c.status.toUpperCase()}</span> <span class="muted">${esc(c.why)}</span>` : '<span class="muted">Choose how it was first detected to see whether it is confirmed or verified.</span>'}</p>
     </section>`;
+    const conf = !!(c && c.status === "confirmed"), a = assess(inc, conf, inc.timsImpact);
+    if (a.impact.level !== inc.timsImpact && (inc.timsImpact == null || ["LOW", "MEDIUM", "HIGH"].indexOf(a.impact.level) > ["LOW", "MEDIUM", "HIGH"].indexOf(inc.timsImpact))) { inc.timsImpact = a.impact.level; store(); }
+    const BADGE = {major: "no", intermediate: "open", minor: "yes"}, CALL = {detour: "DETOUR", "maybe-detour": "DETOUR?", alternate: "ALTERNATE ROUTE", none: "NONE", yes: "YES", no: "NO", "not-yet": "NOT YET"};
+    const li = xs => `<ul class="why">${xs.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
+    const copy = (id, label, text) => `<tr><td>${label}</td><td><span id="${id}">${esc(text ?? "–")}</span></td><td>${text ? `<button type="button" class="copy" data-copy="${id}">Copy</button>` : ""}</td></tr>`;
+    const step3 = `<section class="card" data-testid="step-rules"><h2 style="margin-top:0">3. What the rules say</h2>
+      <p class="muted">Drafts from the SOP, for you to check. The incident log keeps its own Mini-Update criteria, and the workbench its own sign selection.</p>
+      <div class="rules">
+        <div data-testid="rule-class"><b>Incident class</b> ${a.cls.cls ? `<span class="ans ${BADGE[a.cls.cls]}">${a.cls.cls.toUpperCase()}</span>` : '<span class="muted">not yet</span>'}${li(a.cls.why)}</div>
+        <div data-testid="rule-route"><b>Detour or alternate route</b> ${a.route.call ? `<span class="ans ${a.route.call === "none" ? "yes" : "open"}">${CALL[a.route.call]}</span>` : '<span class="muted">not yet</span>'}${li(a.route.why)}</div>
+        <div data-testid="rule-alert"><b>Special Alert</b> <span class="ans ${a.alert.call === "yes" ? "open" : "yes"}">${CALL[a.alert.call]}</span>${li(a.alert.why)}</div>
+      </div>
+      <h3>TIMS draft</h3>
+      <table class="kv" data-testid="tims">${copy("t-type", "Incident type", a.tims.type)}${copy("t-impact", "Impact level", a.impact.level)}${copy("t-cond", "Condition", a.tims.condition)}${copy("t-reason", "Reason", a.tims.reason)}${copy("t-notes", "DOT Notes", a.tims.notes)}</table>
+      <details class="checks"><summary>Why these</summary>${li([...a.impact.why, ...a.tims.why])}</details>
+    </section>`;
     const ready = !!(w && wh.source), lg = inc.links.log, wb = inc.links.workbench;
-    const step3 = `<section class="card" data-testid="step-handon"><h2 style="margin-top:0">3. Hand on</h2>
+    const step4 = `<section class="card" data-testid="step-handon"><h2 style="margin-top:0">4. Hand on</h2>
       <p><button class="go" id="tolog" type="button"${ready ? "" : " disabled"}>${lg ? "Open its incident log entry" : "Enter it in the incident log"}</button>
         <span class="${inc.links.logError ? "warn" : "muted"}" id="logmsg">${inc.links.logError ? "The incident log could not take it: " + esc(inc.links.logError) : lg ?`Entry #${esc(lg.n)} in the incident log, with the road, direction and county filled in.` : ready ? "Creates the entry with the road, direction, county and how it was detected." : "Needs a location and how it was first detected."}</span></p>
       <p><button id="towb" type="button"${w ? "" : " disabled"}>Plan the detour in the workbench</button>
         <span class="muted" id="wbmsg">${esc(msg.wb || (wb ? `Workbench scenario: ${wb.title}` : w ? "Opens the workbench at the scenario for this location." : "Needs a location."))}</span></p>
       <p><button id="iexp" type="button">Export this incident (JSON)</button> <button id="idel" type="button">Remove from this browser</button></p>
     </section>`;
-    return step1 + step2 + step3;
+    return step1 + step2 + step3 + step4;
   }
 
   function wire(inc) {
@@ -86,10 +109,15 @@ export function mountIncidents(root, {makeClient, demoPoints = () => [], toLog, 
     $("ikind").onchange = () => upd({kind: $("ikind").value});
     $("isrc").onchange = () => upd({source: $("isrc").value});
     if ($("iunit")) $("iunit").onchange = () => upd({unitOnScene: $("iunit").checked});
-    for (const [id, k] of [["iclosed", "lanesClosed"], ["itotal", "lanesTotal"], ["idur", "expectedMin"]]) $(id).onchange = () => upd({[k]: num($(id).value)});
+    for (const [id, k] of [["iclosed", "lanesClosed"], ["itotal", "lanesTotal"], ["iroad", "roadMin"], ["idur", "expectedMin"], ["iqueue", "queueMi"]]) $(id).onchange = () => upd({[k]: num($(id).value)});
+    $("ipeak").onchange = () => upd({peak: $("ipeak").checked});
+    $("icross").onchange = () => upd({crossStreet: $("icross").value});
+    root.querySelectorAll("[data-feat]").forEach(b => b.onchange = () => upd({features: Object.assign({}, inc.what.features, {[b.dataset.feat]: b.checked})}));
+    root.querySelectorAll("[data-copy]").forEach(b => b.onclick = async () => { try { await navigator.clipboard.writeText($(b.dataset.copy).textContent); b.textContent = "Copied"; } catch (e) { b.textContent = "Select and copy"; } });
     $("tolog").onclick = async () => { try { inc.links.log = await toLog(inc); delete inc.links.logError; } catch (e) { inc.links.logError = e.message; } store(); render(); };
     $("towb").onclick = async () => { try { const r = await toWorkbench(inc); if (r) { inc.links.workbench = r; delete msg.wb; } else msg.wb = "The workbench has no network for this location yet: it holds its ten scenarios. Planning anywhere is a later step."; store(); } catch (e) { msg.wb = "The workbench could not be opened: " + e.message; } render(); };
-    $("iexp").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(inc, null, 1)], {type: "application/json"}));
+    $("iexp").onclick = () => { const c = confirmation(inc.what), out = Object.assign({}, inc, {assessment: assess(inc, !!(c && c.status === "confirmed"), inc.timsImpact)});
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 1)], {type: "application/json"}));
       a.download = `incident_${inc.id}.json`; document.body.appendChild(a); a.click(); a.remove(); };
     $("idel").onclick = () => { list = list.filter(i => i !== inc); cur = list[0] ? list[0].id : null; store(); render(); };
   }
