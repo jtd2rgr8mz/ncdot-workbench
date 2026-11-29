@@ -7,6 +7,13 @@ This is the source of two single-file web pages:
 
 Each page is self-contained: one HTML file with its styles, scripts, libraries and data inline, opened straight from disk in a browser. The build puts the page back together from the pieces in this folder, and the result is byte-for-byte identical to the reference pages in `tests/reference/`.
 
+## Where things stand
+
+- **`AGENDA.md`**: the work decided as next. First is answering the Courses tab's questions from the roadway runs.
+- **`DECISIONS.md`**: every decision about this repository, with who made it and the way back, plus the questions still open.
+- **`CONTRIBUTING.md`**: how changes reach `main`.
+- **`tests/live/checks/`**: kept evidence from live checks against NCDOT.
+
 ## Requirements
 
 - Node.js 18 or later. This is all the build needs, since it uses only Node's standard library.
@@ -72,6 +79,8 @@ To use fresh networks in the tests, run `NETDIR=out/live npm test`. To replace t
 build.mjs                 the build (one file, no dependencies)
 package.json              npm run build / npm test
 CONTRIBUTING.md           how changes reach main: branches, pull requests, never rewriting history
+DECISIONS.md              every decision about this repository, and the questions still open
+AGENDA.md                 the work decided as next; each item's plan, inputs and checks are in agenda/
 .githooks/pre-push        the push check (git config core.hooksPath .githooks)
 .github/                  the "test" check (npm test on every pull request) and the pull request template
 workbench/                and incident_log/ have the same shape:
@@ -84,6 +93,7 @@ workbench/                and incident_log/ have the same shape:
 tests/
   run_all.sh              every test
   live/live_check.js      the live check against NCDOT (npm run test:live), not part of run_all.sh
+  live/checks/            kept evidence from live-check runs, one folder per run
   reference/              the reference pages, plus an earlier incident log release for the carry-over checks
   fixtures/               networks, saved entries, variant logs and their recordings
   graphlib/graph.ts       the independent graph library used by the cross-check

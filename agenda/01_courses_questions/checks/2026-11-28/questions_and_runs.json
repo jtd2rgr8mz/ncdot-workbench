@@ -1,0 +1,108 @@
+{
+ "edges": 863,
+ "runs": 198,
+ "shapes": {
+  "chain": 184,
+  "branched": 13,
+  "loop": 1
+ },
+ "firstRun": [
+  "roadway_001",
+  "I-40",
+  "I 40 EB",
+  23,
+  39396
+ ],
+ "qs": [
+  {
+   "course": 1,
+   "miles": 8.7,
+   "qs": [
+    {
+     "id": "m:",
+     "decides": true,
+     "text": "Can traffic on the ramp continue straight onto N Harrison Ave here?",
+     "from": "roadway_028 RMP-1222| (chain, ends here)",
+     "to": "roadway_101 SR-1652|N Harrison Ave (branched, passes through)",
+     "allRunsAtJunction": 2
+    },
+    {
+     "id": "m:",
+     "decides": true,
+     "text": "Can traffic on N Harrison Ave turn left onto NE Maynard Rd here?",
+     "from": "roadway_101 SR-1652|N Harrison Ave (branched, passes through)",
+     "to": "roadway_007 NC-54|NE Maynard Rd (chain, ends here)",
+     "allRunsAtJunction": 3
+    },
+    {
+     "id": "m:",
+     "decides": true,
+     "text": "Can traffic on NE Maynard Rd turn left onto Chapel Hill Rd here?",
+     "from": "roadway_007 NC-54|NE Maynard Rd (chain, passes through)",
+     "to": "roadway_005 NC-54|Chapel Hill Rd (branched, ends here)",
+     "allRunsAtJunction": 4
+    },
+    {
+     "id": "m:",
+     "decides": true,
+     "text": "Can traffic on Chapel Hill Rd continue straight onto the ramp (Chapel Hill Rd To I 40 Ramp EB) here?",
+     "from": "roadway_005 NC-54|Chapel Hill Rd (branched, passes through)",
+     "to": "roadway_020 RMP-1112|Chapel Hill Rd To I 40 Ramp EB (chain, ends here)",
+     "allRunsAtJunction": 2
+    },
+    {
+     "id": "c:",
+     "decides": false,
+     "text": "Is this course suitable for trucks? Secondary roads used: N Harrison Ave."
+    },
+    {
+     "id": "c:",
+     "decides": false,
+     "text": "Should the local signal owner retime signals along this course for the diverted traffic?"
+    }
+   ]
+  },
+  {
+   "course": 2,
+   "miles": 9.22,
+   "qs": [
+    {
+     "id": "m:",
+     "decides": true,
+     "text": "Can traffic on the ramp continue straight onto N Harrison Ave here?",
+     "from": "roadway_028 RMP-1222| (chain, ends here)",
+     "to": "roadway_101 SR-1652|N Harrison Ave (branched, passes through)",
+     "allRunsAtJunction": 2
+    },
+    {
+     "id": "m:",
+     "decides": true,
+     "text": "Can traffic on N Harrison Ave turn left onto Chapel Hill Rd here?",
+     "from": "roadway_101 SR-1652|N Harrison Ave (branched, ends here)",
+     "to": "roadway_174 SR-3081|Chapel Hill Rd (chain, passes through)",
+     "allRunsAtJunction": 2
+    },
+    {
+     "id": "m:",
+     "decides": true,
+     "text": "Can traffic on Chapel Hill Rd continue straight onto the ramp (Chapel Hill Rd To I 40 Ramp EB) here?",
+     "from": "roadway_005 NC-54|Chapel Hill Rd (branched, passes through)",
+     "to": "roadway_020 RMP-1112|Chapel Hill Rd To I 40 Ramp EB (chain, ends here)",
+     "allRunsAtJunction": 2
+    },
+    {
+     "id": "c:",
+     "decides": false,
+     "text": "Is this course suitable for trucks? Secondary roads used: N Harrison Ave, Chapel Hill Rd."
+    },
+    {
+     "id": "c:",
+     "decides": false,
+     "text": "Should the local signal owner retime signals along this course for the diverted traffic?"
+    }
+   ]
+  }
+ ],
+ "dataTabHasRunPicker": true,
+ "errs": []
+}
