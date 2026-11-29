@@ -9,7 +9,7 @@ Each page is self-contained: one HTML file with its styles, scripts, libraries a
 
 ## Where things stand
 
-- **`AGENDA.md`**: the work decided as next. First is having the workbench answer the Courses tab's questions from road data.
+- **`AGENDA.md`**: the work decided as next: the workbench answering the Courses tab's questions from road data, and the operator app prototype for supervisors.
 - **`DECISIONS.md`**: every decision about this repository, with who made it and the way back, plus the questions still open.
 - **`CONTRIBUTING.md`**: how changes reach `main`.
 - **`tests/live/checks/`**: kept evidence from live checks against NCDOT.
