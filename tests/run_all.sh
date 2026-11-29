@@ -25,6 +25,8 @@ ten() { node "$T/ten_networks.js" "$NETDIR" "$WREF" > "$OUT/ten_reference.json" 
 step "workbench on the ten stored networks" ten
 step "site lookup (recorded NCDOT replies)" node "$T/site/site.test.mjs" "$OUT/site"
 step "app: site lookup screen (recorded replies)" node "$T/site/screen.test.js" "$OUT/screen"
+app_file() { node "$HERE/app/build.mjs" "$OUT/ncdot_operator_app.html" && node "$T/app/app.test.js" "$OUT/ncdot_operator_app.html" "$OUT/app"; }
+step "app: one incident through the single-file app (demo)" app_file
 printf "%b\n" "$R" | tee "$OUT/summary.txt"
 echo "outputs in $OUT"
 ! grep -q '^FAIL' "$OUT/summary.txt"

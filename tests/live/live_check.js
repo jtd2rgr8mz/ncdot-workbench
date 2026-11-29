@@ -132,7 +132,7 @@ function featureDiff(stored, live) {
     // the app's Site lookup screen, live, at the first recorded point: from its form to the drawn map and close-ups
     const first = fs.readdirSync(SITEDIR).filter(f => f.endsWith(".json")).sort()[0];
     if (first) { const fx = JSON.parse(fs.readFileSync(path.join(SITEDIR, first), "utf8")), t0 = Date.now(), s = {name: "screen " + fx.name, recorded: fx.recorded};
-      try { await sp.goto("https://app.local/app/"); await sp.fill("#a1", String(fx.input.x)); await sp.fill("#a2", String(fx.input.y)); await sp.click("#go");
+      try { await sp.goto("https://app.local/app/#site"); await sp.fill("#a1", String(fx.input.x)); await sp.fill("#a2", String(fx.input.y)); await sp.click("#go");
         await sp.waitForFunction(() => /^(Done|The lookup stopped)/.test(document.getElementById("status").textContent), null, {timeout: 240000});
         const st = await sp.evaluate(() => ({status: document.getElementById("status").textContent, map: !!document.querySelector(".map img"), closeups: document.querySelectorAll(".junction img").length, junctions: document.querySelectorAll("[data-testid^=junction-]").length}));
         await sp.screenshot({path: path.join(OUT, "live", "screen_" + fx.name + ".png"), fullPage: true});
