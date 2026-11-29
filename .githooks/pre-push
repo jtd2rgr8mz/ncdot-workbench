@@ -1,0 +1,41 @@
+#!/bin/sh
+# Refuses pushes that break this repo's git practices (CONTRIBUTING.md):
+#   1. main changes only through a pull request: no direct push to main.
+#   2. History is never rewritten: a push must keep what the remote branch already has (no force-push).
+#   3. A branch is removed only if it can be restored: deleting a remote branch needs its commit in origin/main.
+# Turn it on once per clone:  git config core.hooksPath .githooks
+# Git passes one line per ref on stdin: <local ref> <local sha> <remote ref> <remote sha>
+set -u
+remote=$1
+zero=$(git hash-object --stdin </dev/null | tr '0-9a-f' '0')
+main=refs/remotes/$remote/main
+fail=0
+while read -r lref lsha rref rsha; do
+  name=${rref#refs/heads/}
+  if [ "$lsha" = "$zero" ]; then
+    # deleting a remote branch
+    if [ "$rref" = refs/heads/main ]; then
+      echo "pre-push: refusing to delete main." >&2; fail=1; continue
+    fi
+    if ! git cat-file -e "$rsha^{commit}" 2>/dev/null || ! git cat-file -e "$main^{commit}" 2>/dev/null; then
+      echo "pre-push: cannot check '$name' before deleting it: run 'git fetch $remote' first." >&2; fail=1; continue
+    fi
+    if ! git merge-base --is-ancestor "$rsha" "$main"; then
+      echo "pre-push: refusing to delete '$name': its commit $rsha is not in $remote/main, so it could not be restored from main." >&2; fail=1
+    fi
+    continue
+  fi
+  if [ "$rref" = refs/heads/main ]; then
+    echo "pre-push: refusing to push to main directly. Push a branch and open a pull request into main." >&2; fail=1; continue
+  fi
+  if [ "$rsha" != "$zero" ]; then
+    # updating an existing remote branch: the remote's commit must be part of what is pushed
+    if ! git cat-file -e "$rsha^{commit}" 2>/dev/null; then
+      echo "pre-push: '$name' on $remote has commits you don't have: run 'git fetch $remote' and merge them, do not force-push." >&2; fail=1; continue
+    fi
+    if ! git merge-base --is-ancestor "$rsha" "$lsha"; then
+      echo "pre-push: refusing to rewrite '$name': $rsha on $remote is not part of what you are pushing (a force-push). Merge instead, or undo with git revert." >&2; fail=1
+    fi
+  fi
+done
+exit $fail
