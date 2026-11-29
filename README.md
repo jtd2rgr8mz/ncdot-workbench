@@ -71,6 +71,9 @@ To use fresh networks in the tests, run `NETDIR=out/live npm test`. To replace t
 ```
 build.mjs                 the build (one file, no dependencies)
 package.json              npm run build / npm test
+CONTRIBUTING.md           how changes reach main: branches, pull requests, never rewriting history
+.githooks/pre-push        the push check (git config core.hooksPath .githooks)
+.github/                  the "test" check (npm test on every pull request) and the pull request template
 workbench/                and incident_log/ have the same shape:
   build.json              template, output path, expected sha256 and size
   page.template.html      the page's HTML shell, with @@include(path)@@ markers
@@ -89,6 +92,8 @@ tests/
 Include rules: a marker alone on its line is replaced by the whole file. A marker with other text on its line is replaced by the file without its final newline. Includes may nest (for example, `incident_log/src/log/14_v32_interface.js` includes the files in `log/v32_interface/`). Every source file must end with exactly one newline and contain no carriage returns. The build refuses anything else, so that ordinary editors keep the build exact.
 
 ## Making a change
+
+Every change reaches `main` through a branch and a pull request, as `CONTRIBUTING.md` describes. Within that branch:
 
 1. Edit the files under `workbench/` or `incident_log/`. Never edit a built page directly.
 2. Run `npm run build`. The changed page reports DIFFERS.
