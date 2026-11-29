@@ -9,6 +9,9 @@ const [,, pagePath, logPath, outPath] = process.argv;
   const errs = [];
   p.on('pageerror', e => errs.push('pageerror: ' + e.message));
   p.on('console', m => { if (m.type() === 'error') errs.push('console: ' + m.text()); });
+  // NCDOT unreachable on any machine, not only where the network is closed. The error is the one a closed network
+  // gives (net::ERR_NAME_NOT_RESOLVED), because the page's console errors are part of the recording.
+  await p.route(/^https?:/, r => r.abort('namenotresolved'));
   await p.addInitScript(() => {            // freeze the clock and the random ids
     const T = Date.parse('2026-11-26T20:00:00Z'), R = Date;
     class D extends R { constructor(...a) { a.length ? super(...a) : super(T); } static now() { return T; } }
