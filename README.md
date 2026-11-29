@@ -53,6 +53,7 @@ The test run builds both pages into the output folder and compares each one with
 | incident log look (`look.test.js`) | Screenshots at three sizes, empty and with `fixtures/saved_entries.json` loaded, compared with the reference page's. |
 | ten stored networks (`ten_networks.js`) | The workbench runs on ten stored live NCDOT networks (`fixtures/networks/s01.json` to `s10.json`). Bridge splits, quick routes and courses must equal the reference page's. |
 | site lookup (`site/site.test.mjs`) | The site lookup (`app/lib/site.js`) runs on recorded NCDOT replies (`fixtures/site/`) for three points. Every request must equal the recorded one, in order; the result must equal the recorded result; and named movements must have their known answers (`npm run test:site` runs this part alone, in under a second). |
+| app: site lookup screen (`site/screen.test.js`) | The app's Site lookup screen, served offline with NCDOT's replies from the recordings: the lookup runs from the form, every junction and a named answer are shown, the map (not in the recordings) is reported as not drawn while the results stay, the lookup is remembered, and Export JSON gives the recorded result. |
 
 Options (environment variables):
 - `REF_WORKBENCH=<page>` and `REF_INCIDENT_LOG=<page>` compare against other reference pages.
@@ -74,6 +75,21 @@ A difference is information to review, not a failure. NCDOT republishes its data
 
 To use fresh networks in the tests, run `NETDIR=out/live npm test`. To replace the stored ones, review the differences first, then copy `out/live/s*.json` over `tests/fixtures/networks/` in its own change.
 
+## The application (`app/`)
+
+```sh
+npm run dev                   # = node dev.mjs: builds both pages, then serves this folder at http://127.0.0.1:8080/
+PORT=9000 npm run dev
+```
+
+Open `http://127.0.0.1:8080/` (it goes to `/app/`). The launcher has the **Site lookup** screen, and links to the detour workbench and the incident log, which are the single-file pages, unchanged. Site lookup:
+- takes a point (State Plane x/y in feet, or latitude/longitude);
+- shows the primary road and its milepost, the junctions with each movement answered from road data and its checks, the map, and one close-up per junction;
+- shows the roadway runs and the structures;
+- exports the result as JSON, and remembers recent lookups in this browser.
+
+It asks NCDOT's services directly from the browser. `dev.mjs` only serves files, uses only Node's standard library, and listens on this computer only. It is the beginning of the move to an application (`AGENDA.md`); who uses it, where it is reached and what it stores are still to be decided.
+
 ## Site lookup (`app/lib/`)
 
 The first part of the move from single-file pages to an application (`AGENDA.md`). It is `window.siteWorkflow`, which only ran pasted into a tab on NCDOT's own site, as ES modules that run from any origin: NCDOT's server answers cross-origin requests. Nothing in `workbench/` or `incident_log/` uses them yet, so both pages are unchanged.
@@ -92,6 +108,8 @@ package.json              npm run build / npm test
 CONTRIBUTING.md           how changes reach main: branches, pull requests, never rewriting history
 DECISIONS.md              every decision about this repository, and the questions still open
 AGENDA.md                 the work decided as next; each item's plan, inputs and checks are in agenda/
+dev.mjs                   serves the application locally (npm run dev)
+app/                      the application: index.html (launcher), main.js, app.css, screens/site.js (Site lookup screen)
 app/lib/                  the site lookup as ES modules: ncdot.js (NCDOT client), site.js (lookup), site_draw.js (drawing)
 .githooks/pre-push        the push check (git config core.hooksPath .githooks)
 .github/                  the "test" check (npm test on every pull request) and the pull request template
@@ -109,7 +127,7 @@ tests/
   reference/              the reference pages, plus an earlier incident log release for the carry-over checks
   fixtures/               networks, saved entries, variant logs and their recordings
   graphlib/graph.ts       the independent graph library used by the cross-check
-  site/                   the site lookup's tests (site.test.mjs) and recorder (record.mjs); recordings in fixtures/site/
+  site/                   the site lookup's tests (site.test.mjs, screen.test.js) and recorder (record.mjs); recordings in fixtures/site/
 ```
 
 Include rules: a marker alone on its line is replaced by the whole file. A marker with other text on its line is replaced by the file without its final newline. Includes may nest (for example, `incident_log/src/log/14_v32_interface.js` includes the files in `log/v32_interface/`). Every source file must end with exactly one newline and contain no carriage returns. The build refuses anything else, so that ordinary editors keep the build exact.

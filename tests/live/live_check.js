@@ -110,7 +110,8 @@ function featureDiff(stored, live) {
     const sp = await browser.newPage();
     sp.on("pageerror", e => errs.push(e.message));
     await sp.route(/^https?:/, r => { const u = r.request().url();
-      if (u.startsWith("https://app.local/")) { const f = path.join(HERE, new URL(u).pathname); return fs.existsSync(f) ? r.fulfill({status: 200, contentType: "text/javascript", body: fs.readFileSync(f)}) : r.fulfill({status: 404, body: ""}); }
+      if (u.startsWith("https://app.local/")) { const f = path.join(HERE, new URL(u).pathname.replace(/\/$/, "/index.html")), type = {".html": "text/html", ".css": "text/css"}[path.extname(f)] || "text/javascript";
+        return fs.existsSync(f) ? r.fulfill({status: 200, contentType: type, body: fs.readFileSync(f)}) : r.fulfill({status: 404, body: ""}); }
       if (u.startsWith(NCDOT)) return r.continue(); blocked.add(new URL(u).host); return r.abort(); });
     await sp.goto("https://app.local/app/lib/ncdot.js");
     for (const f of fs.readdirSync(SITEDIR).filter(f => f.endsWith(".json")).sort()) {
@@ -128,6 +129,18 @@ function featureDiff(stored, live) {
       fs.writeFileSync(path.join(OUT, "live", "site_" + fx.name + ".json"), JSON.stringify(got.result, null, 1));
       sites.push(s);
     }
+    // the app's Site lookup screen, live, at the first recorded point: from its form to the drawn map and close-ups
+    const first = fs.readdirSync(SITEDIR).filter(f => f.endsWith(".json")).sort()[0];
+    if (first) { const fx = JSON.parse(fs.readFileSync(path.join(SITEDIR, first), "utf8")), t0 = Date.now(), s = {name: "screen " + fx.name, recorded: fx.recorded};
+      try { await sp.goto("https://app.local/app/"); await sp.fill("#a1", String(fx.input.x)); await sp.fill("#a2", String(fx.input.y)); await sp.click("#go");
+        await sp.waitForFunction(() => /^(Done|The lookup stopped)/.test(document.getElementById("status").textContent), null, {timeout: 240000});
+        const st = await sp.evaluate(() => ({status: document.getElementById("status").textContent, map: !!document.querySelector(".map img"), closeups: document.querySelectorAll(".junction img").length, junctions: document.querySelectorAll("[data-testid^=junction-]").length}));
+        await sp.screenshot({path: path.join(OUT, "live", "screen_" + fx.name + ".png"), fullPage: true});
+        s.seconds = +((Date.now() - t0) / 1000).toFixed(1);
+        if (!/^Done/.test(st.status) || !st.map || st.closeups !== st.junctions) Object.assign(s, {state: "failed", why: `${st.status.trim()} map ${st.map ? "drawn" : "missing"}, ${st.closeups} of ${st.junctions} close-ups`});
+        else Object.assign(s, {state: "same", differs: [], answers: {stored: "", live: ""}, note: `map and ${st.closeups} close-ups drawn`});
+      } catch (e) { Object.assign(s, {state: "failed", why: e.message}); }
+      sites.push(s); }
   }
   await browser.close();
 
@@ -139,9 +152,9 @@ function featureDiff(stored, live) {
     for (const [k, d] of Object.entries(r.features)) if (d.gone || d.added) lines.push(`          ${k}: ${d.stored} stored, ${d.live} live (${d.gone} gone, ${d.added} new)  ${d.examples.join("; ")}`);
     for (const [k, d] of Object.entries(r.results)) lines.push(`          ${k}: stored ${JSON.stringify(d.stored).slice(0, 300)}  live ${JSON.stringify(d.live).slice(0, 300)}`);
   }
-  if (sites.length) lines.push("", `Site lookups at the ${sites.length} recorded point(s) in tests/fixtures/site/:`);
+  if (sites.length) lines.push("", `Site lookups at the ${sites.filter(s => !s.name.startsWith("screen ")).length} recorded point(s) in tests/fixtures/site/, and the app's screen at the first:`);
   for (const s of sites) lines.push(s.state === "failed" ? `FAILED  site ${s.name}: ${s.why}` :
-    `${s.state === "same" ? "same   " : "CHANGED"} site ${s.name}: ${s.seconds} s; recorded ${s.recorded.slice(0, 10)}${s.differs.length ? "; differs in " + s.differs.join(", ") : ""}${s.answers.stored !== s.answers.live ? "; answers changed" : ""}`);
+    `${s.state === "same" ? "same   " : "CHANGED"} site ${s.name}: ${s.seconds} s; recorded ${s.recorded.slice(0, 10)}${s.differs.length ? "; differs in " + s.differs.join(", ") : ""}${s.answers.stored !== s.answers.live ? "; answers changed" : ""}${s.note ? "; " + s.note : ""}`);
   const failed = results.filter(r => r.state === "failed").length + sites.filter(s => s.state === "failed").length, changed = results.filter(r => r.state === "changed").length;
   lines.push("", `${results.length - results.filter(r => r.state === "failed").length} of ${results.length} loaded live; ${changed} changed since the stored network; ${failed} failed.`);
   if (blocked.size) lines.push(`blocked (not NCDOT): ${[...blocked].join(", ")}`);
