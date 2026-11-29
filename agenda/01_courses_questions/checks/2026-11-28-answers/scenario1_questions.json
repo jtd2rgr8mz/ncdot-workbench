@@ -1,0 +1,279 @@
+[
+ {
+  "id": "m:120|78|488",
+  "text": "Can traffic on the ramp continue straight onto N Harrison Ave here?",
+  "courses": [
+   1,
+   2
+  ],
+  "node": "120",
+  "p": [
+   2069474,
+   757447
+  ],
+  "fromEdge": 78,
+  "toEdge": 488,
+  "fromRun": "roadway_028",
+  "toRun": "roadway_101",
+  "atJunction": [
+   {
+    "i": 78,
+    "run": "roadway_028",
+    "rn": "RMP-1222",
+    "sn": "",
+    "c": "80",
+    "oneWay": true,
+    "drawn": "into the junction",
+    "ft": 347
+   },
+   {
+    "i": 472,
+    "run": "roadway_101",
+    "rn": "SR-1652",
+    "sn": "N Harrison Ave",
+    "c": "4",
+    "oneWay": false,
+    "drawn": "into the junction",
+    "ft": 281
+   },
+   {
+    "i": 488,
+    "run": "roadway_101",
+    "rn": "SR-1652",
+    "sn": "N Harrison Ave",
+    "c": "4",
+    "oneWay": false,
+    "drawn": "out of the junction",
+    "ft": 241
+   }
+  ],
+  "bridgesWithin300ft": []
+ },
+ {
+  "id": "m:179|744|167",
+  "text": "Can traffic on N Harrison Ave turn left onto NE Maynard Rd here?",
+  "courses": [
+   1
+  ],
+  "node": "179",
+  "p": [
+   2064361,
+   747094
+  ],
+  "fromEdge": 744,
+  "toEdge": 167,
+  "fromRun": "roadway_101",
+  "toRun": "roadway_007",
+  "atJunction": [
+   {
+    "i": 165,
+    "run": "roadway_008",
+    "rn": "NC-54",
+    "sn": "NW Maynard Rd",
+    "c": "3",
+    "oneWay": true,
+    "drawn": "into the junction",
+    "ft": 1092
+   },
+   {
+    "i": 167,
+    "run": "roadway_007",
+    "rn": "NC-54",
+    "sn": "NE Maynard Rd",
+    "c": "3",
+    "oneWay": true,
+    "drawn": "out of the junction",
+    "ft": 447
+   },
+   {
+    "i": 743,
+    "run": "roadway_101",
+    "rn": "SR-1652",
+    "sn": "N Harrison Ave",
+    "c": "4",
+    "oneWay": false,
+    "drawn": "out of the junction",
+    "ft": 343
+   },
+   {
+    "i": 744,
+    "run": "roadway_101",
+    "rn": "SR-1652",
+    "sn": "N Harrison Ave",
+    "c": "4",
+    "oneWay": false,
+    "drawn": "into the junction",
+    "ft": 46
+   }
+  ],
+  "bridgesWithin300ft": []
+ },
+ {
+  "id": "m:158|178|181",
+  "text": "Can traffic on NE Maynard Rd turn left onto Chapel Hill Rd here?",
+  "courses": [
+   1
+  ],
+  "node": "158",
+  "p": [
+   2070155,
+   744419
+  ],
+  "fromEdge": 178,
+  "toEdge": 181,
+  "fromRun": "roadway_007",
+  "toRun": "roadway_005",
+  "atJunction": [
+   {
+    "i": 140,
+    "run": "roadway_007",
+    "rn": "NC-54",
+    "sn": "NE Maynard Rd",
+    "c": "3",
+    "oneWay": true,
+    "drawn": "out of the junction",
+    "ft": 1333
+   },
+   {
+    "i": 178,
+    "run": "roadway_007",
+    "rn": "NC-54",
+    "sn": "NE Maynard Rd",
+    "c": "3",
+    "oneWay": true,
+    "drawn": "into the junction",
+    "ft": 2097
+   },
+   {
+    "i": 181,
+    "run": "roadway_005",
+    "rn": "NC-54",
+    "sn": "Chapel Hill Rd",
+    "c": "3",
+    "oneWay": false,
+    "drawn": "out of the junction",
+    "ft": 49
+   },
+   {
+    "i": 294,
+    "run": "roadway_087",
+    "rn": "SR-1415",
+    "sn": "NE Maynard Rd",
+    "c": "4",
+    "oneWay": false,
+    "drawn": "out of the junction",
+    "ft": 1178
+   },
+   {
+    "i": 698,
+    "run": "roadway_174",
+    "rn": "SR-3081",
+    "sn": "Chapel Hill Rd",
+    "c": "4",
+    "oneWay": false,
+    "drawn": "into the junction",
+    "ft": 1312
+   }
+  ],
+  "bridgesWithin300ft": []
+ },
+ {
+  "id": "m:86|206|46",
+  "text": "Can traffic on Chapel Hill Rd continue straight onto the ramp (Chapel Hill Rd To I 40 Ramp EB) here?",
+  "courses": [
+   1,
+   2
+  ],
+  "node": "86",
+  "p": [
+   2075040,
+   743607
+  ],
+  "fromEdge": 206,
+  "toEdge": 46,
+  "fromRun": "roadway_005",
+  "toRun": "roadway_020",
+  "atJunction": [
+   {
+    "i": 46,
+    "run": "roadway_020",
+    "rn": "RMP-1112",
+    "sn": "Chapel Hill Rd To I 40 Ramp EB",
+    "c": "80",
+    "oneWay": true,
+    "drawn": "out of the junction",
+    "ft": 1217
+   },
+   {
+    "i": 205,
+    "run": "roadway_005",
+    "rn": "NC-54",
+    "sn": "Chapel Hill Rd",
+    "c": "3",
+    "oneWay": true,
+    "drawn": "out of the junction",
+    "ft": 89
+   },
+   {
+    "i": 206,
+    "run": "roadway_005",
+    "rn": "NC-54",
+    "sn": "Chapel Hill Rd",
+    "c": "3",
+    "oneWay": true,
+    "drawn": "into the junction",
+    "ft": 356
+   }
+  ],
+  "bridgesWithin300ft": []
+ },
+ {
+  "id": "m:530|793|598",
+  "text": "Can traffic on N Harrison Ave turn left onto Chapel Hill Rd here?",
+  "courses": [
+   2
+  ],
+  "node": "530",
+  "p": [
+   2064300,
+   743146
+  ],
+  "fromEdge": 793,
+  "toEdge": 598,
+  "fromRun": "roadway_101",
+  "toRun": "roadway_174",
+  "atJunction": [
+   {
+    "i": 577,
+    "run": "roadway_174",
+    "rn": "SR-3081",
+    "sn": "Chapel Hill Rd",
+    "c": "4",
+    "oneWay": false,
+    "drawn": "into the junction",
+    "ft": 854
+   },
+   {
+    "i": 598,
+    "run": "roadway_174",
+    "rn": "SR-3081",
+    "sn": "Chapel Hill Rd",
+    "c": "4",
+    "oneWay": false,
+    "drawn": "out of the junction",
+    "ft": 613
+   },
+   {
+    "i": 793,
+    "run": "roadway_101",
+    "rn": "SR-1652",
+    "sn": "N Harrison Ave",
+    "c": "4",
+    "oneWay": false,
+    "drawn": "into the junction",
+    "ft": 340
+   }
+  ],
+  "bridgesWithin300ft": []
+ }
+]
