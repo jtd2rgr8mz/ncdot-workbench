@@ -1,0 +1,22 @@
+Live check of 10 stored network(s) from /home/user/ncdot-workbench/tests/fixtures/networks
+page: /tmp/claude-0/-home-user-ncdot-workbench/09ad8435-9618-5018-b31d-319b79dbfa70/scratchpad/live1/ncdot_detour_workbench.html
+
+same    s01.json (scenario 1): 16 NCDOT requests, 11.8 s; quick 7.07 / 8.3 / 11.86 mi, 2 courses; stored 2026-11-19
+same    s02.json (scenario 2): 11 NCDOT requests, 2.4 s; quick 7.92 / 8.51 / 11.03 mi, 2 courses; stored 2026-11-19
+same    s03.json (scenario 3): 13 NCDOT requests, 5.2 s; quick 10.57 / 10.57 / 11.03 mi, 4 courses; stored 2026-11-19
+CHANGED s04.json (scenario 4): 13 NCDOT requests, 7.3 s; quick 8.29 / 9.95 / 12.99 mi, 3 courses; stored 2026-11-19
+          devs: 57 stored, 56 live (1 gone, 0 new)  - DMS04-I95-78N (Temp CMS)
+          devices: stored 57  live 56
+same    s05.json (scenario 5): 23 NCDOT requests, 6.8 s; quick 15.4 / 16.56 / 17.75 mi, 4 courses; stored 2026-11-19
+same    s06.json (scenario 6): 15 NCDOT requests, 10.1 s; quick 7.73 / 8.34 / 9.04 mi, 2 courses; stored 2026-11-19
+CHANGED s07.json (scenario 7): 10 NCDOT requests, 1.7 s; quick 10.35 / 10.38 / 11.41 mi, 4 courses; stored 2026-11-19
+          devs: 9 stored, 10 live (0 gone, 1 new)  + DMS04-I95-78N (Temp CMS)
+          devices: stored 9  live 10
+same    s08.json (scenario 8): 13 NCDOT requests, 6.5 s; quick 8.52 / 8.56 / 9.72 mi, 4 courses; stored 2026-11-19
+same    s09.json (scenario 9): 16 NCDOT requests, 13.4 s; quick 6.52 / 6.62 / 7.46 mi, 3 courses; stored 2026-11-19
+same    s10.json (scenario 10): 13 NCDOT requests, 4 s; quick 9.42 / 9.7 / 10.7 mi, 4 courses; stored 2026-11-19
+
+10 of 10 loaded live; 2 changed since the stored network; 0 failed.
+blocked (not NCDOT): server.arcgisonline.com
+fresh networks in /tmp/claude-0/-home-user-ncdot-workbench/09ad8435-9618-5018-b31d-319b79dbfa70/scratchpad/live1/live (NETDIR=/tmp/claude-0/-home-user-ncdot-workbench/09ad8435-9618-5018-b31d-319b79dbfa70/scratchpad/live1/live runs the ten-network test on them)
+report: /tmp/claude-0/-home-user-ncdot-workbench/09ad8435-9618-5018-b31d-319b79dbfa70/scratchpad/live1/live_report.json

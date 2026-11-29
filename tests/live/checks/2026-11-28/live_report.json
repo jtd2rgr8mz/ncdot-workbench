@@ -1,0 +1,534 @@
+{
+ "page": "/tmp/claude-0/-home-user-ncdot-workbench/09ad8435-9618-5018-b31d-319b79dbfa70/scratchpad/live1/ncdot_detour_workbench.html",
+ "netdir": "/home/user/ncdot-workbench/tests/fixtures/networks",
+ "results": [
+  {
+   "file": "s01.json",
+   "scenId": 1,
+   "storedTaken": "2026-11-19T04:17:28.783Z",
+   "seconds": 11.8,
+   "ncdotRequests": 16,
+   "liveTaken": "2026-11-28T23:33:48.324Z",
+   "features": {
+    "main": {
+     "stored": 17,
+     "live": 17,
+     "gone": 0,
+     "added": 0,
+     "examples": []
+    },
+    "segs": {
+     "stored": 1308,
+     "live": 1308,
+     "gone": 0,
+     "added": 0,
+     "examples": []
+    },
+    "devs": {
+     "stored": 49,
+     "live": 49,
+     "gone": 0,
+     "added": 0,
+     "examples": []
+    },
+    "bridges": {
+     "stored": 40,
+     "live": 40,
+     "gone": 0,
+     "added": 0,
+     "examples": []
+    }
+   },
+   "results": {},
+   "state": "same",
+   "summary": {
+    "quick": [
+     7.07,
+     8.3,
+     11.86
+    ],
+    "courses": 2,
+    "edges": 1308,
+    "devices": 49,
+    "bridgeSplits": 36
+   }
+  },
+  {
+   "file": "s02.json",
+   "scenId": 2,
+   "storedTaken": "2026-11-19T04:17:29.221Z",
+   "seconds": 2.4,
+   "ncdotRequests": 11,
+   "liveTaken": "2026-11-28T23:34:00.358Z",
+   "features": {
+    "main": {
+     "stored": 14,
+     "live": 14,
+     "gone": 0,
+     "added": 0,
+     "examples": []
+    },
+    "segs": {
+     "stored": 807,
+     "live": 807,
+     "gone": 0,
+     "added": 0,
+     "examples": []
+    },
+    "devs": {
+     "stored": 6,
+     "live": 6,
+     "gone": 0,
+     "added": 0,
+     "examples": []
+    },
+    "bridges": {
+     "stored": 18,
+     "live": 18,
+     "gone": 0,
+     "added": 0,
+     "examples": []
+    }
+   },
+   "results": {},
+   "state": "same",
+   "summary": {
+    "quick": [
+     7.92,
+     8.51,
+     11.03
+    ],
+    "courses": 2,
+    "edges": 807,
+    "devices": 6,
+    "bridgeSplits": 22
+   }
+  },
+  {
+   "file": "s03.json",
+   "scenId": 3,
+   "storedTaken": "2026-11-19T04:17:29.663Z",
+   "seconds": 5.2,
+   "ncdotRequests": 13,
+   "liveTaken": "2026-11-28T23:34:03.002Z",
+   "features": {
+    "main": {
+     "stored": 9,
+     "live": 9,
+     "gone": 0,
+     "added": 0,
+     "examples": []
+    },
+    "segs": {
+     "stored": 1168,
+     "live": 1168,
+     "gone": 0,
+     "added": 0,
+     "examples": []
+    },
+    "devs": {
+     "stored": 11,
+     "live": 11,
+     "gone": 0,
+     "added": 0,
+     "examples": []
+    },
+    "bridges": {
+     "stored": 45,
+     "live": 45,
+     "gone": 0,
+     "added": 0,
+     "examples": []
+    }
+   },
+   "results": {},
+   "state": "same",
+   "summary": {
+    "quick": [
+     10.57,
+     10.57,
+     11.03
+    ],
+    "courses": 4,
+    "edges": 1168,
+    "devices": 11,
+    "bridgeSplits": 50
+   }
+  },
+  {
+   "file": "s04.json",
+   "scenId": 4,
+   "storedTaken": "2026-11-19T04:17:30.194Z",
+   "seconds": 7.3,
+   "ncdotRequests": 13,
+   "liveTaken": "2026-11-28T23:34:08.808Z",
+   "features": {
+    "main": {
+     "stored": 35,
+     "live": 35,
+     "gone": 0,
+     "added": 0,
+     "examples": []
+    },
+    "segs": {
+     "stored": 1525,
+     "live": 1525,
+     "gone": 0,
+     "added": 0,
+     "examples": []
+    },
+    "devs": {
+     "stored": 57,
+     "live": 56,
+     "gone": 1,
+     "added": 0,
+     "examples": [
+      "- DMS04-I95-78N (Temp CMS)"
+     ]
+    },
+    "bridges": {
+     "stored": 79,
+     "live": 79,
+     "gone": 0,
+     "added": 0,
+     "examples": []
+    }
+   },
+   "results": {
+    "devices": {
+     "stored": 57,
+     "live": 56
+    }
+   },
+   "state": "changed",
+   "summary": {
+    "quick": [
+     8.29,
+     9.95,
+     12.99
+    ],
+    "courses": 3,
+    "edges": 1525,
+    "devices": 56,
+    "bridgeSplits": 55
+   }
+  },
+  {
+   "file": "s05.json",
+   "scenId": 5,
+   "storedTaken": "2026-11-19T04:17:32.077Z",
+   "seconds": 6.8,
+   "ncdotRequests": 23,
+   "liveTaken": "2026-11-28T23:34:18.684Z",
+   "features": {
+    "main": {
+     "stored": 35,
+     "live": 35,
+     "gone": 0,
+     "added": 0,
+     "examples": []
+    },
+    "segs": {
+     "stored": 5708,
+     "live": 5708,
+     "gone": 0,
+     "added": 0,
+     "examples": []
+    },
+    "devs": {
+     "stored": 22,
+     "live": 22,
+     "gone": 0,
+     "added": 0,
+     "examples": []
+    },
+    "bridges": {
+     "stored": 105,
+     "live": 105,
+     "gone": 0,
+     "added": 0,
+     "examples": []
+    }
+   },
+   "results": {},
+   "state": "same",
+   "summary": {
+    "quick": [
+     15.4,
+     16.56,
+     17.75
+    ],
+    "courses": 4,
+    "edges": 5708,
+    "devices": 22,
+    "bridgeSplits": 28
+   }
+  },
+  {
+   "file": "s06.json",
+   "scenId": 6,
+   "storedTaken": "2026-11-19T04:17:32.619Z",
+   "seconds": 10.1,
+   "ncdotRequests": 15,
+   "liveTaken": "2026-11-28T23:34:26.210Z",
+   "features": {
+    "main": {
+     "stored": 18,
+     "live": 18,
+     "gone": 0,
+     "added": 0,
+     "examples": []
+    },
+    "segs": {
+     "stored": 1009,
+     "live": 1009,
+     "gone": 0,
+     "added": 0,
+     "examples": []
+    },
+    "devs": {
+     "stored": 21,
+     "live": 21,
+     "gone": 0,
+     "added": 0,
+     "examples": []
+    },
+    "bridges": {
+     "stored": 42,
+     "live": 42,
+     "gone": 0,
+     "added": 0,
+     "examples": []
+    }
+   },
+   "results": {},
+   "state": "same",
+   "summary": {
+    "quick": [
+     7.73,
+     8.34,
+     9.04
+    ],
+    "courses": 2,
+    "edges": 1009,
+    "devices": 21,
+    "bridgeSplits": 32
+   }
+  },
+  {
+   "file": "s07.json",
+   "scenId": 7,
+   "storedTaken": "2026-11-19T04:17:33.054Z",
+   "seconds": 1.7,
+   "ncdotRequests": 10,
+   "liveTaken": "2026-11-28T23:34:36.688Z",
+   "features": {
+    "main": {
+     "stored": 8,
+     "live": 8,
+     "gone": 0,
+     "added": 0,
+     "examples": []
+    },
+    "segs": {
+     "stored": 534,
+     "live": 534,
+     "gone": 0,
+     "added": 0,
+     "examples": []
+    },
+    "devs": {
+     "stored": 9,
+     "live": 10,
+     "gone": 0,
+     "added": 1,
+     "examples": [
+      "+ DMS04-I95-78N (Temp CMS)"
+     ]
+    },
+    "bridges": {
+     "stored": 18,
+     "live": 18,
+     "gone": 0,
+     "added": 0,
+     "examples": []
+    }
+   },
+   "results": {
+    "devices": {
+     "stored": 9,
+     "live": 10
+    }
+   },
+   "state": "changed",
+   "summary": {
+    "quick": [
+     10.35,
+     10.38,
+     11.41
+    ],
+    "courses": 4,
+    "edges": 534,
+    "devices": 10,
+    "bridgeSplits": 25
+   }
+  },
+  {
+   "file": "s08.json",
+   "scenId": 8,
+   "storedTaken": "2026-11-19T04:17:33.516Z",
+   "seconds": 6.5,
+   "ncdotRequests": 13,
+   "liveTaken": "2026-11-28T23:34:38.646Z",
+   "features": {
+    "main": {
+     "stored": 13,
+     "live": 13,
+     "gone": 0,
+     "added": 0,
+     "examples": []
+    },
+    "segs": {
+     "stored": 1270,
+     "live": 1270,
+     "gone": 0,
+     "added": 0,
+     "examples": []
+    },
+    "devs": {
+     "stored": 18,
+     "live": 18,
+     "gone": 0,
+     "added": 0,
+     "examples": []
+    },
+    "bridges": {
+     "stored": 41,
+     "live": 41,
+     "gone": 0,
+     "added": 0,
+     "examples": []
+    }
+   },
+   "results": {},
+   "state": "same",
+   "summary": {
+    "quick": [
+     8.52,
+     8.56,
+     9.72
+    ],
+    "courses": 4,
+    "edges": 1270,
+    "devices": 18,
+    "bridgeSplits": 25
+   }
+  },
+  {
+   "file": "s09.json",
+   "scenId": 9,
+   "storedTaken": "2026-11-19T04:17:33.975Z",
+   "seconds": 13.4,
+   "ncdotRequests": 16,
+   "liveTaken": "2026-11-28T23:34:45.708Z",
+   "features": {
+    "main": {
+     "stored": 13,
+     "live": 13,
+     "gone": 0,
+     "added": 0,
+     "examples": []
+    },
+    "segs": {
+     "stored": 1417,
+     "live": 1417,
+     "gone": 0,
+     "added": 0,
+     "examples": []
+    },
+    "devs": {
+     "stored": 25,
+     "live": 25,
+     "gone": 0,
+     "added": 0,
+     "examples": []
+    },
+    "bridges": {
+     "stored": 47,
+     "live": 47,
+     "gone": 0,
+     "added": 0,
+     "examples": []
+    }
+   },
+   "results": {},
+   "state": "same",
+   "summary": {
+    "quick": [
+     6.52,
+     6.62,
+     7.46
+    ],
+    "courses": 3,
+    "edges": 1417,
+    "devices": 25,
+    "bridgeSplits": 74
+   }
+  },
+  {
+   "file": "s10.json",
+   "scenId": 10,
+   "storedTaken": "2026-11-19T04:17:34.466Z",
+   "seconds": 4,
+   "ncdotRequests": 13,
+   "liveTaken": "2026-11-28T23:34:59.738Z",
+   "features": {
+    "main": {
+     "stored": 25,
+     "live": 25,
+     "gone": 0,
+     "added": 0,
+     "examples": []
+    },
+    "segs": {
+     "stored": 1525,
+     "live": 1525,
+     "gone": 0,
+     "added": 0,
+     "examples": []
+    },
+    "devs": {
+     "stored": 26,
+     "live": 26,
+     "gone": 0,
+     "added": 0,
+     "examples": []
+    },
+    "bridges": {
+     "stored": 67,
+     "live": 67,
+     "gone": 0,
+     "added": 0,
+     "examples": []
+    }
+   },
+   "results": {},
+   "state": "same",
+   "summary": {
+    "quick": [
+     9.42,
+     9.7,
+     10.7
+    ],
+    "courses": 4,
+    "edges": 1525,
+    "devices": 26,
+    "bridgeSplits": 61
+   }
+  }
+ ],
+ "blocked": [
+  "server.arcgisonline.com"
+ ],
+ "pageErrors": []
+}
