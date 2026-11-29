@@ -1,0 +1,30 @@
+# The offline, byte-exact test suite (npm test) on every pull request and on main.
+# The live check against NCDOT (npm run test:live) is not run here: it is separate on purpose (README).
+name: test
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # the suite's tools, at the versions it was last seen passing with (README, Requirements)
+      - run: npm install --no-save playwright@1.63.0 typescript@6.0.2
+      - run: npx playwright install --with-deps chromium
+      - run: echo "$GITHUB_WORKSPACE/node_modules/.bin" >> "$GITHUB_PATH"   # tsc on PATH for the graph cross-check
+      - run: npm test -- "$RUNNER_TEMP/test-out"
+      # every run's outputs and summary are kept with the run
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-out
+          path: ${{ runner.temp }}/test-out
+          retention-days: 90
