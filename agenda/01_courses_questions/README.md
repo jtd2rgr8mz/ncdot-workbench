@@ -1,6 +1,6 @@
 # Agenda item 1: answer the Courses tab's questions from the roadway runs
 
-**Status: next.** It was put first on the agenda on 28 Nov 2026 (`DECISIONS.md`, D14). Nothing in the workbench has been changed for it yet.
+**Status: next.** It was put first on the agenda on 28 Nov 2026 (`DECISIONS.md`, D14). Later that day the questions were answered from road data in a preview, and the preview was built and checked outside the source (D17; `preview/` and `checks/2026-11-28-answers/`). Nothing in `workbench/` has been changed yet.
 
 ## Why this comes first
 
@@ -43,9 +43,25 @@ Every deciding question on scenario 1's two courses sits between exactly two run
 
 How to read this:
 
-- **The ramp's own name can answer its question.** `roadway_020` is named "Chapel Hill Rd To I 40 Ramp EB". NCDOT's street name says it carries traffic from Chapel Hill Rd to I-40 EB, which supports a "yes" to the question about entering it from Chapel Hill Rd. The workbench already relies on names in this form, for ramp RMP-1108 in 1.9.2. A ramp without a street name, like `roadway_028`, gives no such evidence; that's a gap to show the reviewer, not fill in.
+- **The ramp's own name can answer its question.** `roadway_020` is named "Chapel Hill Rd To I 40 Ramp EB". NCDOT's street name says it carries traffic from Chapel Hill Rd to I-40 EB, which supports a "yes" to the question about entering it from Chapel Hill Rd. The workbench already relies on names in this form, for ramp RMP-1108 in 1.9.2. A ramp without a street name, like `roadway_028`, gives no name to check. Its question was still answered from the other checks: the ramp's only end is this junction, and it is drawn toward it.
 - **"Ends here" against "passes through"** separates a ramp's end or a T-junction from a crossing. It tells the reviewer which kind of junction they are judging before they look at the map.
-- Scenario 1 has no ramp-direction (`e:`) questions; the ten stored networks will show how often those occur (step 4).
+- Scenario 1 has no ramp-direction (`e:`) questions. The ten stored networks have 2, and both were answered from road data.
+
+## What the preview showed (28 Nov)
+
+The pictures of each junction answer the questions; they don't just illustrate them. The preview page (`preview/`) answers a deciding question Yes when every check passes, and leaves it open, with the failed check, when one doesn't. A turn question has four checks:
+
+- the two roads meet at the junction;
+- no bridge record within 300 ft carries one of them over the other;
+- each one-way segment is drawn in the direction of the movement;
+- a ramp named "A To B" names the road on the other side.
+
+Results (`checks/2026-11-28-answers/`, run):
+
+- **Scenario 1:** all 5 deciding questions answered Yes, each with its junction picture. Course 1 is confirmed, and both courses stay.
+- **All ten stored networks:** 85 of 86 deciding questions answered, and the top course confirmed on 9 of 10.
+- **The one left open** is in s06, where bridge record 590972, 59 ft away, carries a road named "I-485 Ra" over Statesville Rd. That is the doubt the check is for.
+- **The first version of the bridge check** left open every question with any bridge within 300 ft, and answered 74 of 86. In 11 of the 12 it left open, the bridge carried the freeway over the crossroad, or the crossroad over the freeway, not one of the question's roads over the other. So the check now names the two roads.
 
 ## The plan
 
@@ -53,24 +69,27 @@ How to read this:
    - scenario 1 gives the 198 runs of `scenario1_walked_runs.json`, row for row;
    - the ten stored networks each give their runs with no page errors;
    - capture names carry the run and segment.
-2. **Show each question's evidence on the Courses tab.** Next to each deciding question, list its two runs (and any other runs at the junction), each with whether it ends or passes through. One button shows them on the map in the run view, so a capture from there is named by the runs and becomes the kept evidence for the answer.
-3. **Offer what the data supports, and never answer for the reviewer.** Where a ramp's name is in the "A To B" form, show what it says beside the question, marked as read from NCDOT's street name. The reviewer still answers yes or no: an answer removes or keeps a course, so it stays the reviewer's.
-4. **Measure the coverage on all ten stored networks.** For each network, count:
-   - the deciding questions;
-   - how many sit between two runs;
-   - how many have a name that speaks to them;
-   - how many ramps have no street name.
+2. **Answer the deciding questions from road data, as workbench 1.9.4.** Carry `preview/patch_answers.py` into the source. That brings:
+   - the checks above, with each answer labelled "Answered from road data" or "Left open", and its checks listed;
+   - "Show evidence" on the Courses tab, with captures named by the evidence;
+   - a reviewer's own Yes or No replacing an answer from road data;
+   - exports that record who answered and on what evidence.
 
-   The result says how far runs go as a beginning, and what has to come from somewhere else.
+   This was decided on 28 Nov (D17). It replaces the earlier step 3, which would have shown the evidence and left every answer to the reviewer.
+3. **Keep the coverage as a test.** Add the ten-network run to `npm test`: 85 of 86 answered, with s06's question open for its bridge record. Then any change to the checks, or to the stored data, shows up as a difference.
 
 ## What runs don't answer
 
 - **Signals, trucks and signs.** Runs give a road's class and length, not signal ownership, truck restrictions, clearances or temporary signs.
-- **Whether a movement is legal or physically possible at the junction.** Runs show which roads meet there and how; the reviewer still judges the movement, with the map and the captured evidence.
+- **A posted turn ban.** Signs aren't in NCDOT's road data, so neither the pictures nor the checks can show one. A reviewer who knows of one answers No, and that replaces the answer from road data.
 
 ## Decisions to make along the way
 
-- **Suggestions never set an answer.** That is the recommendation in step 3; confirm or change it before step 3.
+- **The bridge check's settings:** 300 ft, and names compared exactly apart from case and spacing. These are the preview's choices; confirm or change them before step 2.
+- **Small things in the preview:**
+  - the map legend cuts off long road names;
+  - stepping to one segment zooms very close (a 100 ft scale);
+  - the run view's segment details sit below the fold of the side panel.
 - **Basemap.** The maps page uses OpenStreetMap tiles; the workbench uses Esri street and imagery tiles. The plan keeps the workbench's basemaps.
 - **`roadway_runs.csv` and `route_runs.jq`**, which the inputs name, are not in this repo. They are not needed for step 1, since the patched page already reproduces all 198 runs, but they would let a test check the run ids against their source.
 

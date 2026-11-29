@@ -1,0 +1,577 @@
+[
+ {
+  "s": 4,
+  "q": "Can traffic on the ramp (I 440 Exit 1c Ramp EB) turn left onto Jones F",
+  "leaving": [
+   "RMP-776",
+   "I 440 Exit 1c Ramp EB"
+  ],
+  "joining": [
+   "SR-1319",
+   "Jones Franklin Rd"
+  ],
+  "near": [
+   {
+    "bridge": "910185",
+    "ft": 289,
+    "carried": "SR1319 ",
+    "with": [
+     "Jones Franklin Rd"
+    ],
+    "over": [
+     "I 440 EB"
+    ],
+    "rampsBelow": [],
+    "also": []
+   }
+  ]
+ },
+ {
+  "s": 4,
+  "q": "Can traffic on Glenwood Ave continue straight onto the ramp (Glenwood ",
+  "leaving": [
+   "US-70",
+   "Glenwood Ave"
+  ],
+  "joining": [
+   "RMP-913",
+   "Glenwood Ave To I 440 Ramp EB"
+  ],
+  "near": [
+   {
+    "bridge": "910260",
+    "ft": 76,
+    "carried": "I440",
+    "with": [
+     "I 440 EB"
+    ],
+    "over": [
+     "Glenwood Ave"
+    ],
+    "rampsBelow": [],
+    "also": []
+   },
+   {
+    "bridge": "910260",
+    "ft": 136,
+    "carried": "I440",
+    "with": [
+     "I 440 WB"
+    ],
+    "over": [
+     "Glenwood Ave"
+    ],
+    "rampsBelow": [],
+    "also": []
+   },
+   {
+    "bridge": "910260",
+    "ft": 148,
+    "carried": "I440",
+    "with": [
+     "I 440 WB"
+    ],
+    "over": [
+     "Glenwood Ave"
+    ],
+    "rampsBelow": [],
+    "also": []
+   },
+   {
+    "bridge": "910260",
+    "ft": 79,
+    "carried": "I440",
+    "with": [
+     "I 440 EB"
+    ],
+    "over": [
+     "Glenwood Ave"
+    ],
+    "rampsBelow": [],
+    "also": []
+   }
+  ]
+ },
+ {
+  "s": 4,
+  "q": "Can traffic on the ramp (I 440 Exit 2 Ramp EB) continue straight onto ",
+  "leaving": [
+   "RMP-780",
+   "I 440 Exit 2 Ramp EB"
+  ],
+  "joining": [
+   "SR-1012",
+   "Western Blvd"
+  ],
+  "near": [
+   {
+    "bridge": "910210",
+    "ft": 240,
+    "carried": "I-440 Eastbound",
+    "with": [
+     "I 440 EB"
+    ],
+    "over": [
+     "Western Blvd"
+    ],
+    "rampsBelow": [],
+    "also": []
+   },
+   {
+    "bridge": "910210",
+    "ft": 223,
+    "carried": "I-440 Eastbound",
+    "with": [
+     "I 440 EB"
+    ],
+    "over": [
+     "Western Blvd"
+    ],
+    "rampsBelow": [],
+    "also": []
+   }
+  ]
+ },
+ {
+  "s": 4,
+  "q": "Can traffic on the ramp continue straight onto Hillsborough St here?",
+  "leaving": [
+   "RMP-791",
+   ""
+  ],
+  "joining": [
+   "SR-3007",
+   "Hillsborough St"
+  ],
+  "near": [
+   {
+    "bridge": "910223",
+    "ft": 97,
+    "carried": "I-440W/US64W/US1S; I-440E/US64E/US1N; I-440W/US64W/US1S RAMP LANES",
+    "with": [
+     "I 440 WB"
+    ],
+    "over": [
+     "Hillsborough St"
+    ],
+    "rampsBelow": [],
+    "also": []
+   },
+   {
+    "bridge": "910223",
+    "ft": 114,
+    "carried": "I-440W/US64W/US1S; I-440E/US64E/US1N; I-440W/US64W/US1S RAMP LANES",
+    "with": [
+     "I 440 WB"
+    ],
+    "over": [
+     "Hillsborough St"
+    ],
+    "rampsBelow": [],
+    "also": []
+   },
+   {
+    "bridge": "910223",
+    "ft": 80,
+    "carried": "I-440W/US64W/US1S; I-440E/US64E/US1N; I-440W/US64W/US1S RAMP LANES",
+    "with": [
+     "I 440 EB"
+    ],
+    "over": [
+     "Hillsborough St"
+    ],
+    "rampsBelow": [],
+    "also": []
+   },
+   {
+    "bridge": "910223",
+    "ft": 59,
+    "carried": "I-440W/US64W/US1S; I-440E/US64E/US1N; I-440W/US64W/US1S RAMP LANES",
+    "with": [
+     "I 440 EB"
+    ],
+    "over": [
+     "Hillsborough St"
+    ],
+    "rampsBelow": [],
+    "also": []
+   }
+  ]
+ },
+ {
+  "s": 5,
+  "q": "Can traffic on the ramp (Ramp) turn right onto Asheville Hwy here?",
+  "leaving": [
+   "RMP-3116",
+   "Ramp"
+  ],
+  "joining": [
+   "US-25 BUS",
+   "Asheville Hwy"
+  ],
+  "near": [
+   {
+    "bridge": "440181",
+    "ft": 261,
+    "carried": "US25, US25",
+    "with": [
+     "Asheville Hwy"
+    ],
+    "over": [
+     "I 26"
+    ],
+    "rampsBelow": [],
+    "also": []
+   },
+   {
+    "bridge": "440181",
+    "ft": 208,
+    "carried": "US25, US25",
+    "with": [
+     "Asheville Hwy"
+    ],
+    "over": [
+     "I 26"
+    ],
+    "rampsBelow": [],
+    "also": []
+   }
+  ]
+ },
+ {
+  "s": 5,
+  "q": "Can traffic on Four Seasons Blvd continue straight onto the ramp (Ramp",
+  "leaving": [
+   "US-64",
+   "Four Seasons Blvd"
+  ],
+  "joining": [
+   "RMP-3129",
+   "Ramp"
+  ],
+  "near": [
+   {
+    "bridge": "440183",
+    "ft": 167,
+    "carried": "US64, US 64",
+    "with": [
+     "Four Seasons Blvd"
+    ],
+    "over": [
+     "I 26"
+    ],
+    "rampsBelow": [],
+    "also": []
+   },
+   {
+    "bridge": "440183",
+    "ft": 101,
+    "carried": "US64, US 64",
+    "with": [
+     "Four Seasons Blvd"
+    ],
+    "over": [
+     "I 26"
+    ],
+    "rampsBelow": [],
+    "also": []
+   },
+   {
+    "bridge": "440183",
+    "ft": 163,
+    "carried": "US64, US 64",
+    "with": [
+     "Four Seasons Blvd"
+    ],
+    "over": [
+     "I 26"
+    ],
+    "rampsBelow": [],
+    "also": []
+   },
+   {
+    "bridge": "440183",
+    "ft": 99,
+    "carried": "US64, US 64",
+    "with": [
+     "Four Seasons Blvd"
+    ],
+    "over": [
+     "I 26"
+    ],
+    "rampsBelow": [],
+    "also": []
+   }
+  ]
+ },
+ {
+  "s": 6,
+  "q": "Can traffic on the ramp (I-485 Ra) turn right onto Statesville Rd here",
+  "leaving": [
+   "RMP-6024",
+   "I-485 Ra"
+  ],
+  "joining": [
+   "US-21",
+   "Statesville Rd"
+  ],
+  "near": [
+   {
+    "bridge": "590972",
+    "ft": 59,
+    "carried": "I77 RAMPS",
+    "with": [
+     "I-485 Ra"
+    ],
+    "over": [
+     "Statesville Rd"
+    ],
+    "rampsBelow": [],
+    "also": []
+   }
+  ]
+ },
+ {
+  "s": 7,
+  "q": "Can traffic on the ramp (I-74) turn right onto Us74  W here?",
+  "leaving": [
+   "RMP-6081",
+   "I-74"
+  ],
+  "joining": [
+   "US-74 ALT",
+   "Us74  W"
+  ],
+  "near": [
+   {
+    "bridge": "770055",
+    "ft": 49,
+    "carried": "US74",
+    "with": [
+     "Us74  W",
+     "Us74"
+    ],
+    "over": [
+     "I-95"
+    ],
+    "rampsBelow": [],
+    "also": []
+   },
+   {
+    "bridge": "770055",
+    "ft": 102,
+    "carried": "US74",
+    "with": [
+     "Us74",
+     "Us74  E"
+    ],
+    "over": [
+     "I-95"
+    ],
+    "rampsBelow": [],
+    "also": []
+   }
+  ]
+ },
+ {
+  "s": 8,
+  "q": "Can traffic on the ramp (I 40 Exit 306 Ramp WB) continue straight onto",
+  "leaving": [
+   "RMP-1133",
+   "I 40 Exit 306 Ramp WB"
+  ],
+  "joining": [
+   "US-70",
+   "US 70 Hwy W"
+  ],
+  "near": [
+   {
+    "bridge": "910604",
+    "ft": 130,
+    "carried": "I40W",
+    "with": [
+     "I 40 WB"
+    ],
+    "over": [
+     "US 70 Hwy W",
+     "US-70"
+    ],
+    "rampsBelow": [],
+    "also": []
+   },
+   {
+    "bridge": "910604",
+    "ft": 242,
+    "carried": "I40W",
+    "with": [
+     "I 40 EB"
+    ],
+    "over": [
+     "US-70",
+     "US 70 Hwy E"
+    ],
+    "rampsBelow": [],
+    "also": []
+   },
+   {
+    "bridge": "910604",
+    "ft": 199,
+    "carried": "I40W",
+    "with": [
+     "I 40 EB"
+    ],
+    "over": [
+     "US 70 Hwy E"
+    ],
+    "rampsBelow": [],
+    "also": []
+   },
+   {
+    "bridge": "910604",
+    "ft": 93,
+    "carried": "I40W",
+    "with": [
+     "I 40 WB"
+    ],
+    "over": [
+     "US 70 Hwy E"
+    ],
+    "rampsBelow": [],
+    "also": []
+   }
+  ]
+ },
+ {
+  "s": 10,
+  "q": "Can traffic on S Holden Rd turn left onto the ramp (Exit 122a I-73n) h",
+  "leaving": [
+   "SR-1392",
+   "S Holden Rd"
+  ],
+  "joining": [
+   "RMP-4252",
+   "Exit 122a I-73n"
+  ],
+  "near": [
+   {
+    "bridge": "400798",
+    "ft": 184,
+    "carried": "SR1392",
+    "with": [
+     "S Holden Rd"
+    ],
+    "over": [
+     "I-85 N"
+    ],
+    "rampsBelow": [],
+    "also": []
+   },
+   {
+    "bridge": "400798",
+    "ft": 89,
+    "carried": "SR1392",
+    "with": [
+     "S Holden Rd"
+    ],
+    "over": [
+     "I-85 S"
+    ],
+    "rampsBelow": [],
+    "also": []
+   },
+   {
+    "bridge": "400798",
+    "ft": 252,
+    "carried": "SR1392",
+    "with": [
+     "S Holden Rd"
+    ],
+    "over": [
+     "On Ramp I-85 S"
+    ],
+    "rampsBelow": [],
+    "also": []
+   }
+  ]
+ },
+ {
+  "s": 10,
+  "q": "Can traffic on Rehobeth Church Rd turn left onto the ramp (Exit 122a-B",
+  "leaving": [
+   "SR-1115",
+   "Rehobeth Church Rd"
+  ],
+  "joining": [
+   "RMP-4250",
+   "Exit 122a-B-C"
+  ],
+  "near": [
+   {
+    "bridge": "400803",
+    "ft": 187,
+    "carried": "SR1115",
+    "with": [
+     "Rehobeth Church Rd"
+    ],
+    "over": [
+     "I-85 N"
+    ],
+    "rampsBelow": [],
+    "also": []
+   },
+   {
+    "bridge": "400803",
+    "ft": 95,
+    "carried": "SR1115",
+    "with": [
+     "Rehobeth Church Rd"
+    ],
+    "over": [
+     "I-85 S"
+    ],
+    "rampsBelow": [],
+    "also": []
+   }
+  ]
+ },
+ {
+  "s": 10,
+  "q": "Can traffic on the ramp (I-85n On Ramp) turn left onto Rehobeth Church",
+  "leaving": [
+   "RMP-4249",
+   "I-85n On Ramp"
+  ],
+  "joining": [
+   "SR-1115",
+   "Rehobeth Church Rd"
+  ],
+  "near": [
+   {
+    "bridge": "400803",
+    "ft": 86,
+    "carried": "SR1115",
+    "with": [
+     "Rehobeth Church Rd"
+    ],
+    "over": [
+     "I-85 N"
+    ],
+    "rampsBelow": [],
+    "also": []
+   },
+   {
+    "bridge": "400803",
+    "ft": 178,
+    "carried": "SR1115",
+    "with": [
+     "Rehobeth Church Rd"
+    ],
+    "over": [
+     "I-85 S"
+    ],
+    "rampsBelow": [],
+    "also": []
+   }
+  ]
+ }
+]
