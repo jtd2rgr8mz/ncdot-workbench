@@ -52,6 +52,7 @@ The test run builds both pages into the output folder and compares each one with
 | incident log trial and variants (`incident_log.test.sh`, `full_trial.js`, `record_variant.js`) | A whole shift step by step (25 checks), including entries saved by an earlier release (`reference/earlier_tmc_incident_log.html`) still opening and listing correctly. Then eight variant logs (`fixtures/variants/`) are recorded on both pages and must be identical. |
 | incident log look (`look.test.js`) | Screenshots at three sizes, empty and with `fixtures/saved_entries.json` loaded, compared with the reference page's. |
 | ten stored networks (`ten_networks.js`) | The workbench runs on ten stored live NCDOT networks (`fixtures/networks/s01.json` to `s10.json`). Bridge splits, quick routes and courses must equal the reference page's. |
+| site lookup (`site/site.test.mjs`) | The site lookup (`app/lib/site.js`) runs on recorded NCDOT replies (`fixtures/site/`) for three points. Every request must equal the recorded one, in order; the result must equal the recorded result; and named movements must have their known answers (`npm run test:site` runs this part alone, in under a second). |
 
 Options (environment variables):
 - `REF_WORKBENCH=<page>` and `REF_INCIDENT_LOG=<page>` compare against other reference pages.
@@ -73,6 +74,16 @@ A difference is information to review, not a failure. NCDOT republishes its data
 
 To use fresh networks in the tests, run `NETDIR=out/live npm test`. To replace the stored ones, review the differences first, then copy `out/live/s*.json` over `tests/fixtures/networks/` in its own change.
 
+## Site lookup (`app/lib/`)
+
+The first part of the move from single-file pages to an application (`AGENDA.md`). It is `window.siteWorkflow`, which only ran pasted into a tab on NCDOT's own site, as ES modules that run from any origin: NCDOT's server answers cross-origin requests. Nothing in `workbench/` or `incident_log/` uses them yet, so both pages are unchanged.
+
+- `app/lib/ncdot.js`: `createClient()` calls NCDOT's services. It sends an ArcGIS error reply again, up to 5 times, and keeps a trace of the calls.
+- `app/lib/site.js`: `siteLookup(input, client)` gives what is at a point: the primary road and its milepost, nearby roads, structures, the roadway runs at the site, and the junctions, with each movement answered from road data. It runs in a browser or in Node.
+- `app/lib/site_draw.js`: `drawSite(lookup, client)` draws the map and one close-up per junction (browser only).
+
+Recording a point for the tests: `node tests/site/record.mjs <name> <x> <y>` (behind an HTTPS proxy, with `NODE_USE_ENV_PROXY=1`). The live check also runs the site lookup at every recorded point and reports differences from the recording.
+
 ## Layout
 
 ```
@@ -81,6 +92,7 @@ package.json              npm run build / npm test
 CONTRIBUTING.md           how changes reach main: branches, pull requests, never rewriting history
 DECISIONS.md              every decision about this repository, and the questions still open
 AGENDA.md                 the work decided as next; each item's plan, inputs and checks are in agenda/
+app/lib/                  the site lookup as ES modules: ncdot.js (NCDOT client), site.js (lookup), site_draw.js (drawing)
 .githooks/pre-push        the push check (git config core.hooksPath .githooks)
 .github/                  the "test" check (npm test on every pull request) and the pull request template
 workbench/                and incident_log/ have the same shape:
@@ -97,6 +109,7 @@ tests/
   reference/              the reference pages, plus an earlier incident log release for the carry-over checks
   fixtures/               networks, saved entries, variant logs and their recordings
   graphlib/graph.ts       the independent graph library used by the cross-check
+  site/                   the site lookup's tests (site.test.mjs) and recorder (record.mjs); recordings in fixtures/site/
 ```
 
 Include rules: a marker alone on its line is replaced by the whole file. A marker with other text on its line is replaced by the file without its final newline. Includes may nest (for example, `incident_log/src/log/14_v32_interface.js` includes the files in `log/v32_interface/`). Every source file must end with exactly one newline and contain no carriage returns. The build refuses anything else, so that ordinary editors keep the build exact.

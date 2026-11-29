@@ -8,7 +8,8 @@
     "build:workbench": "node build.mjs workbench",
     "build:incident_log": "node build.mjs incident_log",
     "test": "sh tests/run_all.sh",
-    "test:live": "node tests/live/live_check.js"
+    "test:live": "node tests/live/live_check.js",
+    "test:site": "node tests/site/site.test.mjs"
   },
   "engines": {
     "node": ">=18"
