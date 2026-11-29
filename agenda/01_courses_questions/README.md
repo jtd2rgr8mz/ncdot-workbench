@@ -2,6 +2,8 @@
 
 **Status: next.** It was put first on the agenda on 28 Nov 2026 (`DECISIONS.md`, D14). Later that day the questions were answered from road data in a preview, and the preview was built and checked outside the source (D17; `preview/` and `checks/2026-11-28-answers/`). Nothing in `workbench/` has been changed yet.
 
+**Question export checkpoint, 29 Nov:** the user's `export_questions.js` listed 825 deciding questions from live networks for scenarios 2 to 10, with every answer left null. The list is partial: every scenario stopped at the script's time limit. To continue through all of them, see `checks/2026-11-29-questions/` (D31).
+
 ## Why this comes first
 
 The workbench's Courses tab lists the detour courses around a closed carriageway. Each course comes with questions that NCDOT's data can't settle. Two kinds of question decide whether a course stands at all, because a "no" removes the course:
