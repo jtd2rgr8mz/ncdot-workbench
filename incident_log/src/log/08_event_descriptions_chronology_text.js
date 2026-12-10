@@ -127,7 +127,7 @@ function typeLabel(k){var r=INCIDENT_TYPES.filter(function(x){return x[0]===k;})
 var TYPE_LABEL={detected:"Detected",lanes:"Lanes / shoulders",queue:"Queue",reopened:"Reopened",cleared:"Cleared",cond:"Conditions",icm:"ICM",note:"Note"};
 function routeShort(inc){
   var b=inc.base; if(!b.number&&!b.prefix)return "(new incident)";
-  var r=(b.prefix||"?")+(/-$/.test(b.prefix)?"":" ")+(b.number||"?")+(b.suffix?" "+b.suffix:"");
+  var r=(b.prefix||"?")+(/-$/.test(b.prefix)?"":" ")+(b.number||"?")+suffixText(b.suffix);
   return r+(b.direction?" "+b.direction.replace("in Both Directions","Both"):"");
 }
 function incidentHeadline(inc){

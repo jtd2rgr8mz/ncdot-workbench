@@ -1,0 +1,49 @@
+{
+"features": [
+{
+"attributes": {
+"Name": "CCTV07-I73-96N_I85S",
+"LocationDescr": "I-85 @ I-73 Far E Side",
+"Lat": 36.00441094,
+"Long": -79.84581113,
+"DeviceType": "Encoder"
+}
+},
+{
+"attributes": {
+"Name": "CCTV07-I73-97S_I85BUS-S",
+"LocationDescr": "I-85 @ I-73 S Corner",
+"Lat": 36.00499896,
+"Long": -79.85116482,
+"DeviceType": "Encoder"
+}
+},
+{
+"attributes": {
+"Name": "CCTV07-I73-98N_VANDALIA",
+"LocationDescr": "I-73 NB @ Wiley Davis",
+"Lat": 36.01524416,
+"Long": -79.85311747,
+"DeviceType": "Encoder"
+}
+},
+{
+"attributes": {
+"Name": "CCTV07-I73-98.5N",
+"LocationDescr": "I-73 SB @ Hester Park",
+"Lat": 36.02121124,
+"Long": -79.85861599,
+"DeviceType": "Encoder"
+}
+},
+{
+"attributes": {
+"Name": "DMS07-I73-100N",
+"LocationDescr": "I-73 NB @ mm 100 (Hilltop)",
+"Lat": 36.03537377,
+"Long": -79.88932997,
+"DeviceType": "DMS"
+}
+}
+]
+}

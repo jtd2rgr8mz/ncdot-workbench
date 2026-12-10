@@ -1,0 +1,200 @@
+{
+ "features": [
+  {
+   "attributes": {
+    "ObjectID": 3747,
+    "Name": "CCTV-0I0077N0001.84",
+    "LocationDescr": "I-77 NB @ MM 1.8",
+    "Lat": 35.12175034,
+    "Long": -80.91939747,
+    "DeviceType": "Encoder"
+   },
+   "geometry": {
+    "x": -80.91939747,
+    "y": 35.12175034
+   }
+  },
+  {
+   "attributes": {
+    "ObjectID": 4514,
+    "Name": "CCTV10-I485-1.84I_I77",
+    "LocationDescr": "I-77 NB @ MM 1.8",
+    "Lat": 35.12175034,
+    "Long": -80.91939747,
+    "DeviceType": "Encoder"
+   },
+   "geometry": {
+    "x": -80.91939747,
+    "y": 35.12175034
+   }
+  },
+  {
+   "attributes": {
+    "ObjectID": 4515,
+    "Name": "CCTV10-I485-1.84I_I77",
+    "LocationDescr": "",
+    "Lat": 35.12530542,
+    "Long": -80.91442466,
+    "DeviceType": "Encoder"
+   },
+   "geometry": {
+    "x": -80.91442466,
+    "y": 35.12530542
+   }
+  },
+  {
+   "attributes": {
+    "ObjectID": 3746,
+    "Name": "CCTV-0I0077N0001.43",
+    "LocationDescr": "I-77 SB @ Rest Area",
+    "Lat": 35.12008408,
+    "Long": -80.92044353,
+    "DeviceType": "Encoder"
+   },
+   "geometry": {
+    "x": -80.92044353,
+    "y": 35.12008408
+   }
+  },
+  {
+   "attributes": {
+    "ObjectID": 4587,
+    "Name": "CCTV10-I77-2.02S",
+    "LocationDescr": "I-77 SB @ MM 2.02",
+    "Lat": 35.13770803,
+    "Long": -80.90766549,
+    "DeviceType": "Encoder"
+   },
+   "geometry": {
+    "x": -80.90766549,
+    "y": 35.13770803
+   }
+  },
+  {
+   "attributes": {
+    "ObjectID": 4589,
+    "Name": "CCTV10-I77-2.02S",
+    "LocationDescr": "",
+    "Lat": 35.12883292,
+    "Long": -80.91603398,
+    "DeviceType": "Encoder"
+   },
+   "geometry": {
+    "x": -80.91603398,
+    "y": 35.12883292
+   }
+  },
+  {
+   "attributes": {
+    "ObjectID": 4590,
+    "Name": "CCTV10-I77-3S_ARROWOOD",
+    "LocationDescr": "I-77 SB @ MM 2.48",
+    "Lat": 35.13517348,
+    "Long": -80.91108933,
+    "DeviceType": "Encoder"
+   },
+   "geometry": {
+    "x": -80.91108933,
+    "y": 35.13517348
+   }
+  },
+  {
+   "attributes": {
+    "ObjectID": 5127,
+    "Name": "DMS-0I0485I0065.80",
+    "LocationDescr": "I-485 Inner Loop @ 65.80mm (Prior to I-77)",
+    "Lat": 35.12159348,
+    "Long": -80.90847015,
+    "DeviceType": "DMS"
+   },
+   "geometry": {
+    "x": -80.90847015,
+    "y": 35.12159348
+   }
+  },
+  {
+   "attributes": {
+    "ObjectID": 5386,
+    "Name": "DMS10-I485-65.8I",
+    "LocationDescr": "",
+    "Lat": 35.1053748,
+    "Long": -80.88909388,
+    "DeviceType": "DMS"
+   },
+   "geometry": {
+    "x": -80.88909388,
+    "y": 35.1053748
+   }
+  },
+  {
+   "attributes": {
+    "ObjectID": 5385,
+    "Name": "DMS10-I485-65.8I",
+    "LocationDescr": "I-77 @ Westinghouse Blvd",
+    "Lat": 35.12580559,
+    "Long": -80.91801345,
+    "DeviceType": "Terminal Server"
+   },
+   "geometry": {
+    "x": -80.91801345,
+    "y": 35.12580559
+   }
+  },
+  {
+   "attributes": {
+    "ObjectID": 5131,
+    "Name": "DMS-0I0485O0065.90",
+    "LocationDescr": "I-485 Outer @ MM 65.9",
+    "Lat": 35.11745135,
+    "Long": -80.90366364,
+    "DeviceType": "DMS"
+   },
+   "geometry": {
+    "x": -80.90366364,
+    "y": 35.11745135
+   }
+  },
+  {
+   "attributes": {
+    "ObjectID": 4574,
+    "Name": "CCTV10-I485-66O_Westinghouse",
+    "LocationDescr": "",
+    "Lat": 35.11142646,
+    "Long": -80.89830995,
+    "DeviceType": "Encoder"
+   },
+   "geometry": {
+    "x": -80.89830995,
+    "y": 35.11142646
+   }
+  },
+  {
+   "attributes": {
+    "ObjectID": 5387,
+    "Name": "DMS10-I485-65.9O",
+    "LocationDescr": "",
+    "Lat": 35.11157128,
+    "Long": -80.89822412,
+    "DeviceType": "DMS"
+   },
+   "geometry": {
+    "x": -80.89822412,
+    "y": 35.11157128
+   }
+  },
+  {
+   "attributes": {
+    "ObjectID": 5816,
+    "Name": "Hub Switch 29",
+    "LocationDescr": "I-485 @ I-77",
+    "Lat": 35.12724907,
+    "Long": -80.91929823,
+    "DeviceType": "Switch"
+   },
+   "geometry": {
+    "x": -80.91929823,
+    "y": 35.12724907
+   }
+  }
+ ]
+}

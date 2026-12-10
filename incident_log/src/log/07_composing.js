@@ -8,6 +8,13 @@ function describeQueue(q){
    It is not responded to, so it is kept in the log but left out of the Shift Update. */
 function isDismissed(inc){return fold(inc).kind==="dismissed_report";}
 function isEmptyIncident(inc){var b=inc.base;return !b.prefix&&!b.number&&!b.atms&&!b.tims&&!b.exit&&!b.crossStreet;}
+/* a blank entry: nothing filled in but what Add Entry gives it (a start time and the default type). It waits quietly,
+   left out of the Shift Update, the chronologies and the Mini-Update until something is entered (10 Dec). Before, an entry
+   with only lanes, queue or a detection source counted as empty and was left out of the Shift Update without a word. */
+function isBlankIncident(inc){
+  var b=inc.base; if(!isEmptyIncident(inc)||b.county||b.routeName||b.suffix||b.direction||b.conc.length)return false;
+  return inc.events.every(function(e){var p=e.patch||{};return e.type==="detected"&&!p.source&&(p.kind==null||p.kind===INCIDENT_TYPES[0][0])&&!e.text;});
+}
 function composeIncident(inc,ctx){
   ctx=ctx||{}; var P=[]; function prob(field,msg,level){P.push({field:field,msg:msg,level:level||"err"});}
   var b=inc.base, st=fold(inc), use24=false;
@@ -15,8 +22,8 @@ function composeIncident(inc,ctx){
   var start=st.startAt;
   var entry="";
   if(st.kind==="crash"){
-    if(!st.layout)prob("lanes","Vehicle crash: lanes are required. Mark the blocked lanes and shoulders (Lanes entry).");
-    else if(!cleanBlocked(st.layout,st.blocked).length&&!st.special&&!st.everMarked)prob("lanes","Vehicle crash: no lane, shoulder or special location is marked.");
+    if(!st.layout&&!st.everMarked)prob("lanes","Vehicle crash: lanes are required. Mark the blocked lanes and shoulders (Lanes entry).");   /* 4 Dec: lanes marked earlier still count after the counts are typed in the line */
+    else if(!st.everMarked&&!st.special&&!cleanBlocked(st.layout,st.blocked).length)prob("lanes","Vehicle crash: no lane, shoulder or special location is marked.");
   }
 
   /* start time */
@@ -34,7 +41,7 @@ function composeIncident(inc,ctx){
     var loc=r.prefix; if(!r.prefix){loc=ERROR_STRING;prob(tag+"prefix","Route type is required");}
     if(!/-$/.test(loc))loc+=" ";
     if(!r.number){loc+=ERROR_STRING;prob(tag+"number","Road number is required");}else loc+=r.number;
-    if(r.suffix)loc+=" "+r.suffix;
+    if(r.suffix)loc+=suffixText(r.suffix);
     if(!r.direction){loc+=" (direction) "+ERROR_STRING;prob(tag+"direction","Direction is required");}else loc+=" "+r.direction;
     return loc;
   }
@@ -153,8 +160,8 @@ function composeIncident(inc,ctx){
       if(!txt){prob(field,"ICM response marked deactivated but never entered");return ERROR_STRING;}
       var d=" (deactivated"; if(!(!reason||reason.toUpperCase().indexOf("N/A")>=0))d+=" per "+reason; return txt+d+")";
     }
-    var act=(wasActivated(st.icm.sign,st.icm.signDeact)||wasActivated(st.icm.signal,st.icm.signalDeact))?"Activated, ":"Database Queried, ";
-    entry+=", ICM "+act+"Sign Scenario: "+resp(st.icm.sign,st.icm.signDeact,st.icm.signReason,"icm")+", Signal Set: "+resp(st.icm.signal,st.icm.signalDeact,st.icm.signalReason,"icm");
+    var act=wasActivated(st.icm.sign,st.icm.signDeact)?"Activated, ":"Database Queried, ";
+    entry+=", ICM "+act+"Sign Scenario: "+resp(st.icm.sign,st.icm.signDeact,st.icm.signReason,"icm");
   }
   var extra=chosenExtras(inc);
   extra.forEach(function(x){if(!x.note&&x.key!=="updates")entry+=", "+esc(x.text);});
@@ -186,7 +193,7 @@ function zoneIndex(inc){
 }
 function composeAll(){
   var c=context(), sections=SECTION_HEADINGS.map(function(){return "";}), icmSec=ICMZ.items.map(function(){return "";}),NL="<br><br>";
-  var list=S.incidents.filter(function(i){return !isEmptyIncident(i)&&!isDismissed(i);}).map(function(i){var cx=composeIncident(i,Object.assign({zoneIdx:zoneIndex(i)},c));return {inc:i,c:cx,zone:zoneIndex(i)};});
+  var list=S.incidents.filter(function(i){return !isBlankIncident(i)&&!isDismissed(i);}).map(function(i){var cx=composeIncident(i,Object.assign({zoneIdx:zoneIndex(i)},c));return {inc:i,c:cx,zone:zoneIndex(i)};});
   list.sort(function(a,b){ if(!a.c.start&&b.c.start)return -1; if(a.c.start&&!b.c.start)return 1; return (a.c.start||"")<(b.c.start||"")?-1:(a.c.start||"")>(b.c.start||"")?1:a.inc.n-b.inc.n; });
   list.forEach(function(x){
     var line=NL+x.c.html;

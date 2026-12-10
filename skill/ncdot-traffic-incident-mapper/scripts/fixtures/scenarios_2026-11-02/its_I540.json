@@ -1,0 +1,67 @@
+{
+"features": [
+{
+"attributes": {
+"Name": "DMS05-I540-1.5W",
+"LocationDescr": "I-540 @ Pleasant Grove",
+"Lat": 35.88602086,
+"Long": -78.82012367,
+"DeviceType": "DMS"
+}
+},
+{
+"attributes": {
+"Name": "CCTV05-I540-2W_AVIATION",
+"LocationDescr": "I-540 @ Aviation Pkwy",
+"Lat": 35.89235519,
+"Long": -78.81421461,
+"DeviceType": "Encoder"
+}
+},
+{
+"attributes": {
+"Name": "DMS05-I540-2.4W",
+"LocationDescr": "I-540 @ Globe Rd",
+"Lat": 35.89487351,
+"Long": -78.80161107,
+"DeviceType": "DMS"
+}
+},
+{
+"attributes": {
+"Name": "CCTV05-I540-2.5W",
+"LocationDescr": "I-540 @ Globe Rd",
+"Lat": 35.89489198,
+"Long": -78.80103841,
+"DeviceType": "Encoder"
+}
+},
+{
+"attributes": {
+"Name": "DMS05-I540-2.6E",
+"LocationDescr": "I-540 @ MM 2.6",
+"Lat": 35.89441504,
+"Long": -78.79650548,
+"DeviceType": "DMS"
+}
+},
+{
+"attributes": {
+"Name": "CCTV05-I540-3M_LUMLEY",
+"LocationDescr": "I-540 @ Lumley Rd",
+"Lat": 35.89843689,
+"Long": -78.78527641,
+"DeviceType": "Encoder"
+}
+},
+{
+"attributes": {
+"Name": "CCTV05-I540-4M_US70",
+"LocationDescr": "I-540 @ Glenwood Ave",
+"Lat": 35.90506239,
+"Long": -78.77191365,
+"DeviceType": "Encoder"
+}
+}
+]
+}

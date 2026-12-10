@@ -1,0 +1,174 @@
+{
+ "v": 1,
+ "shift": {
+  "date": "2026-11-18",
+  "crossesMidnight": false
+ },
+ "fmt24": true,
+ "autoIcm": true,
+ "nextN": 2,
+ "publishedAt": "2026-11-18T19:22:43.954Z",
+ "incidents": [
+  {
+   "id": "lv8czq6qz28",
+   "n": 1,
+   "base": {
+    "prefix": "I-",
+    "number": "885",
+    "suffix": "",
+    "direction": "North",
+    "conc": [],
+    "routeName": "",
+    "exit": "7",
+    "exitKey": "I-885|Durham",
+    "crossStreet": "",
+    "county": "Durham",
+    "atms": "26120400099",
+    "tims": "",
+    "icmZone": 0,
+    "countyBy": "exit",
+    "exitBy": ""
+   },
+   "events": [
+    {
+     "id": "08bn7tpqz28",
+     "type": "detected",
+     "at": "2026-11-18T15:56",
+     "logged": "2026-12-04T23:15:53.217Z",
+     "patch": {
+      "source": "IMAP"
+     },
+     "text": ""
+    },
+    {
+     "id": "19uhfgzrgx4",
+     "type": "lanes",
+     "at": "2026-11-18T15:56",
+     "logged": "2026-12-04T23:16:18.336Z",
+     "patch": {
+      "lanesClosed": "1",
+      "lanesTotal": "2",
+      "affecting": "primary"
+     },
+     "text": "",
+     "src": "row"
+    },
+    {
+     "id": "s6h8bygrobc",
+     "type": "queue",
+     "at": "2026-11-18T15:56",
+     "logged": "2026-12-04T23:16:25.944Z",
+     "patch": {
+      "queue": "0"
+     },
+     "text": "",
+     "src": "row"
+    },
+    {
+     "id": "qkcwfx8s5kx",
+     "type": "lanes",
+     "at": "2026-12-04T18:16",
+     "logged": "2026-12-04T23:16:48.321Z",
+     "patch": {
+      "affecting": "primary",
+      "lanesClosed": "0",
+      "lanesTotal": "2",
+      "layout": {
+       "ls": true,
+       "rs": true,
+       "names": [
+        "Center Left",
+        "Center Right"
+       ]
+      },
+      "blocked": [
+       "LS"
+      ],
+      "special": "",
+      "specialOther": ""
+     },
+     "text": "initial"
+    },
+    {
+     "id": "wjn8zxasvdk",
+     "type": "lanes",
+     "at": "2026-12-04T16:16",
+     "logged": "2026-12-04T23:17:21.752Z",
+     "patch": {
+      "affecting": "primary",
+      "lanesClosed": "1",
+      "lanesTotal": "2",
+      "layout": {
+       "ls": true,
+       "rs": true,
+       "names": [
+        "Center Left",
+        "Center Right"
+       ]
+      },
+      "blocked": [
+       "L0",
+       "LS"
+      ],
+      "special": "",
+      "specialOther": ""
+     },
+     "text": ""
+    },
+    {
+     "id": "p4hxycztpix",
+     "type": "lanes",
+     "at": "2026-12-04T17:17",
+     "logged": "2026-12-04T23:18:00.825Z",
+     "patch": {
+      "affecting": "primary",
+      "lanesClosed": "1",
+      "lanesTotal": "2",
+      "layout": {
+       "ls": true,
+       "rs": true,
+       "names": [
+        "Center Left",
+        "Center Right"
+       ]
+      },
+      "blocked": [
+       "L0",
+       "LS"
+      ],
+      "special": "",
+      "specialOther": ""
+     },
+     "text": ""
+    },
+    {
+     "id": "nqalt3cu86p",
+     "type": "reopened",
+     "at": "2026-12-04T18:18",
+     "logged": "2026-12-04T23:18:25.009Z",
+     "patch": {},
+     "text": ""
+    },
+    {
+     "id": "2tmgqlpud0x",
+     "type": "cleared",
+     "at": "2026-12-04T18:18",
+     "logged": "2026-12-04T23:18:31.281Z",
+     "patch": {},
+     "text": ""
+    },
+    {
+     "id": "qie0y9fv0pm",
+     "type": "cond",
+     "at": "2026-12-04T16:18",
+     "logged": "2026-12-04T23:19:01.978Z",
+     "patch": {
+      "weather": "Clear",
+      "road": "Wet"
+     },
+     "text": ""
+    }
+   ]
+  }
+ ]
+}

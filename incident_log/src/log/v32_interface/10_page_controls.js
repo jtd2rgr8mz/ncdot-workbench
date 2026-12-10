@@ -6,7 +6,7 @@ function controlsHtml(){
     "<div class='pageControls'> <div> <input type='checkbox' id='crossMid'> <label for='crossMid'>Sort for 3rd Shift</label>"+N+
     "<input type='checkbox' id='fmt24'> <label for='fmt24'>Use 24-hour Format (input fields only)</label>"+N+
     "<input type='checkbox' id='autoIcm'> <label for='autoIcm'>Select ICM Zone Automatically (uncheck to select manually)</label> </div> </div> "+
-    "<div class='pageControls'> <div> <label for='shiftDate'>Shift date</label> <input type='date' id='shiftDate'>"+N+
+    "<div class='pageControls'> <div> <label for='shiftDate'>Shift date</label> <input type='date' id='shiftDate'> <span id='shiftNote' class='shiftNote' aria-live='polite'></span>"+N+
     "Show "+[["all","All"],["open","Open"],["cleared","Cleared"]].map(function(f){return "<input type='button' class='controlButton small' data-filter='"+f[0]+"' value='"+f[1]+"'>";}).join(" ")+" </div> </div> "+
     "<div class='pageControls'> <div> Output: "+["update","chronoAll","chronoSel","since","mini"].map(function(k){return "<input type='button' class='controlButton small' data-out='"+k+"' value='"+OUT_LABEL[k]+"'>";}).join(" ")+N+
     "<input type='button' class='controlButton small' id='copyOut' value='Copy'> <input type='button' class='controlButton small' id='markPub' value='Mark update published'> </div> </div> "+

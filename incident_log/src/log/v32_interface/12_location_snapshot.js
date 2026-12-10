@@ -34,12 +34,12 @@ function snapInput(inc){
   if(COUNTY.items.indexOf(b.county)<1)miss.push("county");
   if(!b.exit&&!b.crossStreet&&!SNAP_COORD[inc.id])miss.push("exit or cross street");
   if(miss.length)return {error:"Fill in the "+miss.join(", ")+" first."};
-  if(b.suffix)return {error:"Snapshots are not offered for "+b.suffix+" routes: the NCDOT route codes for them have not been checked."};
+  if(routeQualifier(b.suffix)==null)return {error:"The suffix "+b.suffix+" has no NCDOT route code in this page."};
   var cross=[];
   if(b.exit)lookupExit(inc).forEach(function(m){if(!isBadRow(m.row)&&m.row[4]&&(!m.row[2]||m.row[2]===b.county)&&cross.indexOf(m.row[4])<0)cross.push(m.row[4]);});
   if(b.crossStreet)cross.push(b.crossStreet);
   var d=/^(North|South|East|West)$/.test(b.direction||"")?b.direction.charAt(0):"";
-  return {prefix:b.prefix,num:b.number,dir:d,county:COUNTY.items.indexOf(b.county),exit:b.exit,cross:cross};
+  return {prefix:b.prefix,num:b.number,suffix:b.suffix||"",typed:b.crossStreet||"",dir:d,county:COUNTY.items.indexOf(b.county),exit:b.exit,cross:cross};
 }
 function neighbourExits(inc){
   var k=routeKey(inc.base), ex=String(inc.base.exit||"").toUpperCase(); if(!k||!ex)return "";
@@ -55,6 +55,7 @@ function snapLines(inc,s){
   var ft=function(a,f){return a&&a.length?a.map(f).join("; "):"none found";}, L=[];
   L.push("Reference point: "+s.lat+", "+s.lon+" (NC State Plane "+s.x+", "+s.y+" ft)");
   L.push("Fixed by: "+s.method+". It marks the interchange or crossing, not the verified incident position.");
+  if(s.routeNote)L.push("Route: "+s.routeNote);
   if(s.county)L.push("County at that point: "+s.county+(s.county.toUpperCase()!==String(inc.base.county).toUpperCase()?" — NOTE: the entry says "+inc.base.county:""));
   if(s.lrs!=null)L.push("NCDOT road measure: "+s.lrs+" mi"+(s.carriageway?" on the "+s.carriageway+" carriageway":"")+" (not the signed mile marker)"+(s.offsetFt>100?"; the point is "+s.offsetFt+" ft from the route":""));
   if(inc.base.exitBy==="page")L.push("Note: the exit was filled in by the page and has not been confirmed.");
@@ -75,7 +76,7 @@ function snapHtml(inc){
   var btn=function(act,label,extra){return "<input type='button' class='entryButton' value='"+esc(label)+"' data-act='"+act+"' data-r='"+id+"' tabindex='-1'"+(extra||"")+">";};
   if(run&&run.busy)h+="<div>Asking NCDOT… (this can take half a minute)</div>";
   else{
-    if(run&&run.error)h+="<div class='snapError'>"+esc(run.error)+"</div>";
+    if(run&&run.error)h+="<div class='"+(run.hint?"hintText":"snapError")+"'>"+esc(run.error)+"</div>";
     if(run&&run.choices)h+="<div>"+esc(run.label)+" meets this route in "+run.choices.length+" places in "+esc(inc.base.county)+" County. Pick the one meant:</div>"+
       run.choices.map(function(c,i){return "<div>"+btn("snapPick","Place "+(i+1)," data-i='"+i+"'")+" road measure "+c.lrs+" mi"+(c.lat?" · "+c.lat+", "+c.lon:"")+(c.camera?" · nearest camera "+esc(c.camera.no)+" ("+c.camera.ft+" ft)":"")+"</div>";}).join("");
     h+="<div>"+btn("snapTake",s?"Take again":"Take snapshot")+" or at typed coordinates: <input type='text' class='coordField' data-r='"+id+"' placeholder='35.75776, -78.60745' value='"+esc(SNAP_COORD[id]||"")+"'> "+btn("snapCoords","Use these")+"</div>";
@@ -99,7 +100,7 @@ function snapMini(inc){
   var say=function(t,cls){return "<span class='"+(cls||"snapCaption")+"'>"+esc(t)+"</span>";}, pic="", text="";
   if(run&&run.busy)text=say("Location snapshot: asking NCDOT…");
   else if(run&&run.choices&&run.key===snapKey(inc.base))text=say("Location snapshot: pick which place is meant.","snapError");
-  else if(!s)text=say("Location snapshot not taken: "+(run&&run.error?run.error:"open it to try again."),"snapError");
+  else if(!s)text=say("Location snapshot not taken: "+(run&&run.error?run.error:"open it to try again."),run&&run.hint?"snapCaption":"snapError");
   else if(s.key!==snapKey(inc.base))text=say("Location snapshot: the entry’s location has changed; take it again.","snapError");
   else{
     imgFetch(id,s);
@@ -116,9 +117,26 @@ function snapShow(id){
   var h=snapView(inc);
   if(box.shown!==h){box.shown=h;box.innerHTML=h;}   /* a property, not an attribute: the markup holds the whole image */
 }
+/* what the map says about the entry: its title, and the pop-up box beside the pin, as the log stands when it is taken */
+function mapInfo(inc,s,title){
+  var b=inc.base, st=fold(inc), lanes="";
+  if(st.affecting==="road")lanes="road closed";
+  else if(st.lanesTotal!==""&&st.lanesClosed!=="")lanes=st.lanesClosed+" of "+st.lanesTotal+" lanes closed"+(st.affecting&&st.affecting!=="primary"&&AFFECT_LABEL[st.affecting]?" ("+AFFECT_LABEL[st.affecting]+")":"");
+  else if(st.affecting==="shoulder")lanes="shoulder";
+  if(st.clearedAt)lanes=(lanes?lanes+", ":"")+"cleared "+atTime(st.clearedAt,S.fmt24);else if(st.reopenedAt)lanes=(lanes?lanes+", ":"")+"lanes reopened "+atTime(st.reopenedAt,S.fmt24);
+  var where=[b.exit?"Exit "+b.exit+(b.crossStreet?" ("+b.crossStreet+")":""):b.crossStreet?"at "+b.crossStreet:"",b.county?b.county+" County":""].filter(Boolean).join(" · ");
+  var pop=["#"+inc.n+"  "+(routeText(b)||"Incident"),where,
+    [st.kind?typeLabel(st.kind):"",lanes].filter(Boolean).join(" · "),
+    [st.startAt?"Detected "+atTime(st.startAt,S.fmt24):"",b.atms?"ATMS U"+b.atms:""].filter(Boolean).join(" · "),
+    "Reference point "+s.lat+", "+s.lon+(s.lrs!=null?" · road measure "+s.lrs+" mi":""),
+    "APPROXIMATE: the exit or crossing, not the verified position"].filter(Boolean);
+  var dir=/^(North|South|East|West)$/.test(b.direction||"")?b.direction.charAt(0):"";
+  return {title:title,subtitle:"Incident log entry #"+inc.n+" · location snapshot taken "+stampTime(stamp())+" on "+stampDate(stamp()),popup:pop,dir:dir,bridge:s.bridge,
+    routeKey:({"I-":"I",US:"US",NC:"NC"}[b.prefix]||"")+"|"+String(parseInt(b.number,10))};
+}
 function snapTake(inc,point){
   var id=inc.id, input=point?null:snapInput(inc);
-  if(input&&input.error){SNAP_RUN[id]={error:input.error};snapShow(id);return;}
+  if(input&&input.error){SNAP_RUN[id]={error:input.error,hint:true};snapShow(id);return;}   /* not filled in yet: a hint, not an error */
   var key=snapKey(inc.base), run=SNAP_RUN[id]={busy:true}; snapShow(id);
   var current=function(){var i=S.incidents.filter(function(x){return x.id===id;})[0];return i&&SNAP_RUN[id]===run&&snapKey(i.base)===key?i:null;};
   var title=[routeText(inc.base),inc.base.exit?"Exit "+inc.base.exit:inc.base.crossStreet,inc.base.county+" County"].filter(Boolean).join(" · ");
@@ -133,7 +151,7 @@ function snapTake(inc,point){
     if(pt.choices){if(current()){SNAP_RUN[id]={choices:pt.choices,label:pt.label,key:key};snapShow(id);}return;}
     var d=await NcSnap.describe(pt), s=d.rec, url="";
     var now=current();s.bridge=!!(now&&onBridge(now));
-    try{url=await NcSnap.picture(pt,d.marks,title+" · "+s.lat+", "+s.lon,{bridge:s.bridge});}catch(e){s.noMap=true;}
+    try{url=await NcSnap.picture(pt,d.marks,mapInfo(now||inc,s,title));}catch(e){s.noMap=true;}
     var i=current(); if(!i){if(SNAP_RUN[id]===run){SNAP_RUN[id]={error:"The location in the entry changed while NCDOT was answering, so the result was not used. Take it again."};snapShow(id);}return;}
     ["structures","cameras","signs"].forEach(function(k){if(s[k])s[k]=s[k].map(function(a){return {no:a.no,kind:a.kind,ft:a.ft};});});
     s.key=key; s.taken=stampTime(stamp())+" on "+stampDate(stamp());

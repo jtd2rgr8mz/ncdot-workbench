@@ -23,6 +23,7 @@ function miniCriteria(inc){
 }
 var MINI_UNKNOWN="Not recorded in the log, so judge these yourself: a Special Alert, NCDOT, IMAP, construction, towing or emergency personnel involved, a protest, an extended investigation, media coverage, an extended closure short of major-incident criteria, a management request, or a closure expected to run 2 or more hours (SOP 14.3.1, 14.3.3). If unsure, the SOP says to send one.";
 function miniOutputHtml(inc){
+  if(isBlankIncident(inc))return "<div class='hintText'>Entry #"+inc.n+" is blank. Fill it in when ready; a Mini-Update draft is offered once its location and lanes are entered.</div>";
   var mc=miniCriteria(inc);
   if(mc.dismissed)return "<div class='hintText'>No Mini-Update draft: entry #"+inc.n+" is a dismissed report. It stays in the log and out of the Shift Update. If the report turns out to be a real incident, change its type and the criteria are checked again.</div>";
   if(mc.offer)return "<div class='hintText'>Mini-Update criteria met: "+esc(mc.met.join("; "))+".</div><pre>"+esc(miniUpdateText(inc))+"</pre>";
@@ -35,13 +36,13 @@ function renderOutput(){
   $$("[data-out]").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-out")===ui.out));});
   var html="", inc=S.incidents.filter(function(i){return i.id===(ui.outInc||ui.sel);})[0];
   var byStart=function(a,b){var x=fold(a).startAt||"~",y=fold(b).startAt||"~";return x<y?-1:x>y?1:a.n-b.n;};
-  if(ui.out==="update"){var allU=composeAll();html=allU.html;allU.list.forEach(function(x){if(FRESH[x.inc.id])html=html.replace(x.c.html,function(){return x.c.html.split(ERROR_STRING).join(PENDING);});});}
-  else if(ui.out==="chronoSel")html=inc?"<span class='shiftUpdate'>"+narrativeHtml(inc).html+"</span>":"Open an entry's chronology, or use its Mini-Update button, to choose an entry.";
-  else if(ui.out==="chronoAll"){var all=S.incidents.slice().sort(byStart).map(function(i){return narrativeHtml(i).html;});html=all.length?"<span class='shiftUpdate'>"+all.join("<br><br>")+"</span>":"No incidents have been entered.";}
+  if(ui.out==="update"){var allU=composeAll();html=allU.html;allU.list.forEach(function(x){if(isFresh(x.inc.id))html=html.replace(x.c.html,function(){return x.c.html.split(ERROR_STRING).join(PENDING);});});}
+  else if(ui.out==="chronoSel")html=inc&&isBlankIncident(inc)?"Entry #"+inc.n+" is blank; its chronology starts when something is entered.":inc?"<span class='shiftUpdate'>"+narrativeHtml(inc).html+"</span>":"Open an entry's chronology, or use its Mini-Update button, to choose an entry.";
+  else if(ui.out==="chronoAll"){var all=S.incidents.filter(function(i){return !isBlankIncident(i);}).sort(byStart).map(function(i){return narrativeHtml(i).html;});html=all.length?"<span class='shiftUpdate'>"+all.join("<br><br>")+"</span>":"No incidents have been entered.";}
   else if(ui.out==="mini")html=inc?miniOutputHtml(inc):"Use an entry's Mini-Update button to choose an entry.";
   else{
     var since=S.publishedAt, parts=[];
-    S.incidents.slice().sort(byStart).forEach(function(i){var r=narrativeHtml(i,since||"",!!(since&&i.events.every(function(e){return e.logged>since;})));if(r.count)parts.push(r.html);});
+    S.incidents.filter(function(i){return !isBlankIncident(i);}).sort(byStart).forEach(function(i){var r=narrativeHtml(i,since||"",!!(since&&i.events.every(function(e){return e.logged>since;})));if(r.count)parts.push(r.html);});
     html=parts.length?"<span class='shiftUpdate'>"+(since?"Logged since "+stampTime(since)+" ("+stampDate(since)+")":"Nothing has been marked published yet; showing everything")+"<br><br>"+parts.join("<br><br>")+"</span>":"Nothing new since the last update.";
   }
   if(!area.contains(document.activeElement)||ui.outDirty!==true)area.innerHTML=html;

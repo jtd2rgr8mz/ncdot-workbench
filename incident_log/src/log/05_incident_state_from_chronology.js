@@ -9,7 +9,8 @@ function fold(inc){
     if(ev.type==="detected"){ if(!s.startAt){s.startAt=ev.at;s.status="active";} if(p.source!=null)s.source=p.source; if(p.kind!=null)s.kind=p.kind; }
     else if(ev.type==="lanes"){
       ["affecting","lanesClosed","lanesTotal","layout","blocked","special","specialOther"].forEach(function(k){if(p[k]!=null)s[k]=p[k];});
-      var closes=(p.affecting!=="shoulder"&&p.lanesClosed!=null&&parseInt(p.lanesClosed,10)>0)||p.affecting==="road"||p.affecting==="exit";
+      s.affecting=laneAffecting(s); var pa=p.affecting==="shoulder"&&parseInt(p.lanesClosed,10)>0?s.affecting:p.affecting;
+      var closes=(pa!=="shoulder"&&p.lanesClosed!=null&&parseInt(p.lanesClosed,10)>0)||pa==="road"||pa==="exit";
       if(closes&&(s.reopenedAt||s.clearedAt)){s.reopenedAt=null;s.clearedAt=null;s.status="active";s.reclosed=true;}
       noteLanes(s,ev);
     }

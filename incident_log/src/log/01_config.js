@@ -3,7 +3,14 @@ var USE_TIMS_NUMBER=false, USE_ATMS_NUMBER=true, REQUIRE_TIMS_NUMBER=false, REQU
 var ERROR_STRING="<span class='error'>*-ERROR-*</span>";
 var INTERSTATE_PREFIX="I-", SECONDARY_ROAD_PREFIX="SR";
 var ROUTE_PREFIXES=["-(type)-","I-","US","NC","SR"];
-var ROUTE_SUFFIXES=["-(no suffix)-","ALT","BUS","BYP","CONN","EXP","TRK","TOLL"];
+var ROUTE_SUFFIXES=["-(no suffix)-","ALT","BUS","BYP","CONN","EXP","TRK","TOLL","E","W"];   /* E, W: US 19E and US 19W (added 4 Dec) */
+/* NCDOT's RouteQualifier for each suffix (roads layer domain, read live 4 Dec 2026: 0 Normal, 1 Alternate, 2 Bypass,
+   7 Connector, shown "CTR" in RouteName, 8 Truck, 9 Business). NCDOT has no qualifier for EXP or TOLL: a toll road or
+   expressway is the numbered route itself (NC 540 TOLL is NC-540 there). 5 East and 6 West are used only for US 19E / 19W. */
+var ROUTE_QUALIFIER={"":"0",ALT:"1",BUS:"9",BYP:"2",CONN:"7",EXP:"0",TRK:"8",TOLL:"0",E:"5",W:"6"};
+function routeQualifier(suffix){var q=ROUTE_QUALIFIER[suffix||""];return q==null?null:q;}
+/* how a suffix is written after the number: "US 70 BUS", but "US 19E" */
+function suffixText(s){return !s?"":/^[EW]$/.test(s)?s:" "+s;}
 var ROUTE_DIRECTIONS=["-(direction)-","North","South","East","West","in Both Directions","Inner Loop","Outer Loop","Inbound","Outbound"];
 var COUNTIES=[
 "-(county)-   = Division  8","Alamance     = Division  7","Alexander    = Division 12","Alleghany    = Division 11","Anson        = Division 10","Ashe         = Division 11","Avery        = Division 11","Beaufort     = Division  2","Bertie       = Division  1","Bladen       = Division  6","Brunswick    = Division  3","Buncombe     = Division 13","Burke        = Division 13","Cabarrus     = Division 10","Caldwell     = Division 11","Camden       = Division  1","Carteret     = Division  2","Caswell      = Division  7","Catawba      = Division 12","Chatham      = Division  8","Cherokee     = Division 14","Chowan       = Division  1","Clay         = Division 14","Cleveland    = Division 12","Columbus     = Division  6","Craven       = Division  2","Cumberland   = Division  6","Currituck    = Division  1","Dare         = Division  1","Davidson     = Division  9","Davie        = Division  9","Duplin       = Division  3","Durham       = Division  5","Edgecombe    = Division  4","Forsyth      = Division  9","Franklin     = Division  5","Gaston       = Division 12","Gates        = Division  1","Graham       = Division 14","Granville    = Division  5","Greene       = Division  2","Guilford     = Division  7","Halifax      = Division  4","Harnett      = Division  6","Haywood      = Division 14","Henderson    = Division 14","Hertford     = Division  1","Hoke         = Division  8","Hyde         = Division  1","Iredell      = Division 12","Jackson      = Division 14","Johnston     = Division  4","Jones        = Division  2","Lee          = Division  8","Lenoir       = Division  2","Lincoln      = Division 12","Macon        = Division 14","Madison      = Division 13","Martin       = Division  1","McDowell     = Division 13","Mecklenburg  = Division 10","Mitchell     = Division 13","Montgomery   = Division  8","Moore        = Division  8","Nash         = Division  4","New Hanover  = Division  3","Northampton  = Division  1","Onslow       = Division  3","Orange       = Division  7","Pamlico      = Division  2","Pasquotank   = Division  1","Pender       = Division  3","Perquimans   = Division  1","Person       = Division  5","Pitt         = Division  2","Polk         = Division 14","Randolph     = Division  8","Richmond     = Division  8","Robeson      = Division  6","Rockingham   = Division  7","Rowan        = Division  9","Rutherford   = Division 13","Sampson      = Division  3","Scotland     = Division  8","Stanly       = Division 10","Stokes       = Division  9","Surry        = Division  9","Swain        = Division 14","Transylvania = Division 14","Tyrrell      = Division  1","Union        = Division 10","Vance        = Division  5","Wake         = Division  5","Warren       = Division  5","Washington   = Division  1","Watauga      = Division 11","Wayne        = Division  4","Wilkes       = Division 11","Wilson       = Division  4","Yadkin       = Division  9","Yancey       = Division 13"];
@@ -17,7 +24,8 @@ var ICM_ZONES=[
 "I-40 Monitoring Zone (MM 298-319) - ICM                = Division  5",
 "I-3306 — I-40 Work Zone Activity (MM 259-270) - ICM    = Division  7",
 "I-85 Monitoring Zone Activity (MM 10-32) - ICM         = Division 10",
-"I-4700/4400 - I-26 Work Zone Activity (MM 31-54) - ICM = Division 13"];
+"I-4700/4400 - I-26 Work Zone Activity (MM 31-54) - ICM = Division 13",
+"I-26 ICM Zone at Brevard Rd (MM 1-1) - ICM            = Division 13"];   /* added 4 Dec: the ICM backend's DMI26E1-31 / DMI26W31-1 (Exit 1B, NC 191, to Exit 31, I-40); exit 31 is in the line above, and MM 1-31 would also catch exits 2-26 north of Asheville; appended last so saved zone numbers keep their meaning */
 var ICM_LOCATION_DIVIDER="MM", ICM_ROUTE_DIVIDER="-", ICM_MILE_MARKER_DIVIDER="-";
 var SECTION_HEADINGS=["EASTERN (DIVISION 1/2/3/4/6)","TRIANGLE (DIVISION 5)","TRIAD (DIVISION 7/9)","METRO (DIVISION 10/12)","MOUNTAINS (DIVISION 13/14)","Catch-All (DIVISION 8/11)"];
 var AFFECT=[["primary","Primary Lanes"],["ramp","Ramp Lanes"],["shoulder","Shoulder Closed"],["exit","Exit Closed"],["road","Road Closed"]];
@@ -41,6 +49,12 @@ function deriveLanes(lay,bl,sp){
   cleanBlocked(lay,bl).forEach(function(k){if(k==="LS"||k==="RS")sh=true;else tc++;});
   var aff=tc>0?(tc===n?"road":"primary"):(sh?"shoulder":(/ramp/i.test(sp||"")?"ramp":"primary"));
   return {closed:tc,total:n,affecting:aff,shoulder:sh};
+}
+/* "Shoulder Closed" with travel lanes closed is a lane closure (4 Dec, Austin: moving an entry from the shoulder to a
+   lane "shouldn't block it from the shift update since the update includes a lane") */
+function laneAffecting(o){
+  if(o.affecting!=="shoulder"||!(parseInt(o.lanesClosed,10)>0))return o.affecting;
+  return o.layout&&o.layout.names?deriveLanes(o.layout,o.blocked,o.special).affecting:"primary";
 }
 function blockedText(lay,bl,sp,other){
   var names=laneKeys(lay).filter(function(k){return cleanBlocked(lay,bl).indexOf(k)>=0;}).map(function(k){return laneName(lay,k);});
@@ -89,6 +103,6 @@ function bar(msg,btns,ask,ms){
   if(ms)barTimer=setTimeout(function(){b.className="";b.innerHTML="";},ms);
 }
 function askConfirm(msg,okLabel,fn){bar(msg,[[okLabel,fn]],true);}
-function undoable(msg,snap){bar(msg,[["Undo",function(){S=JSON.parse(snap);ui.sel=null;ui.form=null;save();renderList();renderDetail();renderOutput();}]],false,15000);}
+function undoable(msg,snap){bar(msg,[["Undo",function(){S=JSON.parse(snap);ui.sel=null;ui.form=null;ui.ld=null;ui.outInc=null;ui.outDirty=false;if(typeof initControls==="function")initControls();save();renderList();renderDetail();renderOutput();}]],false,15000);}
 
 

@@ -1,5 +1,5 @@
 /* ======================= event forms ======================= */
-function timeFieldHtml(at){var p=dtParts(at);return "<label>Time <input name='time' class='w-time ef' value='"+fmtHM(p.h,p.mi,S.fmt24)+"'></label> <label>Date <input name='date' type='date' class='ef' value='"+at.slice(0,10)+"'></label> <button class='btn sm' data-act='nowTime' type='button'>Now</button>";}
+function timeFieldHtml(at){var p=dtParts(at);return "<label>Time <input name='time' class='w-time ef' value='"+fmtHM(p.h,p.mi,S.fmt24)+"'></label> <label>Date <input name='date' type='date' class='ef' value='"+at.slice(0,10)+"'></label> <button class='btn sm' data-act='nowTime' type='button'>Now</button>"+(currentInc()&&startEvent(currentInc())?" <button class='btn sm' data-act='startTime' type='button' title='The incident start time (for the situation at the start)'>Start</button>":"");}
 function resolveAt(inc,hm){
   var ref="";inc.events.forEach(function(e){if(e.at>ref)ref=e.at;});
   var hh=pad(hm.h)+":"+pad(hm.m);
@@ -15,6 +15,8 @@ function initLaneDraft(ev,st){
   if(!p.layout&&ev&&st.layout)lay=st.layout;
   ui.ld={layout:JSON.parse(JSON.stringify(lay)),blocked:cleanBlocked(lay,bl).slice(),special:p.special!=null?p.special:(ev?"":st.special),specialOther:p.specialOther!=null?p.specialOther:(ev?"":st.specialOther),
     affecting:p.affecting!=null?p.affecting:null,affTouched:p.affecting!=null};
+  /* an entry being edited keeps "Report as" only where it was chosen over what its diagram gives */
+  if(ev&&p.affecting!=null&&p.layout&&p.affecting===deriveLanes(p.layout,p.blocked||[],p.special).affecting)ui.ld.affTouched=false;
 }
 function lanesFormHtml(){
   var L=ui.ld; if(!L)return "";
@@ -36,6 +38,7 @@ function renderLaneDiagram(){
       (sh?"":"<select class='lc' data-lc='name' data-i='"+k.slice(1)+"' aria-label='Lane name'>"+LANE_NAMES.map(function(n){return "<option"+(n===L.layout.names[+k.slice(1)]?" selected":"")+">"+n+"</option>";}).join("")+"</select>")+"</div>";
   }).join("");
   var d=deriveLanes(L.layout,L.blocked,L.special);
+  if(L.affTouched&&L.affecting==="shoulder"&&d.closed>0)L.affTouched=false;   /* a travel lane marked: no longer a shoulder-only entry */
   if(!L.affTouched)L.affecting=d.affecting;
   var a=$("#evform [name=affecting]"); if(a)a.value=L.affecting||d.affecting;
   var c=$("#evform [name=lanesClosed]"),tt=$("#evform [name=lanesTotal]"); if(c)c.value=d.closed; if(tt)tt.value=d.total;
@@ -55,8 +58,7 @@ function evFormFields(type,ev,st){
     case "icm": var ic=st.icm; return "<label>In an ICM zone <select name='inZone' class='ef'><option value=''>(not set)</option><option value='yes'"+(v("inZone",ic.inZone)==="yes"?" selected":"")+">Yes</option><option value='no'"+(v("inZone",ic.inZone)==="no"?" selected":"")+">No</option></select></label> "+
       "<label>ICM part <input name='part' class='ef' list='icmParts' placeholder='"+(ICM_PARTS.length?"choose or type":"type (option list to come)")+"' value='"+esc(v("part",ic.part))+"'></label><datalist id='icmParts'>"+ICM_PARTS.map(function(o){return "<option value='"+esc(o)+"'>";}).join("")+"</datalist> <span class='hint'>Exit-based zone check says: "+esc(ICMZ.items[zoneIndex(currentInc())]||"not in a zone")+"</span><br>"+
       "<label><input type='checkbox' name='queried' class='ef' "+(v("queried",ic.queried)?"checked":"")+"> ICM Database Queried</label><br>"+
-      "<label>Sign scenario <input name='sign' class='ef' placeholder='N/A - Follow SOP' value='"+esc(v("sign",ic.sign))+"'></label> <label><input type='checkbox' name='signDeact' class='ef' "+(v("signDeact",ic.signDeact)?"checked":"")+"> Deactivated</label> <label>per <input name='signReason' class='ef' placeholder='optional' value='"+esc(v("signReason",ic.signReason))+"'></label><br>"+
-      "<label>Signal set <input name='signal' class='ef' placeholder='N/A - Follow SOP' value='"+esc(v("signal",ic.signal))+"'></label> <label><input type='checkbox' name='signalDeact' class='ef' "+(v("signalDeact",ic.signalDeact)?"checked":"")+"> Deactivated</label> <label>per <input name='signalReason' class='ef' placeholder='optional' value='"+esc(v("signalReason",ic.signalReason))+"'></label>";
+      "<label>Sign scenario <input name='sign' class='ef' placeholder='N/A - Follow SOP' value='"+esc(v("sign",ic.sign))+"'></label> <label><input type='checkbox' name='signDeact' class='ef' "+(v("signDeact",ic.signDeact)?"checked":"")+"> Deactivated</label> <label>per <input name='signReason' class='ef' placeholder='optional' value='"+esc(v("signReason",ic.signReason))+"'></label>";
     default: return "";
   }
 }
@@ -83,7 +85,7 @@ function collectPatch(type,st){
   else if(type==="queue")p.queue=formVal("queue");
   else if(type==="cond"){COND.forEach(function(c){var nv=!!formVal("cond_"+c[0]);if(nv!==!!st.cond[c[0]])p[c[0]]=nv;});
     ["weather","road"].forEach(function(k){var nv=formVal(k);if(nv!==null&&nv!==(st.wx[k]||""))p[k]=nv;});}
-  else if(type==="icm"){["inZone","part","queried","sign","signDeact","signReason","signal","signalDeact","signalReason"].forEach(function(k){var nv=formVal(k);if(nv!==null&&nv!==st.icm[k])p[k]=nv;});}
+  else if(type==="icm"){["inZone","part","queried","sign","signDeact","signReason"].forEach(function(k){var nv=formVal(k);if(nv!==null&&nv!==st.icm[k])p[k]=nv;});}
   return p;
 }
 function saveEvForm(){
@@ -95,6 +97,7 @@ function saveEvForm(){
   if(f.type==="lanes"&&st.kind==="crash"&&!st.everMarked&&!cleanBlocked(ui.ld.layout,ui.ld.blocked).length&&!ui.ld.special){msg.textContent=" Mark at least one blocked lane or shoulder, or choose a special location.";return;}
   if(f.evId){
     var ev=inc.events.filter(function(e){return e.id===f.evId;})[0], patch=ev.type==="cond"||ev.type==="icm"?collectPatchEdit(ev,st):collectPatch(ev.type,st);
+    if(ev===startEvent(inc)&&at!==ev.at){var old0=ev.at;inc.events.forEach(function(e){if(e!==ev&&e.src==="row"&&e.at===old0&&(e.type==="lanes"||e.type==="queue"))e.at=at;});}   /* 4 Dec: as in the line, the initial situation moves with the start */
     ev.at=at;ev.patch=patch;ev.text=text;
   }else{
     var t=f.type,patch=collectPatch(t,st);

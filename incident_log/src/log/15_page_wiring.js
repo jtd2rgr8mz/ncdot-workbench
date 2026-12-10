@@ -11,7 +11,7 @@ $("#clearAll").addEventListener("click",function(){
   if(!clearArmed){clearTimeout(clearTimer);clearArmed=Date.now();this.value="Click again to clear all "+n;this.classList.add("armed");clearTimer=setTimeout(clearReset,6000);return;}
   if(Date.now()-clearArmed<400)return;   /* a double-click is not a confirmation */
   clearReset();
-  var snap=JSON.stringify(S); S.incidents=[]; S.nextN=1; ui.sel=null; ui.form=null; ui.ld=null; ui.outInc=null; ui.outDirty=false; save(); renderRows(); renderOutput(); undoable("All entries cleared. Export before closing if the record is needed.",snap);
+  var snap=JSON.stringify(S); S.incidents=[]; S.nextN=1; S.shift.date=nowAt().slice(0,10); S.publishedAt=null; initControls(); ui.sel=null; ui.form=null; ui.ld=null; ui.outInc=null; ui.outDirty=false; save(); renderRows(); renderOutput(); undoable("All entries cleared; shift date set to today. Export before closing if the record is needed.",snap);
 });
 document.addEventListener("click",function(e){if(clearArmed&&e.target.id!=="clearAll")clearReset();});
 $("#copyOut").addEventListener("click",function(){
@@ -48,8 +48,9 @@ $("#newShift").addEventListener("click",function(){
   askConfirm("Start a new shift? "+done+" cleared incident(s) will be removed; "+open+" open stay with their history. Export first to keep the full record.","Start new shift",function(){
     var snap=JSON.stringify(S);
     S.incidents=S.incidents.filter(function(i){return fold(i).status!=="cleared";});
-    S.publishedAt=null; ui.sel=null; ui.form=null; save(); renderRows(); renderOutput();
-    undoable("New shift started.",snap);
+    /* a new shift is today's shift: keeping the old date put typed times on that date (durations of hundreds of hours) */
+    S.shift.date=nowAt().slice(0,10); S.publishedAt=null; ui.sel=null; ui.form=null; ui.ld=null; ui.outInc=null; ui.outDirty=false; initControls(); save(); renderRows(); renderOutput();
+    undoable("New shift started; shift date set to today.",snap);
   });
 });
 $("#helpBtn").addEventListener("click",function(){var d=$("#help");if(d.showModal)d.showModal();else d.setAttribute("open","");});

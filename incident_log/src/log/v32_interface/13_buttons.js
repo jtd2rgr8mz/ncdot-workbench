@@ -13,6 +13,8 @@ document.addEventListener("click",function(e){
   var act=t.getAttribute("data-act");
   if(act==="saveEv")saveEvForm();
   else if(act==="cancelEv"){ui.form=null;ui.ld=null;renderEvForm();}
+  else if(act==="startTime"){var si=currentInc(),se=si&&startEvent(si);if(se){var sp=dtParts(se.at);$("#evform [name=time]").value=fmtHM(sp.h,sp.mi,S.fmt24);var sd=$("#evform [name=date]");sd.value=se.at.slice(0,10);sd.dataset.touched="1";
+    if(ui.form&&ui.form.type==="lanes"&&!ui.form.evId&&ui.ld){var s0=fold({events:si.events.filter(function(e){return e.at<=se.at&&e.type==="lanes";})});ui.ld.blocked=s0.layout?cleanBlocked(ui.ld.layout,s0.blocked).slice():[];renderLaneDiagram();}}}   /* 4 Dec: log the situation at the start; a new lanes entry then starts from the marks at that time, not the latest */
   else if(act==="nowTime"){var n=nowAt(),p=dtParts(n);$("#evform [name=time]").value=fmtHM(p.h,p.mi,S.fmt24);$("#evform [name=date]").value=n.slice(0,10);}
   else if(act==="toggleHidden"){ui.showHidden=!!t.checked;ui.rowSig={};S.incidents.forEach(function(i){ui.rowSig[i.id]="";});touch(false);}
   else if(act==="exitList"&&inc){ui.exitFree[inc.id]=false;touch(true);}
@@ -25,16 +27,16 @@ document.addEventListener("click",function(e){
   else if(act==="miniAnyway"){MINI_ANYWAY[inc.id]=true;ui.outInc=inc.id;ui.out="mini";renderOutput();}
   else if(act==="showMini"){ui.outInc=inc.id;ui.out="mini";ui.outDirty=false;renderOutput();$("#outputArea").scrollIntoView({block:"start"});}
   else if(act==="delInc"){deleteWithUndo(inc,"Entry #"+inc.n+" removed with its whole chronology.",function(){S.incidents=S.incidents.filter(function(x){return x!==inc;});if(ui.sel===inc.id)ui.sel=null;});}
-  else if(act==="clearInc"){deleteWithUndo(inc,"Entry #"+inc.n+" cleared.",function(){forgetLookups(inc.id);inc.base=newBase();inc.events=[];FRESH[inc.id]=true;TIME_KEYS.forEach(function(k){delete BAD[inc.id+"|"+k];});});}
+  else if(act==="clearInc"){deleteWithUndo(inc,"Entry #"+inc.n+" cleared.",function(){forgetLookups(inc.id);inc.base=newBase();inc.events=[];delete CHECKED[inc.id];TIME_KEYS.forEach(function(k){delete BAD[inc.id+"|"+k];});});}
   else if(act==="dupInc"){
     var st=fold(inc), c=makeIncident({source:st.source,kind:st.kind}); c.base=JSON.parse(JSON.stringify(inc.base)); delete c.base.snap; delete c.base.include; c.base.atms="";c.base.tims="";c.base.conc.forEach(function(x){x.tims="";});
     var lp={affecting:st.affecting,lanesClosed:st.lanesClosed,lanesTotal:st.lanesTotal}; if(st.layout){lp.layout=JSON.parse(JSON.stringify(st.layout));lp.blocked=st.blocked.slice();lp.special=st.special;lp.specialOther=st.specialOther;}
     addEventTo(c,"lanes",c.events[0].at,lp,"");
-    S.incidents.push(c);touch(true);
+    S.incidents.push(c);showNew(c);touch(true);
     var num=$("[data-num='"+c.id+"']");if(num){num.style.animationPlayState="running";num.style.animationDirection="reverse";}
   }
 });
-function newIncident(){var i=makeIncident();S.incidents.push(i);FRESH[i.id]=true;ui.focusTo=null;touch(true);var el=$("table[data-row='"+i.id+"'] [data-f='prefix']");if(el)el.focus();}
+function newIncident(){var i=makeIncident();S.incidents.push(i);ui.focusTo=null;showNew(i);touch(true);var el=$("table[data-row='"+i.id+"'] [data-f='prefix']");if(el)el.focus();}
 function composeShiftUpdate(){
   ui.out="update";ui.outDirty=false;refreshRows();renderOutput();
   var all=composeAll(), msg="Some entries contain errors.  Please correct these.";

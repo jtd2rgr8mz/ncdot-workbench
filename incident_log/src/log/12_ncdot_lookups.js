@@ -15,12 +15,18 @@ async function query(path,params){
   for(var off=0;;off+=1000){var j=await call(path+"/query",Object.assign({orderByFields:"OBJECTID",resultOffset:off},params));out=out.concat(j.features);if(!j.exceededTransferLimit||!j.features.length)return out;}
 }
 function roads(where,fields,geom){return query(ROADS+"0",{where:where,outFields:fields+",OBJECTID",returnGeometry:!!geom,returnM:!!geom,outSR:"2264"});}
-function onRoute(cls,num){
-  var f=["Route"]; if(cls!=="4")f=f.concat(["Route2","Route3","Route4"]);
-  return f.map(function(p){return "("+p+"Class='"+cls+"' AND "+p+"Number='"+num+"')";}).join(" OR ");
+/* q: NCDOT's RouteQualifier ("0" the route itself, "9" its Business route, ...); a Business or other qualified route is a
+   road of its own, so the route and its qualified routes are never mixed (before 4 Dec any qualifier matched) */
+function onRoute(cls,num,q){
+  var f=["Route"]; if(cls!=="4")f=f.concat(["Route2","Route3","Route4"]); q=q||"0";
+  return f.map(function(p){return "("+p+"Class='"+cls+"' AND "+p+"Number='"+num+"' AND "+p+"Qualifier='"+q+"')";}).join(" OR ");
 }
-async function counties(prefix,num){
-  var j=await call(ROADS+"0/query",{where:onRoute(CLS[prefix],parseInt(num,10)),outFields:"LocCntyCode",returnGeometry:false,returnDistinctValues:true});
+var QUAL_WORDS={BUS:"9",BUSINESS:"9",ALT:"1",ALTERNATE:"1",BYP:"2",BYPASS:"2",CONN:"7",CONNECTOR:"7",CTR:"7",TRK:"8",TRUCK:"8"};
+function qualLabel(q){for(var k in ROUTE_QUALIFIER)if(k&&ROUTE_QUALIFIER[k]===q&&q!=="0")return suffixText(k);return "";}
+/* why NCDOT has no such route where operators and camera names still use it (read 4 Dec 2026) */
+var RETIRED={"2|70|9|092":"NCDOT changed US 70 Business between I-40 and I-42 to US 70 on 10 Feb 2025; camera names there still say US70BUS"};
+async function counties(prefix,num,suffix){
+  var j=await call(ROADS+"0/query",{where:onRoute(CLS[prefix],parseInt(num,10),routeQualifier(suffix)),outFields:"LocCntyCode",returnGeometry:false,returnDistinctValues:true});
   return j.features.map(function(f){return parseInt(f.attributes.LocCntyCode,10);}).filter(Boolean);
 }
 function paths(fs){var out=[];fs.forEach(function(f){f.geometry.paths.forEach(function(p){out.push({p:p,a:f.attributes});});});return out;}
@@ -39,60 +45,82 @@ function crossings(A,B){
       if(t>=0&&t<=1&&u>=0&&u<=1)out.push({x:a[0]+t*r[0],y:a[1]+t*r[1],name:k.a.StreetName});}});}});
   return out;
 }
+/* a road that ends at the route (a T junction, or a road stopping at a bridge or ramp) does not cross it: its ends within
+   r ft of either carriageway (all), placed on the carriageway of travel (A) (4 Dec; the old test found only crossings) */
+function touches(A,B,r,all){
+  var out=[];
+  B.forEach(function(k){[k.p[0],k.p[k.p.length-1]].forEach(function(v){if(nearest({x:v[0],y:v[1]},all).d>r)return;var n=nearest({x:v[0],y:v[1]},A);out.push({x:n.x,y:n.y,name:k.a.StreetName});});});
+  return out;
+}
 /* first in the direction of travel */
 function firstAlong(pts,dir){var key=dir==="N"||dir==="S"?"y":"x",sign=dir==="S"||dir==="W"?-1:1;return pts.slice().sort(function(p,q){return sign*(p[key]-q[key]);})[0];}
 function clusters(pts){var out=[];pts.forEach(function(p){var c=out.filter(function(g){return g.some(function(q){return Math.hypot(p.x-q.x,p.y-q.y)<1500;});})[0];if(c)c.push(p);else out.push([p]);});return out;}
 var WORDS={Road:"Rd",Street:"St",Avenue:"Ave",Boulevard:"Blvd",Drive:"Dr",Highway:"Hwy",Parkway:"Pkwy",Lane:"Ln",Court:"Ct",Place:"Pl"};
 /* the roads named in an exit-list line (or typed by the operator), as NCDOT queries */
-function crossNames(text,skip){
-  var out=[],m,re=/\b(I|US|NC|SR)\s*-?\s*(\d+)/g;
+function crossNames(text,skip,bare){
+  var out=[],m,re=/\b(I|US|NC|SR)\s*-?\s*(\d+)(?:\s*-?\s*(Business|Bus|Alternate|Alt|Bypass|Byp|Connector|Conn|Ctr|Truck|Trk)\b)?/gi;
   while((m=re.exec(text||""))){
-    var label=(m[1]==="I"?"I-":m[1]+" ")+m[2],cls=CLS[m[1]==="I"?"I-":m[1]];
-    if(/^\s*(Bus|Alt|Byp)/i.test(text.slice(re.lastIndex)))continue;   /* a business or alternate route is a different road from the numbered one */
-    if(label!==skip&&!out.some(function(o){return o.label===label;}))out.push({label:label,where:onRoute(cls,parseInt(m[2],10))});
+    var pre=m[1].toUpperCase(), q=m[3]?QUAL_WORDS[m[3].toUpperCase()]:"0";   /* a business or alternate route is a road of its own, found by its qualifier */
+    var label=(pre==="I"?"I-":pre+" ")+m[2]+qualLabel(q),cls=CLS[pre==="I"?"I-":pre];
+    if(label!==skip&&!out.some(function(o){return o.label===label;}))out.push({label:label,where:onRoute(cls,parseInt(m[2],10),q)});
   }
   String(text||"").split(/\s[–—]\s|\s-\s/)[0].split(/[\/(),;]/).forEach(function(part){
     var name=part.trim().replace(/^To\s+/i,"").replace(/\b(Road|Street|Avenue|Boulevard|Drive|Highway|Parkway|Lane|Court|Place)\b/g,function(w){return WORDS[w];});
-    if(name.length<4||/\b(I|US|NC|SR)\s*-?\s*\d/.test(name)||!/\b(Rd|St|Ave|Blvd|Dr|Hwy|Pkwy|Ln|Ct|Pl|Way)$/.test(name))return;
+    if(name.length<(bare?3:4)||/\b(I|US|NC|SR)\s*-?\s*\d/.test(name))return;
+    var typed=/\b(Rd|St|Ave|Blvd|Dr|Hwy|Pkwy|Ln|Ct|Pl|Way)$/.test(name);
+    /* a bare name the operator typed ("Raynor") is that name with any street type ("Raynor Rd"), 4 Dec; in an
+       exit-list line a bare name is usually a town, so it is not used */
+    if(!typed&&!(bare&&/^[A-Za-z][A-Za-z' ]+$/.test(name)))return;
     var safe=name.replace(/[.*+?^|[\]\\]/g,"\\$&");
-    out.push({label:name,where:"StreetName LIKE '%"+name.replace(/'/g,"''")+"%'",match:new RegExp("^([NSEW]{1,2} )?"+safe+"( [NSEW]{1,2})?$","i")});
+    out.push({label:name,where:"StreetName LIKE '%"+name.replace(/'/g,"''")+(typed?"%'":" %'"),
+      match:new RegExp("^([NSEW]{1,2} )?"+safe+(typed?"":" (Rd|St|Ave|Blvd|Dr|Hwy|Pkwy|Ln|Ct|Pl|Way|Loop|Cir|Trl|Ext)")+"( [NSEW]{1,2})?$","i")});
   });
   return out;
 }
-/* o: {prefix,num,dir:"N|E|S|W|",county:code 1-100,exit,cross:[text,...],lat,lon}
+/* o: {prefix,num,suffix,dir:"N|E|S|W|",county:code 1-100,exit,cross:[text,...],lat,lon}
    returns a point, or {choices:[points]} when a cross road meets the route in several places */
 async function locate(o){
-  var cc=("00"+o.county).slice(-3), cls=CLS[o.prefix];
-  var all=paths(await roads("("+onRoute(cls,parseInt(o.num,10))+") AND LocCntyCode='"+cc+"'","RouteID,Direction,LocCntyCode,RouteClass",true));
+  var cc=("00"+o.county).slice(-3), cls=CLS[o.prefix], q=routeQualifier(o.suffix);
+  var self=(o.prefix==="I-"?"I-":o.prefix+" ")+parseInt(o.num,10)+qualLabel(q);
+  var all=paths(await roads("("+onRoute(cls,parseInt(o.num,10),q)+") AND LocCntyCode='"+cc+"'","RouteID,Direction,LocCntyCode,RouteClass",true)), note="";
+  if(!all.length&&q!=="0"){   /* operators and camera names can say BUS where NCDOT's roads layer has the route itself (US 70 in Garner, 4 Dec) */
+    all=paths(await roads("("+onRoute(cls,parseInt(o.num,10),"0")+") AND LocCntyCode='"+cc+"'","RouteID,Direction,LocCntyCode,RouteClass",true));
+    if(all.length){var plain=self.replace(/ ?[A-Z]+$/,""),why=RETIRED[[cls,parseInt(o.num,10),q,cc].join("|")];
+      note="NCDOT's roads layer has no "+self+" in this county"+(why?" ("+why+")":"")+", so the point was found on "+plain+".";self=plain;}
+  }
   var same=all.filter(function(l){return o.dir&&l.a.Direction===o.dir+"B";}), main=same.length?same:all;
-  function point(p,method){return {x:p.x,y:p.y,method:method,main:main,all:all,county:cc};}
+  function point(p,method){return {x:p.x,y:p.y,method:method,main:main,all:all,county:cc,routeNote:note};}
   if(o.lat!=null){
     var g=await call("Utilities/Geometry/GeometryServer/project",{inSR:4326,outSR:2264,geometries:JSON.stringify({geometryType:"esriGeometryPoint",geometries:[{x:o.lon,y:o.lat}]})});
     return point(g.geometries[0],"coordinates typed by the operator");
   }
-  if(!all.length)throw new Error("NCDOT shows no "+o.prefix+(o.prefix==="I-"?"":" ")+o.num+" in that county.");
+  if(!all.length)throw new Error("NCDOT shows no "+self+" in that county.");
   var ex=String(o.exit||"").toUpperCase().replace(/[^0-9A-Z]/g,"");
   if(ex){
     var rs=await roads("RouteClass IN ('80','82') AND LocCntyCode='"+cc+"' AND StreetName LIKE '%Exit%'","StreetName",true);
     var re=new RegExp("Exit\\s*#?\\s*"+ex+(/\d$/.test(ex)?"[A-D]?":"")+"\\b","i"), hits=[];
     paths(rs).forEach(function(l){if(!re.test(l.a.StreetName))return;[l.p[0],l.p[l.p.length-1]].forEach(function(v){var n=nearest({x:v[0],y:v[1]},main);if(n.d<5)hits.push({x:n.x,y:n.y,name:l.a.StreetName});});});
     if(hits.length){var first=firstAlong(hits,o.dir);return point(first,"first point where a ramp NCDOT names “"+first.name+"” meets the carriageway");}
+    var hx=await highwayExit(main,ex); if(!hx&&main!==all)hx=await highwayExit(all,ex);
+    if(hx){var on=nearest(hx,main);return point({x:on.x,y:on.y},"NCDOT's exit table (Q3 2022) puts exit "+hx.no+(hx.name?" ("+hx.name+")":"")+" here");}
   }
-  var self=(o.prefix==="I-"?"I-":o.prefix+" ")+parseInt(o.num,10), names=[], several=null;
-  (o.cross||[]).forEach(function(t){names=names.concat(crossNames(t,self));});
+  var names=[], several=null;
+  (o.cross||[]).forEach(function(t){names=names.concat(crossNames(t,self,t===o.typed));});
   for(var i=0;i<names.length;i++){
     var fs=await roads("("+names[i].where+") AND LocCntyCode='"+cc+"'","StreetName,RouteID",true);
     fs=fs.filter(function(f){return !all.some(function(l){return l.a.RouteID===f.attributes.RouteID;});});   /* a road that shares the route's own pavement does not cross it */
     if(names[i].match)fs=fs.filter(function(f){return names[i].match.test(f.attributes.StreetName||"");});
-    var found=crossings(main,paths(fs));
+    var found=crossings(main,paths(fs)), meets=false;
+    if(!found.length&&main!==all)found=crossings(all,paths(fs)).map(function(c){var n=nearest(c,main);return {x:n.x,y:n.y,name:c.name};});   /* crosses only the other carriageway: placed on this one */
+    if(!found.length){meets=true;found=touches(main,paths(fs),60,all);}
     if(!found.length)continue;
     var groups=clusters(found), pts=groups.map(function(g){return firstAlong(g,o.dir);});
-    if(pts.length===1)return point(pts[0],"where "+names[i].label+" crosses the route");
-    if(!several)several={label:names[i].label,pts:pts};
+    if(pts.length===1)return point(pts[0],"where "+names[i].label+(meets?" meets":" crosses")+" the route");
+    if(!several)several={label:names[i].label,pts:pts,verb:meets?" meets":" crosses"};
   }
   if(several){
     if(several.pts.length>6)throw new Error(several.label+" meets this route in "+several.pts.length+" places in the county, so none was offered.");
-    var out={label:several.label,choices:several.pts.map(function(p){var at=nearest(p,main);var c=point(p,"where "+several.label+" crosses the route (one of "+several.pts.length+" places, chosen by the operator)");c.lrs=Math.round(at.m*100)/100;return c;}).sort(function(a,b){return a.lrs-b.lrs;})};
+    var out={label:several.label,choices:several.pts.map(function(p){var at=nearest(p,main);var c=point(p,"where "+several.label+several.verb+" the route (one of "+several.pts.length+" places, chosen by the operator)");c.lrs=Math.round(at.m*100)/100;return c;}).sort(function(a,b){return a.lrs-b.lrs;})};
     for(var c of out.choices){   /* a camera name tells the places apart; without one the choice still shows measure and coordinates */
       try{
         var cams=(await nearby("NCDOT_ITSDevices/NCDOT_ITSDevices/MapServer/0",c,8000,"Name,DeviceType")).filter(function(f){return f.geometry&&/Encoder|CCTV|Camera/i.test(f.attributes.DeviceType);})
@@ -106,11 +134,27 @@ async function locate(o){
   }
   throw new Error("NCDOT data gave no fixed point for this exit or cross street.");
 }
+/* NCDOT's HighwayExit table, published on ArcGIS Online (Q3 2022 data, read 4 Dec 2026): exit points keyed by RouteID,
+   with exits on Business routes too. Used when no ramp named for the exit meets the route; a point more than 300 ft
+   from the route is not used. */
+var EXITS="https://services.arcgis.com/NuWFvHYDMVmmxMeM/ArcGIS/rest/services/NCDOT_HighwayExitsER/FeatureServer/0/query";
+async function highwayExit(lines,ex){
+  var ids=lines.map(function(l){return l.a.RouteID;}).filter(function(v,i,a){return v&&a.indexOf(v)===i;}); if(!ids.length)return null;
+  var where="RouteID IN ("+ids.map(function(i){return "'"+i+"'";}).join(",")+") AND (ExitNumber='"+ex+"'"+(/\d$/.test(ex)?" OR ExitNumber LIKE '"+ex+"_'":"")+")";
+  try{
+    var ctl=new AbortController(),timer=setTimeout(function(){ctl.abort();},20000);
+    try{var j=await (await fetch(EXITS,{method:"POST",body:new URLSearchParams({f:"json",where:where,outFields:"RouteID,ExitNumber,ExitName",outSR:"2264",returnGeometry:"true"}),signal:ctl.signal})).json();}finally{clearTimeout(timer);}
+    var best=null;
+    (j.features||[]).forEach(function(f){if(!f.geometry)return;var d=nearest({x:f.geometry.x,y:f.geometry.y},lines).d;if(d<=300&&(!best||d<best.d))best={x:f.geometry.x,y:f.geometry.y,d:d,no:f.attributes.ExitNumber,name:f.attributes.ExitName};});
+    return best;
+  }catch(e){return null;}
+}
 async function nearby(path,pt,r,fields){
   return query(path,{where:"1=1",geometry:[pt.x-r,pt.y-r,pt.x+r,pt.y+r].join(","),geometryType:"esriGeometryEnvelope",inSR:2264,outSR:2264,spatialRel:"esriSpatialRelIntersects",outFields:fields,returnGeometry:true,orderByFields:""});
 }
 async function describe(pt){
   var rec={x:Math.round(pt.x*10)/10,y:Math.round(pt.y*10)/10,method:pt.method,missing:[]};
+  if(pt.routeNote)rec.routeNote=pt.routeNote;
   async function part(name,fn){try{await fn();}catch(e){rec.missing.push(name);}}
   var geo=await call("Utilities/Geometry/GeometryServer/project",{inSR:2264,outSR:4326,geometries:JSON.stringify({geometryType:"esriGeometryPoint",geometries:[{x:pt.x,y:pt.y}]})});
   rec.lon=Math.round(geo.geometries[0].x*1e6)/1e6; rec.lat=Math.round(geo.geometries[0].y*1e6)/1e6;
@@ -135,7 +179,7 @@ async function describe(pt){
   return {rec:rec,marks:marks};
 }
 /* ---- the map picture: framed to the place, with only the labels needed to find it ---- */
-var VIEW={W:1200,H:800,minHalf:700,maxHalf:1600,rampReach:1200,bridgeReach:1600,deviceReach:2300,onBridge:250};
+var VIEW={W:1200,H:800,minHalf:2000,maxHalf:3200,rampReach:1200,bridgeReach:1600,deviceReach:2300,onBridge:250};
 function isCamera(m){return /Encoder|CCTV|Camera/i.test(m.type||"");}
 function isSign(m){return /DMS/i.test(m.type||"");}
 /* one reference of each kind; every bridge at the point only when the entry puts the incident on a bridge */
@@ -167,72 +211,95 @@ async function frame(pt,refs){
   var keep=function(c,p,h){return Math.max(p-h*0.75,Math.min(p+h*0.75,c));};
   return {half:half,x:keep((x0+x1)/2,pt.x,half*k),y:keep((y0+y1)/2,pt.y,half)};
 }
-/* where nothing else can be labelled, the nearest named road that is not this route */
-async function nearestRoad(pt,box,ids){
-  try{
-    var fs=await query(ROADS+"0",{where:"RouteClass NOT IN ('80','82')",geometry:[box.x0,box.y0,box.x1,box.y1].join(","),geometryType:"esriGeometryEnvelope",inSR:2264,outSR:2264,spatialRel:"esriSpatialRelIntersects",outFields:"RouteID,StreetName,OBJECTID",returnGeometry:true});
-    var lines=paths(fs).filter(function(l){return l.a.StreetName&&ids.indexOf(l.a.RouteID)<0;}).map(function(l){return {p:l.p.map(function(v){return [v[0],v[1],0];}),a:l.a};});
-    var at=nearest(pt,lines); if(!at.a)return null;
-    /* mark it a little way along from the point, clear of the junction (stepped, since NCDOT lines can have few vertices) */
-    var best=null;
-    lines.filter(function(l){return l.a.StreetName===at.a.StreetName;}).forEach(function(line){for(var i=1;i<line.p.length;i++){var u=line.p[i-1],v=line.p[i],n=Math.ceil(Math.hypot(v[0]-u[0],v[1]-u[1])/50)||1;
-      for(var j=0;j<=n;j++){var x=u[0]+(v[0]-u[0])*j/n,y=u[1]+(v[1]-u[1])*j/n,off=Math.abs(Math.hypot(x-pt.x,y-pt.y)-450);
-        if(x>box.x0+80&&x<box.x1-80&&y>box.y0+80&&y<box.y1-80&&(!best||off<best.off))best={x:x,y:y,off:off};}}});
-    return {road:true,no:at.a.StreetName,x:best?best.x:at.x,y:best?best.y:at.y};
-  }catch(e){return null;}
-}
-function wrap(c,text,width){
-  var out=[],line="";text.split(" ").forEach(function(w){var t=line?line+" "+w:w;if(line&&c.measureText(t).width>width){out.push(line);line=w;}else line=t;});
-  if(line)out.push(line);return out;
-}
-async function picture(pt,marks,title,opts){
-  var W=VIEW.W,H=VIEW.H,refs=references(marks,opts&&opts.bridge),view=await frame(pt,refs),half=view.half,halfW=half*W/H,box={x0:view.x-halfW,y0:view.y-half,x1:view.x+halfW,y1:view.y+half};
-  var ids=pt.main.map(function(l){return l.a.RouteID;}).filter(function(v,i,a){return v&&a.indexOf(v)===i;});
-  function layer(id,where,color,width){var l={id:id,source:{type:"mapLayer",mapLayerId:0},drawingInfo:{renderer:{type:"simple",symbol:{type:"esriSLS",style:"esriSLSSolid",color:color,width:width}}}};if(where)l.definitionExpression=where;return l;}
-  var dyn=[layer(101,null,[115,115,115,255],1.8)];
-  if(ids.length)dyn.unshift(layer(102,"RouteID IN ("+ids.map(function(i){return "'"+i+"'";}).join(",")+")",[200,30,30,255],4.5));
-  var blob=null;
-  for(var t=0;t<3;t++){
-    var r=await fetch(BASE+ROADS+"export",{method:"POST",body:new URLSearchParams({f:"image",format:"png32",transparent:false,bbox:[box.x0,box.y0,box.x1,box.y1].join(","),bboxSR:2264,imageSR:2264,size:W+","+H,dpi:96,dynamicLayers:JSON.stringify(dyn)})});
-    var b=await r.blob();if(r.ok&&/image/.test(b.type)&&(!blob||b.size>blob.size))blob=b;if(blob&&t)break;   /* keep the larger of two: a faulty reply draws a near-empty map */
+/* the relief under the map: USGS 3DEP shaded relief (1 m lidar in most of NC), else Esri's World Hillshade; both public
+   ArcGIS services, asked for this view in NC State Plane so it lines up with NCDOT's roads. None: the map is drawn without it.
+   USGS can take about 15 s for a view it has not drawn before (read live 10 Dec), so it is given 25 s. */
+var RELIEF=[
+  {name:"USGS 3DEP elevation (The National Map), shaded relief",wait:25000,url:"https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage",
+    params:function(b,w,h){return {bbox:b,bboxSR:2264,imageSR:2264,size:w+","+h,format:"jpgpng",renderingRule:JSON.stringify({rasterFunction:"Hillshade Gray"}),f:"image"};}},
+  {name:"Esri World Hillshade",fine:9,url:"https://services.arcgisonline.com/arcgis/rest/services/Elevation/World_Hillshade/MapServer/export",
+    params:function(b,w,h){return {bbox:b,bboxSR:2264,imageSR:2264,size:w+","+h,format:"png",transparent:"false",f:"image"};}}
+];
+/* under the relief, the streets NCDOT does not maintain (city and private streets), water and parks, in quiet greys:
+   Esri's World Light Gray Base, a public ArcGIS basemap; its own small grey street names stay faint under NCDOT's */
+var STREETS=[
+  {name:"Esri World Light Gray Base (local streets, water)",fine:9,url:"https://services.arcgisonline.com/arcgis/rest/services/Canvas/World_Light_Gray_Base/MapServer/export",
+    params:function(b,w,h){return {bbox:b,bboxSR:2264,imageSR:2264,size:w+","+h,format:"png",transparent:"false",f:"image"};}}
+];
+/* Esri's exports in State Plane refuse detail finer than about 8 ft a pixel (HTTP 500 "Error: bytes", read live 10 Dec at
+   any image size), and this map is 5 to 8 ft a pixel, so a source with "fine" is asked for at that many ft a pixel and
+   scaled up to the map's size: a little soft, which suits a quiet base */
+async function raster(list,bx,w,h){
+  for(var i=0;i<list.length;i++){
+    var src=list[i],ctl=new AbortController(),timer=setTimeout(function(){ctl.abort();},src.wait||15000);
+    try{
+      var res=Math.max((bx.x1-bx.x0)/w,(bx.y1-bx.y0)/h),k=src.fine&&res<src.fine?res/src.fine:1,rw=Math.max(1,Math.round(w*k)),rh=Math.max(1,Math.round(h*k));
+      var r=await fetch(src.url+"?"+new URLSearchParams(src.params([bx.x0,bx.y0,bx.x1,bx.y1].join(","),rw,rh)),{signal:ctl.signal}),b=await r.blob();
+      if(!(r.ok&&/image/.test(b.type)&&b.size>1000))continue;
+      var im=await createImageBitmap(b);
+      if(k===1)return {img:im,name:src.name};
+      var cv=document.createElement("canvas"),c=cv.getContext("2d");cv.width=w;cv.height=h;c.imageSmoothingQuality="high";c.drawImage(im,0,0,w,h);
+      return {img:cv,name:src.name};
+    }catch(e){}finally{clearTimeout(timer);}
   }
-  if(!blob)throw new Error("NCDOT returned no map image.");
-  var img=await createImageBitmap(blob),cv=document.createElement("canvas"),c=cv.getContext("2d");
-  var inside=function(m){return m.x>box.x0+halfW*0.03&&m.x<box.x1-halfW*0.03&&m.y>box.y0+half*0.04&&m.y<box.y1-half*0.04;};
-  var shown=refs.filter(inside);
-  if(!shown.length){var rd=await nearestRoad(pt,box,ids);if(rd&&inside(rd))shown=[rd];}
-  var kindName=function(m){return m.road?"Road:":m.kind?m.kind.charAt(0).toUpperCase()+m.kind.slice(1):isCamera(m)?"Camera":"Message sign";};
-  var away=refs.filter(function(m){return !inside(m)&&isCamera(m);}).map(function(m){return "Nearest "+kindName(m).toLowerCase()+", outside this view: "+m.no+" ("+m.ft+" ft).";});
-  var SANS="Arial, Helvetica, sans-serif", size=28;
-  c.font="bold "+size+"px "+SANS;while(size>18&&c.measureText(title).width>W-24){size--;c.font="bold "+size+"px "+SANS;}
-  var titleSize=size;c.font="19px "+SANS;
-  var notes=wrap(c,"Yellow dot: reference point, not the verified incident position. Red: this route. Grey: other state roads. North up, "+Math.round(halfW*2)+" ft across.",W-24);
-  away.forEach(function(a){notes=notes.concat(wrap(c,a,W-24));});
-  var top=titleSize+24+notes.length*25;
-  cv.width=W;cv.height=H+top;c.fillStyle="#fff";c.fillRect(0,0,W,H+top);c.drawImage(img,0,top,W,H);
-  c.strokeStyle="#555";c.lineWidth=2;c.strokeRect(1,top,W-2,H-1);
-  c.fillStyle="#000";c.font="bold "+titleSize+"px "+SANS;c.fillText(title,12,titleSize+6);
-  c.font="19px "+SANS;notes.forEach(function(n,i){c.fillText(n,12,titleSize+36+i*25);});
-  var px=function(p){return [(p.x-box.x0)/(box.x1-box.x0)*W,top+(box.y1-p.y)/(box.y1-box.y0)*H];};
-  var q=px(pt), used=[[q[0]-15,q[1]-15,q[0]+15,q[1]+15]];
-  shown.forEach(function(m){var a=px(m);used.push([a[0]-8,a[1]-8,a[0]+8,a[1]+8]);});
-  shown.forEach(function(m){var a=px(m);c.fillStyle=m.road?"#737373":isCamera(m)?"#145ac8":isSign(m)?"#e07000":"#000";c.fillRect(a[0]-7,a[1]-7,14,14);c.lineWidth=2;c.strokeStyle="#fff";c.strokeRect(a[0]-8,a[1]-8,16,16);});
-  c.beginPath();c.arc(q[0],q[1],13,0,7);c.fillStyle="#fc0";c.fill();c.lineWidth=3;c.strokeStyle="#000";c.stroke();
-  c.font="bold 20px "+SANS;
-  shown.forEach(function(m){
-    var a=px(m),text=kindName(m)+" "+m.no,w=c.measureText(text).width+12,h=28,spot=null;
-    for(var gap=14;!spot&&gap<=170;gap+=26){
-      [[a[0]+gap,a[1]-h/2],[a[0]-gap-w,a[1]-h/2],[a[0]-w/2,a[1]-gap-h],[a[0]-w/2,a[1]+gap],[a[0]+gap,a[1]-gap-h],[a[0]+gap,a[1]+gap],[a[0]-gap-w,a[1]-gap-h],[a[0]-gap-w,a[1]+gap]].some(function(s){
-        var x=s[0],y=s[1];
-        if(x<4||x+w>W-4||y<top+4||y+h>top+H-4||used.some(function(u){return x<u[2]&&x+w>u[0]&&y<u[3]&&y+h>u[1];}))return false;
-        spot=[x,y,gap];return true;});
-    }
-    if(!spot)spot=[Math.max(4,Math.min(a[0]+14,W-w-4)),Math.max(top+4,Math.min(a[1]+14,top+H-h-4)),40];
-    var x=spot[0],y=spot[1];used.push([x,y,x+w,y+h]);
-    if(spot[2]>14){c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(Math.max(x,Math.min(a[0],x+w)),Math.max(y,Math.min(a[1],y+h)));c.lineWidth=2;c.strokeStyle="#000";c.stroke();}
-    c.fillStyle="#fff";c.fillRect(x,y,w,h);c.lineWidth=1.5;c.strokeStyle="#000";c.strokeRect(x,y,w,h);c.fillStyle="#000";c.fillText(text,x+6,y+21);
-  });
+  return null;
+}
+function relief(bx,w,h){return raster(RELIEF,bx,w,h);}
+function within(bx,where,fields,off){
+  return query(ROADS+"0",{where:where,geometry:[bx.x0,bx.y0,bx.x1,bx.y1].join(","),geometryType:"esriGeometryEnvelope",inSR:2264,outSR:2264,spatialRel:"esriSpatialRelIntersects",outFields:fields,returnGeometry:true,maxAllowableOffset:off});
+}
+async function countyRings(bx,off){
+  var j=await call("NCDOT_CountyBdy_Poly/MapServer/0/query",{where:"1=1",geometry:[bx.x0,bx.y0,bx.x1,bx.y1].join(","),geometryType:"esriGeometryEnvelope",inSR:2264,outSR:2264,spatialRel:"esriSpatialRelIntersects",outFields:"CountyName",returnGeometry:true,maxAllowableOffset:off});
+  return (j.features||[]).filter(function(f){return f.geometry&&f.geometry.rings;}).map(function(f){return {name:f.attributes.CountyName,rings:f.geometry.rings};});
+}
+/* the direction of travel on the carriageway at the point, as a unit vector (map x east, y north) */
+function travelAt(pt,lines,dir){
+  if(!/^[NSEW]$/.test(dir||""))return null;
+  var best=null;
+  lines.forEach(function(l){for(var i=1;i<l.p.length;i++){var a=l.p[i-1],b=l.p[i],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy);if(!L)continue;
+    var t=Math.max(0,Math.min(1,((pt.x-a[0])*dx+(pt.y-a[1])*dy)/(L*L))),d=Math.hypot(pt.x-a[0]-t*dx,pt.y-a[1]-t*dy);if(!best||d<best.d)best={d:d,dx:dx/L,dy:dy/L};}});
+  if(!best)return null;
+  var want={N:[0,1],S:[0,-1],E:[1,0],W:[-1,0]}[dir];
+  if(best.dx*want[0]+best.dy*want[1]<0){best.dx=-best.dx;best.dy=-best.dy;}
+  return {dx:best.dx,dy:best.dy};
+}
+var FIELDS="RouteID,RouteClass,RouteNumber,RouteQualifier,Route2Class,Route2Number,Route2Qualifier,Route3Class,Route3Number,Route3Qualifier,RouteName,StreetName";
+/* pt: the located point; marks: devices and structures near it; info: {title,subtitle,popup:[lines],dir,bridge,routeKey} */
+async function picture(pt,marks,info){
+  info=info||{};
+  var W=VIEW.W,H=VIEW.H,refs=references(marks,info.bridge),view=await frame(pt,refs),half=view.half,halfW=half*W/H,box={x0:view.x-halfW,y0:view.y-half,x1:view.x+halfW,y1:view.y+half};
+  var uniq=function(ls){return ls.map(function(l){return l.a.RouteID;}).filter(function(v,i,a){return v&&a.indexOf(v)===i;});};
+  var IW=250,IH=188,ihW=21120,ihH=ihW*IH/IW, ibox={x0:pt.x-ihW,y0:pt.y-ihH,x1:pt.x+ihW,y1:pt.y+ihH};   /* inset: 8 miles across */
+  var pad=Math.max(halfW,half)*0.08, qbox={x0:box.x0-pad,y0:box.y0-pad,x1:box.x1+pad,y1:box.y1+pad}, off=Math.round((box.x1-box.x0)/W*10)/10;
+  var miss=[], soft=function(name,p){return p.catch(function(){miss.push(name);return null;});};
+  var got=await Promise.all([
+    soft("roads",within(qbox,"1=1",FIELDS,off)),
+    soft("county lines",countyRings(ibox,40)),
+    soft("inset roads",within(ibox,"RouteClass IN ('1','2','3')",FIELDS,60)),
+    relief(box,W,H),
+    relief(ibox,IW*2,IH*2),
+    raster(STREETS,box,W,H)
+  ]);
+  var roadsF=got[0]?paths(got[0]):pt.all.concat([]);   /* without the roads, at least the route itself */
+  if(!got[0]&&!pt.all.length)throw new Error("NCDOT returned no roads for the map.");
+  var counties=got[1]||[];
+  var places=counties.map(function(f){var xs=[],ys=[];f.rings.forEach(function(r){r.forEach(function(v){if(v[0]>ibox.x0&&v[0]<ibox.x1&&v[1]>ibox.y0&&v[1]<ibox.y1){xs.push(v[0]);ys.push(v[1]);}});});
+    var inside=f.rings.some(function(r){return insideRing(pt,r);});
+    if(inside)return null; if(!xs.length)return null;
+    return {name:cap1(f.name),x:xs.reduce(function(a,b){return a+b;})/xs.length,y:ys.reduce(function(a,b){return a+b;})/ys.length};}).filter(Boolean);
+  var here=counties.filter(function(f){return f.rings.some(function(r){return insideRing(pt,r);});})[0];
+  var shown=refs.filter(function(m){return m.x>box.x0&&m.x<box.x1&&m.y>box.y0&&m.y<box.y1;});
+  var away=refs.filter(function(m){return shown.indexOf(m)<0&&/Encoder|CCTV|Camera/i.test(m.type||"");}).map(function(m){return "Nearest camera, outside this view: "+m.no+" ("+m.ft+" ft)";});
+  var sources=["Roads, county lines, cameras, message signs and bridges: NCDOT ArcGIS services"+(miss.length?" ("+miss.join(", ")+" not retrieved)":""),
+    "Shaded relief: "+(got[3]?got[3].name:"not available from this computer"),"Local streets and water: "+(got[5]?got[5].name:"not available from this computer"),
+    "The pin is the reference point NCDOT data gives for the exit or crossing (APPROXIMATE), not the verified incident position. Cameras and signs are not checked for being in service"].concat(away);
+  var cv=SnapMap.draw({W:W,H:H,box:box,pt:pt,routeIds:uniq(pt.all),routeKey:info.routeKey,roads:roadsF,counties:counties,relief:got[3]&&got[3].img,base:got[5]&&got[5].img,
+    marks:marks,refs:shown,travel:travelAt(pt,pt.main.length?pt.main:pt.all,info.dir),popup:info.popup,title:info.title||"Location snapshot",
+    subtitle:(info.subtitle?info.subtitle+" · ":"")+"North up · about "+((box.x1-box.x0)/5280).toFixed(1)+" mi across",sources:sources,
+    inset:{box:ibox,roads:got[2]?paths(got[2]):[],counties:counties,relief:got[4]&&got[4].img,places:places,caption:(here?cap1(here.name)+" County · ":"")+"about 8 mi across; red box: the map"}});
   return cv.toDataURL("image/png");
 }
+function cap1(t){return String(t||"").toLowerCase().replace(/(^|[\s-])\w/g,function(m){return m.toUpperCase();});}
+function insideRing(p,r){var inside=false;for(var i=0,j=r.length-1;i<r.length;j=i++){var a=r[i],b=r[j];if(((a[1]>p.y)!==(b[1]>p.y))&&(p.x<(b[0]-a[0])*(p.y-a[1])/(b[1]-a[1])+a[0]))inside=!inside;}return inside;}
 return {counties:counties,locate:locate,describe:describe,picture:picture,crossNames:crossNames,references:references,frame:frame};
 })();

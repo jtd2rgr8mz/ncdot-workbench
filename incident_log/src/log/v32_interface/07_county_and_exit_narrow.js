@@ -4,13 +4,15 @@
    dropped when what it came from changes; a value the operator chose is never overwritten. */
 var LIVE_KEY="tmcNcdotCounties", LIVE={}, livePending={}, liveFailed={};
 try{LIVE=JSON.parse(localStorage.getItem(LIVE_KEY))||{};}catch(e){LIVE={};}
-function liveKeyOf(r){return /^(I-|US|NC)$/.test(r.prefix||"")&&r.number&&!r.suffix?r.prefix+"|"+parseInt(r.number,10):null;}
+/* the key names NCDOT's qualifier, so a Business route has counties of its own (4 Dec; keys before then had none and
+   counted a route's Business segments as the route's) */
+function liveKeyOf(r){var q=routeQualifier(r.suffix);return /^(I-|US|NC)$/.test(r.prefix||"")&&r.number&&q!=null?r.prefix+"|"+parseInt(r.number,10)+"|"+q:null;}
 function uniq(a){return a.filter(function(v,i){return v&&a.indexOf(v)===i;}).sort();}
 function wantCounties(r){
   var k=liveKeyOf(r);
   if(!k||LIVE[k]||livePending[k]||(liveFailed[k]&&Date.now()-liveFailed[k]<60000))return;
   livePending[k]=true;
-  NcSnap.counties(r.prefix,r.number).then(function(codes){
+  NcSnap.counties(r.prefix,r.number,r.suffix).then(function(codes){
     delete livePending[k]; if(!codes.length){liveFailed[k]=Date.now();return;}
     LIVE[k]=codes; try{localStorage.setItem(LIVE_KEY,JSON.stringify(LIVE));}catch(e){}
     var changed=false; S.incidents.forEach(function(i){if(liveKeyOf(i.base)===k&&autofill(i))changed=true;});
@@ -37,7 +39,7 @@ function countyChoices(inc){
   if(!inc)return null;
   var e=inc.base.exitBy==="page"?null:exitCounties(inc);   /* a value the page filled in does not narrow what it came from */
   if(e)return {set:e,why:"Exit "+inc.base.exit+" is in",from:"exit"};
-  var r=routeCounties(inc.base); if(r)return {set:r,why:routeText({prefix:inc.base.prefix,number:inc.base.number})+" runs in",from:"page"};
+  var r=routeCounties(inc.base); if(r)return {set:r,why:routeText({prefix:inc.base.prefix,number:inc.base.number,suffix:inc.base.suffix})+" runs in",from:"page"};
   return null;
 }
 function narrowedExits(inc){   /* the county the operator chose, applied to the exit list */
@@ -78,7 +80,7 @@ function exitCellHtml(inc){
       if(it.hidden&&!ui.showHidden&&!it.isCur)return;
       if(only&&it.county&&it.county!==only&&!it.isCur){left++;return;}
       var sel=it.isCur&&!found; if(sel)found=true;
-      o+="<option value='"+esc(it.val)+"'"+(sel?" selected":"")+">"+esc("Exit "+it.exit+" · MM "+(it.mile||"?")+" · "+String(it.loc).slice(0,42)+(it.county?" ("+it.county+")":"")+(it.hidden?" ["+it.hidden+"]":""))+"</option>";
+      o+="<option value='"+esc(it.val)+"'"+(String(it.loc).length>42?" title='"+esc(it.loc)+"'":"")+(sel?" selected":"")+">"+esc("Exit "+it.exit+(it.mile?" · MM "+it.mile:"")+" · "+clipWords(it.loc,42)+(it.county?" ("+it.county+")":"")+(it.hidden?" ["+it.hidden+"]":""))+"</option>";
     });
     if(o)h+="<optgroup label='"+esc(gr.label)+"'>"+o+"</optgroup>";
   });
@@ -110,7 +112,7 @@ function icmHtml(inc){
     return "<div> <div> &nbsp;<label>"+label+"</label> <input type='text' placeholder='N/A - Follow SOP'"+fld(id,key)+" value='"+esc(ic[key]||"")+"'>&nbsp; </div> <div> <input type='checkbox'"+fld(id,key+"Deact")+(ic[key+"Deact"]?" checked":"")+" id='"+key+"d_"+id+"'> <label for='"+key+"d_"+id+"' class='bold'>Deactivated?&nbsp;</label> </div> "+
       "<div class='icmR'"+(ic[key+"Deact"]?"":" style='display:none'")+"> &nbsp;<label>Deactivated per:</label> <input type='text' placeholder='optional'"+fld(id,key+"Reason")+" value='"+esc(ic[key+"Reason"]||"")+"'> </div> </div>";
   }
-  h+="<div class='icmA'"+(z&&ic.queried?"":" style='display:none'")+"> "+resp("sign","Sign Scenario: ")+"&nbsp;"+resp("signal","Signal Set: ")+"&nbsp; </div>";
+  h+="<div class='icmA'"+(z&&ic.queried?"":" style='display:none'")+"> "+resp("sign","Sign Scenario: ")+"&nbsp; </div>";
   return h;
 }
 function condHtml(inc){
@@ -137,6 +139,7 @@ function rowHtml(inc){
     (USE_ATMS_NUMBER?","+N+"ATMS &nbsp;U <input type='number' class='atmsField' placeholder='12345678910'"+fld(id,"atms")+" value='"+esc(b.atms)+"'> ":"")+
     "<b>.</b> </div>";
   var rows=[];
+  if(inc)rows.push("<tr class='laneRow' style='display:none'> <td colspan='2'> <div class='laneView'></div> </td> </tr>");   /* lane / shoulder view, shown once both counts are filled (14_lane_view.js) */
   b.conc.forEach(function(c,i){
     rows.push("<tr data-conc='"+i+"'> <td class='concurrentRoute'> <div> "+CONCURRENT_ROUTES[i]+":&nbsp; </div> </td> <td> <div> &nbsp;"+routeHtml(id,c,"c"+i+".")+
       (USE_TIMS_NUMBER?" ,"+N+"TIMS &nbsp;<input type='number' class='timsField' placeholder='123456'"+fld(id,"c"+i+".tims")+" value='"+esc(c.tims)+"'>":"")+
@@ -169,3 +172,11 @@ function chronoBoxHtml(inc){
   return h;
 }
 
+
+/* Exit list labels: shorten a long location at a word boundary and mark it with "…", so no label ends mid-word
+   ("Clyde, Waynes"). A word that runs past the limit is finished when that adds at most 14 characters, so a place name
+   is kept whole ("Fuquay-Varina"). The full text stays in the option's title. */
+function clipWords(t,n){t=String(t==null?"":t);if(t.length<=n)return t;
+  var m=/[\s,;]/.exec(t.slice(n)), e=m?n+m.index:t.length;
+  var c=e-n<=14?t.slice(0,e):t.slice(0,n); if(e-n>14){var k=c.lastIndexOf(" ");if(k>n*0.5)c=c.slice(0,k);}
+  c=c.replace(/[\s,;:\/·\-\u2013\u2014]+$/,""); return c.length<t.length?c+"…":t;}

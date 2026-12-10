@@ -13,7 +13,7 @@ function miniUpdateText(inc){
   var attrs=[]; if(st.cond.fatality)attrs.push("Fatality"); if(st.cond.overturned)attrs.push("Overturned Commercial Vehicle"); if(st.cond.hazmat)attrs.push("HazMat");
   var kind=st.kind==="crash"?"Crash":(st.kind?typeLabel(st.kind):"Incident");
   var head=(icmResp&&/Work Zone/i.test(ICMZ.items[z])?"Work Zone ":"")+kind+(icmResp?" and ICM":"");
-  var route=(b.prefix||"[type]")+(/-$/.test(b.prefix||"")?"":" ")+(b.number||"[number]")+(b.suffix?" "+b.suffix:"");
+  var route=(b.prefix||"[type]")+(/-$/.test(b.prefix||"")?"":" ")+(b.number||"[number]")+suffixText(b.suffix);
   var subject="Mini-Update: "+attrs.concat([head]).join(", ")+" – "+route+" "+miniDir(b.direction)+" – "+(b.county?b.county+" County":"[county] County");
   var loc=plain(cx.location), lanes=plain(cx.lanesText)+(st.peak&&st.reopenedAt?", reopened at "+atTime(st.reopenedAt,false):""), L=[];
   L.push("SUBJECT");L.push(subject);L.push("");
@@ -27,7 +27,7 @@ function miniUpdateText(inc){
   L.push("Maximum observed queue: "+(describeQueue(st.maxQueue)||"[queue, in quarter-mile steps]"));
   var cnds=COND.filter(function(c){return st.cond[c[0]]||(c[0]==="imap"&&/IMAP/i.test(st.source));}).map(function(c){return c[1];});
   if(cnds.length)L.push("Conditions: "+cnds.join(", "));
-  if(icmResp){L.push("ICM sign plan: "+(st.icm.sign||"[sign plan name]")+"   Signal set: "+(st.icm.signal||"[signal set]")+"   (use the plan name, not individual sign IDs)");}
+  if(icmResp){L.push("ICM sign plan: "+(st.icm.sign||"[sign plan name]")+"   (use the plan name, not individual sign IDs)");}
   L.push("");
   L.push("TIMELINE FROM THIS LOG");
   var prevMini=null;sortedEvents(inc).forEach(function(ev){var lab=atTime(ev.at,false);L.push("  "+(ev.at===prevMini?Array(lab.length+1).join(" "):lab)+"  "+describeEvent(ev));prevMini=ev.at;});

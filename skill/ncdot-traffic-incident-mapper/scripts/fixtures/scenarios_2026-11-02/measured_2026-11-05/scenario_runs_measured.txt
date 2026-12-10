@@ -1,0 +1,117 @@
+== 1
+I-40 EB MM 289
+  Anchor: CCTV05-I40-289M_WADE (MM 289, Encoder)  [I-40 @ Wade Ave; name (I40-289.5M style)]  gap 0.00 signed mi
+  Point:  35.820138, -78.742844  (at anchor CCTV05-I40-289M_WADE (MM 289))
+  LRS inventory 10000040092  Wake County  anchor at LRS 5.950 (45 ft off the line) -> target ~5.95
+  LRS opposite  10600040092  Wake County  anchor at LRS 21.751 (56 ft off the line) -> target ~21.75
+  Verify camera: CCTV05-I40-289M_WADE (MM 289, Encoder)
+  Queue cameras upstream: CCTV05-I40-287W_HARRISON (MM 287, Encoder, WB by name suffix); CCTV05-I40-286E_OLDREEDYCREEK (MM 286, Encoder, EB by name suffix); CCTV05-I40-285E_AVIATION (MM 285, Encoder, EB by name suffix); CCTV05-I40-284E_AIRPORT (MM 284, Encoder, EB by name suffix); CCTV05-I40-283E_I540 (MM 283, Encoder, EB by name suffix)
+  Warning DMS upstream: DMS05-I40-286E (MM 286, DMS, EB by name suffix)
+  DMS nearby that do not serve this incident: DMS05-I40-285W (MM 285, DMS, WB by name suffix); D05 CMS-18 U-2719 I-40 EB MM 291 (MM 291, DMS, EB)
+== 2
+I-95 NB MM 142
+  Anchor: DMS04-I95-142S (MM 142, DMS, SB by name suffix)  [I-95 @ mm 142; name (I40-289.5M style)]  gap 0.00 signed mi
+  Point:  36.023614, -77.854247  (at anchor DMS04-I95-142S (MM 142))
+  LRS inventory 10000095064  Nash County  anchor at LRS 16.894 (161 ft off the line) -> target ~16.89
+  LRS opposite  10400095064  Nash County  anchor at LRS 9.323 (43 ft off the line) -> target ~9.32
+  Chain cross-check: Nash County, LRS ~17.359 (state-line sum; tested drift 0.85 mi over 11 counties, fails on I-73)
+  Verify camera: CCTV04-I95-141M_NC43 (MM 141, Encoder)
+  Queue cameras upstream: CCTV04-I95-138M_US64 (MM 138, Encoder)
+  Warning DMS upstream: none
+  DMS nearby that do not serve this incident: DMS04-I95-142S (MM 142, DMS, SB by name suffix)
+  GAP: no DMS confirmed for NB traffic within 6 mi upstream in this response
+== 3
+I-85 SB MM 111
+  Anchor: HPT-I85-111N_MAIN (MM 111, Encoder, NB)  [SR1009 (N. MAIN STREET) AT I-85 NB RAMPS; name (I40-289.5M style)]  gap 0.00 signed mi
+  Point:  35.903651, -79.953775  (at anchor HPT-I85-111N_MAIN (MM 111))
+  LRS inventory 10000085076  Randolph County  anchor at LRS 6.312 (19 ft off the line) -> target ~6.31
+  LRS opposite  10400085076  Randolph County  anchor at LRS 1.002 (120 ft off the line) -> target ~1.00
+  Chain cross-check: Randolph County, LRS ~6.276 (state-line sum; tested drift 0.85 mi over 11 counties, fails on I-73); chain breaks into 2 pieces [['Cleveland', 'Gaston', 'Mecklenburg', 'Cabarrus', 'Rowan', 'Davidson', 'Randolph'], ['Orange', 'Durham', 'Granville', 'Vance', 'Warren']] (a county route is missing, often where two interstates share the road); kept the longest, so signed-mile sums beyond the break are unreliable; counties not reached by the chain: ['032', '039', '068', '091', '093']
+  Verify camera: HPT-I85-111N_MAIN (MM 111, Encoder, NB)
+  Queue cameras upstream: HPT-I85-112S_NC62 (MM 112, Encoder, SB); HPT-I85-113N_I74 (MM 113, Encoder, NB by name suffix)
+  Warning DMS upstream: none
+  GAP: no DMS confirmed for SB traffic within 6 mi upstream in this response
+== 4
+I-440 EB MM 4
+  Anchor: PCCTV05-I440-4W_WADE (MM 4, Encoder, WB by name suffix)  [D05-1037.5 I-40 @ mm 301; name (I40-289.5M style)]  gap 0.00 signed mi
+  Point:  35.80479, -78.69441  (at anchor PCCTV05-I440-4W_WADE (MM 4))
+  LRS inventory 10000440092  Wake County  anchor at LRS 3.882 (221 ft off the line) -> target ~3.88
+  LRS opposite  10600440092  Wake County  anchor at LRS 12.949 (158 ft off the line) -> target ~12.95
+  Verify camera: PCCTV05-I440-4W_WADE (MM 4, Encoder, WB by name suffix)
+  Queue cameras upstream: PCCTV05-I440-2E_WESTERN (MM 2, Encoder, EB by name suffix); PCCTV05-I440-1M_JONESFRANKLIN (MM 1, Encoder)
+  Warning DMS upstream: none
+  GAP: no DMS confirmed for EB traffic within 6 mi upstream in this response
+  DATA: PCCTV05-I440-4W_WADE: name MM 4 but description says mm 301
+  DATA: PCCTV05-I440-4W_WADE: name is I-440 but description names I-40
+  DATA: PCCTV05-I440-4W_WADE: portable device (P prefix): may have been moved or removed since the inventory was published
+  DATA: PCCTV05-I440-2E_WESTERN: name is I-440 but description names I-40
+  DATA: PCCTV05-I440-2E_WESTERN: portable device (P prefix): may have been moved or removed since the inventory was published
+  DATA: PCCTV05-I440-1M_JONESFRANKLIN: name is I-440 but description names I-40
+  DATA: PCCTV05-I440-1M_JONESFRANKLIN: portable device (P prefix): may have been moved or removed since the inventory was published
+== 5
+I-26 EB MM 44
+  Anchor: CCTV13-I26-40E_AIRPORT (MM 40, Encoder, EB by name suffix)  [I-26 Exit 40 @ NC 280 (Airport Rd); name (I40-289.5M style)]  gap 4.00 signed mi
+  Point:  35.440411, -82.535713  (at anchor CCTV13-I26-40E_AIRPORT (MM 40))
+  LRS inventory 10000026045  Henderson County  anchor at LRS 0.009 (44 ft off the line) -> target ~4.01
+  LRS opposite  10600026045  Henderson County  anchor at LRS 17.444 (27 ft off the line) -> target ~13.44
+  Verify camera: none within 1 signed mile; nearest counting camera is CCTV13-I26-40E_AIRPORT (MM 40, Encoder, EB by name suffix), 4.0 signed mi away (it can't confirm the incident)
+  Queue cameras upstream: CCTV13-I26-40E_AIRPORT (MM 40, Encoder, EB by name suffix)
+  Warning DMS upstream: none
+  GAP: no camera within 1 signed mile of MM 44: the verify role is unfilled
+  GAP: no DMS confirmed for EB traffic within 6 mi upstream in this response
+  WARNING: nearest anchor is 4.0 mi of signed miles away: position is approximate
+  WARNING: anchor box spans a county line (['011', '045']): side found from measures -> inventory Henderson, opposite Henderson
+== 6
+I-77 SB MM 18
+  Anchor: CCTV-0I0077N0018.47 (MM 18.47, Encoder, NB by name suffix)  [I-77 @ Harris Blvd; name (0I0077N0018.47 style)]  gap 0.47 signed mi
+  Point:  35.341236, -80.848179  (straight-line interpolation between CCTV-0I0077S0017.45 (MM 17.45) and CCTV-0I0077N0018.47 (MM 18.47))
+  LRS inventory 10000077060  Mecklenburg County  anchor at LRS 18.518 (99 ft off the line) -> target ~18.05
+  LRS opposite  10400077060  Mecklenburg County  anchor at LRS 11.769 (97 ft off the line) -> target ~12.24
+  Chain cross-check: Mecklenburg County, LRS ~18.0 (state-line sum; tested drift 0.85 mi over 11 counties, fails on I-73)
+  Verify camera: CCTV-0I0077N0018.47 (MM 18.47, Encoder, NB by name suffix)
+  Queue cameras upstream: CCTV-0I0077S0020.51 (MM 20.51, Encoder, SB by name suffix); CCTV-0I0077N0021.35 (MM 21.35, Encoder, NB by name suffix); CCTV-0I0077S0021.43 (MM 21.43, Encoder, SB by name suffix)
+  Warning DMS upstream: none
+  DMS nearby that do not serve this incident: DMS10-I77-23.5N (MM 23.5, DMS, NB by name suffix)
+  GAP: no DMS confirmed for SB traffic within 6 mi upstream in this response
+== 7
+I-95 SB MM 10
+  Anchor: CCTV06-I95-10S_US301 (MM 10, Encoder, SB by name suffix)  [I-95 @ mm 10; name (I40-289.5M style)]  gap 0.00 signed mi
+  Point:  34.576585, -79.151752  (at anchor CCTV06-I95-10S_US301 (MM 10))
+  LRS inventory 10000095078  Robeson County  anchor at LRS 10.400 (30 ft off the line) -> target ~10.40
+  LRS opposite  10400095078  Robeson County  anchor at LRS 28.269 (62 ft off the line) -> target ~28.27
+  Chain cross-check: Robeson County, LRS ~10.0 (state-line sum; tested drift 0.85 mi over 11 counties, fails on I-73)
+  Verify camera: CCTV06-I95-10S_US301 (MM 10, Encoder, SB by name suffix)
+  Queue cameras upstream: CCTV06-I95-13S_I74 (MM 13, Encoder, SB by name suffix)
+  Warning DMS upstream: none
+  GAP: no DMS confirmed for SB traffic within 6 mi upstream in this response
+== 8
+I-40 WB MM 303
+  Anchor: CCTV05-I40-303W_JONESSAUSAGE (MM 303, Encoder, WB by name suffix)  [I-40 @ Jones Sausage; name (I40-289.5M style)]  gap 0.00 signed mi
+  Point:  35.723164, -78.583954  (at anchor CCTV05-I40-303W_JONESSAUSAGE (MM 303))
+  LRS inventory 10000040092  Wake County  anchor at LRS 20.872 (163 ft off the line) -> target ~20.87
+  LRS opposite  10600040092  Wake County  anchor at LRS 6.772 (51 ft off the line) -> target ~6.77
+  Verify camera: CCTV05-I40-303W_JONESSAUSAGE (MM 303, Encoder, WB by name suffix)
+  Queue cameras upstream: CCTV05-I40-305.5E_GARNER (MM 305.5, Encoder, EB by name suffix); CCTV05-I40-306W_US70BUS (MM 306, Encoder, WB by name suffix); CCTV05-I40-307W (MM 307, Encoder, WB by name suffix); CCTV05-I40-307.5E_WHITEOAK (MM 307.5, Encoder, EB by name suffix)
+  Warning DMS upstream: DMS05-I40-305W (MM 305, DMS, WB); DMS05-I40-307.5W (MM 307.5, DMS, WB)
+  DMS nearby that do not serve this incident: DMS05-I40-302E (MM 302, DMS, EB); DMS05-I40-308.5E (MM 308.5, DMS, EB)
+== 9
+I-540 WB MM 2
+  Anchor: CCTV05-I540-2W_AVIATION (MM 2, Encoder, WB by name suffix)  [I-540 @ Aviation Pkwy; name (I40-289.5M style)]  gap 0.00 signed mi
+  Point:  35.892355, -78.814215  (at anchor CCTV05-I540-2W_AVIATION (MM 2))
+  LRS inventory 10000540092  Wake County  anchor at LRS 1.021 (239 ft off the line) -> target ~1.02
+  LRS opposite  10600540092  Wake County  anchor at LRS 23.675 (141 ft off the line) -> target ~23.68
+  Verify camera: CCTV05-I540-2W_AVIATION (MM 2, Encoder, WB by name suffix)
+  Queue cameras upstream: CCTV05-I540-2.5W (MM 2.5, Encoder, WB by name suffix); CCTV05-I540-3M_LUMLEY (MM 3, Encoder); CCTV05-I540-4M_US70 (MM 4, Encoder)
+  Warning DMS upstream: DMS05-I540-2.4W (MM 2.4, DMS, WB by name suffix)
+  DMS nearby that do not serve this incident: DMS05-I540-1.5W (MM 1.5, DMS, WB by name suffix); DMS05-I540-2.6E (MM 2.6, DMS, EB by name suffix)
+== 10
+I-73 NB MM 96
+  Anchor: CCTV07-I73-96N_I85S (MM 96, Encoder, NB by name suffix)  [I-85 @ I-73 Far E Side; name (I40-289.5M style)]  gap 0.00 signed mi
+  Point:  36.004411, -79.845811  (at anchor CCTV07-I73-96N_I85S (MM 96))
+  LRS inventory 10000073041  Guilford County  anchor at LRS 7.509 (207 ft off the line) -> target ~7.51
+  Chain cross-check: Guilford County, LRS ~29.766 (state-line sum; tested drift 0.85 mi over 11 counties, fails on I-73)
+  Verify camera: CCTV07-I73-96N_I85S (MM 96, Encoder, NB by name suffix)
+  Queue cameras upstream: none
+  Warning DMS upstream: none
+  DMS nearby that do not serve this incident: DMS07-I73-100N (MM 100, DMS, NB)
+  GAP: no DMS confirmed for NB traffic within 6 mi upstream in this response
