@@ -1,3 +1,6 @@
 # The build reproduces the reference pages byte for byte and refuses sources with carriage returns
 # (build.mjs), so every file is kept with LF line endings in every checkout, on every system.
 * text=auto eol=lf
+# The ICM backend tables are kept byte for byte as extracted (data/SHA256SUMS checks them, and some fields hold
+# carriage returns from the Access database), so git must not change their line endings.
+icm_engine/data/** -text

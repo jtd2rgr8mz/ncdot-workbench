@@ -32,7 +32,7 @@
   <input type="file" id="file" accept="application/json,.json" hidden>
 <dialog id="help">
 @@include(src/help_intro.html)@@
-  <p>Exit hints and the exit list come from the NC interstate exit lists snapshot built into this file (Wikipedia, retrieved 2026-11-04). They are a cross-check, not a live closure feed.</p>
+  <p>Exit hints and the exit list come from the NC interstate exit lists snapshot built into this file (Wikipedia, retrieved 2026-11-04; mile markers of I-73 exit 70 and I-795 exits 20 and 22 corrected from NCDOT road data on 2026-12-07). They are a cross-check, not a live closure feed.</p>
   <p><strong>Exit list.</strong> With an interstate route chosen, “near Exit” is a list in travel order for the direction you pick. Closed or unopened exits, and exits whose notes say there is no exit for that direction of travel, are hidden with a count (tick “show” to see them). Choosing an exit fills the county. Pick “Other exit…” to type one. For I-40 the shared I-85 exits (I-85 numbering, 131 to 163) are listed in their own group.</p>
   <p><strong>Directions.</strong> One- and two-digit interstates offer only their own axis (even numbers east/west, odd north/south; I-26 is east/west), plus Both Directions. Inner/Outer Loop is offered only for I-277 and I-485 (SOP 14.3.8). Other routes offer the four compass directions, Both Directions, Inbound and Outbound. A value already stored that the route does not allow stays visible and is flagged.</p>
   <p><strong>Detection source.</strong> Log how the incident was first detected, not how it was confirmed (SOP 15.4.2). Hover an option for what it means.</p>
@@ -55,6 +55,7 @@
 @@include(src/log/10_event_forms.js)@@
 @@include(src/log/11_mini_update_draft.js)@@
 @@include(src/log/12_ncdot_lookups.js)@@
+@@include(src/log/12b_snapshot_map.js)@@
 @@include(src/log/13_lane_impact.js)@@
 @@include(src/log/14_v32_interface.js)@@
 @@include(src/log/15_page_wiring.js)@@

@@ -1,0 +1,58 @@
+{
+"features": [
+{
+"attributes": {
+"Name": "PCCTV05-I440-1M_JONESFRANKLIN",
+"LocationDescr": "I-40_White Oak Rd",
+"Lat": 35.77052,
+"Long": -78.72308,
+"DeviceType": "Encoder"
+}
+},
+{
+"attributes": {
+"Name": "PCCTV05-I440-2E_WESTERN",
+"LocationDescr": "D05-1039 I-40 @ US 70 Bus",
+"Lat": 35.78455,
+"Long": -78.69766,
+"DeviceType": "Encoder"
+}
+},
+{
+"attributes": {
+"Name": "PCCTV05-I440-4W_WADE",
+"LocationDescr": "D05-1037.5 I-40 @ mm 301",
+"Lat": 35.80479,
+"Long": -78.69441,
+"DeviceType": "Encoder"
+}
+},
+{
+"attributes": {
+"Name": "CCTV05-I440-5E_LAKEBOONETRAIL",
+"LocationDescr": "I-440 @ Lake Boone Tr",
+"Lat": 35.81556422,
+"Long": -78.69042277,
+"DeviceType": "Encoder"
+}
+},
+{
+"attributes": {
+"Name": "CCTV05-I440-6W_RIDGE",
+"LocationDescr": "I-440 @ Ridge Rd",
+"Lat": 35.83320926,
+"Long": -78.67544398,
+"DeviceType": "Encoder"
+}
+},
+{
+"attributes": {
+"Name": "DMS05-I440-12E_YONKERS",
+"LocationDescr": "I-440 @ Yonkers Rd",
+"Lat": 35.80497445,
+"Long": -78.59662592,
+"DeviceType": "DMS"
+}
+}
+]
+}

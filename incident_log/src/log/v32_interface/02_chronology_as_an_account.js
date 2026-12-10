@@ -1,5 +1,5 @@
 /* ---- the chronology as an account of each incident ---- */
-function routeText(r){if(!r.prefix&&!r.number)return "";return (r.prefix||"")+(/-$/.test(r.prefix||"")?"":" ")+(r.number||"")+(r.suffix?" "+r.suffix:"")+(r.direction?" "+r.direction:"");}
+function routeText(r){if(!r.prefix&&!r.number)return "";return (r.prefix||"")+(/-$/.test(r.prefix||"")?"":" ")+(r.number||"")+suffixText(r.suffix)+(r.direction?" "+r.direction:"");}
 function narrativeHeading(inc){
   var st=fold(inc), b=inc.base, ds=startEvent(inc), p=ds?(ds.patch||{}):{};
   var route=[routeText(b)].concat(b.conc.map(routeText)).filter(Boolean).join(" / ");

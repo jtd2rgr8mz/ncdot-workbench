@@ -1,0 +1,178 @@
+{
+ "_note": "Reconstructed 4 Dec 2026 from Austin's screenshot of his test entry (I-885 East, Exit 7, Durham), not exported from his browser. e7 is a lane count typed in the line after the diagram, the step that raised the false 'lanes are required' error before L47. Shift date set to 4 Dec (his page had a stale 18 Nov).",
+ "v": 1,
+ "shift": {
+  "date": "2026-12-04",
+  "crossesMidnight": false
+ },
+ "fmt24": true,
+ "autoIcm": true,
+ "nextN": 2,
+ "publishedAt": null,
+ "incidents": [
+  {
+   "id": "t1",
+   "n": 1,
+   "base": {
+    "prefix": "I-",
+    "number": "885",
+    "suffix": "",
+    "direction": "East",
+    "conc": [],
+    "routeName": "",
+    "exit": "7",
+    "exitKey": "",
+    "crossStreet": "",
+    "county": "Durham",
+    "atms": "",
+    "tims": "",
+    "icmZone": 0
+   },
+   "events": [
+    {
+     "id": "e1",
+     "type": "detected",
+     "at": "2026-12-04T15:56",
+     "logged": "2026-12-04T22:26:00.000Z",
+     "patch": {
+      "source": "IMAP",
+      "kind": "crash"
+     },
+     "text": ""
+    },
+    {
+     "id": "e2",
+     "type": "lanes",
+     "at": "2026-12-04T15:56",
+     "logged": "2026-12-04T22:26:10.000Z",
+     "patch": {
+      "lanesClosed": "1",
+      "lanesTotal": "2",
+      "affecting": "primary"
+     },
+     "text": "",
+     "src": "row"
+    },
+    {
+     "id": "e3",
+     "type": "lanes",
+     "at": "2026-12-04T16:13",
+     "logged": "2026-12-04T22:28:00.000Z",
+     "patch": {
+      "affecting": "shoulder",
+      "lanesClosed": "0",
+      "lanesTotal": "2",
+      "layout": {
+       "ls": true,
+       "rs": true,
+       "names": [
+        "Center Left",
+        "Center Right"
+       ]
+      },
+      "blocked": [
+       "LS"
+      ],
+      "special": "",
+      "specialOther": ""
+     },
+     "text": ""
+    },
+    {
+     "id": "e4",
+     "type": "lanes",
+     "at": "2026-12-04T16:55",
+     "logged": "2026-12-04T22:28:30.000Z",
+     "patch": {
+      "affecting": "primary",
+      "lanesClosed": "1",
+      "lanesTotal": "2",
+      "layout": {
+       "ls": true,
+       "rs": true,
+       "names": [
+        "Center Left",
+        "Center Right"
+       ]
+      },
+      "blocked": [
+       "LS",
+       "L0"
+      ],
+      "special": "",
+      "specialOther": ""
+     },
+     "text": ""
+    },
+    {
+     "id": "e5",
+     "type": "lanes",
+     "at": "2026-12-04T17:16",
+     "logged": "2026-12-04T22:29:00.000Z",
+     "patch": {
+      "affecting": "shoulder",
+      "lanesClosed": "0",
+      "lanesTotal": "2",
+      "layout": {
+       "ls": true,
+       "rs": true,
+       "names": [
+        "Center Left",
+        "Center Right"
+       ]
+      },
+      "blocked": [
+       "LS"
+      ],
+      "special": "",
+      "specialOther": ""
+     },
+     "text": "Moved back to shoulder"
+    },
+    {
+     "id": "e6",
+     "type": "reopened",
+     "at": "2026-12-04T17:20",
+     "logged": "2026-12-04T22:30:00.000Z",
+     "patch": {},
+     "text": "",
+     "src": "row"
+    },
+    {
+     "id": "e7",
+     "type": "lanes",
+     "at": "2026-12-04T17:21",
+     "logged": "2026-12-04T22:30:05.000Z",
+     "patch": {
+      "lanesClosed": "0",
+      "lanesTotal": "2",
+      "affecting": "shoulder",
+      "layout": false,
+      "blocked": []
+     },
+     "text": "",
+     "src": "row"
+    },
+    {
+     "id": "e8",
+     "type": "queue",
+     "at": "2026-12-04T17:29",
+     "logged": "2026-12-04T22:29:30.000Z",
+     "patch": {
+      "queue": "0"
+     },
+     "text": ""
+    },
+    {
+     "id": "e9",
+     "type": "cleared",
+     "at": "2026-12-04T17:30",
+     "logged": "2026-12-04T22:30:30.000Z",
+     "patch": {},
+     "text": "",
+     "src": "row"
+    }
+   ]
+  }
+ ]
+}

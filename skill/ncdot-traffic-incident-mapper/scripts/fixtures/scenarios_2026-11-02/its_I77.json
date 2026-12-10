@@ -1,0 +1,85 @@
+{
+"features": [
+{
+"attributes": {
+"Name": "CCTV-0I0077N0016.14",
+"LocationDescr": "I-77 @ N of Sunset Rd",
+"Lat": 35.31330422,
+"Long": -80.8473587,
+"DeviceType": "Encoder"
+}
+},
+{
+"attributes": {
+"Name": "CCTV-0I0077S0017.45",
+"LocationDescr": "I-77 S @ MM 17.45",
+"Lat": 35.33319807,
+"Long": -80.84883794,
+"DeviceType": "Encoder"
+}
+},
+{
+"attributes": {
+"Name": "CCTV-0I0077N0018.47",
+"LocationDescr": "I-77 @ Harris Blvd",
+"Lat": 35.34810568,
+"Long": -80.8476162,
+"DeviceType": "Encoder"
+}
+},
+{
+"attributes": {
+"Name": "SW10-I77-18.47N",
+"LocationDescr": "I-77 N @ MM 18.47",
+"Lat": 35.3562962,
+"Long": -80.85886002,
+"DeviceType": "Switch"
+}
+},
+{
+"attributes": {
+"Name": "CCTV-0I0077S0020.51",
+"LocationDescr": "I-77 @ Hambright Rd",
+"Lat": 35.37645394,
+"Long": -80.84684372,
+"DeviceType": "Encoder"
+}
+},
+{
+"attributes": {
+"Name": "CCTV-0I0077N0021.35",
+"LocationDescr": "I-77 @ MM 21.35 (Gilead Rd)",
+"Lat": 35.37764365,
+"Long": -80.8473587,
+"DeviceType": "Encoder"
+}
+},
+{
+"attributes": {
+"Name": "SW-0I0077N0021.35",
+"LocationDescr": "I-77 @ MM 21.35 (Gilead Rd)",
+"Lat": 35.32724061,
+"Long": -80.92851162,
+"DeviceType": "Switch"
+}
+},
+{
+"attributes": {
+"Name": "CCTV-0I0077S0021.43",
+"LocationDescr": "I-77 @ MM 21.43",
+"Lat": 35.37962937,
+"Long": -80.84945887,
+"DeviceType": "Encoder"
+}
+},
+{
+"attributes": {
+"Name": "DMS10-I77-23.5N",
+"LocationDescr": "I-77 N @ MM 23.5",
+"Lat": 35.40861256,
+"Long": -80.8571595,
+"DeviceType": "DMS"
+}
+}
+]
+}

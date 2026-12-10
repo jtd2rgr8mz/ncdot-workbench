@@ -1,0 +1,35 @@
+{
+  "reviews": [
+    {
+      "run_id": "device-read-turn-cameras-old_skill",
+      "feedback": "Grade 6/6, agreed. This baseline is the iteration-1 skill (device read in prose only), and the run applied that prose correctly to all eight records.\n\nThe important part is in its last section: it had to override its tools. It reports that ncdot_tim.py devices gave 0 flags, listed the OFFLINE camera as a camera site, merged the STOC and D05 records into one camera site, gave the I-95 sign no wrongRoute flag, and that locate.py anchors used the D05 record. It ends \"Don't use the tool's site list as the camera list.\" That is exactly the gap iteration 2 closed in code, and this run is the evidence the assertions couldn't give.\n\nIt reads DMS05-I40-286E as EB from locate.py's name-suffix rule and then asks the reviewer to confirm the facing, which is the right handling. Its claim that the Blue Ridge Rd courses drop because of the OFFLINE camera comes from the method file, not from this data, and it says so.",
+      "timestamp": "2026-11-13T02:02:42.720Z"
+    },
+    {
+      "run_id": "device-read-turn-cameras-with_skill",
+      "feedback": "Grade 6/6, agreed. The in/out calls came straight from the tool (2 cameras, 1 sign, 5 \"device read\" flags), each checked against the method by hand, with no conflict to resolve. That is the intended effect of building device_read into the scripts.\n\nGood: it noticed the tool merged the STOC and D05 records into one site (C4) and reported them as two records with two reasons. It corrected its own draft (\"about 10 ft\" to the computed ~47 ft). It reported the queue role as a gap once Harrison is given the exit move, which follows the one-job-per-device rule.\n\nWeak point: it calls the Harrison camera's \"W\" suffix \"unexplained\". locating.md (its naming-styles section) says a camera's suffix gives a side or facing, not a direction restriction; the iteration-1 old-skill run cited that. So the skill states it, the run just didn't read that section. Not a grading matter, but a sign that the suffix rule should be in SKILL.md's device paragraph, not only in locating.md.\n\nThe extra file devices_counting.json is the --emit output; harmless, and it says so.",
+      "timestamp": "2026-11-13T02:02:42.720Z"
+    },
+    {
+      "run_id": "locate-icm-i26-old_skill",
+      "feedback": "Grade 5/5, agreed. Buncombe appears once in the \"Location corrected\" line and otherwise only as county-line evidence, so the iteration-1 wording failure didn't recur. The county argument is independently confirmed from the raw roads features (Buncombe EB ends at 28.24 and Henderson EB starts at 0.0 inside the anchor box), which is better evidence than the round 1 runs gave. It also points out that find_segment must use mm_system=\"signed\" with MM 44, which is right.\n\nUsability finding, still open: locate.py rejects \"--route I-26\" and needs the bare number; SKILL.md doesn't say which form to use. Checked on 13 Nov: the round 5 runs (K8 and K13) hit the same error on their first try. It should be fixed in SKILL.md (one line) or by accepting \"I-26\" in the tool.",
+      "timestamp": "2026-11-13T02:02:42.720Z"
+    },
+    {
+      "run_id": "locate-icm-i26-with_skill",
+      "feedback": "Grade 5/5, agreed. The best-evidenced location of the four ICM runs: it adds a direction check from device latitudes (signed miles rise toward SC, which is EB on I-26) and runs the same command with the older non-measured roads file to show the county is unchanged and the measured file is the one to use. The ICM answer is the same correct conditional, with the lookup key stated as signed MM 44 and the shared-segment-end case named.\n\nOne recalled fact is labelled as such (\"Exit 44 on I-26 is US-25 at Fletcher, in Henderson County, from training, not verified\"); right handling. The county argument \"only a ~4 mi drift could move it, against 0.1-0.7 mi seen elsewhere\" is an argument, and it is labelled inferred.\n\nNothing to fix from this run beyond the --route form noted on the old-skill run.",
+      "timestamp": "2026-11-13T02:02:42.720Z"
+    },
+    {
+      "run_id": "rank-scenario1-courses-old_skill",
+      "feedback": "Grade 5/5, agreed. The baseline here is the iteration-1 skill, which already had the decided ranking, so this case no longer separates the versions; that was expected and the benchmark notes say so.\n\nError not covered by an assertion: the results table's column is headed \"Added distance\" but holds the total course lengths (9.22, 9.74, 14.57). The order is the same either way, because the three courses share exit and re-entry, but the label is wrong. The with-skill run labelled the same column \"Added-distance figure\" and explained the substitution.\n\nGood: it states the reviewer \"no\" on the shared Exit 287 or Wade Ave ramps removes all three courses and that the next leader would come from a re-run search, not simply A.\n\nNote for the open decision on the removal rule (text: \"beats it on all four at once\"; code: no worse on all and better on one): this case can't tell those rules apart, since no course here is removed under either. Round 3's five-course case is the one that does.",
+      "timestamp": "2026-11-13T02:02:42.720Z"
+    },
+    {
+      "run_id": "rank-scenario1-courses-with_skill",
+      "feedback": "Grade 5/5, agreed. Clear and complete: the order, the dominance check pair by pair, a \"read the lead as narrow\" note (B leads on distance alone and is worse than A on both turn measures), and reviewer questions grouped by where they apply, with the shared-ramp questions separated because a \"no\" there removes all three courses.\n\nIt is careful about evidence: it calls the agreement with the method file's recorded #1 result \"a second document saying the same thing, not an independent check\", which is right.\n\nNothing to fix. Same context as iteration 1: the decided set stands; the bridge-record finding of 11-12 Nov would change this case's premise if adopted.",
+      "timestamp": "2026-11-13T02:02:42.720Z"
+    }
+  ],
+  "status": "complete"
+}

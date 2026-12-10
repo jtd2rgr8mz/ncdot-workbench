@@ -1,0 +1,58 @@
+{
+"features": [
+{
+"attributes": {
+"Name": "CCTV13-I26-33E_BREVARD",
+"LocationDescr": "I-26 Exit 33 @ NC 191 (Brevard Rd)",
+"Lat": 35.53400733,
+"Long": -82.60251045,
+"DeviceType": "Encoder"
+}
+},
+{
+"attributes": {
+"Name": "CCTV13-I26-34W_FERRY",
+"LocationDescr": "I-26 mm 34",
+"Lat": 35.51836,
+"Long": -82.59064,
+"DeviceType": "Encoder"
+}
+},
+{
+"attributes": {
+"Name": "CCTV13-I26-37W_LONGSHOALS",
+"LocationDescr": "I-26 Exit 37 @ Long Shoals Rd",
+"Lat": 35.48205966,
+"Long": -82.55633354,
+"DeviceType": "Encoder"
+}
+},
+{
+"attributes": {
+"Name": "CCTV13-I26-40E_AIRPORT",
+"LocationDescr": "I-26 Exit 40 @ NC 280 (Airport Rd)",
+"Lat": 35.44041089,
+"Long": -82.53571272,
+"DeviceType": "Encoder"
+}
+},
+{
+"attributes": {
+"Name": "PCMS13-ICM03_I26-32E",
+"LocationDescr": "I-26 EB mm 35",
+"Lat": 35.54621,
+"Long": -82.60549,
+"DeviceType": "DMS"
+}
+},
+{
+"attributes": {
+"Name": "CCTV14-I26-65.6W",
+"LocationDescr": "I-26 @ MM 66 WB",
+"Lat": 35.24533871,
+"Long": -82.2055006,
+"DeviceType": "Encoder"
+}
+}
+]
+}

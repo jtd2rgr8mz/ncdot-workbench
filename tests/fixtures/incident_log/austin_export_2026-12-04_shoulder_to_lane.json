@@ -1,0 +1,126 @@
+{
+ "v": 1,
+ "shift": {
+  "date": "2026-11-18",
+  "crossesMidnight": false
+ },
+ "fmt24": true,
+ "autoIcm": true,
+ "nextN": 2,
+ "publishedAt": "2026-11-18T19:22:43.954Z",
+ "incidents": [
+  {
+   "id": "uhmc61sflrd",
+   "n": 1,
+   "base": {
+    "prefix": "US",
+    "number": "70",
+    "suffix": "BUS",
+    "direction": "West",
+    "conc": [],
+    "routeName": "",
+    "exit": "1",
+    "exitKey": "",
+    "crossStreet": "Raynor",
+    "county": "Wake",
+    "atms": "12345678910",
+    "tims": "",
+    "icmZone": 0,
+    "exitBy": "",
+    "countyBy": ""
+   },
+   "events": [
+    {
+     "id": "8ld0q4lflrd",
+     "type": "detected",
+     "at": "2026-11-18T18:12",
+     "logged": "2026-12-04T23:35:02.377Z",
+     "patch": {
+      "source": "CCTV",
+      "kind": "crash"
+     },
+     "text": ""
+    },
+    {
+     "id": "6jcrs71g9ft",
+     "type": "lanes",
+     "at": "2026-11-18T18:12",
+     "logged": "2026-12-04T23:35:36.425Z",
+     "patch": {
+      "lanesClosed": "0",
+      "lanesTotal": "3",
+      "affecting": "primary"
+     },
+     "text": "",
+     "src": "row"
+    },
+    {
+     "id": "t3ef7ohgj01",
+     "type": "queue",
+     "at": "2026-11-18T18:12",
+     "logged": "2026-12-04T23:35:45.457Z",
+     "patch": {
+      "queue": "0"
+     },
+     "text": "",
+     "src": "row"
+    },
+    {
+     "id": "f56w20wgx36",
+     "type": "lanes",
+     "at": "2026-12-04T18:35",
+     "logged": "2026-12-04T23:36:03.714Z",
+     "patch": {
+      "affecting": "shoulder",
+      "lanesClosed": "1",
+      "lanesTotal": "3",
+      "layout": {
+       "ls": true,
+       "rs": true,
+       "names": [
+        "Inner Left",
+        "Center",
+        "Inner Right"
+       ]
+      },
+      "blocked": [
+       "RS",
+       "LS",
+       "L0"
+      ],
+      "special": "",
+      "specialOther": ""
+     },
+     "text": ""
+    },
+    {
+     "id": "me7nta1idzu",
+     "type": "lanes",
+     "at": "2026-12-04T18:16",
+     "logged": "2026-12-04T23:37:12.282Z",
+     "patch": {
+      "affecting": "shoulder",
+      "lanesClosed": "0",
+      "lanesTotal": "3",
+      "layout": {
+       "ls": true,
+       "rs": true,
+       "names": [
+        "Inner Left",
+        "Center",
+        "Inner Right"
+       ]
+      },
+      "blocked": [
+       "RS",
+       "LS"
+      ],
+      "special": "",
+      "specialOther": ""
+     },
+     "text": ""
+    }
+   ]
+  }
+ ]
+}

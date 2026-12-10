@@ -83,7 +83,7 @@ function updateList(inc,st){
   sortedEvents(inc).forEach(function(ev){
     var p=ev.patch||{};
     if(ev.type==="lanes"){
-      Object.keys(run).forEach(function(k){if(p[k]!=null)run[k]=p[k];});
+      Object.keys(run).forEach(function(k){if(p[k]!=null)run[k]=p[k];}); run.affecting=laneAffecting(run);
       lane=carry(laneState(run),lane); slot(ev.at).lane=lane;
     }else if(ev.type==="reopened"&&lane){
       lane=carry({kind:"lanes",closed:0,total:lane.total,ramp:lane.ramp,names:[],sh:lane.sh,special:lane.special},lane); slot(ev.at).lane=lane;

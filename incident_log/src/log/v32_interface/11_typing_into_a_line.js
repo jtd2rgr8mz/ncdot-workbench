@@ -38,20 +38,24 @@ function applyField(inc,key,el){
   if(key==="kind"){ensureDetected(inc).patch.kind=v;return "events";}
   if(key==="reopened"||key==="cleared"){return setTimedEvent(inc,key,v)?"events":"bad";}
   if(key==="lanesClosed"||key==="lanesTotal"||key==="affecting"){
-    var t=$("table[data-row='"+inc.id+"']"), g=function(k){var e=t.querySelector("[data-f='"+k+"']");return e?e.value:"";};
+    /* a count typed in the new line has no row of its own yet: read the line it was typed in (4 Dec: this threw, and each try left a hidden empty entry) */
+    var t=$("table[data-row='"+inc.id+"']")||(el.closest&&el.closest("table[data-row]")), g=function(k){var e=t&&t.querySelector("[data-f='"+k+"']");return e?e.value:"";};
     var st=fold(inc), p={lanesClosed:g("lanesClosed"),lanesTotal:g("lanesTotal"),affecting:g("affecting")};
     if(st.layout&&key!=="affecting"){p.layout=false;p.blocked=[];}   /* counts typed in the line: the diagram no longer matches them */
     rowEvent(inc,"lanes",p); return "events";
   }
   if(key==="queue"){if(String(v).trim()==="")return "none"; rowEvent(inc,"queue",{queue:v}); return "events";}
   if(/^cond_/.test(key)){var p2={};p2[key.slice(5)]=!!v;rowEvent(inc,"cond",p2);return "events";}
-  if(/^(queried|sign|signDeact|signReason|signal|signalDeact|signalReason)$/.test(key)){var p3={};p3[key]=v;rowEvent(inc,"icm",p3);return "events";}
+  if(/^(queried|sign|signDeact|signReason)$/.test(key)){var p3={};p3[key]=v;rowEvent(inc,"icm",p3);return "events";}
   return "none";
 }
 function onField(e,isChange){
   var el=e.target, key=el.getAttribute&&el.getAttribute("data-f"); if(!key||!el.hasAttribute("data-r"))return;
-  if(!isChange&&(el.tagName==="SELECT"||el.type==="checkbox"||/^(start|reopened|cleared|lanesClosed|lanesTotal|queue|sign|signReason|signal|signalReason)$/.test(key)))return;   /* these are taken when the value is finished */
-  var inc=incOf(el), isNew=!inc;
+  if(!isChange&&(el.tagName==="SELECT"||el.type==="checkbox"||/^(start|reopened|cleared|lanesClosed|lanesTotal|queue|sign|signReason)$/.test(key)))return;   /* these are taken when the value is finished */
+  /* the new line's field that made an entry belongs to that entry from then on: re-drawing the rows removes the focused field,
+     and Chrome then sends it a change event, which made a second entry for every keystroke (4 Dec, Austin's 5 identical entries) */
+  var inc=incOf(el)||(el._madeInc&&S.incidents.filter(function(i){return i.id===el._madeInc;})[0])||null, isNew=!inc;
+  if(isNew&&el.getAttribute("data-r")==="__new"&&!el.isConnected)return;
   if(el.tagName==="SELECT"&&(el.value==="__all"||el.value==="__allExits")){   /* widen a narrowed list; nothing is recorded */
     if(!inc)return;
     var county=el.value==="__all", cell=el.parentNode;
@@ -64,11 +68,14 @@ function onField(e,isChange){
     if(el.type!=="checkbox"&&!String(el.value).trim())return;
     if(TIME_KEYS.indexOf(key)>=0&&!parseHM(el.value)){paint(el,V32_RED,BAD_TIME);return;}   /* nothing is created from a value that cannot be read */
     var at=nowAt(); if(key==="start"){var hm=parseHM(el.value);if(hm)at=resolveAt({events:[]},hm);}
-    inc=makeIncident({at:at}); S.incidents.push(inc); FRESH[inc.id]=true; ui.focusTo=inc.id;
+    inc=makeIncident({at:at}); S.incidents.push(inc); ui.focusTo=inc.id; el._madeInc=inc.id;
   }
-  var r=applyField(inc,key,el);
+  var r;
+  try{r=applyField(inc,key,el);}
+  catch(x){if(isNew){S.incidents=S.incidents.filter(function(i){return i!==inc;});S.nextN--;}throw x;}   /* a failed first value leaves no entry behind */
   if(r==="bad"){BAD[inc.id+"|"+key]=el.value;refreshRows();paint(el,V32_RED,BAD_TIME);return;}
   delete BAD[inc.id+"|"+key];
+  if(isNew)showNew(inc);
   if(isChange&&/^(prefix|number|suffix|direction|exit|county)$/.test(key))autofill(inc);
   if((key==="start"||key==="reopened"||key==="cleared")&&r==="events"){var hm2=parseHM(el.value);if(hm2)el.value=fmtHM(hm2.h,hm2.m,S.fmt24);}
   touch(isNew||r==="exitFree");
@@ -90,7 +97,7 @@ document.addEventListener("change",function(e){
   if(el.matches&&el.matches("#evform [name=time]")){var inc=currentInc(),hm=parseHM(el.value);
     if(hm){el.value=fmtHM(hm.h,hm.m,S.fmt24);var d=$("#evform [name=date]");if(d&&!d.dataset.touched&&!ui.form.evId)d.value=resolveAt(inc,hm).slice(0,10);}return;}
   if(el.matches&&el.matches("#evform [name=date]")){el.dataset.touched="1";return;}
-  if(el.id==="shiftDate"){S.shift.date=el.value||S.shift.date;save();return;}
+  if(el.id==="shiftDate"){S.shift.date=el.value||S.shift.date;save();refreshRows();return;}
   if(el.id==="crossMid"){S.shift.crossesMidnight=el.checked;save();renderOutput();return;}
   if(el.id==="fmt24"){S.fmt24=el.checked;save();renderRows();renderOutput();return;}
   if(el.id==="autoIcm"){S.autoIcm=el.checked;save();refreshRows();renderOutput();return;}

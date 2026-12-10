@@ -1,0 +1,85 @@
+{
+"features": [
+{
+"attributes": {
+"Name": "HPT-I85-111N_MAIN",
+"LocationDescr": "SR1009 (N. MAIN STREET) AT I-85 NB RAMPS",
+"Lat": 35.9036513,
+"Long": -79.95377541,
+"DeviceType": "Encoder"
+}
+},
+{
+"attributes": {
+"Name": "HPT-I85-112S_NC62",
+"LocationDescr": "NC62 (LIBERTY ROAD) AT I-85 SB RAMPS",
+"Lat": 35.92311541,
+"Long": -79.93721008,
+"DeviceType": "Encoder"
+}
+},
+{
+"attributes": {
+"Name": "HPT-I85-113N_I74",
+"LocationDescr": "US311 AT I-85 N",
+"Lat": 35.93004834,
+"Long": -79.92592335,
+"DeviceType": "Encoder"
+}
+},
+{
+"attributes": {
+"Name": "CCTV07-I85-122S_I73N",
+"LocationDescr": "I-85 @ E of NC 220",
+"Lat": 36.00333686,
+"Long": -79.8268345,
+"DeviceType": "Encoder"
+}
+},
+{
+"attributes": {
+"Name": "CCTV07-I85-123N_RANDLEMAN",
+"LocationDescr": "I-85 @ Randleman Rd",
+"Lat": 36.00017423,
+"Long": -79.80622843,
+"DeviceType": "Encoder"
+}
+},
+{
+"attributes": {
+"Name": "DMS07-I85-123N",
+"LocationDescr": "I-85 NB @ Randleman Rd",
+"Lat": 36.00016989,
+"Long": -79.80632767,
+"DeviceType": "DMS"
+}
+},
+{
+"attributes": {
+"Name": "DMS07-I85-124S",
+"LocationDescr": "I-85 SB @ mm 124",
+"Lat": 36.00084582,
+"Long": -79.78314131,
+"DeviceType": "DMS"
+}
+},
+{
+"attributes": {
+"Name": "CCTV07-I85-164N_OLDNC86",
+"LocationDescr": "I-85 @ MM 164",
+"Lat": 36.05696083,
+"Long": -79.10440564,
+"DeviceType": "Encoder"
+}
+},
+{
+"attributes": {
+"Name": "CCTV07-I85-165S_NC86",
+"LocationDescr": "I-85 @ MM 165",
+"Lat": 36.05932542,
+"Long": -79.08263281,
+"DeviceType": "Encoder"
+}
+}
+]
+}

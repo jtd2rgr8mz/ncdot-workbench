@@ -21,6 +21,17 @@ step "workbench look"                   node "$T/look.test.js" workbench "$WREF"
 step "graph cross-check (workbench)"    node "$T/graph_crosscheck.js" "$WC" "$OUT/graph_crosscheck.json"
 step "incident log trial and variants"  sh "$T/incident_log.test.sh" "$LREF" "$LC" "$OUT/incident_log"
 step "incident log look"                node "$T/look.test.js" incident_log "$LREF" "$LC" "$OUT/look" "$T/fixtures/saved_entries.json"
+I=$T/incident_log; F=$T/fixtures/incident_log
+step "incident log lane view (Austin's 4 Dec test entry)" node "$I/lane_view.test.js" "$LC" "$F/austin_test_2026-12-04_lane_moves.json" "$OUT/lane_view_candidate.png"
+step "incident log shoulder entry moved to a lane (Austin's 4 Dec export)" node "$I/shoulder_to_lane.test.js" "$LC" "$F/austin_export_2026-12-04_shoulder_to_lane.json"
+step "incident log snapshot on a Business route (Austin's US 70 BUS entry)" node "$I/bus_snapshot.test.js" "$LC" "$F/austin_export_2026-12-04_shoulder_to_lane.json"
+step "incident log in two tabs (Austin's cleared log refilled, 4 Dec)" node "$I/two_tabs.test.js" "$LC" "$F/austin_export_2026-12-04_stale_shift_date.json"
+step "incident log new line on an empty log (Austin's 5 identical entries, 4 Dec)" node "$I/new_line_lanes.test.js" "$LC"
+step "incident log random actions, empty log (seed 31)" node "$I/random_actions.test.js" "$LC" "$F/empty_log.json" 31 60
+step "incident log random actions, Austin's lane test (seed 42)" node "$I/random_actions.test.js" "$LC" "$F/austin_test_2026-12-04_lane_moves.json" 42 60
+step "incident log shift buttons: Export, Import, New shift, Clear All, Undo (5 Dec)" node "$I/shift_flows.test.js" "$LC" "$F/austin_export_2026-12-04_stale_shift_date.json" "$F/austin_test_2026-12-04_lane_moves.json"
+step "incident log clean-up: numbering from 1, unfilled entries quiet until Compose, snapshot map (10 Dec)" env TZ=America/New_York node "$I/cleanup.test.js" "$LC" "$OUT/snapshot_map_candidate.png"
+step "incident log snapshot map: Esri layers asked for at the scale Esri serves (10 Dec)" env TZ=America/New_York node "$I/basemap_scale.test.js" "$LC"
 ten() { node "$T/ten_networks.js" "$NETDIR" "$WREF" > "$OUT/ten_reference.json" && node "$T/ten_networks.js" "$NETDIR" "$WC" > "$OUT/ten_candidate.json" && cmp "$OUT/ten_reference.json" "$OUT/ten_candidate.json"; }
 step "workbench on the ten stored networks" ten
 step "site lookup (recorded NCDOT replies)" node "$T/site/site.test.mjs" "$OUT/site"
@@ -28,6 +39,11 @@ step "app: site lookup screen (recorded replies)" node "$T/site/screen.test.js" 
 step "app: the rules (class, impact, routes, Special Alert, TIMS drafts)" node "$T/app/rules.test.mjs"
 app_file() { node "$HERE/app/build.mjs" "$OUT/ncdot_operator_app.html" && node "$T/app/app.test.js" "$OUT/ncdot_operator_app.html" "$OUT/app"; }
 step "app: one incident through the single-file app (demo)" app_file
+# The other tools (since the 10 Dec handoff; see handoff/TOOLS.md). Python 3 standard library only.
+icm() { (cd "$HERE/icm_engine" && for t in test_icm_matrix test_icm_schema_sqlite test_icm_schema_variants test_icm_real_data; do python3 -B -W ignore "$t.py" || exit 1; done); }
+step "ICM engine: 72 tests (11 engine, 35 SQLite schema, 14 schema variants, 12 on the real backend rows)" icm
+skill() { (cd "$HERE/skill/ncdot-traffic-incident-mapper" && python3 -B scripts/ncdot_tim.py selftest && python3 -B scripts/locate.py selftest); }
+step "skill: ncdot_tim.py and locate.py self-tests" skill
 printf "%b\n" "$R" | tee "$OUT/summary.txt"
 echo "outputs in $OUT"
 ! grep -q '^FAIL' "$OUT/summary.txt"

@@ -1,0 +1,11 @@
+{"started":"2026-11-06T23:07:29.420Z","finished":"2026-11-06T23:07:41.661Z","run_by":"scripts/probe_roads_error.js as packaged (final version, with pointNoType), in the Claude desktop app's built-in browser on Austin's computer, tab on gis11.services.ncdot.gov",
+"spatial":{"wake_I40_MM300":{"sent":20,"failed":5,"pattern":".....X.X.X..X..X....","messages":["Failed to execute query."],"counts":[4]},
+"charlotte":{"sent":20,"failed":4,"pattern":"X.X...X.X...........","messages":["Failed to execute query."],"counts":[0]},
+"asheville":{"sent":20,"failed":8,"pattern":"XX..X..X....X.X.X..X","messages":["Failed to execute query."],"counts":[0]}},
+"nonSpatial":{"sent":20,"failed":0,"pattern":"....................","messages":[],"counts":[116]},
+"itsSpatial":{"sent":20,"failed":0,"pattern":"....................","messages":[],"counts":[4]},
+"retry":{"triesNeeded":"1 1 1 1 1 1 1 1 3 2 2 2 1 2 2 1 2 1 2 1 2 1 2 2 1","worst":3},
+"badField":{"sent":5,"failed":5,"pattern":"XXXXX","messages":["Failed to execute query."],"counts":[]},
+"badGeometry":{"sent":3,"failed":0,"pattern":"...","messages":[],"counts":[459367]},
+"pointNoType":{"envelopeWithoutGeometryType":4,"pointWithGeometryType":4,"pointWithoutGeometryType":9224,"statewideInterstates":9224},
+"totals":{"nonSpatialFailed":0,"nonSpatialSent":40,"spatialFailed":17,"spatialSent":60}}

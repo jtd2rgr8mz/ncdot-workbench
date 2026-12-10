@@ -78,6 +78,32 @@ textarea.ef  { width: 100%; min-height: 5em; font-family: Calibri, sans-serif; f
 .lcfg     { margin: 0.3em 0; }
 .lcfg > label { margin-right: 0.6em; }
 .lsum     { font-size: 0.9em; margin: 0.2em 0; }
+/* lane / shoulder view under the entry line (4 Dec): the diagram's cells, smaller and not clickable.
+   Scoped under .entryTable td so the template's "td div" rule (inline-block, margins) does not apply to them. */
+.entryTable td div.laneView      { display: block; margin: 0.1em 0 0.3em 0.4em; }
+.entryTable td div.laneView div  { margin: 0; }
+.entryTable td .laneView .lv     { display: flex; align-items: stretch; gap: 0.6em; }
+.entryTable td .laneView .lvh    { font-size: 0.85em; font-weight: bold; white-space: nowrap; align-self: center; }
+.entryTable td .laneView .lvx    { display: flex; gap: 3px; align-items: stretch; flex: 0 1 46em; }
+.entryTable td .laneView .lvl    { display: flex; flex-direction: column; align-items: center; justify-content: center; flex: 1; min-width: 3.6em; border: 0.1em solid #808080; border-radius: 0.3em; background-color: white; padding: 0.2em 0.1em; text-align: center; font-family: Calibri, sans-serif; line-height: 1.15; }
+.entryTable td .laneView .lvl.sh { flex: 0.6; min-width: 3em; background-color: #ececec; }
+.entryTable td .laneView .lvl span { display: block; }
+.entryTable td .laneView .ar     { font-size: 0.9em; color: #3a3a3a; }
+.entryTable td .laneView .nm     { font-size: 0.75em; font-weight: bold; }
+.entryTable td .laneView .stt    { font-size: 0.75em; }
+.entryTable td .laneView .lvl.closed { background: repeating-linear-gradient(45deg, #ffb7b7, #ffb7b7 6px, white 6px, white 12px); border-color: #ff1818; }
+.entryTable td .laneView .lvl.unk    { border-style: dashed; background-color: #f6f6f6; }
+.entryTable td .laneView .lvl.notm   { border-style: dashed; color: #6a6a6a; }
+.entryTable td .laneView .lvc    { display: block; font-size: 0.85em; margin-top: 0.25em; }
+.entryTable td .laneView .lvhist { display: block; margin-bottom: 0.3em; }
+.entryTable td .laneView .lvrow  { display: flex; align-items: center; gap: 0.6em; margin-bottom: 2px; }
+.entryTable td .laneView .lvt    { font-size: 0.8em; font-weight: bold; width: 6.5em; text-align: right; white-space: nowrap; }
+.entryTable td .laneView .lvx.sm { flex: 0 1 30em; }
+.entryTable td .laneView .lvx.sm .lvl { min-width: 2.4em; padding: 0 0.1em; }
+.entryTable td .laneView .lvx.sm .lvl .ar { display: none; }
+.entryTable td .laneView .lvx.sm .lvl .nm, .entryTable td .laneView .lvx.sm .lvl .stt { font-size: 0.65em; }
+.entryTable td .laneView .lvs    { font-size: 0.8em; color: #3a3a3a; }
+.entryTable td .laneView .lvmore { font-size: 0.8em; color: #6a6a6a; margin-left: 7.1em; }
 
 /* in-page notices (in place of the browser's alert and confirm boxes) */
 #bar {
@@ -142,3 +168,4 @@ dialog {
 /* single removal at the entry number, and Clear All waiting for its second click */
 .numRemove { display: block; margin: 0.4em auto 0; font-size: 9pt; white-space: nowrap; }
 #clearAll.armed { background-color: #ffd6d6; border-color: #ff1818; font-weight: bold; }
+.shiftNote   { color: #b00000; font-size: 0.85em; font-weight: bold; }

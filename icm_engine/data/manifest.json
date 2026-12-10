@@ -1,0 +1,788 @@
+{
+ "source_sha256": "15ae596485f79ccc3f46fa189389e2a85634c6e13633075fb3b2497f2fe68744",
+ "source_bytes": 99717120,
+ "tables": {
+  "tblDMRoutes": {
+   "rows": 101,
+   "phones_removed": 104
+  },
+  "tblDMRouteDecisions": {
+   "rows": 14009,
+   "phones_removed": 0
+  },
+  "tblAltDetourRouteInfo": {
+   "rows": 256,
+   "phones_removed": 0
+  },
+  "tblSignDetails": {
+   "rows": 3539,
+   "phones_removed": 0
+  },
+  "tblSignalDetails": {
+   "rows": 6850,
+   "phones_removed": 1706
+  },
+  "tblCTB": {
+   "rows": 222,
+   "phones_removed": 0
+  },
+  "tblLog": {
+   "rows": 11359,
+   "copied": false
+  },
+  "tblName": {
+   "rows": 10456,
+   "copied": false
+  },
+  "tblFileOutput": {
+   "rows": 0,
+   "copied": false
+  }
+ },
+ "columns": {
+  "tblAltDetourRouteInfo": [
+   {
+    "name": "AltDetourRoute",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "TurnByTurn",
+    "type": "memo",
+    "size": 0,
+    "nullable": true
+   },
+   {
+    "name": "AdditionalDetails",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "AttachADR_Map",
+    "type": "complex",
+    "size": 4,
+    "nullable": true
+   }
+  ],
+  "tblCTB": [
+   {
+    "name": "CTBScenario",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "CTB",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "Standard Direction",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "ICM Direction",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   }
+  ],
+  "tblDMRouteDecisions": [
+   {
+    "name": "ID",
+    "type": "long",
+    "size": 4,
+    "nullable": true
+   },
+   {
+    "name": "DecisionMatrixId",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "TimeOfDay",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "LanesClosed",
+    "type": "double",
+    "size": 8,
+    "nullable": true
+   },
+   {
+    "name": "LanesOpen",
+    "type": "double",
+    "size": 8,
+    "nullable": true
+   },
+   {
+    "name": "DayOfWeek",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "ExpectedDurationMinutes",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "QueueThresholdMet",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "AltDetourRoute",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "AltDetourFileName",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "SignScenario",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "CTBScenario",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "SigTimingActionSet",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "BasisOfDecision",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   }
+  ],
+  "tblDMRoutes": [
+   {
+    "name": "DecisionMatrixId",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "DMSections",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "Direction",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "Lanes",
+    "type": "long",
+    "size": 4,
+    "nullable": true
+   },
+   {
+    "name": "BeginMM",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "EndMM",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "QueueThresholdQuestion",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "MapAttach",
+    "type": "complex",
+    "size": 4,
+    "nullable": true
+   },
+   {
+    "name": "MapFileName",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "HeavyTowing",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "LightTowing",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "DMSpecialNotes",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "AmPeakStart",
+    "type": "datetime",
+    "size": 8,
+    "nullable": true
+   },
+   {
+    "name": "AmPeakEnd",
+    "type": "datetime",
+    "size": 8,
+    "nullable": true
+   },
+   {
+    "name": "OffPeakDayStart",
+    "type": "datetime",
+    "size": 8,
+    "nullable": true
+   },
+   {
+    "name": "OffPeakDayEnd",
+    "type": "datetime",
+    "size": 8,
+    "nullable": true
+   },
+   {
+    "name": "PmPeakStart",
+    "type": "datetime",
+    "size": 8,
+    "nullable": true
+   },
+   {
+    "name": "PmPeakEnd",
+    "type": "datetime",
+    "size": 8,
+    "nullable": true
+   },
+   {
+    "name": "OffPeakEveningStart",
+    "type": "datetime",
+    "size": 8,
+    "nullable": true
+   },
+   {
+    "name": "OffPeakEveningEnd",
+    "type": "datetime",
+    "size": 8,
+    "nullable": true
+   },
+   {
+    "name": "OvernightStart",
+    "type": "datetime",
+    "size": 8,
+    "nullable": true
+   },
+   {
+    "name": "OvernightEnd",
+    "type": "datetime",
+    "size": 8,
+    "nullable": true
+   }
+  ],
+  "tblFileOutput": [
+   {
+    "name": "ID",
+    "type": "long",
+    "size": 4,
+    "nullable": true
+   },
+   {
+    "name": "Log_Date_Time",
+    "type": "datetime",
+    "size": 8,
+    "nullable": true
+   },
+   {
+    "name": "DecisionMatrixId",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "DMSections",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "Direction",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "BeginMM",
+    "type": "double",
+    "size": 8,
+    "nullable": true
+   },
+   {
+    "name": "EndMM",
+    "type": "double",
+    "size": 8,
+    "nullable": true
+   },
+   {
+    "name": "ExpectedDurationMinutes",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "MapAttach",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "AttachADR_Map",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "QueueThresholdQuestion",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "TimeOfDay",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "LanesClosed",
+    "type": "double",
+    "size": 8,
+    "nullable": true
+   },
+   {
+    "name": "LanesOpen",
+    "type": "double",
+    "size": 8,
+    "nullable": true
+   },
+   {
+    "name": "QueueThresholdMet",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "DayOfWeek",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "AltDetourRoute",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "CCTV",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "TurnByTurn",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "HeavyTowing",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "LightTowing",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "BasisOfDecision",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "DeactivationDelay",
+    "type": "double",
+    "size": 8,
+    "nullable": true
+   },
+   {
+    "name": "CTB",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "SigTimingActionSet",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "SignScenario",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   }
+  ],
+  "tblLog": [
+   {
+    "name": "RecordID",
+    "type": "long",
+    "size": 4,
+    "nullable": true
+   },
+   {
+    "name": "User_Name",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "Date_Time_stamp",
+    "type": "datetime",
+    "size": 8,
+    "nullable": true
+   },
+   {
+    "name": "ICMRoute",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "Direction",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "IncidentLocation",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "LanesClosed",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "LanesOpen",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "ExpectedDuration",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "ThresholdQues",
+    "type": "memo",
+    "size": 0,
+    "nullable": true
+   },
+   {
+    "name": "ThresholdMetQues",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "DayOfWeek",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "CurrentTime_ExpectedDuration",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "IsWeekendResponseMoreAppropriate",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "InputDate",
+    "type": "datetime",
+    "size": 8,
+    "nullable": true
+   },
+   {
+    "name": "InputTime",
+    "type": "datetime",
+    "size": 8,
+    "nullable": true
+   },
+   {
+    "name": "AltDetourRoute",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "AdditionalDetails",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "DMSpecialNotes",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "SignScenario",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "TurnByTurn",
+    "type": "memo",
+    "size": 0,
+    "nullable": true
+   },
+   {
+    "name": "CTBScenario",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "SignalTimingActionSet",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "DeactivationDelay",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "HeavyTowing",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "LightTowing",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "Special Signal Notes",
+    "type": "memo",
+    "size": 0,
+    "nullable": true
+   },
+   {
+    "name": "BasisOfDecision",
+    "type": "memo",
+    "size": 0,
+    "nullable": true
+   },
+   {
+    "name": "Check",
+    "type": "boolean",
+    "size": 0,
+    "nullable": true
+   }
+  ],
+  "tblName": [
+   {
+    "name": "NameID",
+    "type": "long",
+    "size": 4,
+    "nullable": true
+   },
+   {
+    "name": "UserName",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "Date/Time",
+    "type": "datetime",
+    "size": 8,
+    "nullable": true
+   },
+   {
+    "name": "MyCheckedBox",
+    "type": "boolean",
+    "size": 0,
+    "nullable": true
+   }
+  ],
+  "tblSignalDetails": [
+   {
+    "name": "ID",
+    "type": "long",
+    "size": 4,
+    "nullable": true
+   },
+   {
+    "name": "SigTimingActionSet",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "SignalID",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "System",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "Owner",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "Plan",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "CycleLength",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "DeactivationDelay",
+    "type": "double",
+    "size": 8,
+    "nullable": true
+   },
+   {
+    "name": "Special Signal Notes",
+    "type": "memo",
+    "size": 0,
+    "nullable": true
+   }
+  ],
+  "tblSignDetails": [
+   {
+    "name": "ID",
+    "type": "long",
+    "size": 4,
+    "nullable": true
+   },
+   {
+    "name": "SignScenario",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "SignID",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "Panel1-1",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "Panel1-2",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "Panel1-3",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "Panel2-1",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "Panel2-2",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   },
+   {
+    "name": "Panel2-3",
+    "type": "text",
+    "size": 510,
+    "nullable": true
+   }
+  ]
+ }
+}

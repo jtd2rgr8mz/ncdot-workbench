@@ -1,0 +1,121 @@
+{
+"features": [
+{
+"attributes": {
+"Name": "CCTV04-I95-101S_PITTMAN",
+"LocationDescr": "I-95 @ mm 101",
+"Lat": 35.54986092,
+"Long": -78.21980238,
+"DeviceType": "Encoder"
+}
+},
+{
+"attributes": {
+"Name": "CCTV04-I95-107N_US301",
+"LocationDescr": "I-95 @ mm 107",
+"Lat": 35.59265693,
+"Long": -78.13354254,
+"DeviceType": "Encoder"
+}
+},
+{
+"attributes": {
+"Name": "CCTV04-I95-132M_WESTMOUNT",
+"LocationDescr": "I-95 @ mm 132",
+"Lat": 35.90399783,
+"Long": -77.92575851,
+"DeviceType": "Encoder"
+}
+},
+{
+"attributes": {
+"Name": "CCTV04-I95-138M_US64",
+"LocationDescr": "I-95 @ mm 138",
+"Lat": 35.98150938,
+"Long": -77.87697852,
+"DeviceType": "Encoder"
+}
+},
+{
+"attributes": {
+"Name": "CCTV04-I95-141M_NC43",
+"LocationDescr": "I-95 @ mm 141",
+"Lat": 36.01375151,
+"Long": -77.86298677,
+"DeviceType": "Encoder"
+}
+},
+{
+"attributes": {
+"Name": "CCTV04-I95-145N_NC48",
+"LocationDescr": "I-95 @ mm 145",
+"Lat": 36.06115004,
+"Long": -77.82417655,
+"DeviceType": "Encoder"
+}
+},
+{
+"attributes": {
+"Name": "CCTV04-I95-150N_NC33",
+"LocationDescr": "I-95 @ mm 150",
+"Lat": 36.12657959,
+"Long": -77.79560432,
+"DeviceType": "Encoder"
+}
+},
+{
+"attributes": {
+"Name": "DMS04-I95-134N",
+"LocationDescr": "I-95 @ mm 134N",
+"Lat": 35.92854865,
+"Long": -77.90524632,
+"DeviceType": "DMS"
+}
+},
+{
+"attributes": {
+"Name": "DMS04-I95-142S",
+"LocationDescr": "I-95 @ mm 142",
+"Lat": 36.02361378,
+"Long": -77.8542468,
+"DeviceType": "DMS"
+}
+},
+{
+"attributes": {
+"Name": "DMS04-I95-150N",
+"LocationDescr": "I-95 @ mm 150",
+"Lat": 36.12634344,
+"Long": -77.79540718,
+"DeviceType": "DMS"
+}
+},
+{
+"attributes": {
+"Name": "CCTV06-I95-10S_US301",
+"LocationDescr": "I-95 @ mm 10",
+"Lat": 34.57658499,
+"Long": -79.151752,
+"DeviceType": "Encoder"
+}
+},
+{
+"attributes": {
+"Name": "CCTV06-I95-13S_I74",
+"LocationDescr": "I-95 @ mm 13B",
+"Lat": 34.59404755,
+"Long": -79.11029577,
+"DeviceType": "Encoder"
+}
+},
+{
+"attributes": {
+"Name": "CCTV06-I95-1S_US501",
+"LocationDescr": "I-95 @ mm 01",
+"Lat": 34.5023481,
+"Long": -79.30751324,
+"DeviceType": "Encoder"
+}
+}
+]
+}
