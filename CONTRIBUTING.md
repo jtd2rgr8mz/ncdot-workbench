@@ -1,6 +1,6 @@
 # How changes are made here
 
-This repository is the source of truth for the workbench and incident log source. These practices keep `main` trustworthy: every state of it can be returned to, and nothing is lost by accident.
+This repository is the source of truth for the workbench and incident log source and, since D33 (10 Dec 2026), for every other tool and record it holds (`handoff/README.md`). These practices keep `main` trustworthy: every state of it can be returned to, and nothing is lost by accident.
 
 ## The practices
 

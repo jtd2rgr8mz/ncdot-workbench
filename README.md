@@ -9,6 +9,7 @@ Each page is self-contained: one HTML file with its styles, scripts, libraries a
 
 ## Where things stand
 
+- **`handoff/`: start here if you are new.** On 10 Dec 2026 the claude.ai project's work was handed off to this repository: what every tool is, which copy is current, how they connect, the user's standing rules, every open item, and how the two records were joined (`handoff/README.md`). It also brought in the ICM engine (`icm_engine/`), the skill (`skill/`) and the geometry map (`geometry_map/`).
 - **`AGENDA.md`**: the work decided as next: the workbench answering the Courses tab's questions from road data, and the operator app prototype for supervisors.
 - **`DECISIONS.md`**: every decision about this repository, with who made it and the way back, plus the questions still open.
 - **`CONTRIBUTING.md`**: how changes reach `main`.
@@ -21,6 +22,7 @@ Each page is self-contained: one HTML file with its styles, scripts, libraries a
   - [Playwright](https://playwright.dev) for Node (1.45 or later) with its Chromium browser, so that `require("playwright")` works. One way to get it: `npm install --no-save playwright && npx playwright install chromium`.
   - The TypeScript compiler `tsc` on your PATH (`npm install -g typescript`).
   - A POSIX shell (`sh`) and `cmp`.
+  - Python 3 (standard library, with `sqlite3`) for the ICM engine's and the skill's tests.
 
 No network access is needed. The tests block or stand in for every outside request. The one exception is the separate live check (below), which is not part of `npm test`.
 
@@ -47,6 +49,9 @@ The test run builds both pages into the output folder and compares each one with
 | Part | What it checks |
 |---|---|
 | workbench module tests (`workbench.test.js`, `workbench_probe.js`) | Offline, with the clock fixed: the embedded network and graph (nodes, edges, feet per road, bridge splits), course search (scenario 1: 8.70 mi then 9.22 mi), quick routes (7.46 / 8.70 / 10.41 mi), the router (ramp RMP-1108 to I-40 WB, 974 ft), the incident plan, text, JSON and KML output, and the ten saved views. Every recorded output must also equal the reference page's. |
+| incident log regression tests (`incident_log/*.test.js`, inputs in `fixtures/incident_log/`) | Nine test files (ten steps) brought from the project with the 10 Dec incident log, each from a fault found or a change made between 4 and 10 Dec (`handoff/TOOLS.md`, A2): the lane view on the user's lane test entry, a shoulder entry moved to a lane, a snapshot on a Business route, two tabs sharing one log, typing in the new line of an empty log, two fixed-seed runs of random actions, the shift buttons (Export, Import, New shift, Clear All, Undo), the 10 Dec clean-up (numbering, blank entries, the snapshot map) and the Esri map scale. NCDOT is stubbed (`incident_log/ncdot_stub.js`) or refused. |
+| ICM engine (`icm_engine/test_*.py`) | 72 tests in Python: the engine, the four schema files in SQLite, and the six real backend tables (checksums, no phone numbers, counts, the I-26 numbering jump, engine against the schemas' own view). |
+| skill self-tests (`skill/ncdot-traffic-incident-mapper/scripts/`) | `ncdot_tim.py selftest` and `locate.py selftest`, offline on the skill's stored fixtures. |
 | workbench look (`look.test.js`) | Screenshots at 1920×1080, 1366×768 and 1024×768, as loaded and on each tab. They must be pixel-identical to the reference page's. |
 | graph cross-check (`graph_crosscheck.js`, `graphlib/graph.ts`) | An independent graph library checks the workbench's road graph against `fixtures/scenario1_network.geojson`: edges, nodes, connected pieces, shortest routes, and that walked runs stay connected (5 checks). |
 | incident log trial and variants (`incident_log.test.sh`, `full_trial.js`, `record_variant.js`) | A whole shift step by step (25 checks), including entries saved by an earlier release (`reference/earlier_tmc_incident_log.html`) still opening and listing correctly. Then eight variant logs (`fixtures/variants/`) are recorded on both pages and must be identical. |
@@ -133,6 +138,10 @@ workbench/                and incident_log/ have the same shape:
   vendor/                 Leaflet 1.9.4 and html2canvas 1.4.1, exactly as embedded (workbench only)
   data/                   embedded data: the scenario network and snap data, or the exit index
   src/                    the scripts, one file per section, numbered in page order
+icm_engine/               the ICM engine (Python), its schemas and tests, and data/ the six ICM backend tables (handoff/TOOLS.md A4)
+skill/                    the claude.ai skill ncdot-traffic-incident-mapper (4 Dec build) and its evals (handoff/TOOLS.md A5)
+geometry_map/             the offline geometry map page (handoff/TOOLS.md A6)
+handoff/                  start here: the 10 Dec handoff from the claude.ai project, and its records in handoff/project_records/
 tests/
   run_all.sh              every test
   live/live_check.js      the live check against NCDOT (npm run test:live), not part of run_all.sh
@@ -140,6 +149,7 @@ tests/
   reference/              the reference pages, plus an earlier incident log release for the carry-over checks
   fixtures/               networks, saved entries, variant logs and their recordings
   graphlib/graph.ts       the independent graph library used by the cross-check
+  incident_log/           the incident log's regression tests of 4 to 10 Dec and their NCDOT stub; inputs in fixtures/incident_log/
   site/                   the site lookup's tests (site.test.mjs, screen.test.js) and recorder (record.mjs); recordings in fixtures/site/
   app/                    the app's rules (rules.test.mjs) and the single-file app, offline in Demo mode (app.test.js)
 ```
