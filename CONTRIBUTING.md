@@ -1,6 +1,6 @@
 # How changes are made here
 
-This repository is the source of truth for the workbench and incident log source and, since D33 (10 Dec 2026), for every other tool and record it holds (`handoff/README.md`). These practices keep `main` trustworthy: every state of it can be returned to, and nothing is lost by accident.
+This repository is the source of truth for the workbench and incident log source and, from the 10 Dec 2026 handoff (D33, D35), it holds a snapshot of the claude.ai project's other tools and records, which the project keeps as the record (`handoff/README.md`). These practices keep `main` trustworthy: every state of it can be returned to, and nothing is lost by accident.
 
 ## The practices
 

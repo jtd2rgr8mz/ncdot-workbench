@@ -5,8 +5,8 @@ Byte-for-byte copies of 21 documents from the claude.ai project "transport", tak
 **Read them with three things in mind:**
 
 1. **Paths inside them are the project's paths**, relative to its `knowledge/` folder (for example `incident_log/tmc_incident_log.html`, `proposed/modular_restructure_2026-11-28/`). `../RECONCILIATION.md` section 4 maps each tool's project path to its place in this repository. Paths that start `~/Downloads` are on the user's Mac.
-2. **"Working copy", "current" and "in force" mean the state on 10 Dec in the project.** From the handoff on, this repository is the record for what it holds (`../RECONCILIATION.md` section 1). In particular, the index's rule 7 ("the repo … is read-only context") is superseded for what this repository holds.
-3. **"Austin" is the user**, and "L<n>" is a row of the project's ledger (`proposed/LEDGER.md`, closed at L61). This repository's own decisions are "D<n>" in `DECISIONS.md`.
+2. **"Working copy", "current" and "in force" mean the state on 10 Dec in the project.** The project stays the record after the handoff, and its index's rule 7 ("the repo … is read-only context") stands (`../RECONCILIATION.md` section 1).
+3. **"Austin" is the user**, and "L<n>" is a row of the project's ledger (`proposed/LEDGER.md`; this copy ends at L61, and the project continues it). This repository's own decisions are "D<n>" in `DECISIONS.md`.
 
 | File | What it is |
 |---|---|

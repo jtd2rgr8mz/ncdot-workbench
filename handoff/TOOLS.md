@@ -1,6 +1,6 @@
 # Every tool and record: what it is, which copy is current, how it is checked
 
-As of 10 Dec 2026. "Project path" is where the claude.ai project kept it (paths under its `knowledge/` folder unless marked otherwise); `project_records/claude/index.md` is that project's full index, copied on 10 Dec, with each tool's whole history. Where this file and that index differ about the state *after* 10 Dec, this file and `DECISIONS.md` win (`RECONCILIATION.md`).
+As of 10 Dec 2026. "Project path" is where the claude.ai project kept it (paths under its `knowledge/` folder unless marked otherwise); `project_records/claude/index.md` is that project's full index, copied on 10 Dec, with each tool's whole history. This is a snapshot: the claude.ai project stays the record, so a tool may have a newer state there than here until the user next connects work to this repository (`RECONCILIATION.md` section 1).
 
 ## A. Tools held in this repository
 
