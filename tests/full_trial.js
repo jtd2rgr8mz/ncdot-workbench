@@ -29,6 +29,10 @@ function mock(url, body) { // the stand-in for NCDOT's map services
   fs.copyFileSync(old_, oldP); fs.copyFileSync(new_, newP);
   const b = await chromium.launch();
   const ctx = await b.newContext({ viewport: { width: 1400, height: 1000 }, acceptDownloads: true, permissions: ["clipboard-read", "clipboard-write"] });
+  // Every other outside request is refused, so the trial runs the same on any machine (as record_variant.js, D10).
+  // Since the 10 Dec incident log the snapshot map also asks Esri and USGS for relief and streets; on GitHub's runners
+  // those hosts answer, which changed the trial's timing there. Registered first, so the gis11 stub below takes precedence.
+  await ctx.route(/^https?:/, r => r.abort("namenotresolved"));
   await ctx.route("**/gis11.services.ncdot.gov/**", async r => { const url = r.request().url(), body = r.request().postData() || "", h = { "access-control-allow-origin": "*" };
     if (/\/export/.test(url)) return r.fulfill({ body: PNG, contentType: "image/png", headers: h }); return r.fulfill({ json: mock(url, body), headers: h }); });
   const errs = { old: [], new: [] };
