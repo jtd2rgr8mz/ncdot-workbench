@@ -85,7 +85,7 @@ To use fresh networks in the tests, run `NETDIR=out/live npm test`. To replace t
 
 ## The application (`app/`)
 
-A prototype of a tool for TMC operators, to be proposed to supervisors. It is **one interface for one incident**: a map that shows and edits everything that has a place, and a panel beside it that walks the incident's steps. Until 11 Dec it was four interfaces side by side (an Incidents screen, a Site lookup screen, and the workbench and incident log pages in frames); D38 replaced them.
+A prototype of a tool for TMC operators, to be proposed to supervisors. It is **one interface for one incident**: a map that shows and edits everything that has a place, and a panel beside it that walks the incident's steps. Until 11 Dec it was four interfaces side by side (an Incidents screen, a Site lookup screen, and the workbench and incident log pages in frames); D39 replaced them.
 
 ```sh
 npm run build:app             # = node app/build.mjs: one self-contained file, app/dist/ncdot_operator_app.html

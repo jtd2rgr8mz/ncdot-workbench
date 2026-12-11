@@ -1,6 +1,6 @@
 # Item 2: the operator app prototype, for supervisors
 
-**Status:** prototypes 1 and 2 are on `main` (D25, #11). On 11 Dec the four interfaces were replaced by one (D38): one map and one panel for one incident, running the two pages' logic from source. The duty table and the "Done" list below describe the app before D38; the section "After D38" at the end says what changed and what is left.
+**Status:** prototypes 1 and 2 are on `main` (D25, #11). On 11 Dec the four interfaces were replaced by one (D39): one map and one panel for one incident, running the two pages' logic from source. The duty table and the "Done" list below describe the app before D39; the section "After D39" at the end says what changed and what is left.
 
 ## Why
 
@@ -181,9 +181,9 @@ These are listed in the manifest that came with the SOP files. Under the 29 Nov 
   - 10.7–10.8 (Special Alert criteria and headlines).
 - **By section heading only (from the table of contents):** the rest of chapters 1, 3, 5, 6, 8, 9 and 10; chapters 11–13 and 16–19; the appendices. Appendix D (DMS abbreviations) will be needed when DMS wording is built.
 
-## After D38 (11 Dec): one interface
+## After D39 (11 Dec): one interface
 
-The four interfaces (Incidents, Site lookup, and the two pages in frames) became one map and one panel (`README.md`, "The application"; `DECISIONS.md` D38). The "Scope" line under "Decided" changes in one respect: the app no longer holds the two pages as they are; it runs their logic files from source, unchanged, and both pages still build byte-exact.
+The four interfaces (Incidents, Site lookup, and the two pages in frames) became one map and one panel (`README.md`, "The application"; `DECISIONS.md` D39). The "Scope" line under "Decided" changes in one respect: the app no longer holds the two pages as they are; it runs their logic files from source, unchanged, and both pages still build byte-exact.
 
 What this did to the duty table above:
 

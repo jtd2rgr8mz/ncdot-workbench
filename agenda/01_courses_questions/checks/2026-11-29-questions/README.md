@@ -60,7 +60,7 @@ Every scenario stopped at the script's limits (`MAX_MS = 120000`, 2 minutes each
 })([2,3,4,5,6,7,8,9,10], null, 900000, 300000);
 ```
 
-In the single-file app as it was on 29 Nov (before D38, 11 Dec, when the app stopped holding the workbench page), the workbench ran in a frame. Open its tab, then in DevTools choose the workbench frame in the Console's context menu (it normally says "top") before pasting. Otherwise `window.__t` doesn't exist, which is what happened in the first attempt.
+In the single-file app as it was on 29 Nov (before D39, 11 Dec, when the app stopped holding the workbench page), the workbench ran in a frame. Open its tab, then in DevTools choose the workbench frame in the Console's context menu (it normally says "top") before pasting. Otherwise `window.__t` doesn't exist, which is what happened in the first attempt.
 
 **How to run it in a cloud session.** This needs a network that allows `gis11.services.ncdot.gov`. The runner passes the whole script file to the page, so make a copy with the last line changed as above. Then:
 
