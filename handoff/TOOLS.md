@@ -45,7 +45,7 @@ As of 10 Dec 2026, with the incident log updated to its 11 Dec build (D37). "Pro
 ### A3. Operator app prototype
 
 - **Here:** `app/`, with `dev.mjs` and the agenda's plan in `agenda/02_application/`. Repository work only (D19 to D29); the project's records never described it (read: the index has no row for it).
-- It embeds the two pages above. With the 10 Dec incident log in it, its test still passes (run, 10 Dec: "app: one incident through the single-file app", and the incident kinds and sources equal the log's); with the 11 Dec build it passes too (run, 11 Dec).
+- As of 10 Dec it embedded the two pages above, and with the 10 Dec incident log in it its test passed (run, 10 Dec), and with the 11 Dec build too (run, 11 Dec). **Changed on 11 Dec (D39):** it is now one interface that runs the two pages' logic files from source, unchanged (`app/lib/engines.js`); `README.md`, "The application", describes it, and its tests compare its results with the two pages' own.
 
 ### A4. ICM engine 1.1
 

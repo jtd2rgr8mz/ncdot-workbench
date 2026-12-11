@@ -78,21 +78,26 @@ export function specialAlert(inc, confirmed) {
   return {call: "no", why: [L.full ? "full closure, but no criterion B feature (10.7.3)" : "no full closure, and congestion is not over 5 mi (10.7.3)"]};
 }
 
+// A detour is in place when the incident carries one (set in the Detour step) with its turn-by-turn text.
+const hasDetour = inc => !!((inc.detour && inc.detour.text && inc.detour.text.length) || (inc.links && inc.links.detourText));
+
 // SOP 5.8, 5.10, 5.17, 5.20: the TIMS fields drafted from the incident. The operator reviews them before saving (5.22).
 export function timsDraft(inc, confirmed) {
-  const w = inc.what, L = lanes(w), {ramp} = route(inc.where), cross = (w.crossStreet || "").trim(), at = cross ? ` near ${cross}` : " near [cross street (Exit #)]";
+  const w = inc.what, L = lanes(w), {ramp} = route(inc.where), cross = (w.crossStreet || "").trim(), exit = String(w.exit || "").trim(),
+    at = cross ? ` near ${cross}${exit && !/exit/i.test(cross) ? ` (Exit ${exit})` : ""}` : exit ? ` near Exit ${exit}` : " near [cross street (Exit #)]";
   const type = w.kind === "crash" ? (confirmed ? "Vehicle Accident" : "Reported Incident") : null;
   let condition;
   if (!confirmed) condition = "Congestion";
   else if (!L.known) condition = "[lanes]";
-  else if (L.full) condition = ramp ? "Ramp Closed" : (inc.links && inc.links.detourText ? "Road Closed with Detour" : "Road Closed");
+  else if (L.full) condition = ramp ? "Ramp Closed" : (hasDetour(inc) ? "Road Closed with Detour" : "Road Closed");
   else if (L.c === 0) condition = "Shoulder Closed";
   else condition = L.c === 1 ? "Lane Closed" : "Lanes Closed";
   const what = !L.known ? "[Which lanes] are closed" : L.full ? "All lanes are closed" : L.c === 0 ? "The shoulder is closed" : L.c === 1 ? "One lane is closed" : `${L.c} of ${L.t} lanes are closed`;
   const reason = confirmed ? `${what}${at} due to a crash.` : `There is congestion${at} due to a reported incident.`;
   const src = {maps: "HERE", "Radio Traffic": "radio traffic", "CAD Feed": "CAD feed"}[w.source] || w.source || "[source]";
   const how = !confirmed ? "Not yet confirmed." : w.source === "CCTV" ? "Confirmed via CCTV [camera]." : `Confirmed via ${src}${(w.source === "SHP" || w.source === "LEO") ? " (unit on scene)" : ""}.`;
-  return {type, condition, reason, notes: `Detected via ${src}. ${how} [initials]`,
+  const detour = hasDetour(inc) && L.full ? (inc.detour ? inc.detour.text.join(" ") : inc.links.detourText) : null;
+  return {type, condition, reason, detour, notes: `Detected via ${src}. ${how} [initials]`,
     why: ["type: \"Reported Incident\" until confirmed, then \"Vehicle Accident\" (5.8, 5.23.2)", "condition from the lanes closed (5.10)", "Reason: \"Crash\" and \"Closed\", the cross street with its exit, no mile markers (5.17)", "DOT Notes: how it was detected and confirmed, and your initials (5.20.2)"]};
 }
 
