@@ -15,6 +15,10 @@ const NC_LAYERS = {ncimg: ["NCDOT_StateMaintainedRoadsQtr", null, "Roads image: 
 const BASES = {street: ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", "Tiles © Esri"],
   imagery: ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", "Tiles © Esri, Maxar, Earthstar Geographics"]};
 const STY = {"1": ["#56627a", 3], "2": ["#7b5ea7", 2.5], "3": ["#2f7d6b", 2.5], "4": ["#8a93a3", 1.3], "80": ["#6f7888", 1.3], "81": ["#6f7888", 1.3], "82": ["#6f7888", 1.3]};
+// The roads drawn as a map of their own, for when the background map is off or cannot be reached: casing and fill by
+// road class (Interstate, US, NC, secondary, ramps), drawn in that order so the higher road is on top.
+const MAPSTY = {"4": ["#ffffff", "#a8b0ba", 2.4], "80": ["#dfe5ee", "#8b95a5", 2], "81": ["#dfe5ee", "#8b95a5", 2], "82": ["#dfe5ee", "#8b95a5", 2], "3": ["#f6dc7e", "#a48a2c", 3.6], "2": ["#f0b25a", "#a66d14", 3.8], "1": ["#6f93c9", "#2f4d7c", 5.2]};
+const ORDER = ["4", "80", "81", "82", "3", "2", "1"];
 const SNAP_PX = 14;
 export const TOOLS = [["pan", "Move", "V", "Drag the map. Drag a control point to move it, or drag the detour line to pull it onto another road."],
   ["incident", "Place incident", "I", "Click the road where the incident is."],
@@ -44,7 +48,17 @@ export function createMap(app, el) {
   let base = null, netOf = null, drawing = [], hover = null, pull = null, measured = 0;
   const icon = (cls, html = "", size = 16) => L.divIcon({className: "mk " + cls, html, iconSize: [size, size], iconAnchor: [size / 2, size / 2]});
 
-  function setBase(v) { if (base) { map.removeLayer(base); base = null; } const b = BASES[v]; if (b) base = L.tileLayer(b[0], {maxZoom: 19, attribution: b[1]}).addTo(map); }
+  // The background. If its tiles cannot be loaded (no connection to Esri from here), the roads are drawn as a map of
+  // their own instead of lines on an empty canvas, and a note on the map says so.
+  const tiles = {ok: 0, bad: 0, want: "street"}, labels = L.layerGroup().addTo(map);
+  const own = () => tiles.want === "none" || (tiles.bad > 0 && tiles.ok === 0);       // true: draw the roads as the map
+  function tileNote() { const el = document.getElementById("tilemsg"), was = el.dataset.own === "1", now = own();
+    el.textContent = tiles.want !== "none" && now ? "The background map (Esri) can't be reached from here, so the map is drawn from NCDOT's road data." + (app.mode === "live" ? " Layers has NCDOT's own roads image." : "") : "";
+    el.dataset.own = now ? "1" : "0"; el.parentNode.classList.toggle("ownmap", now);
+    if (was !== now) { netOf = null; drawNetwork(); drawLabels(); } }
+  function setBase(v) { if (base) { map.removeLayer(base); base = null; } tiles.ok = tiles.bad = 0; tiles.want = v; const b = BASES[v];
+    if (b) base = L.tileLayer(b[0], {maxZoom: 19, attribution: b[1]}).on("tileload", () => { tiles.ok++; tileNote(); }).on("tileerror", () => { tiles.bad++; tileNote(); }).addTo(map);
+    tileNote(); }
   const tolFt = (px = SNAP_PX) => { const c = map.getCenter(), q = map.containerPointToLatLng(map.latLngToContainerPoint(c).add([px, 0])); return dist(xy(c), xy(q)); };
 
   // where the pointer is, snapped (unless snapping is off, or Alt is held)
@@ -63,11 +77,38 @@ export function createMap(app, el) {
   const passes = () => app.tool === "measure" || app.tool === "note" || app.tool === "route";   // with these tools a click on a marker is a click on the map there
   function drawNetwork() {
     const g = app.graph; if (netOf === g) return; netOf = g; netLayer.clearLayers(); if (!g) return;
-    for (const e of g.edges) { const s = STY[e.c] || STY["4"];
-      L.polyline(e.pts.map(ll), {renderer: canvas, pane: "net", color: e.closed ? "#7d0a1c" : s[0], weight: e.closed ? 7 : s[1], opacity: e.rf === 2 ? 0.45 : 0.9, dashArray: e.closed ? "3 9" : null, interactive: false}).addTo(netLayer); }
+    const line = (e, color, weight, opacity = 1, dash = null) => L.polyline(e.pts.map(ll), {renderer: canvas, pane: "net", color, weight, opacity, dashArray: dash, interactive: false}).addTo(netLayer);
+    if (own()) {   // the roads as the map: every casing first, then the fills, lower classes first
+      const by = c => g.edges.filter(e => e.c === c);
+      for (const c of ORDER) for (const e of by(c)) line(e, MAPSTY[c][1], MAPSTY[c][2] + 2.2);
+      for (const c of ORDER) for (const e of by(c)) line(e, MAPSTY[c][0], MAPSTY[c][2]);
+      for (const e of g.edges) if (!MAPSTY[e.c]) line(e, "#a8b0ba", 1.5);
+    } else for (const e of g.edges) { const s = STY[e.c] || STY["4"]; line(e, s[0], s[1], e.rf === 2 ? 0.45 : 0.9); }
+    for (const e of g.edges) if (e.closed) line(e, "#7d0a1c", 7, 1, "3 9");
   }
+  // Road names and route shields, from the road data, shown with the roads-as-map drawing. One label per name in view,
+  // on its longest piece; more roads are named as the map is zoomed in.
+  function drawLabels() {
+    labels.clearLayers(); const g = app.graph; if (!g || !own()) return;
+    const z = map.getZoom(), b = map.getBounds().pad(0.05), inView = p => b.contains(ll(p)), mid = e => e.pts[Math.floor(e.pts.length / 2)];
+    const names = new Map(), shields = new Map();
+    for (const e of g.edges) { if (e.c === "80" || e.c === "81" || e.c === "82") continue; const m = mid(e); if (!inView(m)) continue;
+      const major = e.c === "1" || e.c === "2" || e.c === "3", rn = String(e.rn || ""), sh = /^(I|US|NC)-(\d+)/.exec(rn);
+      if (sh && z >= 10) { const k = sh[0] + "|" + Math.round(m[0] / (z >= 14 ? 6000 : 20000)) + "|" + Math.round(m[1] / (z >= 14 ? 6000 : 20000)), o = shields.get(k); if (!o || e.L > o.e.L) shields.set(k, {e, cls: sh[1], num: sh[2]}); }
+      const sn = String(e.sn || "").replace(/\b(EB|WB|NB|SB)$/, "").trim(); if (!sn || /^I[- ]?\d/.test(sn) || z < (major ? 13 : 15)) continue;
+      const o = names.get(sn); if (!o || e.L > o.e.L) names.set(sn, {e, major}); }
+    const taken = [...shields.values()].map(o => map.latLngToLayerPoint(ll(mid(o.e)))), clear = (q, r) => taken.every(t => t.distanceTo(q) > r);
+    [...names].sort((a, b2) => (b2[1].major - a[1].major) || (b2[1].e.L - a[1].e.L)).slice(0, 70).forEach(([text, o]) => { const p = o.e.pts;
+      // a place on the piece that is clear of shields and of names already set (a third, a half or two thirds along)
+      const i = [1 / 3, 1 / 2, 2 / 3].map(f => Math.max(1, Math.min(p.length - 2, Math.floor(p.length * f)))).find(k => clear(map.latLngToLayerPoint(ll(p[k])), 46)); if (i === undefined) return;
+      taken.push(map.latLngToLayerPoint(ll(p[i]))); const a = ll(p[Math.max(0, i - 1)]), c = ll(p[Math.min(p.length - 1, i + 1)]);
+      const A = map.latLngToLayerPoint(a), C = map.latLngToLayerPoint(c); let deg = Math.atan2(C.y - A.y, C.x - A.x) * 180 / Math.PI; if (deg > 90) deg -= 180; if (deg < -90) deg += 180;
+      L.marker(ll(p[i]), {interactive: false, keyboard: false, zIndexOffset: -200, icon: L.divIcon({className: "roadname" + (o.major ? " major" : ""), html: `<span style="transform:rotate(${deg.toFixed(0)}deg)">${text.replace(/[<&]/g, "")}</span>`, iconSize: [0, 0]})}).addTo(labels); });
+    shields.forEach(o => L.marker(ll(mid(o.e)), {interactive: false, keyboard: false, zIndexOffset: -100, icon: L.divIcon({className: "shield " + o.cls, html: (o.cls === "I" ? "" : o.cls + " ") + o.num, iconSize: [0, 0]})}).addTo(labels));
+  }
+  map.on("zoomend moveend", drawLabels);
   function draw() {
-    drawNetwork(); over.clearLayers();
+    const fresh = netOf !== app.graph; drawNetwork(); if (fresh) drawLabels(); over.clearLayers();
     const inc = app.inc, g = app.graph; if (!inc) return;
     const sel = app.selection;
     if (sel && g) { sel.edges.forEach(i => { const e = g.edges[i]; if (e) L.polyline(e.pts.map(ll), {pane: "sel", color: "#f08c00", weight: 7, opacity: 0.7, interactive: false}).addTo(over); });

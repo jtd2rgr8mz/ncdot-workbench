@@ -119,3 +119,10 @@ pre.out { font: 12px ui-monospace, Menlo, Consolas, monospace; max-height: 320px
 #layers .menu p { margin: 6px 0 0; font-size: 12px; color: #5d6b78; }
 .mk.cam.off, .mk.dms.off { opacity: .45; filter: grayscale(1); }
 .courseline { cursor: pointer; }
+#mapwrap.ownmap #map { background: #f1eee4; }
+#tilemsg { position: absolute; right: 10px; top: 10px; z-index: 800; max-width: 330px; background: rgba(255, 255, 255, .94); border: 1px solid #c9b98a; border-radius: 6px; padding: 5px 9px; font-size: 12px; color: #5b4a12; pointer-events: none; }
+#tilemsg:empty { display: none; }
+.roadname span { position: absolute; transform-origin: center; translate: -50% -50%; white-space: nowrap; font: 600 11px system-ui, sans-serif; color: #3d4753; text-shadow: 0 0 2px #fff, 0 0 2px #fff, 0 0 3px #fff, 0 0 3px #fff; }
+.roadname.major span { font-size: 12px; color: #26313d; }
+.shield { position: absolute; translate: -50% -50%; white-space: nowrap; font: 700 10px system-ui, sans-serif; padding: 1px 5px; border-radius: 4px; border: 1.5px solid #17212b; background: #fff; color: #17212b; box-shadow: 0 0 0 1px #fff; width: auto !important; height: auto !important; }
+.shield.I { background: #2f4d7c; border-color: #fff; color: #fff; border-radius: 6px 6px 9px 9px; box-shadow: 0 0 0 1px #2f4d7c; }

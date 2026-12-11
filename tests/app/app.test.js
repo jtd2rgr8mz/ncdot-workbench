@@ -35,6 +35,8 @@ const ok = (c, text) => { n++; console.log((c ? "ok   " : "FAIL ") + text); if (
   await page.waitForFunction(() => window.__app.graph && window.__app.net.result && window.__app.step === "detour", null, {timeout: 60000}); await settle(); await settle();
   ok(await A(() => window.__app.incidents.length === 1 && window.__app.step === "detour") && await page.$$eval("[data-course]", c => c.length) === 2 && await page.$$eval(".mk.inc", m => m.length) === 1,
     "opened for the first time, scenario 1 is already on the map with its roads and its two courses: nothing to set up before using the map");
+  ok(/can't be reached/.test(await text("#tilemsg")) && await page.$$eval(".shield", x => x.length) > 0 && await page.$eval("#mapwrap", m => m.classList.contains("ownmap")),
+    "with the background tiles refused, the map is drawn from NCDOT's road data (road classes, route shields, names when zoomed in), and a note says why: " + await text("#tilemsg"));
   // a course is picked on the map itself
   const c2line = await A(() => { const a = window.__app, c = a.net.result.courses[1], own = c.steps.filter(x => x.e.rf !== 1 && !a.net.result.courses[0].steps.some(y => y.e === x.e)), e = own[Math.floor(own.length / 2)].e; return e.pts[Math.floor(e.pts.length / 2)]; });
   let cc = await scr(c2line); await page.mouse.click(cc[0], cc[1]);
