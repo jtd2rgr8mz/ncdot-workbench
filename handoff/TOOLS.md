@@ -1,6 +1,6 @@
 # Every tool and record: what it is, which copy is current, how it is checked
 
-As of 10 Dec 2026. "Project path" is where the claude.ai project kept it (paths under its `knowledge/` folder unless marked otherwise); `project_records/claude/index.md` is that project's full index, copied on 10 Dec, with each tool's whole history. This is a snapshot: the claude.ai project stays the record, so a tool may have a newer state there than here until the user next connects work to this repository (`RECONCILIATION.md` section 1).
+As of 10 Dec 2026, with the incident log updated to its 11 Dec build (D37). "Project path" is where the claude.ai project kept it (paths under its `knowledge/` folder unless marked otherwise); `project_records/claude/index.md` is that project's full index, copied on 10 Dec, with each tool's whole history. This is a snapshot: the claude.ai project stays the record, so a tool may have a newer state there than here until the user next connects work to this repository (`RECONCILIATION.md` section 1).
 
 ## A. Tools held in this repository
 
@@ -12,10 +12,11 @@ As of 10 Dec 2026. "Project path" is where the claude.ai project kept it (paths 
 - **Scenario 1 decided result:** courses of 8.70 mi then 9.22 mi on the stored network (index "Decided results"; `npm test` checks it, run).
 - **Open work on it here:** `AGENDA.md` item 1 (answer the Courses tab's questions from road data, D14 to D18, D31, D32).
 
-### A2. TMC incident log, 10 Dec build
+### A2. TMC incident log, 11 Dec build
 
 - **Here:** source `incident_log/` (template, `css/`, `data/exit_index.json`, `src/` and `src/log/`, with the Shift Update Template v32 interface cut into `src/log/v32_interface/`). Reference page `tests/reference/tmc_incident_log.html`.
-- **Current:** sha256 `47298adc7687acc6…`, 335,873 bytes, the project's working copy `incident_log/tmc_incident_log.html` (ledger L60). Brought into this repository by this handoff: the source is byte-identical to the project's standalone source zip `downloads/ncdot-detour-workbench-and-incident-log.zip` (`a494e0e6…`) and to the project's source tree `proposed/modular_restructure_2026-11-28/incident_log/` (run, `diff -r`, 10 Dec), and it builds IDENTICAL (run).
+- **Current here:** sha256 `0e90ad283b9ebebe…`, 338,963 bytes, the 11 Dec build: the 10 Dec build below with the eight fixes of D37 (pull request #17, merged as `a4179f4`; `npm run build` says IDENTICAL, run, 11 Dec). This repository is now ahead of the project's working copy until the project records D37 (a ledger row after L62, not yet entered).
+- **10 Dec build, as handed off:** sha256 `47298adc7687acc6…`, 335,873 bytes, the project's working copy `incident_log/tmc_incident_log.html` (ledger L60). Brought into this repository by this handoff: the source is byte-identical to the project's standalone source zip `downloads/ncdot-detour-workbench-and-incident-log.zip` (`a494e0e6…`) and to the project's source tree `proposed/modular_restructure_2026-11-28/incident_log/` (run, `diff -r`, 10 Dec), and it builds IDENTICAL (run).
 - **What changed since the 27 Nov build `06d8821a…` that this repository held until today** (each a ledger row in `project_records/proposed/LEDGER.md`; each build's checksum is in the index's incident log row):
   - L37: the ICM Signal Set fields removed (signal plans are preset, out of scope, L35).
   - L40: an ICM zone for I-26 exit 1B.
@@ -29,14 +30,22 @@ As of 10 Dec 2026. "Project path" is where the claude.ai project kept it (paths 
   - L57: three exit-list mile markers corrected from live NCDOT data (I-73 exit 70; I-795 exits 20 and 22).
   - L59: entries numbered 1 to n by place; blank or half-filled entries quiet until Compose; the location snapshot drawn as a transportation map (new `src/log/12b_snapshot_map.js`).
   - L60: the snapshot map's Esri layers asked for at the scale Esri serves.
-- **Its tests here:** the earlier parts (trial of 25 checks, 8 variant recordings, look) plus nine test files (ten steps of `npm test`) brought from the project in `tests/incident_log/`, with their inputs in `tests/fixtures/incident_log/` (the user's own test entries and exports of 4 Dec, and NCDOT replies recorded 6 Nov). The variant recordings in `tests/fixtures/variant_recordings/` were replaced by the project's recordings of this build. All pass (run, 10 Dec).
+- **What changed since the 10 Dec build, in this repository** (D37, the code review of pull request #14, 11 Dec):
+  - Another tab's save no longer drops this tab's work: an open form or a change not yet written is kept, and the operator chooses "Save over it" or "Reload".
+  - The snapshot map no longer draws the entry number, which can change when entries are renumbered.
+  - A cross road written "US 19E" or "US 19W" is searched as that route (qualifier 5 or 6).
+  - The inset map highlights the entry's route with its qualifier, so a Business route and its mainline are not marked as one road.
+  - The Start button gives a new Lanes form the start's layout and special location, as well as its blocked lanes.
+  - Undo, Import and taking another tab's copy make entries quiet again until the next Compose.
+  - The search on the route itself is only for retired Business routes (US 70 BUS in Wake County); others get "NCDOT shows no … in that county".
+- **Its tests here:** the earlier parts (trial of 25 checks, 8 variant recordings, look) plus nine test files (ten steps of `npm test`) brought from the project in `tests/incident_log/`, with their inputs in `tests/fixtures/incident_log/` (the user's own test entries and exports of 4 Dec, and NCDOT replies recorded 6 Nov). The variant recordings in `tests/fixtures/variant_recordings/` were replaced by the project's recordings of this build. All pass (run, 10 Dec). Since D37, an eleventh step, `tests/incident_log/review_fixes.test.js` (17 checks, one or more per fix), and `cleanup.test.js` checks that the snapshot map has no entry number; with the 11 Dec build all 23 steps of `npm test` pass and the variant recordings are unchanged (run, 11 Dec).
 - **The regression gate** the project used, `full_trial.js`, is `tests/full_trial.js` here, with the 9 Nov page as its "old" page (`tests/reference/earlier_tmc_incident_log.html`).
 - **Not checked by any test** (index open items, read): the shift computer and its network, a real paste into email, browsers other than Chromium, the snapshot map against live gis11 and the live relief and street rasters (partly seen live on 10 Dec, L60).
 
 ### A3. Operator app prototype
 
 - **Here:** `app/`, with `dev.mjs` and the agenda's plan in `agenda/02_application/`. Repository work only (D19 to D29); the project's records never described it (read: the index has no row for it).
-- It embeds the two pages above. With the 10 Dec incident log in it, its test still passes (run, 10 Dec: "app: one incident through the single-file app", and the incident kinds and sources equal the log's).
+- It embeds the two pages above. With the 10 Dec incident log in it, its test still passes (run, 10 Dec: "app: one incident through the single-file app", and the incident kinds and sources equal the log's); with the 11 Dec build it passes too (run, 11 Dec).
 
 ### A4. ICM engine 1.1
 
