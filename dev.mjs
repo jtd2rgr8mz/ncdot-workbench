@@ -3,9 +3,10 @@
 //   npm run dev                  # = node dev.mjs
 //   PORT=9000 node dev.mjs
 //
-// The launcher is /app/. The workbench and the incident log are the built single-file pages in workbench/dist/ and
-// incident_log/dist/, unchanged. The site lookup calls NCDOT's services from the browser (NCDOT answers cross-origin
-// requests), so this server only serves files. Node standard library only; it listens on 127.0.0.1, not on the network.
+// The application is /app/: one interface that runs the workbench's and the incident log's logic from their source
+// files (app/lib/engines.js), so a change to either shows up on reload. Both pages are still built first, as a check,
+// and stay available at /workbench/dist/ and /incident_log/dist/. NCDOT's services are called from the browser (NCDOT
+// answers cross-origin requests), so this server only serves files. Node standard library only; it listens on 127.0.0.1, not on the network.
 import {createServer} from "node:http";
 import {readFile, stat} from "node:fs/promises";
 import {spawnSync} from "node:child_process";

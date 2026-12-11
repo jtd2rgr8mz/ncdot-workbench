@@ -36,10 +36,11 @@ step "incident log review of PR #14: two tabs, snapshot number, US 19E/W, inset 
 ten() { node "$T/ten_networks.js" "$NETDIR" "$WREF" > "$OUT/ten_reference.json" && node "$T/ten_networks.js" "$NETDIR" "$WC" > "$OUT/ten_candidate.json" && cmp "$OUT/ten_reference.json" "$OUT/ten_candidate.json"; }
 step "workbench on the ten stored networks" ten
 step "site lookup (recorded NCDOT replies)" node "$T/site/site.test.mjs" "$OUT/site"
-step "app: site lookup screen (recorded replies)" node "$T/site/screen.test.js" "$OUT/screen"
 step "app: the rules (class, impact, routes, Special Alert, TIMS drafts)" node "$T/app/rules.test.mjs"
-app_file() { node "$HERE/app/build.mjs" "$OUT/ncdot_operator_app.html" && node "$T/app/app.test.js" "$OUT/ncdot_operator_app.html" "$OUT/app"; }
-step "app: one incident through the single-file app (demo)" app_file
+step "app: the workbench's and the incident log's logic run from their source, and the log entry kept in step" node "$T/app/engines.test.mjs"
+step "app: map editing (snap, follow roads, control points, undo, polygon select, turn by turn)" node "$T/app/editor.test.mjs"
+app_file() { node "$HERE/app/build.mjs" "$OUT/ncdot_operator_app.html" && node "$T/app/app.test.js" "$OUT/ncdot_operator_app.html" "$OUT/app" "$WC" "$LC"; }
+step "app: one incident through the one interface, edited on the map, same results as the two pages (demo)" app_file
 # The other tools (since the 10 Dec handoff; see handoff/TOOLS.md). Python 3 standard library only.
 icm() { (cd "$HERE/icm_engine" && for t in test_icm_matrix test_icm_schema_sqlite test_icm_schema_variants test_icm_real_data; do python3 -B -W ignore "$t.py" || exit 1; done); }
 step "ICM engine: 72 tests (11 engine, 35 SQLite schema, 14 schema variants, 12 on the real backend rows)" icm

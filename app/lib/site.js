@@ -1,5 +1,5 @@
 // Site lookup: what is at a point on NCDOT's road network. The stages of window.siteWorkflow (28 Nov 2026), without the DOM,
-// so it runs in a browser or in Node. Drawing the map (stage 8) and the junction close-ups (9b) are in site_draw.js.
+// so it runs in a browser or in Node. The app draws the result on its own map (app/map.js); the earlier image drawing (stages 8 and 9b, site_draw.js) was removed in D38.
 //
 //   const client = createClient();
 //   const lookup = await siteLookup({x: 2075040, y: 743607}, client);     // or {lat, lon}; halfWidthFt (300), structureRadiusFt (1500)

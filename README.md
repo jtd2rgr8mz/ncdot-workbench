@@ -59,8 +59,9 @@ The test run builds both pages into the output folder and compares each one with
 | ten stored networks (`ten_networks.js`) | The workbench runs on ten stored live NCDOT networks (`fixtures/networks/s01.json` to `s10.json`). Bridge splits, quick routes and courses must equal the reference page's. |
 | site lookup (`site/site.test.mjs`) | The site lookup (`app/lib/site.js`) runs on recorded NCDOT replies (`fixtures/site/`) for four points. Every request must equal the recorded one, in order; the result must equal the recorded result; and named movements must have their known answers (`npm run test:site` runs this part alone, in under a second). |
 | app: the rules (`app/rules.test.mjs`) | The app's rules in Node, 29 cases, each naming the SOP section it checks. They cover major, intermediate (at 30 and 31 minutes, D29) and minor; the impact levels, which are never lowered; detour and alternate-route triggers; the Special Alert route and criteria; and the TIMS type, condition, Reason and DOT Notes. |
-| app: one incident through the single-file app (`app/app.test.js`) | `npm run build:app`, then the file opened from disk in Demo mode with every outside request refused. A new incident at the recorded scenario 1 point gets its road (I-40 Eastbound, Wake). SHP without and with a unit on scene gives verified, then confirmed. The incident log entry has I-40, East, Wake and SHP, in the log's storage. The workbench opens at scenario 1 with its courses and its map at the incident's scale. Everything is kept across a reload, and asking again opens the same entry. For 2 of 3 lanes, the TIMS draft is Vehicle Accident, HIGH, Lanes Closed, with the Reason and DOT Notes. All 3 lanes for 150 minutes with an overturned truck give major, a detour and a Special Alert, and the impact stays HIGH after the lanes reopen. Site details runs. Export gives the incident with its links and its assessment. There are no page errors, and the app's incident kinds and sources must equal the log's. |
-| app: site lookup screen (`site/screen.test.js`) | The app's Site lookup screen, served offline with NCDOT's replies from the recordings: the lookup runs from the form, every junction and a named answer are shown, the map (not in the recordings) is reported as not drawn while the results stay, the lookup is remembered, and Export JSON gives the recorded result. |
+| app: engines (`app/engines.test.mjs`) | In Node, 29 checks. The workbench's logic run from its source gives the decided scenario 1 result (8.70 then 9.22 mi), the quick routes and the plan, and asks NCDOT for nothing unless given a fetch. The incident log's lists equal the app's. The shared-segment rule names a road by its highest route. An incident kept in step with a log entry composes, by the log's own code, the expected Shift Update line and Mini-Update subject, and reads back from the log's storage. Follow-up and Shift Update times, and the list for when it is over. |
+| app: map editing (`app/editor.test.mjs`) | In Node, 32 checks on the saved scenario 1 network: the projection against NCDOT's own; snapping to a road, a junction and a listed point; following roads (never the closed stretch, never against a one-way); each course turned into control points that reproduce it piece for piece; the turn-by-turn text; add, move, insert, remove, undo and redo; straight legs and legs that are not a road route; polygon selection; the search avoiding the selected roads; GeoJSON. |
+| app: one incident through the one interface (`app/app.test.js`) | `npm run build:app`, then the file opened from disk in Demo mode with every outside request refused, 57 checks. One file, no frames, no separate screens. Where (I-40 Eastbound, Wake, 4 junctions drawn), What (verified then confirmed, the log's lane names, the log's exit list), Rules (TIMS draft; major, detour and Special Alert; Road Closed with Detour once a detour is set), Detour (the two courses, course 1 used). With the pointer: a control point dragged onto another road and snapped, the line pulled aside, right-click and Delete, Ctrl+Z and Ctrl+Y, drawing with snap, Alt for a free point, straight lines, a polygon drawn and its roads avoided, a note. Signs and cameras ticked. The log entry in the log's own storage, following the queue entered later; Mini-Update criteria, a follow-up due, the list for when it is over. The incident log page given the app's log writes the same line and draft, and the workbench page gives the same courses, signs and verify camera. Everything is kept across a reload; the incident and the detour export. No page errors. |
 
 Options (environment variables):
 - `REF_WORKBENCH=<page>` and `REF_INCIDENT_LOG=<page>` compare against other reference pages.
@@ -84,7 +85,7 @@ To use fresh networks in the tests, run `NETDIR=out/live npm test`. To replace t
 
 ## The application (`app/`)
 
-A prototype of a tool for TMC operators, to be proposed to supervisors. It carries one incident through one app. It hones the existing tools: the detour workbench and the incident log are inside it as their single-file pages, unchanged.
+A prototype of a tool for TMC operators, to be proposed to supervisors. It is **one interface for one incident**: a map that shows and edits everything that has a place, and a panel beside it that walks the incident's steps. Until 11 Dec it was four interfaces side by side (an Incidents screen, a Site lookup screen, and the workbench and incident log pages in frames); D38 replaced them.
 
 ```sh
 npm run build:app             # = node app/build.mjs: one self-contained file, app/dist/ncdot_operator_app.html
@@ -92,20 +93,28 @@ npm run dev                   # = node dev.mjs: builds both pages, then serves t
 PORT=9000 npm run dev
 ```
 
-**The single file** opens from disk with no install and no server. It holds the app, both pages and the demo recordings (about 2.7 MB), and it starts in **Demo** mode, which answers NCDOT requests from the recordings (`app/demo/recordings.json` names them). **Live** mode asks NCDOT's services directly from the browser; NCDOT answers a page opened from disk. Under `npm run dev`, the same app opens at `http://127.0.0.1:8080/` and starts in Live mode.
+**The single file** opens from disk with no install and no server (about 2.3 MB). It starts in **Demo** mode: the site lookup is answered from recorded NCDOT replies (`app/demo/recordings.json` names them), and the roads are the scenario 1 network saved in the workbench's source. **Live** mode asks NCDOT's services directly from the browser, for any point. Under `npm run dev` the same app opens at `http://127.0.0.1:8080/` and starts in Live mode. The background map (Esri tiles) needs a connection; without one the roads are still drawn.
 
-The screens:
-- **Incidents** (`screens/incident.js`): the incident being worked.
-  1. *Where*: a point (State Plane x/y, latitude/longitude, or a recorded point in Demo mode). The site lookup gives the road, direction, county, milepost, nearby roads, junctions and structures.
-  2. *What, and how sure*: the incident, how it was first detected (the incident log's sources), lanes closed, the expected times, queue, peak hours, the cross street (offered from the site's junctions) and what is involved. It shows whether that makes it confirmed or verified (SOP 4.3, 4.4).
-  3. *What the rules say*: drafts from the SOP, each with its reasons (`lib/rules.js`). They give the incident class (15.12, with intermediate as ruled in D29), whether a detour or an alternate route is called for (7.1, 7.2), and the Special Alert check (10.7). The TIMS draft covers the incident type, the impact level (never lowered, 5.9.2), the condition, the Reason and the DOT Notes, each with a Copy button.
-  4. *Hand on*: **Enter it in the incident log** makes the log entry with the road, direction, county and detection source, in the log's own storage. **Plan the detour** opens the workbench at the scenario for that location, where it holds one.
+**The logic is the two pages' own.** `app/lib/engines.js` takes the workbench's logic files (`workbench/src/app/00` to `12`) and the incident log's (`incident_log/src/log/`, the files it lists) exactly as they are and runs them inside the app, without their pages. Courses, quick routes, the sign and camera plan, the Shift Update line and the Mini-Update draft therefore come from the same code as the pages, and `workbench/` and `incident_log/` are unchanged: both pages still build IDENTICAL. The log entry is kept in the incident log's own storage and shape, so the incident log page reads the same log.
 
-  Incidents are kept in this browser and export as JSON.
-- **Site lookup** (`screens/site.js`): what is at a point. It shows the road and milepost, the junctions with each movement answered from road data, the map, a close-up per junction, the roadway runs and the structures. Results export as JSON, and recent lookups are remembered.
-- **Detour workbench** and **Incident log**: the built pages in a frame (`screens/embedded.js`), with the app's origin, so the app hands an incident on through the pages' own interfaces (`IncidentLog`, the workbench's scenario list).
+**The panel's steps** (`app/panel.js`), all on the one incident record (`app/lib/incident.js`), which is kept in this browser and exports as JSON:
+1. *Where*: place the incident on the map, or give a point. The site lookup (`lib/site.js`) gives the road, direction, county, milepost, the junctions with each movement answered from road data (drawn on the map), and structures. A carriageway that carries several routes is named by the highest (Interstate, US, NC, SR), with the others as labels (the rule of 10 Dec, L61).
+2. *What*: how it was detected (confirmed or verified, SOP 4.3, 4.4), which lanes and shoulders are closed (the incident log's lane names), the expected times, queue, the exit (the incident log's exit list, narrowed to the route, direction and county) and cross street, and what is involved.
+3. *Rules* (`lib/rules.js`): the incident class (15.12), whether a detour or an alternate route is called for (7.1, 7.2), the Special Alert check (10.7), and the TIMS draft, each with its reasons. With a detour set, the condition becomes "Road Closed with Detour" and the detour text is offered.
+4. *Detour*: the roads around the incident are loaded (Live: from NCDOT, at the incident's own route and milepost, not only the ten scenarios; Demo: scenario 1; or a network file saved from the workbench). The workbench's course search ranks the courses; one is used as the detour, or the detour is drawn. The questions the road data cannot settle are listed with Yes and No, and a No searches again. The detour is written turn by turn, one turn per sentence (a draft, `lib/editor.js`), and exports as GeoJSON.
+5. *Signs and cameras*: the workbench's plan (signs on the route and on feeding roads, the verify, queue and downstream cameras). The operator ticks what is used, or clicks any camera or sign on the map.
+6. *Log*: the incident log entry, made from everything known and then kept in step (`lib/logsync.js`): chronology, the Shift Update line with what it still needs, the Mini-Update criteria and draft, when the next follow-up and the next Shift Update are due, and what to take down when it is over (`lib/duties.js`).
 
-`dev.mjs` only serves files, uses only Node's standard library, and listens on this computer only. `app/build.mjs` joins the app's ES modules into one module, each in its own scope. It accepts only `import {…} from "./…";` and `export function|const|let|class`, and stops on any other form.
+**Editing on the map** (`app/map.js`, with the rules in `app/lib/editor.js`):
+- *Draw detour*: each click adds a control point; the leg follows the roads (one-way directions, the workbench's class rule, the closed stretch avoided) or is a straight line.
+- Drag a control point to move it. Drag the line itself to pull it onto another road. Right-click a point, or select it and press Delete, to remove it.
+- *Snapping*: the pointer snaps to roads, junctions, cameras, signs and other points; Alt places a point freely; the hint line says what it snapped to.
+- *Select area*: a polygon selects the road pieces, cameras, signs and control points inside it; Ctrl-click adds or removes one. Selected roads can be avoided (the course search and Follow roads go around them), devices added to or taken out of the plan, control points deleted.
+- Undo and redo (Ctrl+Z, Ctrl+Y), Measure, notes pinned to the map, Fit, and a key for each tool (shown on its button).
+
+**Limits, stated in the app:** the course search follows a one-way Interstate carriageway, so elsewhere the detour is drawn by hand with straight lines; Demo mode holds the roads for scenario 1 only; the turn-by-turn text is a draft from NCDOT's road names, and exit numbers and local names are the operator's to add; DMS message wording is not drafted (it needs the SOP's templates, D23).
+
+`dev.mjs` only serves files, uses only Node's standard library, and listens on this computer only. `app/build.mjs` joins the app's ES modules into one module, each in its own scope. It accepts only `import {…} from "./…";` and `export function|async function|const|let|class`, and stops on any other form.
 
 ## Site lookup (`app/lib/`)
 
@@ -113,7 +122,6 @@ The first part of the move from single-file pages to an application (`AGENDA.md`
 
 - `app/lib/ncdot.js`: `createClient()` calls NCDOT's services. It sends an ArcGIS error reply again, up to 5 times, and keeps a trace of the calls.
 - `app/lib/site.js`: `siteLookup(input, client)` gives what is at a point: the primary road and its milepost, nearby roads, structures, the roadway runs at the site, and the junctions, with each movement answered from road data. It runs in a browser or in Node.
-- `app/lib/site_draw.js`: `drawSite(lookup, client)` draws the map and one close-up per junction (browser only).
 
 Recording a point for the tests: `node tests/site/record.mjs <name> <x> <y>` (behind an HTTPS proxy, with `NODE_USE_ENV_PROXY=1`). The live check also runs the site lookup at every recorded point and reports differences from the recording.
 
@@ -126,9 +134,8 @@ CONTRIBUTING.md           how changes reach main: branches, pull requests, never
 DECISIONS.md              every decision about this repository, and the questions still open
 AGENDA.md                 the work decided as next; each item's plan, inputs and checks are in agenda/
 dev.mjs                   serves the application locally (npm run dev)
-app/                      the application: index.html, main.js, app.css, build.mjs (the single file), demo/recordings.json
-app/screens/              incident.js (Incidents), site.js (Site lookup), embedded.js (the two pages in frames)
-app/lib/                  ES modules: ncdot.js (NCDOT client), site.js (lookup), site_draw.js (drawing), incident.js (the incident), rules.js (the SOP's rules and the TIMS draft), demo.js (Demo mode)
+app/                      the application: index.html, main.js (state and actions), map.js (the map and its tools), panel.js (the steps), app.css, build.mjs (the single file), demo/recordings.json
+app/lib/                  ES modules: ncdot.js (NCDOT client), site.js (lookup), incident.js (the incident), rules.js (the SOP's rules and the TIMS draft), engines.js (the two pages' logic run from source), editor.js (route editing), geo.js (projection), logsync.js (the log entry), duties.js (what is due), demo.js (Demo mode)
 .githooks/pre-push        the push check (git config core.hooksPath .githooks)
 .github/                  the "test" check (npm test on every pull request) and the pull request template
 workbench/                and incident_log/ have the same shape:
@@ -150,8 +157,8 @@ tests/
   fixtures/               networks, saved entries, variant logs and their recordings
   graphlib/graph.ts       the independent graph library used by the cross-check
   incident_log/           the incident log's regression tests of 4 to 10 Dec and their NCDOT stub; inputs in fixtures/incident_log/
-  site/                   the site lookup's tests (site.test.mjs, screen.test.js) and recorder (record.mjs); recordings in fixtures/site/
-  app/                    the app's rules (rules.test.mjs) and the single-file app, offline in Demo mode (app.test.js)
+  site/                   the site lookup's test (site.test.mjs) and recorder (record.mjs); recordings in fixtures/site/
+  app/                    the app's rules (rules.test.mjs), engines (engines.test.mjs), map editing (editor.test.mjs) and the single-file app, offline in Demo mode (app.test.js)
 ```
 
 Include rules: a marker alone on its line is replaced by the whole file. A marker with other text on its line is replaced by the file without its final newline. Includes may nest (for example, `incident_log/src/log/14_v32_interface.js` includes the files in `log/v32_interface/`). Every source file must end with exactly one newline and contain no carriage returns. The build refuses anything else, so that ordinary editors keep the build exact.

@@ -1,6 +1,6 @@
 # Item 2: the operator app prototype, for supervisors
 
-**Status:** prototype 1 is on `main` (#9, D25). Prototype 2, the rule-based drafts, is in review. The next pieces are listed under "Next" below.
+**Status:** prototypes 1 and 2 are on `main` (D25, #11). On 11 Dec the four interfaces were replaced by one (D38): one map and one panel for one incident, running the two pages' logic from source. The duty table and the "Done" list below describe the app before D38; the section "After D38" at the end says what changed and what is left.
 
 ## Why
 
@@ -180,3 +180,21 @@ These are listed in the manifest that came with the SOP files. Under the 29 Nov 
   - 8.18 (IMAP priorities);
   - 10.7–10.8 (Special Alert criteria and headlines).
 - **By section heading only (from the table of contents):** the rest of chapters 1, 3, 5, 6, 8, 9 and 10; chapters 11–13 and 16–19; the appendices. Appendix D (DMS abbreviations) will be needed when DMS wording is built.
+
+## After D38 (11 Dec): one interface
+
+The four interfaces (Incidents, Site lookup, and the two pages in frames) became one map and one panel (`README.md`, "The application"; `DECISIONS.md` D38). The "Scope" line under "Decided" changes in one respect: the app no longer holds the two pages as they are; it runs their logic files from source, unchanged, and both pages still build byte-exact.
+
+What this did to the duty table above:
+
+| Duty | Before | Now |
+|---|---|---|
+| 3 Locate | Partly | The exit is chosen from the incident log's exit list for the route, direction and county; a shared carriageway is named by its highest route (L61). Still not done: the nearest exit worked out from the position (the list has signed mile markers, the lookup has county mileposts) |
+| 8 DMS selection | Partly | The workbench's selection (kept, R1, R2) is shown in the app, and the operator ticks what is used |
+| 11 Detour, plan | Partly | The course search runs at the incident's own location in Live mode, not only at the ten scenarios; roads can be avoided by selecting them. The viability checks of R3 are still not made |
+| 12 Detour, write | Partly | Written turn by turn, one turn per sentence, from the path. A draft: exit numbers and both directions are the operator's |
+| 14 Cameras | Partly | The workbench's verify, queue (upstream) and downstream cameras are shown; the operator ticks them |
+| 17 Mini-Updates | Served | The time each one was sent is recorded, and the next follow-up's due time is shown (R8) |
+| 20 Incident over | Partly | A list of what was put in place, to take down, from the incident's own record |
+
+Still open from "Next": DMS message wording (9); CAD-feed call timers (15); the timeline (21); the shift view (1, 22); Demo mode beyond scenario 1; tagging `demo-v1` and hosting.
