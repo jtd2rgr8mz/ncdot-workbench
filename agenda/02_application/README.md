@@ -1,6 +1,6 @@
 # Item 2: the operator app prototype, for supervisors
 
-**Status:** prototypes 1 and 2 are on `main` (D25, #11). On 11 Dec the four interfaces were replaced by one (D39): one map and one panel for one incident, running the two pages' logic from source. The duty table and the "Done" list below describe the app before D39; the section "After D39" at the end says what changed and what is left.
+**Status:** on `main`: prototype 1 (#9, D25), prototype 2, the rule-based drafts (#11), and the one interface (#19, D39, in force by D40). On 11 Dec the app's four interfaces were replaced by one map and one panel for one incident, running the two pages' logic from source. The duty table below describes the app before D39; the section "After D39" at the end says what changed for each duty. "Done" and "Next" are current.
 
 ## Why
 
@@ -13,7 +13,7 @@ The app is a proposed tool for TMC operators. It supports their duties as the SO
 
 - **Delivery:** one HTML file first, which a supervisor opens with no install. After that, check whether Vercel can host the prototype (D22).
 - **Git:** the prototype is built from `main`. Each version shown to supervisors is marked with a tag (`demo-v1`, …). There is no long-lived prototype branch (D22).
-- **Scope:** one app, not three tools. The existing single-file pages keep working and stay byte-exact; the app holds them as they are and reuses them (D19, D22).
+- **Scope:** one app, not three tools. The existing single-file pages keep working and stay byte-exact (D19, D22). Until D39 the app held them as they were, in frames; since D39 it runs their logic files from source, unchanged, in one interface.
 - **The SOP** (Control Room SOP Manual VER 2-11, 06.24.2026) guides the app; it doesn't limit it. Its text is not in this repository, which refers to it by section number only (D23).
 - **The flow below is approved** (D24). Where the code and the SOP differ, the code is kept for now, and each difference is listed under "Return later" (D24).
 
@@ -152,17 +152,22 @@ These are listed in the manifest that came with the SOP files. Under the 29 Nov 
 
   Each shows its reasons with the SOP sections. Step 2 gains the expected times, queue, peak hours, the cross street (offered from the site's junctions), and what is involved.
 
+- **The one interface** (#19, D39): one map and one panel in place of the four interfaces.
+  - The six steps on one incident record: Where, What, Rules, Detour, Signs and cameras, Log.
+  - The workbench's course search, quick routes and sign and camera plan, and the incident log's Shift Update line, Mini-Update criteria and draft, run from the two pages' own source.
+  - From the earlier "Next" list, done here: the workbench's DMS selection shown (kept, R1, R2); the detour written turn by turn (12); Mini-Update follow-up times (17); the list of what to take down when it is over (20); the Shift Update line (19).
+  - Editing on the map: draw with Follow roads or straight lines, snapping, drag a point, pull the line, remove, undo and redo, polygon selection with "avoid these roads", measure, notes.
+
 ## Next (each its own pull request)
 
-1. DMS: the selection the workbench makes today (kept, R1, R2), and message drafts from the templates (9). Then the detour written as TIMS sentences (12).
-2. While it runs, and when it's over:
-   - Mini-Update and CAD-feed call timers (15, 17);
-   - the "over" check and the list of what to undo (20);
-   - the timeline (21);
-   - the Shift Update line (19);
-   - the shift view (1, 22).
-3. Demo mode with the map drawn: record the drawing as well.
-4. Before showing supervisors: tag `demo-v1`, then check Vercel hosting. Nothing is deployed without the user's go-ahead.
+1. Confirm with the user that "the four parts" meant the app's four screens, and whether the geometry map belongs in the same interface (`DECISIONS.md`, Open).
+2. Check Live mode in a browser: the live path was run in Node only (D39).
+3. DMS message drafts from the SOP's templates (9). They need the template text, which is kept out of this repository (D23).
+4. The detour text: exit numbers and local names, and both directions written separately (12); the viability checks of R3 (11).
+5. A detour off the Interstates: the course search follows a one-way Interstate carriageway, so elsewhere the detour is drawn by hand.
+6. While it runs, and after: CAD-feed call and call-back timers (15); the timeline (21); the shift view and hand-off (1, 22).
+7. Demo mode beyond scenario 1: roads for the other stored scenarios.
+8. Before showing supervisors: tag `demo-v1`, then check Vercel hosting. Nothing is deployed without the user's go-ahead.
 
 ## How much of the SOP was read for this map
 
@@ -197,4 +202,4 @@ What this did to the duty table above:
 | 17 Mini-Updates | Served | The time each one was sent is recorded, and the next follow-up's due time is shown (R8) |
 | 20 Incident over | Partly | A list of what was put in place, to take down, from the incident's own record |
 
-Still open from "Next": DMS message wording (9); CAD-feed call timers (15); the timeline (21); the shift view (1, 22); Demo mode beyond scenario 1; tagging `demo-v1` and hosting.
+What is still open is listed under "Next" above.
