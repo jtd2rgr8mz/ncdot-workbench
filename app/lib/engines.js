@@ -21,6 +21,7 @@ export const WB_FILES = ["00_header", "01_small_helpers", "02_state", "03_which_
 export const LOG_FILES = ["01_config", "02_small_helpers", "03_time_handling", "04_state", "05_incident_state_from_chronology", "06_exit_lookup", "07_composing",
   "08_event_descriptions_chronology_text", "09_carried_from_the_log", "11_mini_update_draft", "13_lane_impact",
   "v32_interface/00_interface_opening", "v32_interface/01_maximum_observed_queue", "v32_interface/02_chronology_as_an_account", "v32_interface/09_mini_update_criteria"].map(f => `incident_log/src/log/${f}.js`);
+export const SNAP_KEY_FILE = "incident_log/src/log/v32_interface/12_location_snapshot.js";
 export const EXIT_INDEX = "incident_log/data/exit_index.json";
 
 // Put the sources together as the pages' build does: an @@include(path)@@ marker inside a line becomes that file without
@@ -37,7 +38,11 @@ export async function assemble(read) {
     }
     return out;
   };
-  return {wb: await join(WB_FILES, "workbench/"), log: await join(LOG_FILES, "incident_log/"), exits: await read(EXIT_INDEX)};
+  // 13_lane_impact (a rules file) compares a saved location snapshot's key with snapKey(), which is defined in the snapshot
+  // file's interface code. That one line is taken from the file as it is, so the key can never differ from the page's.
+  const snapKeyLine = (await read(SNAP_KEY_FILE)).match(/^function snapKey\(b\)\{[^\n]*\}$/m);
+  if (!snapKeyLine) throw new Error("snapKey not found in " + SNAP_KEY_FILE);
+  return {wb: await join(WB_FILES, "workbench/"), log: (await join(LOG_FILES, "incident_log/")) + snapKeyLine[0] + "\n", exits: await read(EXIT_INDEX)};
 }
 
 const noDocument = extra => ({getElementById: () => null, querySelector: s => (extra && extra[s]) || null, querySelectorAll: () => [], addEventListener() {}, activeElement: null});

@@ -64,6 +64,10 @@ ok(s.added.join(",") === "lanes,queue,cond", "later changes become chronology en
 ok(syncLog(L, inc, new Date(2026, 11, 11, 14, 21)).added.length === 0, "nothing changed, nothing added");
 recordNow(L, inc, "reopened", new Date(2026, 11, 11, 15, 0)); recordNow(L, inc, "cleared", new Date(2026, 11, 11, 15, 30));
 line = L.plain(L.composeIncident(entryOf(L, inc)).html);
+// an entry that carries a location snapshot composes (the app once failed here: "snapKey is not defined")
+{ const e = entryOf(L, inc); e.base.snap = {key: ["I-", "40", "", "East", "289", "Wake", "Wade Avenue"].join("|"), lat: 35.8, lon: -78.6};
+  let t = ""; try { t = L.plain(L.composeIncident(e).html); } catch (x) { t = "ERROR " + x.message; }
+  ok(!/^ERROR/.test(t), "an entry with a location snapshot composes: " + t.slice(0, 60)); }
 ok(/Road Closed, Detected via SHP, Road Reopened at 3:00 PM, Incident Cleared at 3:30 PM, Incident Duration of 1 hour 25 minutes, Queue of 1.5 miles, ATMS U12345678901, Overturned Commercial Vehicle\. Updates: 2:05 PM 2 of 3 Lanes Closed \(Inner Left, Center\); 2:20 PM Road Closed; 3:00 PM All Lanes Open\.$/.test(line), "reopened and cleared: " + line);
 const mc = L.miniCriteria(entryOf(L, inc));
 ok(mc.offer && mc.met.some(m => /overturned/.test(m)), "Mini-Update criteria met: " + mc.met.join("; "));
