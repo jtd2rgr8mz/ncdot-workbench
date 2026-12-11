@@ -9,7 +9,8 @@
 //     nor after a reload, and the Shift Update shows ___ in its gaps;
 //  8. a wrong value (ATMS 123) is pointed out at once; 9. Compose then marks the missing fields and says entries contain errors;
 // 10. a snapshot on I-40 East exit 293 draws a map image (1200 wide, title, legend) and says relief was not available;
-// 11. the map carries the entry's pop-up details (checked through the source list of the drawing); 12. no page errors.
+// 11. the map carries the entry's pop-up details, without the entry number (11 Dec, review of PR #14: entries are renumbered,
+//     a kept image is not), checked through the words of the drawing; 12. no page errors.
 const {chromium}=require('playwright'), path=require('path'), fs=require('fs'), stub=require('./ncdot_stub.js');
 (async()=>{
   const [page,pngOut]=process.argv.slice(2), errs=[], url='file://'+path.resolve(page);
@@ -72,7 +73,7 @@ const {chromium}=require('playwright'), path=require('path'), fs=require('fs'), 
     ['a wrong ATMS number is pointed out at once, and only that',q8.red.join()==='atms'&&/ATMS number must be 11 digits/.test(q8.need.join())&&!/required/.test(q8.need.join())],
     ['Compose marks the missing fields',q9.red.indexOf('county')>=0&&/County is required/.test(q9.need.join())&&/contain errors/.test(bar9)],
     ['the snapshot draws a 1200-wide map',!!map&&map.w===1200&&map.h>800],
-    ['the map has its title, pop-up, shields, legend and sources',/I-40 East · Exit 293 · Wake County/.test(all)&&/#1  I-40 East/.test(all)&&/2 of 4 lanes closed/.test(all)&&/APPROXIMATE/.test(all)&&words.indexOf('40')>=0&&/Interstate/.test(all)&&/Shaded relief: not available/.test(all.replace(/ \| /g,' '))],
+    ['the map has its title, pop-up, shields, legend and sources',/I-40 East · Exit 293 · Wake County/.test(all)&&/(^| \| )I-40 East( \| |$)/.test(all)&&!/#\d/.test(all)&&/2 of 4 lanes closed/.test(all)&&/APPROXIMATE/.test(all)&&words.indexOf('40')>=0&&/Interstate/.test(all)&&/Shaded relief: not available/.test(all.replace(/ \| /g,' '))],
     ['no page errors',errs.length===0]];
   let k=0; checks.forEach(([name,ok])=>{console.log((ok?'ok   ':'FAIL ')+name);if(ok)k++;});
   if(k!==checks.length)console.log(JSON.stringify({r1,r2,r3,r4,r4n,q5,outs,mini,q7a,q7b,out7,q8,q9,bar9,map:map&&{w:map.w,h:map.h},words:words.slice(0,60),errs:errs.slice(0,3)}));

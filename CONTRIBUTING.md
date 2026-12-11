@@ -23,6 +23,8 @@ git config core.hooksPath .githooks
 
 Line endings are fixed to LF for every file by `.gitattributes`, because the build refuses carriage returns. No editor or system setting can change that in a commit.
 
+One folder is the exception: `icm_engine/data` is marked `-text`, so git keeps its files byte for byte and never changes their line endings. These are the ICM backend tables as extracted from the Access database: `icm_engine/data/SHA256SUMS` checks them byte for byte, and some fields hold carriage returns from that database (`tblDMRoutes.csv` has two). A tool or test that reads these tables must not assume LF-only lines.
+
 ## Making a change, step by step
 
 ```sh

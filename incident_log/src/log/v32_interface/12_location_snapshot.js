@@ -117,7 +117,10 @@ function snapShow(id){
   var h=snapView(inc);
   if(box.shown!==h){box.shown=h;box.innerHTML=h;}   /* a property, not an attribute: the markup holds the whole image */
 }
-/* what the map says about the entry: its title, and the pop-up box beside the pin, as the log stands when it is taken */
+/* what the map says about the entry: its title, and the pop-up box beside the pin, as the log stands when it is taken.
+   The entry number is not drawn: entries are renumbered when one is removed, a shift starts or the page loads, and a kept
+   image would then show another entry's number (11 Dec, review of PR #14). The route key carries the route's NCDOT
+   qualifier, so a Business route and its mainline are not marked as the same road. */
 function mapInfo(inc,s,title){
   var b=inc.base, st=fold(inc), lanes="";
   if(st.affecting==="road")lanes="road closed";
@@ -125,14 +128,14 @@ function mapInfo(inc,s,title){
   else if(st.affecting==="shoulder")lanes="shoulder";
   if(st.clearedAt)lanes=(lanes?lanes+", ":"")+"cleared "+atTime(st.clearedAt,S.fmt24);else if(st.reopenedAt)lanes=(lanes?lanes+", ":"")+"lanes reopened "+atTime(st.reopenedAt,S.fmt24);
   var where=[b.exit?"Exit "+b.exit+(b.crossStreet?" ("+b.crossStreet+")":""):b.crossStreet?"at "+b.crossStreet:"",b.county?b.county+" County":""].filter(Boolean).join(" · ");
-  var pop=["#"+inc.n+"  "+(routeText(b)||"Incident"),where,
+  var pop=[routeText(b)||"Incident",where,
     [st.kind?typeLabel(st.kind):"",lanes].filter(Boolean).join(" · "),
     [st.startAt?"Detected "+atTime(st.startAt,S.fmt24):"",b.atms?"ATMS U"+b.atms:""].filter(Boolean).join(" · "),
     "Reference point "+s.lat+", "+s.lon+(s.lrs!=null?" · road measure "+s.lrs+" mi":""),
     "APPROXIMATE: the exit or crossing, not the verified position"].filter(Boolean);
   var dir=/^(North|South|East|West)$/.test(b.direction||"")?b.direction.charAt(0):"";
-  return {title:title,subtitle:"Incident log entry #"+inc.n+" · location snapshot taken "+stampTime(stamp())+" on "+stampDate(stamp()),popup:pop,dir:dir,bridge:s.bridge,
-    routeKey:({"I-":"I",US:"US",NC:"NC"}[b.prefix]||"")+"|"+String(parseInt(b.number,10))};
+  return {title:title,subtitle:"Incident log location snapshot taken "+stampTime(stamp())+" on "+stampDate(stamp()),popup:pop,dir:dir,bridge:s.bridge,
+    routeKey:({"I-":"I",US:"US",NC:"NC"}[b.prefix]||"")+"|"+String(parseInt(b.number,10))+"|"+(s.routeNote?"0":routeQualifier(b.suffix)||"0")};   /* routeNote: a retired Business route, found on the route itself */
 }
 function snapTake(inc,point){
   var id=inc.id, input=point?null:snapInput(inc);

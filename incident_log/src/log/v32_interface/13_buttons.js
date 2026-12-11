@@ -14,7 +14,12 @@ document.addEventListener("click",function(e){
   if(act==="saveEv")saveEvForm();
   else if(act==="cancelEv"){ui.form=null;ui.ld=null;renderEvForm();}
   else if(act==="startTime"){var si=currentInc(),se=si&&startEvent(si);if(se){var sp=dtParts(se.at);$("#evform [name=time]").value=fmtHM(sp.h,sp.mi,S.fmt24);var sd=$("#evform [name=date]");sd.value=se.at.slice(0,10);sd.dataset.touched="1";
-    if(ui.form&&ui.form.type==="lanes"&&!ui.form.evId&&ui.ld){var s0=fold({events:si.events.filter(function(e){return e.at<=se.at&&e.type==="lanes";})});ui.ld.blocked=s0.layout?cleanBlocked(ui.ld.layout,s0.blocked).slice():[];renderLaneDiagram();}}}   /* 4 Dec: log the situation at the start; a new lanes entry then starts from the marks at that time, not the latest */
+    if(ui.form&&ui.form.type==="lanes"&&!ui.form.evId&&ui.ld){var s0=fold({events:si.events.filter(function(e){return e.at<=se.at&&e.type==="lanes";})});
+      /* lane keys (L0, L1, LS ...) are positions in a layout, so the start's marks are taken with the start's layout and special
+         location, not today's (11 Dec, review of PR #14) */
+      if(s0.layout){ui.ld.layout=JSON.parse(JSON.stringify(s0.layout));ui.ld.blocked=cleanBlocked(s0.layout,s0.blocked).slice();}else ui.ld.blocked=[];
+      ui.ld.special=s0.special||"";ui.ld.specialOther=s0.specialOther||"";
+      var lrow=$("#lanediag")&&$("#lanediag").parentNode;if(lrow)lrow.innerHTML=lanesFormHtml();renderLaneDiagram();}}}   /* 4 Dec: log the situation at the start; a new lanes entry then starts from the marks at that time, not the latest */
   else if(act==="nowTime"){var n=nowAt(),p=dtParts(n);$("#evform [name=time]").value=fmtHM(p.h,p.mi,S.fmt24);$("#evform [name=date]").value=n.slice(0,10);}
   else if(act==="toggleHidden"){ui.showHidden=!!t.checked;ui.rowSig={};S.incidents.forEach(function(i){ui.rowSig[i.id]="";});touch(false);}
   else if(act==="exitList"&&inc){ui.exitFree[inc.id]=false;touch(true);}

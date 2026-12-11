@@ -197,7 +197,7 @@ function draw(d){
     c.save();c.beginPath();c.rect(ix,iy,iw,ih);c.clip();
     if(d.inset.relief){c.globalCompositeOperation="multiply";c.globalAlpha=0.5;c.drawImage(d.inset.relief,ix,iy,iw,ih);c.globalAlpha=1;c.globalCompositeOperation="source-over";}
     rings(d.inset.counties,IP,"#7d5a96",1.4,[6,3,1.5,3]);
-    var il=(d.inset.roads||[]).map(function(l){return {p:l.p,k:kindOf(l.a),hit:d.routeIds.indexOf(l.a.RouteID)>=0||d.routeKey===kindOf(l.a)+"|"+routeNo(l.a)};}).sort(function(a,b){return STYLE[a.k].rank-STYLE[b.k].rank;});
+    var il=(d.inset.roads||[]).map(function(l){return {p:l.p,k:kindOf(l.a),hit:d.routeIds.indexOf(l.a.RouteID)>=0||d.routeKey===kindOf(l.a)+"|"+routeNo(l.a)+"|"+(String(l.a.RouteQualifier==null?"":l.a.RouteQualifier)||"0")};}).sort(function(a,b){return STYLE[a.k].rank-STYLE[b.k].rank;});
     var iline=function(l){c.beginPath();l.p.forEach(function(v,i){var q=IP(v[0],v[1]);if(i)c.lineTo(q[0],q[1]);else c.moveTo(q[0],q[1]);});};
     c.lineJoin="round";c.lineCap="round";
     c.beginPath();il.forEach(function(l){if(l.hit)l.p.forEach(function(v,i){var q=IP(v[0],v[1]);if(i)c.lineTo(q[0],q[1]);else c.moveTo(q[0],q[1]);});});c.strokeStyle="rgba(255,196,0,0.7)";c.lineWidth=7;c.stroke();

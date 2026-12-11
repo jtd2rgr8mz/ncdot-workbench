@@ -28,6 +28,7 @@ function save(){
 }
 function saveNow(){
   saveTimer=null;   /* a write that has happened is no longer pending, so closing the page does not write this copy again */
+  if(ui.conflict){conflictBar();return;}   /* the other tab's log is not written over until the operator chooses */
   renumber();
   {
     try{localStorage.setItem(STORE_KEY,JSON.stringify(S));ui.saveOk=true;var d=new Date();$("#savemsg").className="";$("#savemsg").textContent="Saved "+pad(d.getHours())+":"+pad(d.getMinutes())+":"+pad(d.getSeconds());}
@@ -36,15 +37,36 @@ function saveNow(){
 }
 window.addEventListener("pagehide",function(){if(saveTimer){clearTimeout(saveTimer);saveTimer=null;saveNow();}});
 /* Every open copy of the page shares one saved log. When another tab or window saves it (Clear All there, say), this page
-   takes that version, so it never writes its older entries back over it (Austin's report of 4 Dec, 9:04 PM ET). */
+   takes that version, so it never writes its older entries back over it (Austin's report of 4 Dec, 9:04 PM ET).
+   If this page has work of its own not yet saved (a change still waiting to be written, or an open chronology form), it
+   keeps that work, writes nothing, and asks: save this page's log over the other one, or reload the other one (11 Dec,
+   review of PR #14, Austin: "Don't discard anything ... let the operator decide whether to save over it or reload"). */
+function storedLog(){
+  var raw=null,o=null; try{raw=localStorage.getItem(STORE_KEY);}catch(x){return null;}
+  if(!raw)return freshState();
+  try{o=JSON.parse(raw);}catch(x){return null;}
+  return o&&o.v===1&&Array.isArray(o.incidents)?o:null;
+}
+function adoptStored(o){
+  if(saveTimer){clearTimeout(saveTimer);saveTimer=null;}
+  ui.conflict=false; ui.saveOk=true;
+  S=o; renumber(); if(ui.sel&&!S.incidents.some(function(i){return i.id===ui.sel;}))ui.sel=null;
+  ui.form=null; ui.ld=null; ui.outInc=null; ui.outDirty=false; CHECKED={};
+  initControls(); renderRows(); renderOutput();
+}
+function conflictBar(){
+  $("#savemsg").className="bad"; $("#savemsg").textContent="NOT SAVED: the log was changed in another tab.";
+  bar("The log was changed in another tab or window, and this page has work not yet saved. Nothing has been written over the other version. Save this page's log over it, or reload the other version (this page's unsaved work is then lost).",
+    [["Save over it",function(){ui.conflict=false;saveNow();}],["Reload",function(){var o=storedLog();if(o){adoptStored(o);bar("This page now shows the version from the other tab or window ("+S.incidents.length+" entries).",[],false,8000);}}]],true);
+}
 window.addEventListener("storage",function(e){
   if(e.key!==STORE_KEY&&e.key!==null)return;
-  var raw=null,o=null; try{raw=localStorage.getItem(STORE_KEY);}catch(x){return;}
-  if(raw){try{o=JSON.parse(raw);}catch(x){return;} if(!o||o.v!==1||!Array.isArray(o.incidents))return;} else o=freshState();
-  if(saveTimer){clearTimeout(saveTimer);saveTimer=null;}
-  S=o; renumber(); if(ui.sel&&!S.incidents.some(function(i){return i.id===ui.sel;}))ui.sel=null;
-  ui.form=null; ui.ld=null; ui.outInc=null; ui.outDirty=false;
-  initControls(); renderRows(); renderOutput();
+  var o=storedLog(); if(!o)return;
+  if(ui.conflict||saveTimer||ui.form){
+    if(saveTimer){clearTimeout(saveTimer);saveTimer=null;}   /* the waiting write is kept in S and made only by Save over it */
+    ui.conflict=true; ui.saveOk=false; conflictBar(); return;
+  }
+  adoptStored(o);
   bar("The log was changed in another tab or window. This page now shows that version ("+S.incidents.length+" entries).",[],false,8000);
 });
 
