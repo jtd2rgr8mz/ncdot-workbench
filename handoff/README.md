@@ -22,7 +22,7 @@ On 10 Dec 2026, 1:26 PM ET, the user wrote: "Remember the repo now. We need to p
 | Tool | Folder here | What it is | Built / checked by |
 |---|---|---|---|
 | Detour workbench 1.9.2 | `workbench/` | Single HTML page: finds and ranks detour courses around a closed carriageway on NCDOT road data; router, incident plan (signs, cameras), map capture, KMZ | `npm run build` gives `ncdot_detour_workbench.html`, sha256 `3afd100c…`; `npm test` |
-| TMC incident log (10 Dec build) | `incident_log/` | Single HTML page: a shift's incidents as a chronology; composes the Shift Update and Mini-Update text; exit list and NCDOT location snapshots | `npm run build` gives `tmc_incident_log.html`, sha256 `47298adc…`; `npm test` |
+| TMC incident log (11 Dec build: the 10 Dec build `47298adc…` with the D37 fixes) | `incident_log/` | Single HTML page: a shift's incidents as a chronology; composes the Shift Update and Mini-Update text; exit list and NCDOT location snapshots | `npm run build` gives `tmc_incident_log.html`, sha256 `0e90ad28…`; `npm test` |
 | Operator app prototype | `app/` | One app that carries one incident through both pages above (unchanged, in frames), the site lookup and the SOP rules; repository work D19 to D32 | `npm run build:app`; `npm test` |
 | ICM engine 1.1 | `icm_engine/` | Python: the ICM (Integrated Corridor Management) decision matrix of NCDOT's ICM Response Database, read from six backend tables in `icm_engine/data/` | `npm test` runs its 72 tests |
 | Skill `ncdot-traffic-incident-mapper` (4 Dec build) | `skill/` | The claude.ai skill's text and scripts: how to locate an incident, pick cameras and signs, build a diversion, query NCDOT. Also the method text behind the workbench's rules | `npm test` runs its two self-tests |
