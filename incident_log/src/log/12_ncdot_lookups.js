@@ -58,9 +58,10 @@ function clusters(pts){var out=[];pts.forEach(function(p){var c=out.filter(funct
 var WORDS={Road:"Rd",Street:"St",Avenue:"Ave",Boulevard:"Blvd",Drive:"Dr",Highway:"Hwy",Parkway:"Pkwy",Lane:"Ln",Court:"Ct",Place:"Pl"};
 /* the roads named in an exit-list line (or typed by the operator), as NCDOT queries */
 function crossNames(text,skip,bare){
-  var out=[],m,re=/\b(I|US|NC|SR)\s*-?\s*(\d+)(?:\s*-?\s*(Business|Bus|Alternate|Alt|Bypass|Byp|Connector|Conn|Ctr|Truck|Trk)\b)?/gi;
+  /* "US 19E" / "US 19W": a letter written on the number is NCDOT's qualifier 5 or 6, as ROUTE_QUALIFIER has it (11 Dec, review of PR #14) */
+  var out=[],m,re=/\b(I|US|NC|SR)\s*-?\s*(\d+)(?:([EW])\b|\s*-?\s*(Business|Bus|Alternate|Alt|Bypass|Byp|Connector|Conn|Ctr|Truck|Trk)\b)?/gi;
   while((m=re.exec(text||""))){
-    var pre=m[1].toUpperCase(), q=m[3]?QUAL_WORDS[m[3].toUpperCase()]:"0";   /* a business or alternate route is a road of its own, found by its qualifier */
+    var pre=m[1].toUpperCase(), q=m[3]?ROUTE_QUALIFIER[m[3].toUpperCase()]:m[4]?QUAL_WORDS[m[4].toUpperCase()]:"0";   /* a business or alternate route is a road of its own, found by its qualifier */
     var label=(pre==="I"?"I-":pre+" ")+m[2]+qualLabel(q),cls=CLS[pre==="I"?"I-":pre];
     if(label!==skip&&!out.some(function(o){return o.label===label;}))out.push({label:label,where:onRoute(cls,parseInt(m[2],10),q)});
   }
@@ -83,7 +84,10 @@ async function locate(o){
   var cc=("00"+o.county).slice(-3), cls=CLS[o.prefix], q=routeQualifier(o.suffix);
   var self=(o.prefix==="I-"?"I-":o.prefix+" ")+parseInt(o.num,10)+qualLabel(q);
   var all=paths(await roads("("+onRoute(cls,parseInt(o.num,10),q)+") AND LocCntyCode='"+cc+"'","RouteID,Direction,LocCntyCode,RouteClass",true)), note="";
-  if(!all.length&&q!=="0"){   /* operators and camera names can say BUS where NCDOT's roads layer has the route itself (US 70 in Garner, 4 Dec) */
+  /* operators and camera names can say BUS where NCDOT's roads layer has the route itself (US 70 in Garner, 4 Dec). Only a
+     retired Business route listed in RETIRED is looked for on the route itself; any other qualifier (US 19E, US 19W, a
+     Business route NCDOT still has elsewhere) is a different road, so it gets "NCDOT shows no ..." (11 Dec, review of PR #14) */
+  if(!all.length&&q!=="0"&&RETIRED[[cls,parseInt(o.num,10),q,cc].join("|")]){
     all=paths(await roads("("+onRoute(cls,parseInt(o.num,10),"0")+") AND LocCntyCode='"+cc+"'","RouteID,Direction,LocCntyCode,RouteClass",true));
     if(all.length){var plain=self.replace(/ ?[A-Z]+$/,""),why=RETIRED[[cls,parseInt(o.num,10),q,cc].join("|")];
       note="NCDOT's roads layer has no "+self+" in this county"+(why?" ("+why+")":"")+", so the point was found on "+plain+".";self=plain;}

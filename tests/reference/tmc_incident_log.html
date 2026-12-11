@@ -494,7 +494,8 @@ function bar(msg,btns,ask,ms){
   if(ms)barTimer=setTimeout(function(){b.className="";b.innerHTML="";},ms);
 }
 function askConfirm(msg,okLabel,fn){bar(msg,[[okLabel,fn]],true);}
-function undoable(msg,snap){bar(msg,[["Undo",function(){S=JSON.parse(snap);ui.sel=null;ui.form=null;ui.ld=null;ui.outInc=null;ui.outDirty=false;if(typeof initControls==="function")initControls();save();renderList();renderDetail();renderOutput();}]],false,15000);}
+/* Undo, like Import and taking another tab's copy, makes every entry quiet again until the next Compose (CHECKED, 04_when_errors_show) */
+function undoable(msg,snap){bar(msg,[["Undo",function(){S=JSON.parse(snap);CHECKED={};ui.sel=null;ui.form=null;ui.ld=null;ui.outInc=null;ui.outDirty=false;if(typeof initControls==="function")initControls();save();renderList();renderDetail();renderOutput();}]],false,15000);}
 
 
 /* ======================= small helpers ======================= */
@@ -586,6 +587,7 @@ function save(){
 }
 function saveNow(){
   saveTimer=null;   /* a write that has happened is no longer pending, so closing the page does not write this copy again */
+  if(ui.conflict){conflictBar();return;}   /* the other tab's log is not written over until the operator chooses */
   renumber();
   {
     try{localStorage.setItem(STORE_KEY,JSON.stringify(S));ui.saveOk=true;var d=new Date();$("#savemsg").className="";$("#savemsg").textContent="Saved "+pad(d.getHours())+":"+pad(d.getMinutes())+":"+pad(d.getSeconds());}
@@ -594,15 +596,36 @@ function saveNow(){
 }
 window.addEventListener("pagehide",function(){if(saveTimer){clearTimeout(saveTimer);saveTimer=null;saveNow();}});
 /* Every open copy of the page shares one saved log. When another tab or window saves it (Clear All there, say), this page
-   takes that version, so it never writes its older entries back over it (Austin's report of 4 Dec, 9:04 PM ET). */
+   takes that version, so it never writes its older entries back over it (Austin's report of 4 Dec, 9:04 PM ET).
+   If this page has work of its own not yet saved (a change still waiting to be written, or an open chronology form), it
+   keeps that work, writes nothing, and asks: save this page's log over the other one, or reload the other one (11 Dec,
+   review of PR #14, Austin: "Don't discard anything ... let the operator decide whether to save over it or reload"). */
+function storedLog(){
+  var raw=null,o=null; try{raw=localStorage.getItem(STORE_KEY);}catch(x){return null;}
+  if(!raw)return freshState();
+  try{o=JSON.parse(raw);}catch(x){return null;}
+  return o&&o.v===1&&Array.isArray(o.incidents)?o:null;
+}
+function adoptStored(o){
+  if(saveTimer){clearTimeout(saveTimer);saveTimer=null;}
+  ui.conflict=false; ui.saveOk=true;
+  S=o; renumber(); if(ui.sel&&!S.incidents.some(function(i){return i.id===ui.sel;}))ui.sel=null;
+  ui.form=null; ui.ld=null; ui.outInc=null; ui.outDirty=false; CHECKED={};
+  initControls(); renderRows(); renderOutput();
+}
+function conflictBar(){
+  $("#savemsg").className="bad"; $("#savemsg").textContent="NOT SAVED: the log was changed in another tab.";
+  bar("The log was changed in another tab or window, and this page has work not yet saved. Nothing has been written over the other version. Save this page's log over it, or reload the other version (this page's unsaved work is then lost).",
+    [["Save over it",function(){ui.conflict=false;saveNow();}],["Reload",function(){var o=storedLog();if(o){adoptStored(o);bar("This page now shows the version from the other tab or window ("+S.incidents.length+" entries).",[],false,8000);}}]],true);
+}
 window.addEventListener("storage",function(e){
   if(e.key!==STORE_KEY&&e.key!==null)return;
-  var raw=null,o=null; try{raw=localStorage.getItem(STORE_KEY);}catch(x){return;}
-  if(raw){try{o=JSON.parse(raw);}catch(x){return;} if(!o||o.v!==1||!Array.isArray(o.incidents))return;} else o=freshState();
-  if(saveTimer){clearTimeout(saveTimer);saveTimer=null;}
-  S=o; renumber(); if(ui.sel&&!S.incidents.some(function(i){return i.id===ui.sel;}))ui.sel=null;
-  ui.form=null; ui.ld=null; ui.outInc=null; ui.outDirty=false;
-  initControls(); renderRows(); renderOutput();
+  var o=storedLog(); if(!o)return;
+  if(ui.conflict||saveTimer||ui.form){
+    if(saveTimer){clearTimeout(saveTimer);saveTimer=null;}   /* the waiting write is kept in S and made only by Save over it */
+    ui.conflict=true; ui.saveOk=false; conflictBar(); return;
+  }
+  adoptStored(o);
   bar("The log was changed in another tab or window. This page now shows that version ("+S.incidents.length+" entries).",[],false,8000);
 });
 
@@ -1343,9 +1366,10 @@ function clusters(pts){var out=[];pts.forEach(function(p){var c=out.filter(funct
 var WORDS={Road:"Rd",Street:"St",Avenue:"Ave",Boulevard:"Blvd",Drive:"Dr",Highway:"Hwy",Parkway:"Pkwy",Lane:"Ln",Court:"Ct",Place:"Pl"};
 /* the roads named in an exit-list line (or typed by the operator), as NCDOT queries */
 function crossNames(text,skip,bare){
-  var out=[],m,re=/\b(I|US|NC|SR)\s*-?\s*(\d+)(?:\s*-?\s*(Business|Bus|Alternate|Alt|Bypass|Byp|Connector|Conn|Ctr|Truck|Trk)\b)?/gi;
+  /* "US 19E" / "US 19W": a letter written on the number is NCDOT's qualifier 5 or 6, as ROUTE_QUALIFIER has it (11 Dec, review of PR #14) */
+  var out=[],m,re=/\b(I|US|NC|SR)\s*-?\s*(\d+)(?:([EW])\b|\s*-?\s*(Business|Bus|Alternate|Alt|Bypass|Byp|Connector|Conn|Ctr|Truck|Trk)\b)?/gi;
   while((m=re.exec(text||""))){
-    var pre=m[1].toUpperCase(), q=m[3]?QUAL_WORDS[m[3].toUpperCase()]:"0";   /* a business or alternate route is a road of its own, found by its qualifier */
+    var pre=m[1].toUpperCase(), q=m[3]?ROUTE_QUALIFIER[m[3].toUpperCase()]:m[4]?QUAL_WORDS[m[4].toUpperCase()]:"0";   /* a business or alternate route is a road of its own, found by its qualifier */
     var label=(pre==="I"?"I-":pre+" ")+m[2]+qualLabel(q),cls=CLS[pre==="I"?"I-":pre];
     if(label!==skip&&!out.some(function(o){return o.label===label;}))out.push({label:label,where:onRoute(cls,parseInt(m[2],10),q)});
   }
@@ -1368,7 +1392,10 @@ async function locate(o){
   var cc=("00"+o.county).slice(-3), cls=CLS[o.prefix], q=routeQualifier(o.suffix);
   var self=(o.prefix==="I-"?"I-":o.prefix+" ")+parseInt(o.num,10)+qualLabel(q);
   var all=paths(await roads("("+onRoute(cls,parseInt(o.num,10),q)+") AND LocCntyCode='"+cc+"'","RouteID,Direction,LocCntyCode,RouteClass",true)), note="";
-  if(!all.length&&q!=="0"){   /* operators and camera names can say BUS where NCDOT's roads layer has the route itself (US 70 in Garner, 4 Dec) */
+  /* operators and camera names can say BUS where NCDOT's roads layer has the route itself (US 70 in Garner, 4 Dec). Only a
+     retired Business route listed in RETIRED is looked for on the route itself; any other qualifier (US 19E, US 19W, a
+     Business route NCDOT still has elsewhere) is a different road, so it gets "NCDOT shows no ..." (11 Dec, review of PR #14) */
+  if(!all.length&&q!=="0"&&RETIRED[[cls,parseInt(o.num,10),q,cc].join("|")]){
     all=paths(await roads("("+onRoute(cls,parseInt(o.num,10),"0")+") AND LocCntyCode='"+cc+"'","RouteID,Direction,LocCntyCode,RouteClass",true));
     if(all.length){var plain=self.replace(/ ?[A-Z]+$/,""),why=RETIRED[[cls,parseInt(o.num,10),q,cc].join("|")];
       note="NCDOT's roads layer has no "+self+" in this county"+(why?" ("+why+")":"")+", so the point was found on "+plain+".";self=plain;}
@@ -1787,7 +1814,7 @@ function draw(d){
     c.save();c.beginPath();c.rect(ix,iy,iw,ih);c.clip();
     if(d.inset.relief){c.globalCompositeOperation="multiply";c.globalAlpha=0.5;c.drawImage(d.inset.relief,ix,iy,iw,ih);c.globalAlpha=1;c.globalCompositeOperation="source-over";}
     rings(d.inset.counties,IP,"#7d5a96",1.4,[6,3,1.5,3]);
-    var il=(d.inset.roads||[]).map(function(l){return {p:l.p,k:kindOf(l.a),hit:d.routeIds.indexOf(l.a.RouteID)>=0||d.routeKey===kindOf(l.a)+"|"+routeNo(l.a)};}).sort(function(a,b){return STYLE[a.k].rank-STYLE[b.k].rank;});
+    var il=(d.inset.roads||[]).map(function(l){return {p:l.p,k:kindOf(l.a),hit:d.routeIds.indexOf(l.a.RouteID)>=0||d.routeKey===kindOf(l.a)+"|"+routeNo(l.a)+"|"+(String(l.a.RouteQualifier==null?"":l.a.RouteQualifier)||"0")};}).sort(function(a,b){return STYLE[a.k].rank-STYLE[b.k].rank;});
     var iline=function(l){c.beginPath();l.p.forEach(function(v,i){var q=IP(v[0],v[1]);if(i)c.lineTo(q[0],q[1]);else c.moveTo(q[0],q[1]);});};
     c.lineJoin="round";c.lineCap="round";
     c.beginPath();il.forEach(function(l){if(l.hit)l.p.forEach(function(v,i){var q=IP(v[0],v[1]);if(i)c.lineTo(q[0],q[1]);else c.moveTo(q[0],q[1]);});});c.strokeStyle="rgba(255,196,0,0.7)";c.lineWidth=7;c.stroke();
@@ -2820,7 +2847,10 @@ function snapShow(id){
   var h=snapView(inc);
   if(box.shown!==h){box.shown=h;box.innerHTML=h;}   /* a property, not an attribute: the markup holds the whole image */
 }
-/* what the map says about the entry: its title, and the pop-up box beside the pin, as the log stands when it is taken */
+/* what the map says about the entry: its title, and the pop-up box beside the pin, as the log stands when it is taken.
+   The entry number is not drawn: entries are renumbered when one is removed, a shift starts or the page loads, and a kept
+   image would then show another entry's number (11 Dec, review of PR #14). The route key carries the route's NCDOT
+   qualifier, so a Business route and its mainline are not marked as the same road. */
 function mapInfo(inc,s,title){
   var b=inc.base, st=fold(inc), lanes="";
   if(st.affecting==="road")lanes="road closed";
@@ -2828,14 +2858,14 @@ function mapInfo(inc,s,title){
   else if(st.affecting==="shoulder")lanes="shoulder";
   if(st.clearedAt)lanes=(lanes?lanes+", ":"")+"cleared "+atTime(st.clearedAt,S.fmt24);else if(st.reopenedAt)lanes=(lanes?lanes+", ":"")+"lanes reopened "+atTime(st.reopenedAt,S.fmt24);
   var where=[b.exit?"Exit "+b.exit+(b.crossStreet?" ("+b.crossStreet+")":""):b.crossStreet?"at "+b.crossStreet:"",b.county?b.county+" County":""].filter(Boolean).join(" · ");
-  var pop=["#"+inc.n+"  "+(routeText(b)||"Incident"),where,
+  var pop=[routeText(b)||"Incident",where,
     [st.kind?typeLabel(st.kind):"",lanes].filter(Boolean).join(" · "),
     [st.startAt?"Detected "+atTime(st.startAt,S.fmt24):"",b.atms?"ATMS U"+b.atms:""].filter(Boolean).join(" · "),
     "Reference point "+s.lat+", "+s.lon+(s.lrs!=null?" · road measure "+s.lrs+" mi":""),
     "APPROXIMATE: the exit or crossing, not the verified position"].filter(Boolean);
   var dir=/^(North|South|East|West)$/.test(b.direction||"")?b.direction.charAt(0):"";
-  return {title:title,subtitle:"Incident log entry #"+inc.n+" · location snapshot taken "+stampTime(stamp())+" on "+stampDate(stamp()),popup:pop,dir:dir,bridge:s.bridge,
-    routeKey:({"I-":"I",US:"US",NC:"NC"}[b.prefix]||"")+"|"+String(parseInt(b.number,10))};
+  return {title:title,subtitle:"Incident log location snapshot taken "+stampTime(stamp())+" on "+stampDate(stamp()),popup:pop,dir:dir,bridge:s.bridge,
+    routeKey:({"I-":"I",US:"US",NC:"NC"}[b.prefix]||"")+"|"+String(parseInt(b.number,10))+"|"+(s.routeNote?"0":routeQualifier(b.suffix)||"0")};   /* routeNote: a retired Business route, found on the route itself */
 }
 function snapTake(inc,point){
   var id=inc.id, input=point?null:snapInput(inc);
@@ -2897,7 +2927,12 @@ document.addEventListener("click",function(e){
   if(act==="saveEv")saveEvForm();
   else if(act==="cancelEv"){ui.form=null;ui.ld=null;renderEvForm();}
   else if(act==="startTime"){var si=currentInc(),se=si&&startEvent(si);if(se){var sp=dtParts(se.at);$("#evform [name=time]").value=fmtHM(sp.h,sp.mi,S.fmt24);var sd=$("#evform [name=date]");sd.value=se.at.slice(0,10);sd.dataset.touched="1";
-    if(ui.form&&ui.form.type==="lanes"&&!ui.form.evId&&ui.ld){var s0=fold({events:si.events.filter(function(e){return e.at<=se.at&&e.type==="lanes";})});ui.ld.blocked=s0.layout?cleanBlocked(ui.ld.layout,s0.blocked).slice():[];renderLaneDiagram();}}}   /* 4 Dec: log the situation at the start; a new lanes entry then starts from the marks at that time, not the latest */
+    if(ui.form&&ui.form.type==="lanes"&&!ui.form.evId&&ui.ld){var s0=fold({events:si.events.filter(function(e){return e.at<=se.at&&e.type==="lanes";})});
+      /* lane keys (L0, L1, LS ...) are positions in a layout, so the start's marks are taken with the start's layout and special
+         location, not today's (11 Dec, review of PR #14) */
+      if(s0.layout){ui.ld.layout=JSON.parse(JSON.stringify(s0.layout));ui.ld.blocked=cleanBlocked(s0.layout,s0.blocked).slice();}else ui.ld.blocked=[];
+      ui.ld.special=s0.special||"";ui.ld.specialOther=s0.specialOther||"";
+      var lrow=$("#lanediag")&&$("#lanediag").parentNode;if(lrow)lrow.innerHTML=lanesFormHtml();renderLaneDiagram();}}}   /* 4 Dec: log the situation at the start; a new lanes entry then starts from the marks at that time, not the latest */
   else if(act==="nowTime"){var n=nowAt(),p=dtParts(n);$("#evform [name=time]").value=fmtHM(p.h,p.mi,S.fmt24);$("#evform [name=date]").value=n.slice(0,10);}
   else if(act==="toggleHidden"){ui.showHidden=!!t.checked;ui.rowSig={};S.incidents.forEach(function(i){ui.rowSig[i.id]="";});touch(false);}
   else if(act==="exitList"&&inc){ui.exitFree[inc.id]=false;touch(true);}
@@ -3054,9 +3089,9 @@ $("#file").addEventListener("change",function(e){
   rd.onload=function(){
     try{
       var o=JSON.parse(rd.result); if(!o||o.v!==1||!Array.isArray(o.incidents))throw new Error("Not an incident log export");
-      if(importMode==="replace"){askConfirm("Replace the current log ("+S.incidents.length+" incidents) with the imported one ("+o.incidents.length+")?","Replace",function(){S=o;ui.sel=null;ui.form=null;ui.outInc=null;initControls();save();renderRows();renderOutput();});e.target.value="";return;}
+      if(importMode==="replace"){askConfirm("Replace the current log ("+S.incidents.length+" incidents) with the imported one ("+o.incidents.length+")?","Replace",function(){S=o;CHECKED={};ui.sel=null;ui.form=null;ui.outInc=null;initControls();save();renderRows();renderOutput();});e.target.value="";return;}
       else{var have={};S.incidents.forEach(function(i){have[i.id]=1;});var add=o.incidents.filter(function(i){return !have[i.id];});
-        add.forEach(function(i){i.n=S.nextN++;S.incidents.push(i);});bar("Merged "+add.length+" incident(s); "+(o.incidents.length-add.length)+" already present were skipped.",[],false,8000);}
+        add.forEach(function(i){i.n=S.nextN++;S.incidents.push(i);});CHECKED={};bar("Merged "+add.length+" incident(s); "+(o.incidents.length-add.length)+" already present were skipped.",[],false,8000);}
       ui.sel=null;ui.form=null;initControls();save();renderRows();renderOutput();
     }catch(x){bar("Import failed: "+x.message,[],true);}
     e.target.value="";

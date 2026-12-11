@@ -32,6 +32,7 @@ step "incident log random actions, Austin's lane test (seed 42)" node "$I/random
 step "incident log shift buttons: Export, Import, New shift, Clear All, Undo (5 Dec)" node "$I/shift_flows.test.js" "$LC" "$F/austin_export_2026-12-04_stale_shift_date.json" "$F/austin_test_2026-12-04_lane_moves.json"
 step "incident log clean-up: numbering from 1, unfilled entries quiet until Compose, snapshot map (10 Dec)" env TZ=America/New_York node "$I/cleanup.test.js" "$LC" "$OUT/snapshot_map_candidate.png"
 step "incident log snapshot map: Esri layers asked for at the scale Esri serves (10 Dec)" env TZ=America/New_York node "$I/basemap_scale.test.js" "$LC"
+step "incident log review of PR #14: two tabs, snapshot number, US 19E/W, inset route, Start, quiet after Undo/Import, fallback (11 Dec)" env TZ=America/New_York node "$I/review_fixes.test.js" "$LC"
 ten() { node "$T/ten_networks.js" "$NETDIR" "$WREF" > "$OUT/ten_reference.json" && node "$T/ten_networks.js" "$NETDIR" "$WC" > "$OUT/ten_candidate.json" && cmp "$OUT/ten_reference.json" "$OUT/ten_candidate.json"; }
 step "workbench on the ten stored networks" ten
 step "site lookup (recorded NCDOT replies)" node "$T/site/site.test.mjs" "$OUT/site"

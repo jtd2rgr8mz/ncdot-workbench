@@ -34,9 +34,9 @@ $("#file").addEventListener("change",function(e){
   rd.onload=function(){
     try{
       var o=JSON.parse(rd.result); if(!o||o.v!==1||!Array.isArray(o.incidents))throw new Error("Not an incident log export");
-      if(importMode==="replace"){askConfirm("Replace the current log ("+S.incidents.length+" incidents) with the imported one ("+o.incidents.length+")?","Replace",function(){S=o;ui.sel=null;ui.form=null;ui.outInc=null;initControls();save();renderRows();renderOutput();});e.target.value="";return;}
+      if(importMode==="replace"){askConfirm("Replace the current log ("+S.incidents.length+" incidents) with the imported one ("+o.incidents.length+")?","Replace",function(){S=o;CHECKED={};ui.sel=null;ui.form=null;ui.outInc=null;initControls();save();renderRows();renderOutput();});e.target.value="";return;}
       else{var have={};S.incidents.forEach(function(i){have[i.id]=1;});var add=o.incidents.filter(function(i){return !have[i.id];});
-        add.forEach(function(i){i.n=S.nextN++;S.incidents.push(i);});bar("Merged "+add.length+" incident(s); "+(o.incidents.length-add.length)+" already present were skipped.",[],false,8000);}
+        add.forEach(function(i){i.n=S.nextN++;S.incidents.push(i);});CHECKED={};bar("Merged "+add.length+" incident(s); "+(o.incidents.length-add.length)+" already present were skipped.",[],false,8000);}
       ui.sel=null;ui.form=null;initControls();save();renderRows();renderOutput();
     }catch(x){bar("Import failed: "+x.message,[],true);}
     e.target.value="";

@@ -103,6 +103,7 @@ function bar(msg,btns,ask,ms){
   if(ms)barTimer=setTimeout(function(){b.className="";b.innerHTML="";},ms);
 }
 function askConfirm(msg,okLabel,fn){bar(msg,[[okLabel,fn]],true);}
-function undoable(msg,snap){bar(msg,[["Undo",function(){S=JSON.parse(snap);ui.sel=null;ui.form=null;ui.ld=null;ui.outInc=null;ui.outDirty=false;if(typeof initControls==="function")initControls();save();renderList();renderDetail();renderOutput();}]],false,15000);}
+/* Undo, like Import and taking another tab's copy, makes every entry quiet again until the next Compose (CHECKED, 04_when_errors_show) */
+function undoable(msg,snap){bar(msg,[["Undo",function(){S=JSON.parse(snap);CHECKED={};ui.sel=null;ui.form=null;ui.ld=null;ui.outInc=null;ui.outDirty=false;if(typeof initControls==="function")initControls();save();renderList();renderDetail();renderOutput();}]],false,15000);}
 
 
