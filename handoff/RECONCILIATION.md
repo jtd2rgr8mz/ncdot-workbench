@@ -11,19 +11,20 @@ Until 10 Dec 2026 the work had two records that each said the other was not auth
 
 The two did not contradict each other in practice: the project ran the tools, and this repository ran git. They did mean that neither described the other's work. The project's index has no row for the app prototype, the live check or the agenda (read), and this repository had the incident log of 27 Nov while the project's was ten builds later (run, `diff -r`).
 
-**Resolved by the user's message of 10 Dec, 1:26 PM ET:** "Remember the repo now. We need to pass off our work to it." This is read as follows (Claude's reading of the message, not the user's words):
+**Resolved by the user in two messages of 10 Dec.** At 1:26 PM ET: "Remember the repo now. We need to pass off our work to it." At 7:57 PM ET, after #14 merged and when asked whether the project's index should now call this repository the record: "It's should be updated, but not reversing the read only part. Keep it in the project until a direct reconnecting to the repo. Like I did so here." (both read). So:
 
-- From this handoff on, **this repository is the record** for every tool and document it holds (`TOOLS.md` section A). A change to one of them is made here, through a pull request.
-- The **claude.ai project's files are the archive** for what this repository leaves out (`TOOLS.md` section B). Its index stays as written on 10 Dec and is copied here as `project_records/claude/index.md`.
-- "Do not bleed contexts" (D7) is kept in its sense of not mixing unrelated work: the handoff brings in only this project's work, and nothing from the user's other projects.
-- Index rule 7's "repo excluded" is superseded for what this repository holds. For what stays in the project (rollback copies, lineage, session bundles), rule 7 still describes where they are.
+- **The claude.ai project stays the record.** Its index rule 7 stands, with a dated note of the handoff (project ledger L62).
+- **This repository holds a snapshot** of the project's tools and records as of 10 Dec (`TOOLS.md` section A), complete enough for a reader with only the repository.
+- **The repository is changed only when the user directly connects a thread or session to it**, as for this handoff. Work done in the project in between is not mirrored here automatically; the next direct connection brings it over the same way.
+- "Do not bleed contexts" (D7) still holds: the handoff brought in only this project's work.
+- An earlier reading in D33, that the repository had become the record and the project the archive, is corrected by D35.
 
-## 2. Two decision records, one from now on
+## 2. Two decision records
 
 - **The project's ledger** (`project_records/proposed/LEDGER.md`): rows L1 to L61, 27 Nov to 10 Dec, every decision on a proposal and how to return to it. Its reverse diffs are in the project's `proposed/_history/`.
 - **This repository's `DECISIONS.md`**: D1 onward, every decision about the repository.
 
-From this handoff on, **new decisions go in `DECISIONS.md` only**; the ledger is closed at L61. The ledger's rows are referred to as "L<n>" and this repository's as "D<n>", so the two never collide.
+Both continue. **Work done in the project is recorded in its ledger** (L62 onward; `project_records/proposed/LEDGER.md` is its copy of 10 Dec). **Work done in this repository is recorded in `DECISIONS.md`.** When project work is next handed over, its L rows come with it. Ledger rows are referred to as "L<n>" and this repository's as "D<n>", so the two never collide.
 
 Where they overlap:
 

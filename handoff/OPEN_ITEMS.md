@@ -29,9 +29,9 @@ One list. Items from the claude.ai project's index ("Open items", `project_recor
 
 | # | Item | Whose step |
 |---|---|---|
-| H1 | The claude.ai project's index and dashboard still describe the project's files as the record and this repository as "read-only context". A line at the top of the index saying that this repository is the record from 10 Dec would keep the two from contradicting each other | anyone, in the project, on the user's yes |
+| H1 | Closed 10 Dec (D35): the project's index now has a dated note of the handoff under its rule 7, which stands as the user asked (project ledger L62) | none |
 | H2 | The repository's `README.md` covers the workbench, incident log and app in detail; the ICM engine, the skill and the geometry map have only `handoff/TOOLS.md` and their own files. A README per tool folder would help a reader who arrives at that folder first | anyone |
-| H3 | `npm test` now runs the ICM engine's and the skill's tests with Python 3. They were seen passing on SQLite 3.53.1 (run); GitHub's runner has another SQLite version, so the first `test` check on GitHub is the first run there | anyone, watching the check |
+| H3 | Closed 10 Dec (D34): the ICM engine's and the skill's tests passed in the first `test` check on GitHub, on its Python and SQLite (read in the check run of pull request #14). Before that they had been seen passing only on SQLite 3.53.1 | none |
 
 ## C. This repository's own open list
 
