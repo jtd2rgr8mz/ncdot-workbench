@@ -30,7 +30,7 @@ One list. Items from the claude.ai project's index ("Open items", `project_recor
 | # | Item | Whose step |
 |---|---|---|
 | H1 | Closed 10 Dec (D35): the project's index now has a dated note of the handoff under its rule 7, which stands as the user asked (project ledger L62) | none |
-| H2 | The repository's `README.md` covers the workbench, incident log and app in detail; the ICM engine, the skill and the geometry map have only `handoff/TOOLS.md` and their own files. A README per tool folder would help a reader who arrives at that folder first | anyone |
+| H2 | Closed 11 Dec (D36): `icm_engine/README.md`, `skill/README.md` and `geometry_map/README.md` say what each tool is, which build is current, how to run it and its tests, its inputs and where they live, how it connects to the other tools, and what is not recorded. The project's ledger row and index note for it are drafted in D36, to be entered in the project | none in this repository; the project's entry is the user's step |
 | H3 | Closed 10 Dec (D34): the ICM engine's and the skill's tests passed in the first `test` check on GitHub, on its Python and SQLite (read in the check run of pull request #14). Before that they had been seen passing only on SQLite 3.53.1 | none |
 
 ## C. This repository's own open list
