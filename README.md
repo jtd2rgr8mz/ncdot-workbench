@@ -112,7 +112,11 @@ PORT=9000 npm run dev
 - *Select area*: a polygon selects the road pieces, cameras, signs and control points inside it; Ctrl-click adds or removes one. Selected roads can be avoided (the course search and Follow roads go around them), devices added to or taken out of the plan, control points deleted.
 - Undo and redo (Ctrl+Z, Ctrl+Y), Measure, notes pinned to the map, Fit, and a key for each tool (shown on its button).
 
-**Limits, stated in the app:** the course search follows a one-way Interstate carriageway, so elsewhere the detour is drawn by hand with straight lines; Demo mode holds the roads for scenario 1 only; the turn-by-turn text is a draft from NCDOT's road names, and exit numbers and local names are the operator's to add; DMS message wording is not drafted (it needs the SOP's templates, D23).
+**Also from the workbench, in the Detour step and the map** (D41): the ten scenarios as starting points (Where); "Shortest by distance" (the quick routes); every question of a course with its answers; the summary text, Share (JSON) and KMZ; "Data: how the road network was read" (network facts, search counts, crossings kept apart, devices that don't count, the request log); the Layers menu (NCDOT's roads image, route shields, mileposts, devices that don't count); Measure along the roads. A first opening in Demo starts on scenario 1, a course is picked by clicking its line, and in Demo the incident can be placed anywhere along the saved carriageway.
+
+**Not yet in the app** (the two pages still have them): the workbench's map capture, saved views, Position menu, kept routes and legend; the incident log's forms, location snapshot, import and export, New shift and its chronology outputs (`DECISIONS.md` D41).
+
+**Limits, stated in the app:** the course search follows a one-way Interstate carriageway, so elsewhere the detour is drawn by hand with straight lines; Demo mode holds the roads for scenario 1 only (the incident can be moved along that carriageway); the turn-by-turn text is a draft from NCDOT's road names, and exit numbers and local names are the operator's to add; DMS message wording is not drafted (it needs the SOP's templates, D23).
 
 `dev.mjs` only serves files, uses only Node's standard library, and listens on this computer only. `app/build.mjs` joins the app's ES modules into one module, each in its own scope. It accepts only `import {…} from "./…";` and `export function|async function|const|let|class`, and stops on any other form.
 

@@ -10,7 +10,13 @@
 <body>
 <header class="top">
   <div class="brand"><b>NCDOT Operator Workbench</b> <span class="sub">Prototype · a planning aid, not an official detour plan</span></div>
-  <span class="right"><label class="mode">Map <select id="base" aria-label="Background map"><option value="street">Street map</option><option value="imagery">Imagery</option><option value="none">Roads only</option></select></label>
+  <span class="right"><details id="layers"><summary>Layers</summary><div class="menu">
+      <label><input type="checkbox" id="ly-ncimg"> NCDOT roads image</label>
+      <label><input type="checkbox" id="ly-shield"> Route shields and names (NCDOT)</label>
+      <label><input type="checkbox" id="ly-mp"> Mileposts (NCDOT)</label>
+      <label><input type="checkbox" id="ly-out"> Devices that don't count</label>
+      <p>NCDOT's layers are drawn by NCDOT's own map service, so they need a connection.</p></div></details>
+  <label class="mode">Map <select id="base" aria-label="Background map"><option value="street">Street map</option><option value="imagery">Imagery</option><option value="none">Roads only</option></select></label>
   <label class="mode">Data <select id="mode" aria-label="Where NCDOT data comes from"><option value="live">Live NCDOT</option><option value="demo">Demo (recorded)</option></select></label></span>
 </header>
 <div id="tools" role="toolbar" aria-label="Map tools"></div>

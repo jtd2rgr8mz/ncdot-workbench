@@ -10,11 +10,11 @@
 //   const wb = workbenchEngine(src.wb, {fetch}); // graphFromFeatures, search, plan, ... and G (the graph in use)
 //   const log = logEngine(src.log, src.exits);   // makeIncident, fold, composeIncident, miniUpdateText, ... and S (the log)
 
-// The workbench's files up to the incident plan: data, helpers, graph, turn rule, course search, quick routes, router,
-// sign and camera plan. Left out: loading (13), the map (14), outputs (15, 16), the side panel (17) and start (18),
-// which are the page's interface.
+// The workbench's files: data, helpers, graph, turn rule, course search, quick routes, router, sign and camera plan,
+// and its outputs (the result as JSON, the summary text, KML and KMZ). Left out: loading (13), the map (14), the side
+// panel (17) and start (18), which are the page's interface; the app has its own.
 export const WB_FILES = ["00_header", "01_small_helpers", "02_state", "03_which_device_records_count", "04_graph_finishing_step", "05_bridge_records",
-  "06_graph_source_1", "07_graph_source_2", "08_turn_rule", "09_course_search", "10_quick_routes", "11_router", "12_incident_plan"].map(f => `workbench/src/app/${f}.js`);
+  "06_graph_source_1", "07_graph_source_2", "08_turn_rule", "09_course_search", "10_quick_routes", "11_router", "12_incident_plan", "15_results_out", "16_kmz"].map(f => `workbench/src/app/${f}.js`);
 // The incident log's files that hold its rules and wording: configuration, time, state, the fold of a chronology, the exit
 // list, composing, event wording, the Mini-Update draft and criteria, lane impact. Left out: forms, NCDOT lookups, the
 // snapshot map and the v32 page interface.
@@ -50,14 +50,20 @@ const noStorage = {getItem: () => null, setItem() {}, removeItem() {}};
 
 // The workbench's logic. `G` is the graph its functions work on (search, describe, plan, nearestEdge read it), so set
 // it before calling them. `fetch` is used by fetchNetwork and fetchWide only.
-export function workbenchEngine(src, {fetch: fetchFn} = {}) {
+// The outputs read the page's state, so the app sets it first: RESULT, SEL (the chosen course), QUICK, TAB (which part
+// the summary text covers: "courses", "plan" or "router"), `answers` (a Map) and `status.dataset.base` (the data line).
+export function workbenchEngine(src, {fetch: fetchFn, ll} = {}) {
   const tail = `
 return {VERSION, HOST, SCEN, TRIES, CLOSE, CLASS, LOG, ROUTE, SIGN_ROUTE_MI, SIGN_ADJ_MI,
   get G() { return G; }, set G(g) { G = g; }, get RESULT() { return RESULT; }, set RESULT(r) { RESULT = r; },
+  get SEL() { return SEL; }, set SEL(v) { SEL = v; }, get QUICK() { return QUICK; }, set QUICK(v) { QUICK = v; }, get TAB() { return TAB; }, set TAB(v) { TAB = v; },
+  answers, OPEN, QSEC, status: document.getElementById("status"), resultJSON, summaryText, buildKml, kmzBlob, routeAB, routeStops,
   graphFromFeatures, graphFromEmbedded, fetchNetwork, fetchWide, quickRoutes, qSteps, search, describe, dijkstra, allowed, link, fwy, surf,
   turnAt, nm, nearestEdge, camNear, plan, planSigns, planCams, decode, plen, pointAt};`;
   const refuse = () => Promise.reject(new Error("no connection to NCDOT in this mode"));
-  return new Function("document", "localStorage", "fetch", src + tail)(noDocument(), noStorage, fetchFn || refuse);
+  const doc = noDocument(), status = {dataset: {base: ""}, textContent: ""};
+  doc.getElementById = id => id === "status" ? status : null;
+  return new Function("document", "localStorage", "fetch", "ll", src + tail)(doc, noStorage, fetchFn || refuse, ll || (p => p));
 }
 
 // The incident log's logic. `S` is the log (the page's saved state, same shape and same storage key).

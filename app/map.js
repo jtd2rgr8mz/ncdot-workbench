@@ -4,7 +4,13 @@
 // devices and other points), select by polygon, measure, add a note. The rules of each edit are in app/lib/editor.js;
 // what an edit means for the incident is in app/main.js (the `app` actions called here).
 import {toLL, fromLL} from "./lib/geo.js";
-import {snap, dist, nearestLeg, selectIn, lineFt, nearestRoad} from "./lib/editor.js";
+import {snap, dist, nearestLeg, selectIn, lineFt, nearestRoad, routeBetween} from "./lib/editor.js";
+
+// NCDOT's own drawings of its roads, route shields and mileposts, asked for tile by tile from its map services' export
+// operation, with the services, layers and image settings the workbench page uses (workbench/src/app/14_map.js).
+const NC_LAYERS = {ncimg: ["NCDOT_StateMaintainedRoadsQtr", null, "Roads image: NCDOT", {opacity: 0.85, minZoom: 11}],
+  shield: ["NCDOT_ShieldsQtr", "0", "Route shields: NCDOT", {tileSize: 512, updateWhenIdle: true, keepBuffer: 1}],
+  mp: ["NCDOT_MilePostHatching", "1,2,3,4", "Mileposts: NCDOT", {tileSize: 512, updateWhenIdle: true, keepBuffer: 1}]};
 
 const BASES = {street: ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", "Tiles © Esri"],
   imagery: ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", "Tiles © Esri, Maxar, Earthstar Geographics"]};
@@ -14,12 +20,24 @@ export const TOOLS = [["pan", "Move", "V", "Drag the map. Drag a control point t
   ["incident", "Place incident", "I", "Click the road where the incident is."],
   ["route", "Draw detour", "R", "Click to add control points. Follow roads or straight lines, as chosen beside this."],
   ["select", "Select area", "P", "Click the corners of a polygon; double-click or Enter closes it. Ctrl-click adds or removes one road, camera or sign."],
-  ["measure", "Measure", "M", "Click points to measure a distance; double-click ends."],
+  ["measure", "Measure", "M", "Click points to measure; double-click ends. With Follow roads on, the distance is along the roads."],
   ["note", "Add note", "N", "Click to pin a note on the map."]];
 
 export function createMap(app, el) {
   const L = globalThis.L, ll = p => toLL(p[0], p[1]), xy = latlng => fromLL(latlng.lat, latlng.lng);
   const map = L.map(el, {doubleClickZoom: false, boxZoom: false, zoomSnap: 0.5}).setView([35.6, -79.4], 8);
+  map.createPane("nc").style.zIndex = 405; map.getPane("nc").style.pointerEvents = "none";
+  const ncLayers = {};
+  function setNcLayer(k, on) {
+    if (ncLayers[k]) { map.removeLayer(ncLayers[k]); ncLayers[k] = null; }
+    if (!on) return;
+    const [svc, show, attribution, opt] = NC_LAYERS[k];
+    const Lyr = L.TileLayer.extend({getTileUrl(c) { const s = this.getTileSize().x, crs = L.CRS.EPSG3857, a = crs.project(map.unproject([c.x * s, (c.y + 1) * s], c.z)), b = crs.project(map.unproject([(c.x + 1) * s, c.y * s], c.z));
+      const q = {bbox: [a.x, a.y, b.x, b.y].map(v => v.toFixed(2)).join(","), bboxSR: 3857, imageSR: 3857, size: s + "," + s, format: "png32", transparent: "true", f: "image"};
+      if (show) Object.assign(q, {dpi: 96, layers: "show:" + show});
+      return app.eng.HOST + svc + "/MapServer/export?" + new URLSearchParams(q); }});
+    ncLayers[k] = new Lyr("", Object.assign({pane: "nc", attribution, bounds: L.latLngBounds([33.5, -85], [37, -74])}, opt)).addTo(map);
+  }
   map.createPane("net").style.zIndex = 410; map.createPane("course").style.zIndex = 420; map.createPane("sel").style.zIndex = 430; map.createPane("route").style.zIndex = 440;
   const canvas = L.canvas({pane: "net", padding: 0.4});
   const netLayer = L.layerGroup().addTo(map), over = L.layerGroup().addTo(map), draft = L.layerGroup().addTo(map);
@@ -42,6 +60,7 @@ export function createMap(app, el) {
   const snapText = s => s.kind === "free" ? "" : s.kind === "point" ? "snapped to " + s.ref.what : (s.kind === "node" ? "snapped to a junction on " : "snapped to ") + app.eng.nm(s.e);
 
   // ---------- drawing ----------
+  const passes = () => app.tool === "measure" || app.tool === "note" || app.tool === "route";   // with these tools a click on a marker is a click on the map there
   function drawNetwork() {
     const g = app.graph; if (netOf === g) return; netOf = g; netLayer.clearLayers(); if (!g) return;
     for (const e of g.edges) { const s = STY[e.c] || STY["4"];
@@ -56,8 +75,8 @@ export function createMap(app, el) {
     if (g) app.avoided.forEach(i => { const e = g.edges[i]; if (e) L.polyline(e.pts.map(ll), {pane: "sel", color: "#7a1fa2", weight: 5, opacity: 0.55, dashArray: "2 7", interactive: false}).bindTooltip("avoided").addTo(over); });
     // courses (while choosing one)
     const res = app.net && app.net.result;
-    if (res && app.step === "detour") res.courses.forEach((c, i) => { if (i !== app.selCourse) drawCourse(c, false); });
-    if (res && app.step === "detour" && res.courses[app.selCourse]) drawCourse(res.courses[app.selCourse], true);
+    if (res && app.step === "detour") res.courses.forEach((c, i) => { if (i !== app.selCourse) drawCourse(c, false, i); });
+    if (res && app.step === "detour" && res.courses[app.selCourse]) drawCourse(res.courses[app.selCourse], true, app.selCourse);
     // the detour
     const r = app.route;
     r.legs.forEach((l, i) => { const line = L.polyline(l.pts.map(ll), {pane: "route", color: l.kind === "gap" ? "#8a5a00" : "#e0245e", weight: 5, opacity: 0.95, dashArray: l.kind === "road" ? null : "8 7", className: "routeline"}).addTo(over);
@@ -66,21 +85,26 @@ export function createMap(app, el) {
       const m = L.marker(ll(w.p), {icon: icon("wp" + (i === 0 ? " first" : last ? " last" : "") + (picked ? " picked" : ""), i === 0 ? "A" : last && r.wps.length > 1 ? "B" : "", 18), draggable: true, zIndexOffset: 500, title: "Control point " + (i + 1) + ": drag to move, right-click to remove"}).addTo(over);
       m.on("dragstart", () => { pull = {i}; }).on("drag", ev => showSnap(at(ev.latlng, ev.originalEvent)))
         .on("dragend", ev => { const s = at(m.getLatLng(), null); pull = null; showSnap(null); app.movePoint(i, s.p); })
-        .on("click", ev => { L.DomEvent.stop(ev); app.pickPoint(i, ev.originalEvent.shiftKey || ev.originalEvent.ctrlKey); })
+        .on("click", ev => { L.DomEvent.stop(ev); if (passes()) return map.fire("click", {latlng: ev.latlng, originalEvent: ev.originalEvent}); app.pickPoint(i, ev.originalEvent.shiftKey || ev.originalEvent.ctrlKey); })
         .on("contextmenu", ev => { L.DomEvent.stop(ev); app.removePoint(i); }); });
     // the incident and the site's junctions
     if (inc.where) L.marker(ll([inc.where.x, inc.where.y]), {icon: icon("inc", "!", 22), zIndexOffset: 400, title: "Incident: " + inc.where.road + " " + inc.where.dir}).addTo(over);
     if (inc.site && app.step === "where") inc.site.junctions.forEach(j => L.marker(ll([j.x, j.y]), {icon: icon("jn", String(j.n), 18), title: "Junction " + j.n + ": " + j.roads.join("; ")}).addTo(over));
     // cameras and signs
+    if (g && app.showDevices && app.showUncounted) g.devsAll.filter(d => !d.counts).forEach(d => L.marker(ll(d.p), {icon: icon((d.dms ? "dms" : "cam") + " off", "", 10), title: d.name + ": not counted. " + d.why}).addTo(over));
     if (g && app.showDevices) g.devs.forEach(d => { const inPlan = (d.dms ? inc.devices.signs : inc.devices.cams).includes(d.name), picked = sel && (d.dms ? sel.signs : sel.cams).includes(d.name);
       L.marker(ll(d.p), {icon: icon((d.dms ? "dms" : "cam") + (inPlan ? " in" : "") + (picked ? " picked" : ""), "", d.dms ? 14 : 11), title: (d.dms ? "Message sign " : "Camera ") + d.name + (d.descr ? " · " + d.descr : "") + (inPlan ? " · in the plan" : ""), zIndexOffset: inPlan ? 300 : 0})
-        .on("click", ev => { L.DomEvent.stop(ev); app.toggleDevice(d); }).addTo(over); });
+        .on("click", ev => { L.DomEvent.stop(ev); if (passes()) return map.fire("click", {latlng: ev.latlng, originalEvent: ev.originalEvent}); app.toggleDevice(d); }).addTo(over); });
     (inc.pois || []).forEach((n, i) => L.marker(ll(n.p), {icon: icon("note", "", 14), zIndexOffset: 350}).bindTooltip(n.text || "note", {permanent: true, direction: "right", className: "notetip"})
       .on("click", ev => { L.DomEvent.stop(ev); app.editNote(i); }).addTo(over));
   }
-  function drawCourse(c, on) {
+  // a course is picked by clicking its line; clicking the chosen one again makes it the detour's starting line
+  function drawCourse(c, on, i) {
     const pts = []; c.steps.filter(s => s.e.rf !== 1).forEach(s => { const p = s.from === s.e.u ? s.e.pts : s.e.pts.slice().reverse(); pts.push(...(pts.length ? p.slice(1) : p)); });
     L.polyline(pts.map(ll), {pane: "course", color: on ? "#1f5fbf" : "#6c8fc7", weight: on ? 8 : 4, opacity: on ? 0.45 : 0.5, dashArray: on ? null : "6 6", interactive: false}).addTo(over);
+    L.polyline(pts.map(ll), {pane: "course", color: "#1f5fbf", weight: 16, opacity: 0.01, className: "courseline"})   // a wide, unseen line to click: a dashed line is hard to hit
+      .bindTooltip(`Course ${i + 1}: ${(c.len / 5280).toFixed(2)} mi, ${c.turns} turns. ${on ? "Click to use it as the detour." : "Click to look at it."}`, {sticky: true})
+      .on("click", ev => { if (app.tool !== "pan") return; L.DomEvent.stop(ev); if (on && !app.route.wps.length) app.useCourse(i); else { app.selCourse = i; app.render(); } }).addTo(over);
   }
   let snapMark = null;
   function showSnap(s) {
@@ -91,14 +115,23 @@ export function createMap(app, el) {
   let band = null;
   function showBand(cursor) {
     if (band) { draft.removeLayer(band); band = null; }
-    const pts = drawing.concat(cursor ? [cursor] : []); if (pts.length < 2) return;
+    let pts = drawing.concat(cursor ? [cursor] : []); if (pts.length < 2) return;
+    if (app.tool === "measure") { const m = measurePath(pts); measured = m.ft; pts = m.pts; }
     band = (app.tool === "select" ? L.polygon : L.polyline)(pts.map(ll), {color: app.tool === "select" ? "#f08c00" : "#17212b", weight: 2, dashArray: "5 4", fillOpacity: 0.08, interactive: false}).addTo(draft);
-    if (app.tool === "measure") { measured = lineFt(pts); app.hint("Measured: " + (measured / 5280).toFixed(2) + " mi (" + Math.round(measured) + " ft)"); }
+    if (app.tool === "measure") app.hint("Measured " + (app.follow && app.graph ? "along the roads" : "in straight lines") + ": " + (measured / 5280).toFixed(2) + " mi (" + Math.round(measured) + " ft)");
+  }
+  // The measure: along the loaded roads when Follow roads is on (the same junction and one-way rules as the detour, but the
+  // closed stretch is not avoided: it measures the road, it is not a detour), else straight from point to point.
+  function measurePath(pts) {
+    const g = app.graph, out = [pts[0]]; let ft = 0;
+    for (let i = 1; i < pts.length; i++) { const A = app.follow && g && nearestRoad(g, pts[i - 1], 500), B = app.follow && g && nearestRoad(g, pts[i], 500), r = A && B && routeBetween(app.eng, A, B, {avoidClosed: false});
+      if (r) { out.push(...r.pts); ft += r.ft; } else { out.push(pts[i]); ft += dist(pts[i - 1], pts[i]); } }
+    return {pts: out, ft};
   }
   function cancel() { drawing = []; showBand(null); pull = null; }
   function finish() {
     if (app.tool === "select" && drawing.length >= 3) { const poly = drawing.slice(); drawing = []; showBand(null); app.select(Object.assign(selectIn(app.graph, poly, app.route.wps), {poly})); }
-    else if (app.tool === "measure") { const ft = measured; drawing = []; showBand(null); if (ft) app.hint("Measured: " + (ft / 5280).toFixed(2) + " mi (" + Math.round(ft) + " ft)", true); }
+    else if (app.tool === "measure") { const ft = measured, how = app.follow && app.graph ? "along the roads" : "in straight lines"; drawing = []; showBand(null); if (ft) { app.measured = "Measured " + how + ": " + (ft / 5280).toFixed(2) + " mi (" + Math.round(ft) + " ft)"; app.hint(""); } }
     else cancel();
   }
 
@@ -123,7 +156,7 @@ export function createMap(app, el) {
     if (app.tool === "incident") app.locate({x: Math.round(s.p[0] * 10) / 10, y: Math.round(s.p[1] * 10) / 10});
     else if (app.tool === "route") app.addPoint(s.p);
     else if (app.tool === "note") app.addNote(s.p);
-    else if (app.tool === "measure") { drawing.push(s.p); showBand(null); }
+    else if (app.tool === "measure") { if (!drawing.length) app.measured = ""; drawing.push(s.p); showBand(null); }
     else if (app.tool === "select") {
       if (o.ctrlKey || o.metaKey || o.shiftKey) { const r = app.graph && nearestRoad(app.graph, xy(ev.latlng), tolFt()); if (s.ref && s.ref.dev) app.toggleSelected(s.ref.dev.dms ? "signs" : "cams", s.ref.dev.name); else if (r) app.toggleSelected("edges", r.e.i); return; }
       const p = xy(ev.latlng);
@@ -138,13 +171,13 @@ export function createMap(app, el) {
   function fit(pts) {
     const inc = app.inc, all = pts || [];
     if (!pts && inc) { app.route.legs.forEach(l => all.push(...l.pts)); if (inc.where) all.push([inc.where.x, inc.where.y]);
-      const c = app.net && app.net.result && app.net.result.courses[app.selCourse]; if (c && app.step === "detour") c.steps.filter(s => s.e.rf !== 1).forEach(s => all.push(s.e.u.p, s.e.v.p)); }
+      if (app.net && app.net.result && app.step === "detour") app.net.result.courses.forEach(c => c.steps.filter(s => s.e.rf !== 1).forEach(s => all.push(s.e.u.p, s.e.v.p))); }   // every course in view, so any can be picked on the map
     if (!all.length) return;
     if (all.length === 1) return map.setView(ll(all[0]), Math.max(map.getZoom(), 15));
     map.fitBounds(L.latLngBounds(all.map(ll)).pad(0.15), {maxZoom: 16});
   }
   setBase("street");
-  return {map, draw, fit, setBase, cancel, finish, get drawing() { return drawing.length; },
+  return {map, draw, fit, setBase, setNcLayer, cancel, finish, get drawing() { return drawing.length; },
     setTool() { cancel(); showSnap(null); el.dataset.tool = app.tool; },
     focus(p, z = 16) { map.setView(ll(p), Math.max(map.getZoom(), z)); },
     scr(p) { const r = el.getBoundingClientRect(), c = map.latLngToContainerPoint(ll(p)); return [r.left + c.x, r.top + c.y]; }};   // page position of a State Plane point (tests)

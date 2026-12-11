@@ -76,6 +76,20 @@ const store = new Map(), storage = {getItem: k => store.get(k) ?? null, setItem:
 saveLog(L, storage); const L2 = logEngine(src.log, src.exits); loadLog(L2, storage);
 ok(L2.S.incidents.length === 1 && L.plain(L2.composeIncident(L2.S.incidents[0]).html) === line, "saved under the log's key and read back, the entry composes the same");
 
+// ---- every stored log (the user's exports and test entries, the variants) through the app's log engine: nothing it calls is missing
+{ const {readdir} = await import("node:fs/promises"); const errs = new Set(); let entries = 0, logs = 0;
+  for (const d of ["tests/fixtures/incident_log", "tests/fixtures/variants", "tests/fixtures"]) for (const f of await readdir(join(ROOT, d))) { if (!f.endsWith(".json")) continue;
+    let o; try { o = JSON.parse(await readFile(join(ROOT, d, f), "utf8")); } catch (e) { continue; }
+    const st = o && o.v === 1 && Array.isArray(o.incidents) ? o : null; if (!st) continue; logs++;
+    const E = logEngine(src.log, src.exits); E.S = st; const run = (name, fn) => { try { fn(); } catch (e) { errs.add(name + ": " + e.message); } };
+    run("composeAll", () => E.composeAll());
+    for (const i of st.incidents) { entries++; run("composeIncident", () => E.composeIncident(i)); run("miniUpdateText", () => E.miniUpdateText(i)); run("miniCriteria", () => E.miniCriteria(i)); run("chronologyText", () => E.chronologyText(i)); run("narrativeText", () => E.narrativeText(i)); run("buildExitGroups", () => E.buildExitGroups(i)); run("describeEvent", () => E.sortedEvents(i).forEach(e => E.describeEvent(e))); } }
+  ok(logs >= 10 && entries >= 15 && errs.size === 0, `${entries} entries in ${logs} stored logs compose without a missing function${errs.size ? ": " + [...errs].join(" | ") : ""}`); }
+// ---- the workbench's outputs, from the engine
+{ const {toLL} = await import("../../app/lib/geo.js"); const e2 = workbenchEngine(src.wb, {ll: p => toLL(p[0], p[1])}), g2 = await e2.graphFromEmbedded(); e2.G = g2; e2.RESULT = e2.search(new Set()); e2.QUICK = e2.quickRoutes(g2); e2.status.dataset.base = "Offline";
+  e2.TAB = "courses"; const t = e2.summaryText(), k = e2.buildKml(), j = e2.resultJSON();
+  ok(/8\.70 mi, 4 turns \(2 without camera\), sign DMS05-I40-286E/.test(t) && k.lines > 0 && /<kml/.test(k.kml) && j.courses.length === 2 && j.plan.cameras.verify.name === "CCTV05-I40-289M_WADE", `the workbench's summary text, KML (${k.lines} lines, ${k.placemarks - k.lines} points) and result JSON come from the engine`); }
+
 // ---- what is due
 const t0 = new Date(2026, 11, 11, 14, 0), at = h => new Date(+t0 + h * 3600000).toISOString();
 ok(nextMiniUpdate([], t0) === null, "no Mini-Update sent: nothing due");

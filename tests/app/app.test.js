@@ -20,7 +20,8 @@ const ok = (c, text) => { n++; console.log((c ? "ok   " : "FAIL ") + text); if (
   const ctx = await browser.newContext({viewport: {width: 1440, height: 900}, acceptDownloads: true}), page = await ctx.newPage();
   const errs = [];
   page.on("pageerror", e => errs.push(e.message));
-  await ctx.route(/^https?:/, r => r.abort());
+  const asked = [];
+  await ctx.route(/^https?:/, r => { asked.push(r.request().url()); return r.abort(); });
   const shot = async name => { if (OUT) { fs.mkdirSync(OUT, {recursive: true}); await page.waitForTimeout(350); await page.screenshot({path: path.join(OUT, name + ".png")}); } };
   const A = f => page.evaluate(f), text = sel => page.textContent(sel).then(t => t.replace(/\s+/g, " ").trim()).catch(() => "");
   const step = async s => { await page.click(`[data-step=${s}]`); await page.waitForSelector(`[data-testid=step-${s}]`); };
@@ -30,12 +31,28 @@ const ok = (c, text) => { n++; console.log((c ? "ok   " : "FAIL ") + text); if (
   ok(await page.inputValue("#mode") === "demo", "starts in Demo mode");
   ok(await page.$$eval("#tools [data-tool]", b => b.length) === 6 && await page.$$eval("[data-screen], nav#tabs", b => b.length) === 0, "one interface: a map with its tools and one panel, no separate screens");
 
-  // ---- 1. where: the site lookup
-  await page.click("#inew");
-  const opt = await page.$$eval("#idemo option", os => os.map(o => [o.value, o.textContent]));
-  const pick = opt.find(o => /I-40 Eastbound, Wake/.test(o[1]));
-  ok(!!pick, "the recorded scenario 1 point is offered: " + (pick ? pick[1] : opt.map(o => o[1]).join(" | ")));
-  await page.selectOption("#idemo", pick[0]);
+  // ---- 0. first opening: a working map at once
+  await page.waitForFunction(() => window.__app.graph && window.__app.net.result && window.__app.step === "detour", null, {timeout: 60000}); await settle(); await settle();
+  ok(await A(() => window.__app.incidents.length === 1 && window.__app.step === "detour") && await page.$$eval("[data-course]", c => c.length) === 2 && await page.$$eval(".mk.inc", m => m.length) === 1,
+    "opened for the first time, scenario 1 is already on the map with its roads and its two courses: nothing to set up before using the map");
+  // a course is picked on the map itself
+  const c2line = await A(() => { const a = window.__app, c = a.net.result.courses[1], own = c.steps.filter(x => x.e.rf !== 1 && !a.net.result.courses[0].steps.some(y => y.e === x.e)), e = own[Math.floor(own.length / 2)].e; return e.pts[Math.floor(e.pts.length / 2)]; });
+  let cc = await scr(c2line); await page.mouse.click(cc[0], cc[1]);
+  ok(await A(() => window.__app.selCourse) === 1 && /on/.test(await page.getAttribute("[data-course='1']", "class")), "clicking a course's line on the map picks that course");
+  await page.click("[data-course='0']");
+  // the incident can be put anywhere along the saved carriageway with the Place incident tool, with no connection
+  const up = await A(() => { const g = window.__app.graph, e = g.edges.filter(x => x.rf === 1).sort((x, y) => Math.abs((x.beg + x.end) / 2 - (g.lrs - 1)) - Math.abs((y.beg + y.end) / 2 - (g.lrs - 1)))[0]; return {p: e.pts[Math.floor(e.pts.length / 2)], lrs: g.lrs}; });
+  await page.evaluate(p => window.__app.mapView.focus(p, 15), up.p); await settle();
+  await page.keyboard.press("i"); let pc = await scr(up.p); await page.mouse.move(pc[0] + 4, pc[1] + 3); await page.mouse.click(pc[0] + 4, pc[1] + 3);
+  await page.waitForFunction(l => window.__app.graph && Math.abs(window.__app.graph.lrs - l) > 0.5, up.lrs, {timeout: 20000});
+  const moved = await A(() => { const a = window.__app, g = a.graph; return {lrs: g.lrs, closed: g.edges.filter(e => e.closed).length, courses: a.net.result.courses.map(c => (c.len / 5280).toFixed(2)), where: a.inc.where.lrs}; });
+  ok(Math.abs(moved.lrs - moved.where) < 0.01 && moved.closed > 0 && moved.lrs < up.lrs - 0.5, `Place incident, clicked a mile upstream: the incident, the closed stretch and the search move there (milepost ${up.lrs} to ${moved.lrs.toFixed(2)}; courses now ${moved.courses.join(", ") || "none"} mi)`);
+  // ---- 1. where: the site lookup, from the ten scenarios
+  await step("where");
+  ok(await page.$$eval("#iscen option", o => o.length) === 11, "the workbench's ten scenarios are offered as starting points");
+  await page.selectOption("#iscen", "0");
+  await page.waitForFunction(() => window.__app.incidents.length === 2 && window.__app.inc.site && window.__app.graph, null, {timeout: 60000});
+  await step("where");
   await page.waitForSelector("[data-testid=where]", {timeout: 60000});
   const where = await text("[data-testid=where]");
   ok(/I-40/.test(where) && /Eastbound/.test(where) && /Wake County/.test(where), `Where: ${(await text("#iwstatus"))} ${where.slice(0, 80)}`);
@@ -175,6 +192,42 @@ const ok = (c, text) => { n++; console.log((c ? "ok   " : "FAIL ") + text); if (
   ok(notes.join("|") === "IMAP staged here" && /IMAP staged here/.test(tip), `a note is pinned on the map: ${JSON.stringify(notes)} "${tip}"`);
   await page.keyboard.press("v");
 
+  // ---- the workbench's other parts, in the same step
+  await step("detour");
+  const quick = await text("[data-testid=quick]");
+  ok(/7\.46 mi/.test(quick) && /8\.70 mi/.test(quick) && /10\.41 mi/.test(quick), "Shortest by distance (the workbench's quick routes): 7.46 staying on, 8.70 and 10.41 mi around");
+  const data = await text("[data-testid=data]");
+  ok(/863 road pieces, 739 junctions/.test(data) && /Search counts/.test(data) && /Ramp crossings kept apart/.test(data) && /Bridge crossings kept apart/.test(data) && /Request log/.test(data) && /Workbench 1\.9\.2/.test(data), "Data: the network's facts, search counts, crossings kept apart and the request log");
+  const nq = await page.$$eval("[data-testid=questions] .q", q => q.length);
+  await page.click("[data-testid=questions] summary");
+  const truck = await page.$$eval("[data-testid=questions] .q", qs => qs.findIndex(q => /suitable for trucks/.test(q.textContent)));
+  await page.click(`[data-testid=questions] .q:nth-of-type(${truck + 1}) [data-ans=no]`).catch(() => {});
+  const ansState = await A(() => ({n: Object.values(window.__app.inc.answers.map).length, courses: window.__app.net.result.courses.length}));
+  ok(nq === 6 && truck >= 0 && ansState.n === 1 && ansState.courses === 2 && await page.$eval("[data-testid=questions]", d => d.open), `all ${nq} questions of the course are there (turns, trucks, signals), and an answer to one that does not decide is kept without changing the search or closing the section`);
+  const sum = await A(() => window.__app.summary());
+  ok(/^1 Multi-vehicle crash, I-40 EB MM 289 \(Wake\)/.test(sum) && /8\.70 mi, 4 turns/.test(sum) && /NO: Is this course suitable for trucks/.test(sum) && /Message signs: 20 mi on I-40/.test(sum) && /Verify: CCTV05-I40-289M_WADE/.test(sum) && /Detour \(5\.14 mi\)/.test(sum), "Copy the summary: the workbench's own text for courses, signs and cameras, with the answer and the detour");
+  const [dj] = await Promise.all([page.waitForEvent("download"), page.click("#ojson")]);
+  const rj = JSON.parse(fs.readFileSync(await dj.path(), "utf8"));
+  ok(rj.app === "NCDOT Detour Workbench" && rj.courses.length === 2 && rj.plan.signs.length >= 1 && rj.quick.shortest.miles === 8.7 && rj.detour.directions.length === 6, "Share (JSON): the workbench's result file, with the detour added");
+  const [dk] = await Promise.all([page.waitForEvent("download"), page.click("#okmz")]);
+  const kmz = fs.readFileSync(await dk.path());
+  ok(kmz.slice(0, 2).toString() === "PK" && kmz.includes("doc.kml") && kmz.includes("<LineString>"), `KMZ: a zip holding doc.kml with the lines (${kmz.length} bytes)`);
+  await page.click("#ansclear");
+  // NCDOT's own layers, and measuring along the roads
+  const askedBefore = asked.length;
+  await page.click("#layers summary"); await page.check("#ly-shield"); await page.check("#ly-mp"); await page.check("#ly-ncimg"); await page.check("#ly-out"); await page.waitForTimeout(400);
+  const nc = asked.slice(askedBefore);
+  ok(["NCDOT_ShieldsQtr/MapServer/export", "NCDOT_MilePostHatching/MapServer/export", "NCDOT_StateMaintainedRoadsQtr/MapServer/export"].every(u => nc.some(x => x.includes(u))) && await page.$$eval(".mk.off", x => x.length) > 0,
+    "Layers: NCDOT's roads image, route shields and mileposts are asked of NCDOT's map service, and the devices that don't count can be shown");
+  for (const k of ["shield", "mp", "ncimg", "out"]) await page.uncheck("#ly-" + k); await page.keyboard.press("Escape"); await page.mouse.click(300, 500);
+  await A(() => { window.__app.mapView.fit(); }); await settle(); await page.keyboard.press("m");
+  const ms = await A(() => { const l = window.__app.route.legs, mid = k => l[k].pts[Math.floor(l[k].pts.length / 2)]; return [mid(1), mid(3)]; });
+  for (const q of ms) { const c2 = await scr(q); await page.mouse.move(c2[0], c2[1]); await page.mouse.click(c2[0], c2[1]); }
+  await page.keyboard.press("Enter");
+  const meas = await text("#hint"), straight = Math.hypot(ms[0][0] - ms[1][0], ms[0][1] - ms[1][1]) / 5280, got = +(/: ([\d.]+) mi/.exec(meas) || [])[1];
+  ok(/along the roads/.test(meas) && got > straight * 1.02, `Measure with Follow roads on: "${meas}" (straight line ${straight.toFixed(2)} mi)`);
+  await page.keyboard.press("v");
+
   // ---- 6. signs and cameras: the workbench's plan
   await step("devices");
   const plan = await A(() => { const p = window.__app.plan(); return {signs: p.signs.map(s => s.d.name), verify: p.cams.verify.c.name}; });
@@ -222,7 +275,7 @@ const ok = (c, text) => { n++; console.log((c ? "ok   " : "FAIL ") + text); if (
   // ---- kept across a reload
   const before = await A(() => JSON.stringify(window.__app.inc));
   await page.reload(); await page.waitForSelector("[data-step=where]");
-  ok(await A(() => window.__app.incidents.length === 1) && await page.$$eval("path.routeline", x => x.length) === 5, "after a reload the incident and its detour are there");
+  ok(await A(() => window.__app.incidents.length === 2) && await page.$$eval("path.routeline", x => x.length) === 5, "after a reload the incidents are kept, and the one being worked is shown with its detour");
   await page.waitForFunction(() => window.__app.graph, null, {timeout: 20000});
   const kept = await A(() => { const a = window.__app; return {same: JSON.stringify(a.inc), ft: Math.round(a.route.ft), text: a.route.text.length}; });
   ok(kept.ft === Math.round(r0.ft) && kept.text === 6 && JSON.parse(kept.same).detour.wps.length === 6 && JSON.parse(before).id === JSON.parse(kept.same).id, "and with the roads loaded again it is the same detour, from its control points");

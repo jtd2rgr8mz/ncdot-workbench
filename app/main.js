@@ -14,9 +14,9 @@ import {siteLookup} from "./lib/site.js";
 import {assemble, workbenchEngine, logEngine} from "./lib/engines.js";
 import {newIncident, loadIncidents, saveIncidents, whereFromLookup, siteSummary, matchScenario, searchable, label, confirmation} from "./lib/incident.js";
 import {assess} from "./lib/rules.js";
-import {History, legs, directions, totalFt, addPoint, movePoint, removePoint, removePoints, insertPoint, courseToPoints, bansFor, nearestRoad, subline, toGeoJSON} from "./lib/editor.js";
+import {History, legs, directions, totalFt, addPoint, movePoint, removePoint, removePoints, insertPoint, courseToPoints, bansFor, nearestRoad, subline, toGeoJSON, projectOn} from "./lib/editor.js";
 import {loadLog, saveLog, syncLog, entryOf, recordNow} from "./lib/logsync.js";
-import {toLL} from "./lib/geo.js";
+import {toLL, fromLL} from "./lib/geo.js";
 import {createMap, TOOLS} from "./map.js";
 import {createPanel} from "./panel.js";
 
@@ -26,13 +26,14 @@ let recordings = DATA ? DATA.recordings : [];
 
 async function start() {
   const src = DATA ? DATA.engines : await assemble(p => fetch("../" + p).then(r => { if (!r.ok) throw new Error(p + ": " + r.status); return r.text(); }));
-  const eng = workbenchEngine(src.wb, {fetch: (...a) => app.mode === "demo" ? Promise.reject(new Error("Demo mode does not ask NCDOT")) : globalThis.fetch(...a)});
+  const eng = workbenchEngine(src.wb, {ll: p => toLL(p[0], p[1]), fetch: (...a) => app.mode === "demo" ? Promise.reject(new Error("Demo mode does not ask NCDOT")) : globalThis.fetch(...a)});
   const L = logEngine(src.log, src.exits);
   loadLog(L);
   Object.assign(app, {eng, L});
   app.incidents = loadIncidents(); app.cur = app.incidents[0] ? app.incidents[0].id : null;
   app.mapView = createMap(app, $("map")); app.panel = createPanel(app, $("panel"));
-  wire(); openIncident();
+  wire();
+  if (!app.incidents.length && app.mode === "demo" && recordings.length) firstRun(); else openIncident();
   if (!DATA) fetch("demo/recordings.json").then(r => r.json()).then(names => Promise.all(names.map(n => fetch(`../tests/fixtures/site/${n}.json`).then(r => r.json())))).then(rs => { recordings = rs; app.render(); }).catch(() => {});
 }
 
@@ -64,9 +65,10 @@ const app = {
   save() { const ok = saveIncidents(this.incidents); if (ok) delete this.msg.save; else this.msg.save = "Not saved: this browser's storage is unavailable. Use Export.";
     const i = this.inc; if (i && entryOf(this.L, i)) { syncLog(this.L, i); saveLog(this.L); } },
   render() { this.panel.render(); this.mapView.draw(); toolbar(); },
-  hint(text, keep) { const el = $("hint"); if (keep) el.dataset.keep = text; el.textContent = text || el.dataset.keep || ""; },
+  // the line under the map: what the pointer snapped to, else the tool's own hint; a finished measurement stays in front
+  hint(text, keep) { const el = $("hint"); if (keep) el.dataset.keep = text; el.textContent = (this.measured ? this.measured + (text ? " · " : "") : "") + (text || (this.measured ? "" : el.dataset.keep) || ""); },
   setStep(s) { if (!STEPS.includes(s)) return; this.step = s; if (s === "detour" && this.inc && this.inc.where && !this.net) this.loadNetwork(); this.render(); },
-  setTool(t) { this.tool = t; this.mapView.setTool(); toolbar(); this.hint((TOOLS.find(x => x[0] === t) || [])[3] || "", true); },
+  setTool(t) { this.tool = t; this.measured = ""; this.mapView.setTool(); toolbar(); this.hint((TOOLS.find(x => x[0] === t) || [])[3] || "", true); },
 
   // ---------- incidents ----------
   newIncident() { const i = newIncident(); this.incidents.unshift(i); this.cur = i.id; this.msg = {}; this.step = "where"; this.save(); openIncident(); },
@@ -80,12 +82,31 @@ const app = {
   async locate(input) {
     const i = this.inc; if (!i || this.busy.where) return;
     this.busy.where = true; this.msg.where = {text: "Asking NCDOT what is at this point…"}; this.setTool("pan"); this.render();
-    try { const {result, draw} = await siteLookup(input, this.mode === "demo" ? demoClient(recordings) : createClient());
+    try {
+      if (this.mode === "demo" && !demoPoints(recordings).some(p => JSON.stringify(p.input) === JSON.stringify(input)) && await this.placeOnSaved(input)) { this.busy.where = false; this.render(); return; }
+      const {result, draw} = await siteLookup(input, this.mode === "demo" ? demoClient(recordings) : createClient());
       i.where = whereFromLookup(result, draw.main.a); i.site = siteSummary(result); nets.delete(i.id);
       this.msg.where = {text: `Found from ${result.calls} replies from NCDOT.`}; this.save(); this.mapView.focus([i.where.x, i.where.y]);
       if (this.mode === "demo") this.loadNetwork();
     } catch (e) { this.msg.where = {err: true, text: "The lookup stopped: " + e.message + (this.mode === "demo" ? " Demo mode knows only its recorded points; choose one from the list, or switch to Live." : "")}; }
     this.busy.where = false; this.render();
+  },
+
+  // Demo mode, a point that is not one of the recorded ones: if it lies on the affected carriageway of the saved network
+  // (I-40 Eastbound, Wake), the incident is put there from the network's own measures. No site lookup is made, so the
+  // junction answers are not there; the roads, closure, courses, signs and cameras all follow the new place.
+  async placeOnSaved(input) {
+    const i = this.inc, eng = this.eng, g = (this.net && this.net.g.source === "embedded" && this.net.g) || await eng.graphFromEmbedded();
+    const p = input.lat !== undefined ? fromLL(input.lat, input.lon) : [input.x, input.y], cw = g.edges.filter(e => e.rf === 1);
+    const lo = Math.min(...cw.map(e => e.beg)) + 0.6, hi = Math.max(...cw.map(e => e.end)) - 0.6;
+    let best = null; for (const e of cw) { const r = projectOn(p, e.pts); if (!best || r.d < best.d) best = {e, d: r.d, q: r.q, m: e.beg + (e.end - e.beg) * r.t}; }
+    if (!best || best.d > 400 || best.m < lo || best.m > hi) return false;
+    const s = eng.SCEN[0], ll = toLL(best.q[0], best.q[1]);
+    i.where = {input, x: best.q[0], y: best.q[1], lat: ll[0], lon: ll[1], road: "I-40", ncdotName: "I-40", also: [], dir: "Eastbound", county: "Wake", routeId: s.rid, lrs: best.m, oneWay: true, prefix: "I-", number: "40",
+      nearby: [], crossOptions: [], junctions: 0, movements: 0, structures: 0, fromNetwork: true};
+    i.site = null; nets.delete(i.id);
+    this.msg.where = {text: `Placed on the saved network at county milepost ${best.m.toFixed(2)} (Demo: no site lookup here, so no junction answers).`};
+    this.save(); await this.loadNetwork(); return true;
   },
 
   // ---------- the road network and the course search (the workbench's own code) ----------
@@ -98,8 +119,8 @@ const app = {
       if (file) { const raw = JSON.parse(await file.text()); if (raw.kind !== "ncdot-detour-workbench-network" || !raw.segs) throw new Error("not a network file saved from the workbench");
         g = eng.graphFromFeatures(raw, "file"); source = "network file, data of " + String(raw.taken).slice(0, 10); }
       else if (!searchable(i.where)) throw new Error(`the course search follows a one-way Interstate carriageway, and this point is on ${i.where.ncdotName || i.where.road} (${i.where.routeId}). The detour can still be drawn with straight lines.`);
-      else if (this.mode === "demo") { if (k !== 0) throw new Error("Demo mode holds the roads for scenario 1 (I-40 Eastbound, Wake) only. Switch to Live, or open a network file.");
-        g = await eng.graphFromEmbedded(); source = "saved network, data of 2 Nov 2026"; }
+      else if (this.mode === "demo") { if (i.where.routeId !== eng.SCEN[0].rid) throw new Error("Demo mode holds the roads for scenario 1 (I-40 Eastbound, Wake) only. Switch to Live, or open a network file.");
+        g = await eng.graphFromEmbedded(); moveIncident(g, i.where); source = "saved network, data of 2 Nov 2026"; }
       else { let s = k >= 0 ? eng.SCEN[k] : eng.SCEN.find(x => x.app === i.id);
         if (!s) { s = {id: eng.SCEN.length + 1, t: label(i), rid: i.where.routeId, lrs: i.where.lrs, app: i.id}; eng.SCEN.push(s); }
         const at = Object.assign({}, s, {rid: i.where.routeId, lrs: +(+i.where.lrs).toFixed(3), lrsSource: "site lookup"});
@@ -118,10 +139,29 @@ const app = {
     n.result = eng.search(bans); n.quick = eng.quickRoutes(n.g); n.plan = null; this.selCourse = 0;
   },
   plan() { const n = this.net; if (!n) return null; this.eng.G = n.g; return n.plan || (n.plan = this.eng.plan()); },
+  // the workbench's own outputs: its state is set from the incident first
+  syncEngine() { const n = this.net, e = this.eng, i = this.inc; if (!n) return false; e.G = n.g; e.RESULT = n.result; e.SEL = this.selCourse; e.QUICK = n.quick; e.status.dataset.base = n.source;
+    e.answers.clear(); for (const [id, a] of Object.entries(i.answers.map || {})) e.answers.set(id, a); e.OPEN.add("courses:" + e.QSEC); return true; },
+  summary() { if (!this.syncEngine()) return ""; const e = this.eng; e.TAB = "courses"; const a = e.summaryText(); e.TAB = "plan"; const b = e.summaryText().split("\n").slice(2).join("\n"); e.TAB = "courses";
+    const r = this.route; return a + "\n" + b + (r.text.length ? "\n\nDetour (" + (r.ft / 5280).toFixed(2) + " mi)\n" + r.text.map((t, k) => (k + 1) + ". " + t).join("\n") : ""); },
+  shareJSON() { if (!this.syncEngine()) return; const j = this.eng.resultJSON(), i = this.inc, r = this.route; j.detour = r.wps.length ? {miles: +(r.ft / 5280).toFixed(2), directions: r.text, controlPoints: r.wps.map(w => w.p), source: i.detour && i.detour.source} : null;
+    download(`detour_${i.id}.json`, JSON.stringify(j, null, 1), "application/json"); },
+  saveKmz() { if (!this.syncEngine()) return; const k = this.eng.buildKml(); if (!k) return; const b = this.eng.kmzBlob(k.kml), a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = `detour_${this.inc.id}.kmz`; document.body.appendChild(a); a.click(); a.remove(); },
+  clearAnswers() { this.inc.answers.map = {}; this.search(); this.save(); this.render(); },
+  // start from one of the workbench's ten scenarios: its route and milepost are turned into a point, then looked up like any other
+  async startScenario(k) {
+    const s = this.eng.SCEN[k]; if (!s) return; if (!this.inc || this.inc.where) this.newIncident();
+    if (this.mode === "demo") { const p = k === 0 && demoPoints(recordings).find(x => /I-40 Eastbound, Wake/.test(x.label)); if (!p) { this.msg.where = {err: true, text: "Demo mode holds scenario 1 only. Switch to Live for the other nine."}; return this.render(); } return this.locate(p.input); }
+    this.msg.where = {text: "Finding scenario " + s.id + " on NCDOT's roads…"}; this.render();
+    try { const j = await createClient().call("scenario", "NCDOT_StateMaintainedRoadsQtr/MapServer/0/query", {where: `RouteID='${s.rid}' AND BeginMp1<=${s.lrs} AND EndMp1>=${s.lrs}`, outFields: "BeginMp1,EndMp1", returnGeometry: "true", outSR: "2264"});
+      const f = j.features && j.features[0]; if (!f) throw new Error("no road piece at that milepost");
+      const a = f.attributes, p = this.eng.pointAt(f.geometry.paths[0], (s.lrs - a.BeginMp1) / Math.max(1e-9, a.EndMp1 - a.BeginMp1)); await this.locate({x: Math.round(p[0]), y: Math.round(p[1])});
+    } catch (e) { this.msg.where = {err: true, text: "Scenario " + s.id + " could not be found: " + e.message}; this.render(); }
+  },
   async loadSigns() { const n = this.net; if (!n || this.busy.signs) return; this.busy.signs = true; this.msg.signs = {text: "Loading signs to 20 miles on the route and 10 on feeding roads…"}; this.render();
     try { n.g.wide = await this.eng.fetchWide(n.g); n.g._plan = null; n.plan = null; this.msg.signs = null; } catch (e) { this.msg.signs = {err: true, text: "The wider sign area could not be loaded: " + e.message}; }
     this.busy.signs = false; this.render(); },
-  answer(id, a) { const m = this.inc.answers.map; if (m[id] === a) delete m[id]; else m[id] = a; this.search(); this.save(); this.render(); },
+  answer(id, a) { const m = this.inc.answers.map, k = this.selCourse; if (m[id] === a) delete m[id]; else m[id] = a; if (/^[me]:/.test(id)) this.search(); else this.selCourse = k; this.save(); this.render(); },
   useCourse(k) { const n = this.net, c = n && n.result.courses[k]; if (!c) return; this.eng.G = n.g;
     this.setRoute(courseToPoints(this.eng, n.g, c, {avoidClosed: true, banned: new Set(this.avoided)}), `course ${k + 1} of the search`); this.mapView.fit(); },
 
@@ -172,11 +212,26 @@ function storeDetour(i, source) {
 }
 function download(name, text, type) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], {type})); a.download = name; document.body.appendChild(a); a.click(); a.remove(); }
 
+// Put the incident of a saved (embedded) network at the incident's own milepost: the closed stretch, the incident point
+// and everything worked out from them follow. The saved network's measures are county mileposts, as the lookup's are.
+function moveIncident(g, where) {
+  if (Math.abs(g.lrs - where.lrs) < 0.02) return;
+  g.lrs = g.lrsShown = +(+where.lrs).toFixed(3); g.P = [where.x, where.y]; g._plan = null; g.lrsSource = "placed in the app";
+  g.edges.forEach(e => { e.closed = e.rf === 1 && e.beg <= g.lrs + g.close && e.end >= g.lrs - g.close; });
+}
+// The first time the single-file app is opened (Demo, nothing stored): start on scenario 1, so the map is a working
+// tool at once: the incident, its roads, the courses and the tools, with nothing to set up first.
+async function firstRun() {
+  app.newIncident(); const p = demoPoints(recordings).find(x => /I-40 Eastbound, Wake/.test(x.label)) || demoPoints(recordings)[0];
+  await app.locate(p.input); app.step = "detour"; app.render(); app.mapView.fit();
+  app.hint("Scenario 1 is loaded as a starting point. Pick a course, or choose Draw detour and click the map. New incident starts another.", true);
+}
+
 function openIncident() {
   app.selection = null; app.pickedPoints = []; app.selCourse = 0;
   const i = app.inc;
   app.render();
-  if (i && i.where) { app.mapView.fit(); if (app.mode === "demo" && !app.net && searchable(i.where) && matchScenario(i.where, app.eng.SCEN) === 0) app.loadNetwork(); }
+  if (i && i.where) { app.mapView.fit(); if (app.mode === "demo" && !app.net && searchable(i.where) && i.where.routeId === app.eng.SCEN[0].rid) app.loadNetwork(); }
 }
 
 function toolbar() {
@@ -216,9 +271,12 @@ function selectionBar() {
 
 function wire() {
   $("mode").value = app.mode; $("base").onchange = () => app.mapView.setBase($("base").value);
+  for (const k of ["ncimg", "shield", "mp"]) $("ly-" + k).onchange = () => app.mapView.setNcLayer(k, $("ly-" + k).checked);
+  $("ly-out").onchange = () => { app.showUncounted = $("ly-out").checked; app.mapView.draw(); };
+  document.addEventListener("click", ev => { const d = $("layers"); if (d.open && !ev.target.closest("#layers")) d.open = false; });
   $("mode").onchange = () => { try { localStorage.setItem(MODE, $("mode").value); } catch (e) {} app.render(); };
   document.addEventListener("keydown", ev => {
-    if (ev.target.closest("input, select, textarea, [contenteditable]")) return;
+    if (ev.target.closest("input:not([type=checkbox]):not([type=radio]), select, textarea, [contenteditable]")) return;   // typing in a field is not a map key; a ticked box is not typing
     const k = ev.key.toLowerCase(), mod = ev.ctrlKey || ev.metaKey;
     if (mod && k === "z") { ev.preventDefault(); ev.shiftKey ? app.redo() : app.undo(); }
     else if (mod && k === "y") { ev.preventDefault(); app.redo(); }

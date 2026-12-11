@@ -22,7 +22,7 @@ const copyRow = (id, name, text) => `<tr><td>${name}</td><td><span id="${id}">${
 
 export function createPanel(app, root) {
   const $ = id => root.querySelector("#" + id), all = s => root.querySelectorAll(s);
-  let noteAt = null;
+  let noteAt = null; const openState = {};
 
   // which steps have what they need, shown as a tick on the step's tab
   function done(inc) {
@@ -33,6 +33,9 @@ export function createPanel(app, root) {
 
   function render() {
     const inc = app.inc, keep = root.querySelector(".body") ? root.querySelector(".body").scrollTop : 0, d = inc ? done(inc) : {};
+    // sections the operator opened or closed stay that way when the panel is drawn again
+    const dkey = el => app.step + ":" + (el.querySelector("summary") ? el.querySelector("summary").textContent.replace(/\(.*$/, "").trim().slice(0, 40) : "");
+    root.querySelectorAll(".body details").forEach(el => { openState[dkey(el)] = el.open; });
     root.innerHTML = `<div class="incbar"><select id="ipick" aria-label="Incident">${app.incidents.map(i => `<option value="${esc(i.id)}"${i.id === app.cur ? " selected" : ""}>${esc(label(i))} · ${esc(new Date(i.created).toLocaleString([], {month: "short", day: "numeric", hour: "2-digit", minute: "2-digit"}))}</option>`).join("") || "<option>No incident yet</option>"}</select>
         <button class="go" id="inew" type="button">New incident</button></div>
       ${app.msg.save ? `<p class="warn">${esc(app.msg.save)}</p>` : ""}
@@ -50,6 +53,7 @@ export function createPanel(app, root) {
     all("[data-tool]").forEach(b => b.onclick = () => app.setTool(b.dataset.tool));
     all("[data-focus]").forEach(b => b.onclick = () => app.mapView.focus(b.dataset.focus.split(",").map(Number)));
     ({where: wireWhere, what: wireWhat, rules: () => {}, detour: wireDetour, devices: wireDevices, log: wireLog})[app.step](inc);
+    root.querySelectorAll(".body details").forEach(el => { const k = dkey(el); if (k in openState) el.open = openState[k]; el.addEventListener("toggle", () => { openState[k] = el.open; }); });
     root.querySelector(".body").scrollTop = keep;
   }
 
@@ -65,7 +69,9 @@ export function createPanel(app, root) {
         <button id="iwhere" type="submit"${app.busy.where ? " disabled" : ""}>Look up</button>
         ${pts.length ? `<div><label for="idemo">Or a recorded point (demo)</label><select id="idemo"><option value="">Choose…</option>${pts.map((p, i) => `<option value="${i}">${esc(p.label)}</option>`).join("")}</select></div>` : ""}
       </form>
+      <div class="look"><div><label for="iscen">Or start from one of the workbench's ten scenarios${app.mode === "demo" ? " (Demo holds scenario 1)" : ""}</label><select id="iscen"><option value="">Choose…</option>${app.eng.SCEN.slice(0, 10).map((x, k) => `<option value="${k}"${app.mode === "demo" && k ? " disabled" : ""}>${esc(x.t)}</option>`).join("")}</select></div></div>
       <div id="iwstatus">${status(app.msg.where)}</div>
+      ${w && w.fromNetwork ? `<p class="muted">Placed on the saved network, not looked up at NCDOT: the junction answers and structures are not available for this point in Demo mode.</p>` : ""}
       ${w ? `<table class="kv" data-testid="where"><tr><td>Road</td><td><b>${esc(w.road)}</b> ${esc(w.dir)}, ${esc(w.county)} County${w.oneWay ? ", one-way" : ""} <span class="muted">(${esc(w.routeId)})</span></td></tr>
         ${w.also && w.also.length ? `<tr><td>Shared with</td><td data-testid="shared">${esc(w.also.join(", "))} <span class="muted">one road carrying several routes: named by the highest (Interstate, US, NC, SR), the others kept as its labels</span></td></tr>` : ""}
         <tr><td>Milepost (LRS)</td><td>${(+w.lrs).toFixed(3)} <span class="muted">county mile, not the signed mile marker</span></td></tr>
@@ -88,6 +94,7 @@ export function createPanel(app, root) {
       const ll = root.querySelector("input[name=imode]:checked").value === "ll", a = $("ia1").value.trim(), b = $("ia2").value.trim();
       if (!a || !b || !isFinite(+a) || !isFinite(+b)) { app.msg.where = {err: true, text: "Check the point: enter both numbers."}; render(); return; }
       app.locate(ll ? {lat: +a, lon: +b} : {x: +a, y: +b}); };
+    $("iscen").onchange = () => { if ($("iscen").value !== "") app.startScenario(+$("iscen").value); };
     if ($("idemo")) $("idemo").onchange = () => { const p = app.demoPoints[+$("idemo").value]; if (p) app.locate(p.input); };
   }
 
@@ -166,7 +173,9 @@ export function createPanel(app, root) {
   // ---------- 4. detour ----------
   function detour(inc) {
     const n = app.net, r = app.route, res = n && n.result, cs = res ? res.courses : [], c = cs[app.selCourse], normal = n && n.quick && n.quick.normal;
-    const q = c ? c.qs.filter(x => x.dq) : [], ans = inc.answers.map || {}, av = app.avoided.length;
+    const q = c ? c.qs : [], ans = inc.answers.map || {}, av = app.avoided.length, g = n && n.g, qk = n && n.quick, k = res && res.cnt;
+    const legs = r => app.eng.qSteps(r).map(l => `${esc(l.nm)} ${mi(l.L)}`).join("; ");
+    const row = (a, b) => `<tr><td>${a}</td><td>${b}</td></tr>`;
     return `${!inc.where ? '<p class="muted">Needs a location first.</p>' : ""}
       <div class="card" data-testid="network"><b>Roads</b> ${n ? `<span class="muted">${n.g.edges.length} road pieces, ${n.g.devs.length} cameras and signs · ${esc(n.source)}</span>` : '<span class="muted">not loaded</span>'}
         <button type="button" id="netload"${!inc.where || app.busy.net ? " disabled" : ""}>${n ? "Load again" : "Load the roads"}</button> <button type="button" id="netfile">Open a network file</button><input type="file" id="netfileIn" accept=".json,application/json" hidden>
@@ -175,12 +184,28 @@ export function createPanel(app, root) {
         ${cs.length ? `<div class="courses" data-testid="courses">${cs.map((x, i) => `<div class="course${i === app.selCourse ? " on" : ""}" data-course="${i}"><div><b>${i + 1}. ${mi(x.len)} mi</b>${normal ? ` <span class="muted">(${mi(normal.ft)} mi staying on)</span>` : ""} · ${x.turns} turn${x.turns === 1 ? "" : "s"}${x.unc ? `, ${x.unc} without a camera` : ""} · ${x.ns ? "no sign before the exit" : "sign before the exit"}</div>
             <div class="muted">${esc(x.exitName)} → ${esc(x.mainNames.join(" → ") || "ramps only")} → ${esc(x.reName)}</div>
             ${i === app.selCourse ? `<button type="button" class="go" data-use="${i}">Use as the detour</button>` : ""}</div>`).join("")}</div>` : `<p class="warn" data-testid="nocourse">No course passes the rules on the loaded roads${av ? " with " + av + " road piece(s) avoided" : ""}.</p>`}
-        ${q.length ? `<details class="checks" data-testid="questions"><summary>Questions the road data cannot settle on course ${app.selCourse + 1} (${q.length})</summary>
-          ${q.map(x => `<div class="q"><div>${esc(x.text)}${x.p ? ` <button type="button" class="link" data-focus="${x.p[0]},${x.p[1]}">show</button>` : ""}</div><div class="muted">${esc(x.why)}${x.cam ? " Camera " + esc(x.cam.name) + ", " + x.cam.ft + " ft." : " No camera within 1,000 ft."}</div>
+        ${q.length ? `<details class="checks" data-testid="questions"><summary>Questions the road data cannot settle on course ${app.selCourse + 1} (${q.length}, ${q.filter(x => x.dq && !ans[x.id]).length} deciding ones open)</summary>
+          ${c.acts.length ? `<ul class="why">${c.acts.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
+          ${q.map(x => `<div class="q"><div>${esc(x.text)}${x.dq ? ' <span class="ans open">decides</span>' : ""}${x.p ? ` <button type="button" class="link" data-focus="${x.p[0]},${x.p[1]}">show</button>` : ""}</div><div class="muted">${esc(x.why)}${x.cam ? " Camera " + esc(x.cam.name) + ", " + x.cam.ft + " ft." : " No camera within 1,000 ft."}</div>
             <span class="seg"><button type="button" data-ans="yes" data-q="${esc(x.id)}" class="${ans[x.id] === "yes" ? "on" : ""}">Yes</button><button type="button" data-ans="no" data-q="${esc(x.id)}" class="${ans[x.id] === "no" ? "on" : ""}">No</button></span></div>`).join("")}
-          <p class="muted">A No removes that movement and searches again.</p></details>` : ""}
+          <p class="muted">A No to a deciding question removes that movement and searches again. The other answers are kept with the incident and go into the summary.</p>
+          ${Object.keys(ans).length ? '<p><button type="button" id="ansclear">Clear answers</button></p>' : ""}</details>` : ""}
+        ${qk && (qk.primary || qk.alternate) ? `<details class="checks" data-testid="quick"><summary>Shortest by distance (no ranking rules)</summary><table>
+          ${qk.normal ? row("Staying on the route", mi(qk.normal.ft) + " mi") : ""}${qk.primary ? row("Shortest way around", `<b>${mi(qk.primary.ft)} mi</b><div class="muted">${legs(qk.primary)}</div>`) : ""}${qk.alternate ? row("Second, on other roads", `<b>${mi(qk.alternate.ft)} mi</b><div class="muted">${legs(qk.alternate)}</div>`) : ""}</table></details>` : ""}
         ${Object.values(ans).includes("no") ? `<p class="muted">${Object.values(ans).filter(v => v === "no").length} movement(s) answered No are left out of the search.</p>` : ""}` : ""}
       ${av ? `<p data-testid="avoided">${av} road piece(s) avoided by the search and by Follow roads. <button type="button" id="avclear">Stop avoiding them</button></p>` : ""}
+      ${res ? `<p data-testid="outputs"><button type="button" id="osum">Copy the summary</button> <button type="button" id="ojson">Share (JSON)</button> <button type="button" id="okmz">KMZ</button> <span class="muted" id="omsg">courses, signs, cameras and the detour, as the workbench writes them</span></p>` : ""}
+      ${g ? `<details class="checks" data-testid="data"><summary>Data: how the road network was read</summary>
+        <table>${row("Source", esc(n.source))}${row("Incident", `LRS ${g.lrsShown} on ${esc(g.rid)} (${esc(g.lrsSource)})`)}${row("Searched", `${g.up} mi upstream, ${g.down} mi downstream; closed ${g.close} mi each side`)}
+          ${row("Roads and devices", `${g.edges.length} road pieces, ${g.nodes.length} junctions, ${g.devsAll.length} device records (${g.devsDropped} not counted)`)}
+          ${g.digit ? row("Carriageway drawn in travel order", `${g.digit.joins} of ${g.digit.pairs} joins`) : ""}${row("Bridge records", g.bridgesRead ? `${g.bridgeSplits.length} crossings kept apart` : "not read: roads that pass over one another are not separated")}</table>
+        ${k ? `<details><summary>Search counts</summary><table>${row("Courses", res.courses.length)}${row("Length limit", mi(res.cap) + " mi")}${row("Into the closed stretch", k.closed)}${row("Onto the opposite carriageway", k.opposite)}${row("Interstate without a ramp", k.rampOnly)}${row("Rejoining before the closure ends", k.earlyRejoin)}${row("Leaving again after rejoining", k.leftAgain)}${row("Passing a junction twice", k.twice)}${row("Ruled out by answers or avoided roads", k.reviewer)}${row("Over the length limit", k.cap)}${row("Beaten partial routes", k.beaten)}</table></details>` : ""}
+        ${g.crossings.length ? `<details><summary>Ramp crossings kept apart (${g.crossings.length})</summary><table>${g.crossings.map(x => row(esc(x.ramp), "× " + esc(x.with))).join("")}</table></details>` : ""}
+        ${g.countyJoins && g.countyJoins.length ? `<details><summary>Roads joined at county lines (${g.countyJoins.length})</summary><table>${g.countyJoins.map(x => row(esc(x.road), `${esc(x.from)} → ${esc(x.to)}, ${x.ft} ft gap`)).join("")}</table></details>` : ""}
+        ${g.bridgeSplits.length ? `<details><summary>Bridge crossings kept apart (${g.bridgeSplits.length})</summary><table>${g.bridgeSplits.map(x => row(esc(x.with.join(", ")), `over ${esc(x.over.join(", "))} · bridge ${esc(x.nbr)}`)).join("")}</table></details>` : ""}
+        ${g.devsDropped ? `<details><summary>Devices that don't count (${g.devsDropped})</summary><table>${g.devsAll.filter(d => !d.counts).map(d => row(esc(d.name), esc(d.why))).join("")}</table></details>` : ""}
+        <details><summary>Request log (${app.eng.LOG.length} lines)</summary><pre class="out" id="reqlog">${esc(app.eng.LOG.join("\n") || "No request has been made: the roads came from the saved network.")}</pre><button type="button" class="copy" data-copy="reqlog">Copy log</button></details>
+        <p class="muted">Workbench ${esc(app.eng.VERSION)}</p></details>` : ""}
       <h3>The detour</h3>
       ${r.wps.length ? `<div class="card" data-testid="detour"><b>${r.legs.length ? mi(r.ft) + " mi" : "1 point"}</b> · ${r.wps.length} control point${r.wps.length === 1 ? "" : "s"} <span class="muted">· ${esc(inc.detour ? inc.detour.source : "")}</span>
           ${r.legs.some(l => l.kind === "gap") ? `<p class="warn">Part of it is not a road route: ${esc([...new Set(r.legs.filter(l => l.kind === "gap").map(l => l.why))].join("; "))}.</p>` : ""}
@@ -204,6 +229,9 @@ export function createPanel(app, root) {
     all("[data-use]").forEach(b => b.onclick = () => app.useCourse(+b.dataset.use));
     all("[data-ans]").forEach(b => b.onclick = () => app.answer(b.dataset.q, b.dataset.ans));
     if ($("avclear")) $("avclear").onclick = () => app.clearAvoid();
+    if ($("ansclear")) $("ansclear").onclick = () => app.clearAnswers();
+    if ($("osum")) { $("osum").onclick = async () => { const t = app.summary(); try { await navigator.clipboard.writeText(t); $("omsg").textContent = "Summary copied (" + t.split("\n").length + " lines)."; } catch (e) { $("omsg").textContent = "Copy is blocked here; use Share (JSON)."; } };
+      $("ojson").onclick = () => app.shareJSON(); $("okmz").onclick = () => app.saveKmz(); }
     if ($("rclear")) $("rclear").onclick = () => app.clearRoute();
     if ($("rexp")) $("rexp").onclick = () => app.exportRoute();
   }

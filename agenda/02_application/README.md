@@ -160,7 +160,7 @@ These are listed in the manifest that came with the SOP files. Under the 29 Nov 
 
 ## Next (each its own pull request)
 
-1. Confirm with the user that "the four parts" meant the app's four screens, and whether the geometry map belongs in the same interface (`DECISIONS.md`, Open).
+1. Bring in what the two pages have and the app still lacks (D41's Gap): from the workbench, map capture, saved views for scenarios 2 to 10, the Position menu, kept routes and the legend; from the incident log, its forms (notes, ICM, conditions, typed times), location snapshot, import and export, New shift, the chronology outputs. The user's four parts are the workbench's tabs "but more than that too" (D41); whether the geometry map belongs in the same interface is still open.
 2. Check Live mode in a browser: the live path was run in Node only (D39).
 3. DMS message drafts from the SOP's templates (9). They need the template text, which is kept out of this repository (D23).
 4. The detour text: exit numbers and local names, and both directions written separately (12); the viability checks of R3 (11).
