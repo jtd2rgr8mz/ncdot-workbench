@@ -169,3 +169,8 @@ dialog {
 .numRemove { display: block; margin: 0.4em auto 0; font-size: 9pt; white-space: nowrap; }
 #clearAll.armed { background-color: #ffd6d6; border-color: #ff1818; font-weight: bold; }
 .shiftNote   { color: #b00000; font-size: 0.85em; font-weight: bold; }
+/* exit-list notes of the chosen exit, grouped by kind (14 Dec 2026): movements apart from context */
+.exitNotes    { display: block; margin: 2px 0 0 0; font-size: 0.85em; max-width: 60em; white-space: normal; }
+.exitNote     { margin-left: 1em; }
+.exitNote-movement b { color: #1a4d1a; }
+.exitNote-incomplete b, .exitNote-contradicted b, .exitNote-cut b { color: #8a4b00; }

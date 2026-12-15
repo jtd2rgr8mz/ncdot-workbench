@@ -27,25 +27,111 @@ function routePairs(inc){
 }
 function travelOf(r){var m=/^(North|South|East|West)/.exec(r.direction||"");return m?m[1].charAt(0):"";}
 function axisOf(d){return (d==="N"||d==="S")?"NS":"EW";}
-var DIRLET={north:"N",south:"S",east:"E",west:"W"};
-function noteHides(note,t){   // four wordings only; a note on the other axis from the direction of travel hides nothing
-  if(!note||!t)return "";
-  var reason="";
-  String(note).toLowerCase().split(";").forEach(function(p){
-    p=p.trim(); var m,d;
-    if((m=/^(north|south|east|west)bound exit and (?:north|south|east|west)bound entrance(?: only)?$/.exec(p))||(m=/^(north|south|east|west)bound exit and entrance only$/.exec(p))||(m=/^(north|south|east|west)bound exit$/.exec(p))){
-      d=DIRLET[m[1]]; if(axisOf(d)===axisOf(t)&&d!==t)reason="no exit for this direction of travel";
-    }else if((m=/^no (north|south|east|west)bound exit$/.exec(p))){
-      d=DIRLET[m[1]]; if(axisOf(d)===axisOf(t)&&d===t)reason="no exit for this direction of travel";
-    }
+var DIRLET={north:"N",south:"S",east:"E",west:"W"}, DIRWORD={N:"northbound",S:"southbound",E:"eastbound",W:"westbound"};
+/* ---- exit-list notes: movement evidence kept apart from context (14 Dec 2026) ----
+   A note in the exit list mixes several kinds of statement. Only one kind may hide an exit: a movement on the route itself,
+   in a wording whose meaning is certain (which directions of travel on the route have an exit here). Everything else is
+   context, shown beside the chosen exit and never used to classify it: connected roads and destinations (with their
+   directions), signing (current and former), history, construction and opening dates, and the interchange's form. A clause
+   that speaks of movements in a wording not recognised is flagged as incomplete movement data, never guessed from, and a
+   note cut short in the stored exit list says so. Every clause keeps its source text. */
+var NOTE_KINDS=[["movement","Movements on this route"],["connected","Connected roads and destinations"],["signing","Signing"],["history","History"],
+  ["construction","Construction and openings"],["facility","Interchange"],["other","Other notes"],["incomplete","Movement data incomplete (not used)"],["contradicted","Contradicted by NCDOT road data (not used)"],["cut","Note cut short"]];
+/* movement clauses that NCDOT's own road data contradicts, keyed route|exit|county; live NCDOT data wins over the exit list.
+   Read 14 Dec 2026 in Austin's desktop browser, NCDOT_StateMaintainedRoadsQtr: the ramps named for the exit, their direction of
+   travel (Direction OI = drawn in the direction of travel) and the I-85 carriageway each one leaves or joins. */
+var NOTE_NCDOT={"I-85|174A|Durham":{clause:"southbound exit and northbound entrance",why:"NCDOT has an exit ramp from I-85 northbound for this exit, “Hillandale I85 N Exit 174a” (RouteID 80002348032), besides “Hillandale I85 S Exit 174a”; both directions have an exit"}};
+var NOTE_CUT=90;   /* the stored exit list (data/exit_index.json) keeps 90 characters of a note */
+var MOVE_WORDS=/\b(north|south|east|west)bound\b|\b(exit|entrance|access|ramp)s?\b.*\b(north|south|east|west)(bound)?\b|\b(north|south|east|west)(bound)?\b.*\b(exit|entrance|access|ramp)s?\b/;
+function noteClauses(note){
+  var out=[];
+  String(note||"").split(";").forEach(function(p){
+    p.split(/(?<!\b(?:Bus|Alt|Byp|Conn|St|Rd|Ave|Blvd|Dr|Pkwy|Hwy|Jr|Sr|Gov|Mt|Ft|U\.S|[A-Z]))\.\s+(?=[A-Z])/).forEach(function(q){
+      q.split(/ (?=(?:North|South|East|West)bound |(?:Formerly|Former|Opened|Signed|Leads to|Will|Was) )/).forEach(function(c){c=c.trim();if(c)out.push(c);});
+    });
   });
-  return reason;
+  return out;
+}
+/* a movement on the route, in one of these wordings only:
+   "<d> exit(s)", "<d> exit only", "<d> exit and entrance only", "<d> exit(s) and <other d> (left) entrance (only)":
+     exits only for <d>;  "no <d> exit": no exit for <d>;
+   "<d> exit and entrance", "<d> entrance and exit", "<d> left exit", "left exit <d>", "<d> exit is a left exit":
+     <d> has an exit, the other direction is not described;  "no <d> entrance", "<d> entrance": entrances only, no exit fact */
+function noteMovement(c){
+  var l=c.toLowerCase().replace(/[.\s]+$/,""), D="(north|south|east|west)bound", m;
+  function mk(d,o){return Object.assign({dir:DIRLET[d]},o);}
+  if((m=new RegExp("^no "+D+" exit$").exec(l)))return mk(m[1],{none:true});
+  if((m=new RegExp("^no "+D+" entrance$").exec(l)))return mk(m[1],{entrance:true});
+  if((m=new RegExp("^"+D+" exits? and "+D+" (?:left )?entrance(?: only)?$").exec(l))){
+    if(m[1]===m[2]||axisOf(DIRLET[m[1]])!==axisOf(DIRLET[m[2]]))return null;
+    return mk(m[1],{only:true});
+  }
+  if((m=new RegExp("^"+D+" (?:exits?|exit only|exit and entrance only)$").exec(l)))return mk(m[1],{only:true});
+  if((m=new RegExp("^"+D+" (?:exit and entrance|entrance and exit|left exit|exit is a left exit)$").exec(l))||(m=new RegExp("^left exit "+D+"$").exec(l)))return mk(m[1],{has:true});
+  if((m=new RegExp("^"+D+" (?:left )?entrance$").exec(l)))return mk(m[1],{entrance:true});
+  return null;
+}
+function classifyClause(c){
+  var l=c.toLowerCase(), opened=/^(.*?)\s+(?:re)?opened\b.*$/.exec(l), mv;
+  if(/\b(former|formerly|previously|was|were|permanently closed|renumbered|replaced by|known as)\b/.test(l))return {kind:"history"};
+  if(/\bsigned\b|\bsignage\b|\bsigning\b|\bmileage\b|\bexit numbers? (?:based|follow)|\bexit numbered\b|\bno exit number\b|\bunnumbered\b/.test(l))return {kind:"signing"};
+  if(/^exits? [0-9][0-9a-z]* (north|south|east|west)bound\b/.test(l))return {kind:"signing"};   /* exit numbers per direction */
+  if(/^(north|south|east|west)bound access\b|\baccess is via\b|\bis part of exit\b|\bshared with exit\b/.test(l))return {kind:"incomplete"};   /* the route's own movements, in wordings whose effect on the exit is not certain */
+  if(/\bhov|\btoll lanes\b/.test(l)&&MOVE_WORDS.test(l))return {kind:"facility"};   /* movements of managed lanes, not of the general lanes */
+  if((mv=noteMovement(c)))return {kind:"movement",mv:mv};
+  if(opened&&(mv=noteMovement(opened[1]))){if(mv.only){mv.only=false;mv.has=true;}return {kind:"movement",mv:mv,also:"construction"};}   /* an opening says that exit exists now, not that the other direction has none */
+  if(/\b(opened|reopened|future|funded|unfunded|under construction|planned|proposed|to be converted|will be|will become|completed?|completion|contract|let in|let march|scheduled|construction|expected|reconfigured|converted|rebuilt|upgraded?|realign)\b/.test(l))return MOVE_WORDS.test(l)?{kind:"construction",also:"incomplete"}:{kind:"construction"};
+  if(MOVE_WORDS.test(l)&&!/\b(i|us|nc|sr)[ -]?\d|\bvia\b|\bfrom\b|\bonto\b|\bto\b/.test(l))return {kind:"incomplete"};
+  if(/\b(i|us|nc|sr)[ -]?\d|\bto\b|\bterminus\b|\bend of\b|\boverlap\b|\bconcurrency\b|\baccess\b|\bleads to\b|\bcontinues\b|\bcontinuation\b|\bconnector\b|\bvia\b|\bentrance\b/.test(l))return {kind:"connected"};
+  if(MOVE_WORDS.test(l))return {kind:"incomplete"};
+  if(/interchange|\bddi\b|cloverleaf|clover|parclo|c\/d|collector|left exit|roundabout|single-point|stack|trumpet|turbine|diamond|hybrid|semi-directional|interstate standards|widened|lanes/.test(l))return {kind:"facility"};
+  return {kind:"other"};
+}
+/* every clause of a note with its kind; t (N, S, E, W or "") moves a movement on the other axis from the direction of
+   travel to the connected roads: the route does not travel that way here, so it is a connected road's direction */
+function classifyNote(note,t,key){
+  var bad=key&&NOTE_NCDOT[key];
+  var out=noteClauses(note).map(function(c){var k=classifyClause(c);k.text=c;
+    if(k.kind==="movement"&&bad&&c.toLowerCase()===bad.clause){k.kind="contradicted";k.why=bad.why;}
+    if(k.kind==="movement"&&t&&axisOf(k.mv.dir)!==axisOf(t)){k.kind="connected";k.otherAxis=true;}
+    return k;});
+  var s=String(note||"");   /* the length before trimming: a cut can end on a space */
+  if(s.length>=NOTE_CUT&&!/[.)]$/.test(s.trim()))out.push({kind:"cut",text:"the stored exit list keeps the first "+NOTE_CUT+" characters of this note; the rest is not known here"});
+  return out;
+}
+function noteHides(note,t,key){   /* only movements on the route itself, on the axis of the direction of travel; context never hides */
+  if(!note||!t)return "";
+  var hide=false, has=false;
+  classifyNote(note,t,key).forEach(function(k){
+    if(k.kind!=="movement")return; var v=k.mv;
+    if((v.only&&v.dir!==t)||(v.none&&v.dir===t))hide=true;
+    if((v.only||v.has)&&v.dir===t)has=true;
+  });
+  return hide&&!has?"no exit for this direction of travel":"";   /* notes that disagree hide nothing */
+}
+/* the notes of the chosen exit, grouped by kind, for the exit cell */
+function exitNotesHtml(inc){
+  var rows=lookupExit(inc).filter(function(m){return m.row[5];}); if(!rows.length)return "";
+  var t="";routePairs(inc).forEach(function(p){if(!t)t=travelOf(p.r);});
+  return rows.map(function(m){
+    var ks=classifyNote(m.row[5],m.shared&&t?(t==="N"||t==="E"?"N":"S"):t,m.route+"|"+m.row[0]+"|"+m.row[2]), h="";
+    NOTE_KINDS.forEach(function(kd){
+      var list=ks.filter(function(k){return k.kind===kd[0]||(k.also===kd[0]);}); if(!list.length)return;
+      h+="<div class='exitNote exitNote-"+kd[0]+"'><b>"+esc(kd[1])+":</b> "+list.map(function(k){
+        var x=esc(k.text);
+        if(k.why)x+=" <i>("+esc(k.why)+")</i>";
+        if(k.otherAxis)x+=" <i>(a direction this route does not travel here)</i>";
+        if(k.kind==="movement"&&kd[0]==="movement")x+=" <i>("+esc(k.mv.only?"exits only for "+DIRWORD[k.mv.dir]+" travel":k.mv.none?"no exit for "+DIRWORD[k.mv.dir]+" travel":k.mv.has?DIRWORD[k.mv.dir]+" travel has an exit":"an entrance; says nothing of exits")+")</i>";
+        return x;}).join(" · ")+"</div>";
+    });
+    return h?"<div class='hintText exitNotes' data-exit-notes='"+esc(m.route+"|"+m.row[0]+"|"+m.row[2])+"'>Exit "+esc(m.row[0])+" on "+esc(m.route)+(m.row[2]?" ("+esc(m.row[2])+")":"")+", exit-list note:"+h+"</div>":"";
+  }).join("");
 }
 function buildExitGroups(inc){
   var groups=[],hidden=0,cur=String(inc.base.exit||"").trim().toUpperCase();
   function add(route,label,rows,t){
     var items=rows.map(function(r){
-      var why=isBadRow(r)?"closed or unopened":noteHides(r[5],t);
+      var why=isBadRow(r)?"closed or unopened":noteHides(r[5],t,route+"|"+r[0]+"|"+r[2]);
       var val=route+"|"+r[0]+"|"+r[2];
       var isCur=cur&&String(r[0]).toUpperCase()===cur&&(!inc.base.exitKey||inc.base.exitKey===route+"|"+r[2]);
       return {val:val,route:route,exit:r[0],mile:r[1],county:r[2],loc:r[3]||r[4]||"",hidden:why,isCur:isCur};

@@ -9,14 +9,35 @@ function useGraph(g, statusText) { stash(); G = g; SV = null; afterLoad(); $("sc
   log((g.cw ? "affected carriageway: " + g.cw.rids.join(" → ") + "; searched " + g.cw.upMi + " mi up / " + g.cw.downMi + " mi down (wanted " + g.cw.wantUpMi + " / " + g.cw.wantDownMi + ")" + (g.cw.short ? "; the carriageway ends inside the window" : "") + (g.cw.forks.length ? "; forks at " + g.cw.forks.join(", ") : "") + "; " : "")
     + (g.countyJoins && g.countyJoins.length ? g.countyJoins.length + " county-line joins; " : "") + g.crossings.length + " ramp crossings kept apart; " + (g.bridgesRead ? g.bridgeSplits.length + " bridge crossings kept apart; " : "bridge records not read; ") + g.devsDropped + " device records not counted");
   setStatus(statusText); render(); }
+const dayGB = t => new Date(t).toLocaleDateString("en-GB", {day: "numeric", month: "short", year: "numeric"});
+// Both loads search the 3-mile area first and widen to 6 miles only when it holds no diversion (diversion method, 19 Nov).
+async function buildGraph(s, src, source) { let g = null;
+  for (let t = 0; t < TRIES.length; t++) { const raw = await fetchNetwork(s, TRIES[t], {secondary: $("sr").checked}, src); g = graphFromFeatures(raw, source);
+    if (quickRoutes(g).primary || t === TRIES.length - 1) break; log("No diversion in the 3-mi area; retrying with a 6-mi area and a 5-mi downstream end."); }
+  return g; }
+// The network stored in this page (1.9.5): any of the ten scenarios, with its courses, routes and sign plan, no connection
+// needed. why: the reason it is shown in place of a live load, if any.
+async function loadStored(i, why) {
+  $("sc").value = i; const s = scenNow(); setStatus("Opening the stored network…"); log("--- stored network, scenario " + s.id + ", LRS " + s.lrs + " (" + s.lrsSource + ")");
+  try { const g = await buildGraph(s, STORED, "store"), day = dayGB(STORE.taken);
+    g.note = (why ? why + " " : "") + "Network stored in this page: NCDOT data of " + day + ". Load live to check it against NCDOT today.";
+    useGraph(g, "Stored network · NCDOT data of " + day); runSearch(); render(); await loadWide(STORED);   // courses at once, as the offline start gave them
+  } catch (e) { log("ERROR (stored network) " + e.message);
+    await showSaved(i, (why ? why + " " : "") + "The stored network could not be opened (" + e.message + "), so the saved view is shown."); }
+}
 async function loadLive() {
   const s = scenNow(), i = +$("sc").value; setStatus("Loading…"); log("--- live load, scenario " + s.id + ", LRS " + s.lrs + " (" + s.lrsSource + ")");
-  try { let g = null;
-    for (let t = 0; t < TRIES.length; t++) { const raw = await fetchNetwork(s, TRIES[t], {secondary: $("sr").checked}); g = graphFromFeatures(raw, "live");
-      if (quickRoutes(g).primary || t === TRIES.length - 1) break; log("No diversion in the 3-mi area; retrying with a 6-mi area and a 5-mi downstream end."); }
-    useGraph(g, "Live · " + new Date().toLocaleTimeString()); loadWide();
-  } catch (e) { log("ERROR " + e.message);
-    await showSaved(i, "NCDOT could not be reached (" + e.message + "), so the saved view is shown."); }
+  let g = null;
+  try { g = await buildGraph(s, LIVE, "live"); useGraph(g, "Live · " + new Date().toLocaleTimeString()); loadWide(LIVE); }
+  catch (e) { log("ERROR " + e.message); return loadStored(i, "NCDOT could not be reached (" + e.message + "), so the stored network is shown."); }
+  // live as the check: the stored answer for the same box, compared feature by feature
+  try { const d = await checkAgainstStore(g.raw), day = dayGB(d.taken), part = k => d[k].onlyLive || d[k].onlyStore ? `${d[k].onlyLive} only live, ${d[k].onlyStore} only stored` : "same";
+    log("check against the stored network of " + day + ": carriageway " + part("main") + "; road pieces " + part("segs") + " (" + d.segs.live + " live); devices " + part("devs") + "; bridges " + part("bridges"));
+    g.note = d.same ? "Live NCDOT data gives exactly the network stored in this page (NCDOT data of " + day + ")."
+      : "Live NCDOT data differs from the network stored in this page (NCDOT data of " + day + "): " + ["main", "segs", "devs", "bridges"].filter(k => d[k].onlyLive || d[k].onlyStore)
+        .map(k => ({main: "carriageway pieces", segs: "road pieces", devs: "devices", bridges: "structures"})[k] + " " + d[k].onlyLive + " only live, " + d[k].onlyStore + " only stored").join("; ") + ". The live data is used.";
+  } catch (e) { g.note = "Not checked against the stored network (" + e.message + ")."; log("check against the stored network not made: " + e.message); }
+  if (G === g) render();
 }
 async function loadFile(file) {
   try { const raw = JSON.parse(await file.text()); if (raw.kind !== "ncdot-detour-workbench-network" || !raw.segs) throw new Error("not a network file saved from this page");
