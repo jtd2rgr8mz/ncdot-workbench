@@ -9,13 +9,13 @@
 <div id="bar">
   <select id="sc" aria-label="Scenario"></select>
   <button id="bLive" class="on">Load live</button>
-  <button id="bOff" hidden>Offline</button>
+  <button id="bOff" hidden>Stored network</button>
   <span id="status"></span>
   <details id="more"><summary>More</summary><div class="menu">
     <div class="row"><button id="bSaved">Saved view</button><button id="bFile">Open network file</button><button id="saveNet" disabled>Save network</button><input type="file" id="file" accept=".json,application/json" hidden></div>
     <label>Background <select id="base"><option value="street">Street map</option><option value="imagery">Imagery</option><option value="none">None</option></select></label>
     <label>Position <select id="pos"><option value="measured">Measured</option><option value="nov2">Earlier estimate</option></select></label>
-    <label><input type="checkbox" id="sr" checked> Secondary roads in live loads</label>
+    <label><input type="checkbox" id="sr" checked> Secondary roads</label>
     <label><input type="checkbox" id="net" checked> Road lines</label>
     <label><input type="checkbox" id="ncimg"> NCDOT roads image</label>
     <label><input type="checkbox" id="ncshield"> Route shields and names (NCDOT)</label>
@@ -47,6 +47,7 @@
 @@include(src/app/05_bridge_records.js)@@
 @@include(src/app/06_graph_source_1.js)@@
 @@include(src/app/07_graph_source_2.js)@@
+@@include(src/app/07b_stored_network.js)@@
 @@include(src/app/08_turn_rule.js)@@
 @@include(src/app/09_course_search.js)@@
 @@include(src/app/10_quick_routes.js)@@

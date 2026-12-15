@@ -88,6 +88,7 @@ function exitCellHtml(inc){
   if(left)h+="<option value='__allExits'>Other counties’ exits… ("+left+")</option>";
   h+="<option value='__other'>Other exit… (type it)</option></select>";
   if(g.hidden||ui.showHidden)h+=" <label class='hintText'><input type='checkbox' data-act='toggleHidden' "+(ui.showHidden?"checked":"")+"> show "+g.hidden+" hidden</label>";
+  if(b.exit)h+=exitNotesHtml(inc);   /* the chosen exit's notes: movements apart from context (14 Dec) */
   return h;
 }
 function exitSigRow(inc){return inc?[exitSig(inc),narrowedExits(inc),inc.base.exit,inc.base.exitKey].join("|"):"new";}

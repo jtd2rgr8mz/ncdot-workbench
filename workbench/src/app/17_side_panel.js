@@ -1,6 +1,6 @@
 // ---------- side panel ----------
 const XROW = '<div class="xrow"><button id="xCopy" title="Copy a text summary">Copy</button><button id="xShare" title="Share or save the result as JSON">Share</button><button id="xKmz" title="Save courses, plan and traced routes as one KMZ for Google Earth or a map app">KMZ</button></div>';
-function scenBlock() { const s = G ? G.scen : SV.s; return `<div class="scen">${esc(s.card)}${s.corrected ? "<br>" + esc(s.corrected) : ""}${s.approx ? `<br><span class="warn">${esc(s.approx)}</span>` : ""}</div>`; }
+function scenBlock() { const s = G ? G.scen : SV.s; return `<div class="scen">${esc(s.card)}${s.corrected ? "<br>" + esc(s.corrected) : ""}${s.approx ? `<br><span class="warn">${esc(s.approx)}</span>` : ""}</div>${G && G.note ? `<div class="alert">${esc(G.note)}</div>` : ""}`; }
 const status = c => { const dq = c.qs.filter(q => q.dq), open = dq.filter(q => !answers.has(q.id)); return {dq, open, confirmed: open.length === 0}; };
 function panelCourses() {
   if (!RESULT) return scenBlock() + '<p><button id="find" class="on big">Find courses</button></p>';
@@ -25,7 +25,7 @@ function panelPlan() {
   const crow = (k, x, d) => `<tr><td>${k}</td><td>${x ? `<b>${esc(x.c.name)}</b>${x.c.descr ? `<br><span class="note">${esc(x.c.descr)}</span>` : ""}` : '<span class="warn">none</span>'}</td><td>${x ? d : ""}</td></tr>`;
   let h = scenBlock() + XROW + "<h2>Message signs</h2>";
   if (g.wideState === "loading") h += `<div class="alert">Checking signs to ${SIGN_ROUTE_MI} mi / ${SIGN_ADJ_MI} mi…</div>`;
-  else if (!pl.full) h += `<div class="alert">${g.wideState === "failed" ? "NCDOT could not be reached. " : ""}Checked ${pl.upMi} mi before the incident and the loaded area only. <button id="wide">Check ${SIGN_ROUTE_MI} mi / ${SIGN_ADJ_MI} mi</button></div>`;
+  else if (!pl.full) h += `<div class="alert">${g.wideState === "failed" ? (g.source === "store" ? "The stored network could not answer. " : "NCDOT could not be reached. ") : ""}Checked ${pl.upMi} mi before the incident and the loaded area only. <button id="wide">Check ${SIGN_ROUTE_MI} mi / ${SIGN_ADJ_MI} mi</button></div>`;
   else if (pl.ends) h += `<div class="note">The ${rt} carriageway ends ${pl.upMi} mi before the incident.</div>`;
   h += `<h3>On ${rt} · ${SIGN_ROUTE_MI} mi before the incident (${nR})</h3>` + (nR ? "<table>" + S.map((x, n) => x.pos === "route" ? srow(x, n) : "").join("") + "</table>" : '<p class="warn">None found</p>');
   h += `<h3>On roads feeding ${rt} · ${SIGN_ADJ_MI} mi out (${S.length - nR})</h3>` + (S.length > nR ? "<table>" + S.map((x, n) => x.pos === "adjacent" ? srow(x, n) : "").join("") + "</table>" : '<p class="warn">None found</p>');
@@ -40,7 +40,7 @@ function panelQuick(inner) {
   const cams = (G ? G.cams : SV.devs.filter(d => !d.dms)), near = p => { let b = null, bd = 1e9; cams.forEach(c => { const dd = Math.hypot(c.p[0] - p[0], c.p[1] - p[1]); if (dd < bd) { bd = dd; b = c; } }); return b && bd < 1000 ? esc(b.name) + " · " + bd.toFixed(0) + " ft" : "<span class='warn'>none</span>"; };
   const ja = primary ? qJunctions(primary) : [];
   return (inner ? "" : scenBlock() + XROW) + `
-   ${SV && SV.why ? `<div class="alert">${esc(SV.why)}</div>` : ""}${SV ? '<div class="alert">Saved view: the shortest routes as stored from NCDOT data of ' + esc(SV.taken ? new Date(SV.taken).toLocaleDateString("en-GB", {day: "numeric", month: "short", year: "numeric"}) : "2 Nov 2026") + '. This page shows them as stored and does not recompute them; a saved view holds no courses and no sign plan. Load live, or Offline for scenario 1, for a current result.</div>' : ""}
+   ${SV && SV.why ? `<div class="alert">${esc(SV.why)}</div>` : ""}${SV ? '<div class="alert">Saved view: the shortest routes as stored from NCDOT data of ' + esc(SV.taken ? new Date(SV.taken).toLocaleDateString("en-GB", {day: "numeric", month: "short", year: "numeric"}) : "2 Nov 2026") + '. This page shows them as stored and does not recompute them; a saved view holds no courses and no sign plan. Load live, or the stored network, for courses and a sign plan.</div>' : ""}
    ${primary ? `<h2><span class="k" style="background:#12a150"></span>Shortest · ${mi(primary.ft)} mi <span class="note">normal ${normal ? mi(normal.ft) : "?"} mi</span></h2>${legs(primary)}` : '<div class="alert"><b>No route found</b> in this area.</div>'}
    ${alternate ? `<h2><span class="k" style="background:#e08a00"></span>Second · ${mi(alternate.ft)} mi</h2>${legs(alternate)}` : ""}
    ${ja.length ? `<details class="sec"><summary>Route changes on the shortest (${ja.length})</summary><table><tr><th>#</th><th>Change</th><th>Camera</th></tr>${ja.map((j, n) => `<tr><td>${n + 1}</td><td>${esc(j.from)} → ${esc(j.to)}</td><td>${near(j.p)}</td></tr>`).join("")}</table></details>` : ""}`;
@@ -76,7 +76,7 @@ function render() {
   const has = !!G; document.querySelectorAll("#tabs button").forEach(b => { b.hidden = !tabOk(b.dataset.tab); });
   TAB = tabOk(WANT) ? WANT : ORDER.find(tabOk) || "quick";
   document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === TAB));
-  $("bOff").hidden = !(+$("sc").value === 0 && !(G && G.source === "embedded")); $("saveNet").disabled = !(G && G.raw);
+  $("bOff").hidden = !!(G && G.source === "store" && G.scen.id - 1 === +$("sc").value); $("saveNet").disabled = !(G && G.raw);
   $("pickhint").style.display = TAB === "router" && ROUTE.pick ? "block" : "none"; $("pickhint").textContent = ROUTE.pick ? "Press a road to set " + ROUTE.pick.toUpperCase() : "";
   $("lmap").style.cursor = TAB === "router" && ROUTE.pick ? "crosshair" : "";
   draw(); if (MEASURE) MEASURE.refreshAuto(); const out = $("out"); if (!(G || SV)) { out.innerHTML = ""; return; }
@@ -99,7 +99,7 @@ function render() {
   document.querySelectorAll(".rDelVia").forEach(b => b.onclick = () => { ROUTE.via.splice(+b.dataset.i, 1); routeAB(); render(); });
   document.querySelectorAll(".rDelKept").forEach(b => b.onclick = () => { ROUTE.kept.splice(+b.dataset.i, 1); render(); });
   if ($("rAvoid")) $("rAvoid").onchange = ev => { ROUTE.avoid = ev.target.checked; routeAB(); render(); };
-  on("wide", loadWide);
+  on("wide", () => loadWide(G && G.source === "store" ? STORED : LIVE));
   on("copyLog", () => copyText(LOG.join("\n"), "Log copied")); on("xCopy", () => copyText(summaryText(), "Copied")); on("xShare", shareResult); on("xKmz", saveKmz);
 }
 

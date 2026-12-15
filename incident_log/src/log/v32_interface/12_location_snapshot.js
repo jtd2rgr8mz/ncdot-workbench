@@ -57,7 +57,7 @@ function snapLines(inc,s){
   L.push("Fixed by: "+s.method+". It marks the interchange or crossing, not the verified incident position.");
   if(s.routeNote)L.push("Route: "+s.routeNote);
   if(s.county)L.push("County at that point: "+s.county+(s.county.toUpperCase()!==String(inc.base.county).toUpperCase()?" — NOTE: the entry says "+inc.base.county:""));
-  if(s.lrs!=null)L.push("NCDOT road measure: "+s.lrs+" mi"+(s.carriageway?" on the "+s.carriageway+" carriageway":"")+" (not the signed mile marker)"+(s.offsetFt>100?"; the point is "+s.offsetFt+" ft from the route":""));
+  if(s.lrs!=null)L.push("NCDOT road measure: "+s.lrs+" mi"+(s.carriageway?" on the "+s.carriageway+" carriageway":"")+(s.measureRoute?", measured along "+s.measureRoute+", which NCDOT records for this shared stretch":"")+" (not the signed mile marker)"+(s.offsetFt>100?"; the point is "+s.offsetFt+" ft from the route":""));
   if(inc.base.exitBy==="page")L.push("Note: the exit was filled in by the page and has not been confirmed.");
   var n=neighbourExits(inc); if(n)L.push(n);
   if(s.structures)L.push("Structures within 2500 ft: "+ft(s.structures,function(a){return a.kind+" "+a.no+" ("+a.ft+" ft)";}));

@@ -1,9 +1,11 @@
 "use strict";
 // NCDOT Detour Workbench
-const VERSION = "1.9.2";   // 1.9.2 (2026-11-27): a one-way ramp named "A To B" whose end lies where a bridge record splits a junction goes with the road its name says it meets there (bridge 910348, ramp RMP-1108). 1.9.1 (2026-11-21): 1.9 with 1.8.4 (distance measure; NCDOT route shields and milepost layers; saved-view caution) and 1.8.5 (feeding-road signs: no U-turn through an interchange, facing unclear with the reason, the 20-mile download saved with the network and its date shown) carried over; 1.9's own exact distances kept in place of 1.8.4's
+const VERSION = "1.9.5";   // 1.9.5 (2026-12-15): the page carries NCDOT's road network (pulled 15 Dec 2026: roads within 8.5 mi of every interstate and the ICM freeways, the ICM detour routes, every primary road, cameras, message signs, structures) and loads any of the ten scenarios from it, sign plan included, with no connection; a live load is checked against it (L79). 1.9.4 (2026-12-14): on a stretch two interstates share, the affected carriageway follows the route through its Route2-Route6 slot and side, not only its own RouteID (L77). 1.9.3 (2026-12-14): the sign direction check compares route evidence only; ramp names (movement evidence) and words about other roads (interchange notes) no longer make a clash. 1.9.2 (2026-11-27): a one-way ramp named "A To B" whose end lies where a bridge record splits a junction goes with the road its name says it meets there (bridge 910348, ramp RMP-1108). 1.9.1 (2026-11-21): 1.9 with 1.8.4 (distance measure; NCDOT route shields and milepost layers; saved-view caution) and 1.8.5 (feeding-road signs: no U-turn through an interchange, facing unclear with the reason, the 20-mile download saved with the network and its date shown) carried over; 1.9's own exact distances kept in place of 1.8.4's
 // The two data blocks are stored unpacked (plain JSON), so the page needs no decompression support from the browser.
 const NET_DATA = {@@include(data/net_data.json)@@
 const SNAP_DATA = [@@include(data/snap_data.json)@@
+// NCDOT's road network stored in the page (1.9.5): gzip, then base64; graph source 3 (07b_stored_network.js) opens it.
+const NET_STORE_B64 = "@@include(data/network_store.b64)@@";
 const SAVED_TRY = [0, 1, 0, 1, 1, 1, 0, 0, 0, 0];   // search area for a saved view that does not record its own
 const HOST = "https://gis11.services.ncdot.gov/arcgis/rest/services/";
 const ROADS = HOST + "NCDOT_StateMaintainedRoadsQtr/MapServer/0/query";

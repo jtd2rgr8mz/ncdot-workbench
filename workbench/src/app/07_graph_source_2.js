@@ -13,33 +13,46 @@ async function qAll(url, params) { let out = [], off = 0;
   for (;;) { const j = await q1(url, Object.assign({resultOffset: off, resultRecordCount: 1000}, params));
     out = out.concat(j.features || []); if (!j.exceededTransferLimit || !(j.features || []).length) break; off += j.features.length; }
   return out; }
-async function fetchNetwork(s, T, opt) {
+async function fetchNetwork(s, T, opt, src) {
+  src = src || LIVE;     // LIVE asks NCDOT; STORED (1.9.5) asks the network stored in this page the same questions
   // 1. the affected carriageway around the incident (to place the incident point and check digitizing)
-  const main = await qAll(ROADS, {where: `RouteID='${s.rid}' AND EndMp1>=${(s.lrs - T.up - 0.3).toFixed(2)} AND BeginMp1<=${(s.lrs + T.down + 0.3).toFixed(2)}`,
-    outFields: "RouteID,BeginMp1,EndMp1,StreetName,RouteName", returnGeometry: true, outSR: 2264, maxAllowableOffset: 5});
+  const main = await src.main(s.rid, (s.lrs - T.up - 0.3).toFixed(2), (s.lrs + T.down + 0.3).toFixed(2));
   if (!main.length) throw new Error("no segments on " + s.rid + " near LRS " + s.lrs);
   const inc = main.find(f => f.attributes.BeginMp1 <= s.lrs && f.attributes.EndMp1 >= s.lrs) || main[0], ia = inc.attributes;
   const P = pointAt(inc.geometry.paths[0], (s.lrs - ia.BeginMp1) / Math.max(1e-9, ia.EndMp1 - ia.BeginMp1));
   // 2. the network in the study area
-  const env = {geometry: `${P[0] - T.box},${P[1] - T.box},${P[0] + T.box},${P[1] + T.box}`, geometryType: "esriGeometryEnvelope", inSR: 2264, outSR: 2264,
-    returnGeometry: true, maxAllowableOffset: 15, outFields: "RouteID,RouteName,StreetName,RouteClass,TravelDirection,BeginMp1,EndMp1"};
-  let segs = await qAll(ROADS, Object.assign({where: "RouteClass IN ('1','2','3','80','81','82')"}, env));
-  if (opt.secondary) segs = segs.concat(await qAll(ROADS, Object.assign({where: "RouteClass='4'"}, env)));
-  const devs = (await qAll(ITS, {geometry: env.geometry, geometryType: "esriGeometryEnvelope", inSR: 2264, outSR: 2264, outFields: "Name,LocationDescr,DeviceType", returnGeometry: true}))
-    .filter(f => /Encoder|DMS/.test(f.attributes.DeviceType));
+  const box = [P[0] - T.box, P[1] - T.box, P[0] + T.box, P[1] + T.box], fields = "RouteID,RouteName,StreetName,RouteClass,TravelDirection,BeginMp1,EndMp1," + ALT_FIELDS;
+  let segs = await src.roads(box, ["1", "2", "3", "80", "81", "82"], 15, fields);
+  if (opt.secondary) segs = segs.concat(await src.roads(box, ["4"], 15, fields));
+  const devs = (await src.devs(box, false)).filter(f => /Encoder|DMS/.test(f.attributes.DeviceType));
   let bridges = null;      // null = not read; the page then says so
-  try { bridges = await qAll(BRIDGES, {where: "1=1", geometry: env.geometry, geometryType: "esriGeometryEnvelope", inSR: 2264, outSR: 2264, outFields: "BRDG_NBR,F_CARRIED,FTR_INTRSC,RTE_ID,SERVICEUNDER", returnGeometry: true}); }
+  try { bridges = await src.bridges(box); }
   catch (e) { log("bridge records could not be read (" + e.message + "): roads that pass over one another are not separated"); }
-  return {kind: "ncdot-detour-workbench-network", v: 1, taken: new Date().toISOString(), scenId: s.id, rid: s.rid, lrs: s.lrs, lrsSource: s.lrsSource,
-    box: T.box, up: T.up, down: T.down, secondary: !!opt.secondary, main, segs, devs, bridges};
+  return Object.assign({kind: "ncdot-detour-workbench-network", v: 1, taken: src.taken(), scenId: s.id, rid: s.rid, lrs: s.lrs, lrsSource: s.lrsSource,
+    box: T.box, up: T.up, down: T.down, secondary: !!opt.secondary, main, segs, devs, bridges}, src === LIVE ? {} : {from: "network stored in the page"});
 }
 // The affected carriageway: from the segment
 // holding the incident, follow one-way interstate segments with the same route number and direction digit, joined end to
 // start, both ways, across county RouteIDs. pos = feet along it from the incident to the start of each segment (negative
 // upstream). The search runs between the ends of the carriageway in the loaded area; a carriageway that ends less than
 // upMi above or downMi below the incident is reported (short), not hidden.
+// Shared stretches (1.9.4, 14 Dec 2026, ledger L77): NCDOT records shared pavement once, under one route, and the others in
+// Route2-Route6, each with its own inventory digit. The sides do not line up across routes (I-74 westbound, Route2Inventory
+// 6, is on the I-73 northbound pieces in Randolph; run 14 Dec), so a piece belongs to the affected carriageway when its
+// own RouteID is that route and side, or when a Route2-Route6 slot names the same interstate on the same side
+// (inventory 0 or 8 = one side, 4, 6 or 9 = the other). Network files saved before 1.9.4 have no Route2-Route6 fields, so
+// they load exactly as before.
+const ALT_FIELDS = [2, 3, 4, 5, 6].map(k => ["Class", "Number", "Qualifier", "Inventory"].map(f => "Route" + k + f).join(",")).join(",");
+const sideOfInv = d => "08".includes(String(d)) ? "i" : "o";
+function altRoutes(a) { const out = [];
+  for (let k = 2; k <= 6; k++) { const c = a["Route" + k + "Class"], n = a["Route" + k + "Number"], inv = a["Route" + k + "Inventory"];
+    if (c == null || n == null || inv == null || c === "" || n === "") continue;
+    out.push({c: String(c), num: +n, q: String(a["Route" + k + "Qualifier"] ?? "0"), inv: String(inv)}); }
+  return out.length ? out : undefined; }
+function carries(e, rid, sameSide) { if (!e.alt) return false; const me = decode(rid), q = rid[1];
+  return e.alt.some(x => x.c === me.cls && x.num === me.num && x.q === q && (sideOfInv(x.inv) === sideOfInv(me.inv)) === sameSide); }
 function carriageway(edges, s, upMi, downMi, boxFt) {
-  const me = decode(s.rid), same = e => e.c === "1" && e.one && (e.rid === s.rid || (() => { const d = decode(String(e.rid)); return d.num === me.num && d.inv === me.inv; })());
+  const me = decode(s.rid), same = e => e.c === "1" && e.one && (e.rid === s.rid || carries(e, s.rid, true) || (() => { const d = decode(String(e.rid)); return d.num === me.num && d.inv === me.inv; })());
   const inc = edges.find(e => e.rid === s.rid && e.mp0 <= s.lrs && e.mp1 >= s.lrs);
   if (!inc) return null;
   const into = new Map(), outOf = new Map();
@@ -127,14 +140,14 @@ function graphFromFeatures(raw, source) {
   segs.forEach((f, i) => { const a = f.attributes, pts = xpts(f); if (!pts || pts.length < 2) return;
     const u = node(pts[0], xtag.get(i + ":0")), v = node(pts[pts.length - 1], xtag.get(i + ":1"));
     edges.push({i: edges.length, u, v, L: plen(pts), c: String(a.RouteClass), rn: String(a.RouteName ?? "").trim(), sn: String(a.StreetName ?? "").trim(), one: a.TravelDirection === "One-way",
-      rf: 0, rid: String(a.RouteID), mp0: a.BeginMp1, mp1: a.EndMp1, beg: a.BeginMp1, end: a.EndMp1, pts}); });
+      rf: 0, rid: String(a.RouteID), alt: altRoutes(a), mp0: a.BeginMp1, mp1: a.EndMp1, beg: a.BeginMp1, end: a.EndMp1, pts}); });
   const countyJoins = joinCountyLines(edges);
   const cw = carriageway(edges, s, raw.up, raw.down, raw.box);
   if (!cw) throw new Error("the segment holding the incident (" + s.rid + " at LRS " + s.lrs + ") is not among the roads downloaded");
   // measure along the affected carriageway: miles from the incident, so the closure, the rejoin check and the sign check work across a county line
   cw.pos.forEach((p, e) => { e.rf = 1; e.beg = p / 5280; e.end = (p + e.L) / 5280; });
   const me = decode(s.rid);   // the opposite carriageway: same route number, other direction digit (never used: that would be a U-turn, not a detour)
-  edges.forEach(e => { if (e.c === "1" && e.rf !== 1) { const d = decode(e.rid); if (d.num === me.num && d.inv !== me.inv) e.rf = 2; } });
+  edges.forEach(e => { if (e.c === "1" && e.rf !== 1) { const d = decode(e.rid); if ((d.num === me.num && d.inv !== me.inv) || carries(e, s.rid, false)) e.rf = 2; } });
   const devsAll = (raw.devs || []).filter(f => f.geometry && /Encoder|DMS/.test(f.attributes.DeviceType)).map(f => ({name: String(f.attributes.Name ?? ""), descr: String(f.attributes.LocationDescr ?? ""), dms: f.attributes.DeviceType === "DMS", p: [f.geometry.x, f.geometry.y]}));
   const g = {source: source || "live", scen: s0, nodes, edges, devsAll, src: cw.src, dst: cw.dst, P, rid: s.rid, lrs: 0, lrsShown: s.lrs, lrsSource: s.lrsSource,
     close: CLOSE, up: cw.upMi, down: cw.downMi, box: raw.box, digit: {joins, pairs}, taken: raw.taken, crossings, cw, capF: s.id === 4 ? 1.4 : 2, raw, secondary: raw.secondary};

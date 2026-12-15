@@ -78,22 +78,47 @@ function crossNames(text,skip,bare){
   });
   return out;
 }
+/* Which carriageway of the operator's route a road piece is (14 Dec 2026, ledger L77). On a stretch shared by several
+   routes NCDOT records the pavement once, under one route (lowest class, then number), and the others in Route2-Route6
+   with their own inventory digit. The sides do not line up across routes: on I-73/I-74 in Randolph the I-73 northbound
+   pieces carry I-74 with Route2Inventory 6 (westbound), and NCDOT's Direction field follows the recorded route (run 14 Dec;
+   on I-40 in Guilford it even reads NB on the westbound side). So the side is read from the inventory digit of the slot
+   that holds the operator's route: 0 or 8 = north/east side, 4, 6 or 9 = south/west side; a two-way piece carries both.
+   Direction is used only when no slot names the route. */
+var SIDE_FIELDS="RouteID,Direction,TravelDirection,LocCntyCode,RouteClass,RouteName,Route2Class,Route2Number,Route2Qualifier,Route2Inventory,Route3Class,Route3Number,Route3Qualifier,Route3Inventory,Route4Class,Route4Number,Route4Qualifier,Route4Inventory";
+var CLASS_LABEL={"1":"I-","2":"US ","3":"NC ","4":"SR "};
+function routeSide(a,cls,num,q){
+  var r=String(a.RouteID||""); a._inv=null; a._shared="";
+  if(/^\d{11}$/.test(r)&&r[0]===cls&&r[1]===q&&parseInt(r.slice(3,8),10)===num){a._inv=r[2];return;}
+  for(var k=2;k<=4;k++){var p="Route"+k;
+    if(String(a[p+"Class"])===cls&&parseInt(a[p+"Number"],10)===num&&String(a[p+"Qualifier"]==null?"0":a[p+"Qualifier"])===q&&a[p+"Inventory"]!=null){
+      a._inv=String(a[p+"Inventory"]);
+      if(/^\d{11}$/.test(r))a._shared=(CLASS_LABEL[r[0]]||"")+parseInt(r.slice(3,8),10)+(r[1]!=="0"?qualLabel(r[1]):"");
+      return;}
+  }
+}
+function onSide(a,dir){
+  if(a.TravelDirection&&a.TravelDirection!=="One-way")return true;
+  if(a._inv==null)return a.Direction===dir+"B";
+  return (dir==="N"||dir==="E")?"08".indexOf(a._inv)>=0:"469".indexOf(a._inv)>=0;
+}
 /* o: {prefix,num,suffix,dir:"N|E|S|W|",county:code 1-100,exit,cross:[text,...],lat,lon}
    returns a point, or {choices:[points]} when a cross road meets the route in several places */
 async function locate(o){
-  var cc=("00"+o.county).slice(-3), cls=CLS[o.prefix], q=routeQualifier(o.suffix);
-  var self=(o.prefix==="I-"?"I-":o.prefix+" ")+parseInt(o.num,10)+qualLabel(q);
-  var all=paths(await roads("("+onRoute(cls,parseInt(o.num,10),q)+") AND LocCntyCode='"+cc+"'","RouteID,Direction,LocCntyCode,RouteClass",true)), note="";
+  var cc=("00"+o.county).slice(-3), cls=CLS[o.prefix], q=routeQualifier(o.suffix), qq=q, num=parseInt(o.num,10);
+  var self=(o.prefix==="I-"?"I-":o.prefix+" ")+num+qualLabel(q);
+  var all=paths(await roads("("+onRoute(cls,num,q)+") AND LocCntyCode='"+cc+"'",SIDE_FIELDS,true)), note="";
   /* operators and camera names can say BUS where NCDOT's roads layer has the route itself (US 70 in Garner, 4 Dec). Only a
      retired Business route listed in RETIRED is looked for on the route itself; any other qualifier (US 19E, US 19W, a
      Business route NCDOT still has elsewhere) is a different road, so it gets "NCDOT shows no ..." (11 Dec, review of PR #14) */
-  if(!all.length&&q!=="0"&&RETIRED[[cls,parseInt(o.num,10),q,cc].join("|")]){
-    all=paths(await roads("("+onRoute(cls,parseInt(o.num,10),"0")+") AND LocCntyCode='"+cc+"'","RouteID,Direction,LocCntyCode,RouteClass",true));
-    if(all.length){var plain=self.replace(/ ?[A-Z]+$/,""),why=RETIRED[[cls,parseInt(o.num,10),q,cc].join("|")];
+  if(!all.length&&q!=="0"&&RETIRED[[cls,num,q,cc].join("|")]){
+    all=paths(await roads("("+onRoute(cls,num,"0")+") AND LocCntyCode='"+cc+"'",SIDE_FIELDS,true)); qq="0";
+    if(all.length){var plain=self.replace(/ ?[A-Z]+$/,""),why=RETIRED[[cls,num,q,cc].join("|")];
       note="NCDOT's roads layer has no "+self+" in this county"+(why?" ("+why+")":"")+", so the point was found on "+plain+".";self=plain;}
   }
-  var same=all.filter(function(l){return o.dir&&l.a.Direction===o.dir+"B";}), main=same.length?same:all;
-  function point(p,method){return {x:p.x,y:p.y,method:method,main:main,all:all,county:cc,routeNote:note};}
+  all.forEach(function(l){routeSide(l.a,cls,num,qq);});
+  var same=all.filter(function(l){return o.dir&&onSide(l.a,o.dir);}), main=same.length?same:all;
+  function point(p,method){return {x:p.x,y:p.y,method:method,main:main,all:all,county:cc,routeNote:note,dir:same.length?o.dir:""};}
   if(o.lat!=null){
     var g=await call("Utilities/Geometry/GeometryServer/project",{inSR:4326,outSR:2264,geometries:JSON.stringify({geometryType:"esriGeometryPoint",geometries:[{x:o.lon,y:o.lat}]})});
     return point(g.geometries[0],"coordinates typed by the operator");
@@ -163,7 +188,7 @@ async function describe(pt){
   var geo=await call("Utilities/Geometry/GeometryServer/project",{inSR:2264,outSR:4326,geometries:JSON.stringify({geometryType:"esriGeometryPoint",geometries:[{x:pt.x,y:pt.y}]})});
   rec.lon=Math.round(geo.geometries[0].x*1e6)/1e6; rec.lat=Math.round(geo.geometries[0].y*1e6)/1e6;
   var on=nearest(pt,pt.main.length?pt.main:pt.all);
-  if(on.a){rec.offsetFt=Math.round(on.d);rec.lrs=Math.round(on.m*100)/100;rec.carriageway=on.a.Direction;}
+  if(on.a){rec.offsetFt=Math.round(on.d);rec.lrs=Math.round(on.m*100)/100;rec.carriageway=pt.dir?pt.dir+"B":on.a.Direction;if(on.a._shared)rec.measureRoute=on.a._shared;}
   await part("county",async function(){var j=await call("NCDOT_CountyBdy_Poly/MapServer/0/query",{geometry:pt.x+","+pt.y,geometryType:"esriGeometryPoint",inSR:2264,spatialRel:"esriSpatialRelIntersects",outFields:"CountyName",returnGeometry:false});rec.county=j.features.map(function(f){return f.attributes.CountyName;}).join(" / ");});
   var marks=[];
   await part("structures",async function(){
