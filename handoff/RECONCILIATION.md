@@ -67,3 +67,35 @@ Left out, with where each is: `TOOLS.md` section B.
 ## 5. Convenience copies on the user's Mac
 
 The user's `~/Downloads` holds convenience copies of the current tools (the incident log page and the source zip were last replaced on 4 to 5 Dec, L53; later builds may or may not have been copied there, not checked in this handoff). They are not the record. Built pages from this repository's `main` replace them; superseded copies go to `~/Downloads/_deprecated_tool_copies/<tool>/` (`RULES.md`).
+
+## 6. The second handoff, 15 Dec 2026 (D42)
+
+The user connected this session to the repository on 15 Dec ("Hand off to the repo now", read), as section 1 provides. Between the two handoffs both records had changed:
+
+| Project (ledger, to L80) | Repository (decisions, to D40) |
+|---|---|
+| L63: this repository's H2 READMEs entered in the project | D36 (H2), D37 (the eight review fixes to the incident log), D38 (handoff docs), D39 and D40 (the app's one interface) |
+| L64 to L67: polyline-codec, a separate skill, joined to NCDOT's ArcGIS server and given a plot command (installed) | none |
+| L68, L71, L75, L77: incident log builds to `8adc2d96…`; workbench 1.9.3 and 1.9.4 | D37: incident log `0e90ad28…` |
+| L69, L70, L72 to L74, L76, L78: proposals, records and rules (ERM full row, embedded vs live, interstate route data, ways of working with NCDOT route data, the routing network plan) | none |
+| L79, L80: workbench 1.9.5 on the stored network, installed | none |
+
+How they were joined:
+
+- **Workbench:** only the project had changed it, so its source tree was taken as is; the page built here equals the project's working copy (`808ba202…`, run).
+- **Incident log:** both had changed it from `47298adc…`. The project's source was committed on the 10 Dec base and merged with git, so each side's change is kept and the history shows both. One overlap, in `locate()`, was joined by hand (D42). The result, `a7f1b3d4…`, passes both sides' tests (run).
+- **Tests:** the project's six new test files were placed by this repository's layout (workbench tests in `tests/`, incident log tests in `tests/incident_log/`, inputs in `tests/fixtures/`), with the same arguments. The project's other test files had changed only in comments and paths since 10 Dec, so the repository's versions were kept.
+- **Records:** `project_records_2026-12-15/` holds the project's index, ledger, workbench README, the new rules document, the README of every proposal of 10 to 15 Dec, and the network store with the scripts that pulled and checked it, byte for byte (`SHA256SUMS`, run). `project_records/` keeps the 10 Dec copies unchanged.
+- **Records of this repository's work in the project:** D36 to D42 are entered in the project's ledger as a row after L80 by the session that made this handoff (the project's ledger is the project's; this repository only copies it).
+
+Paths, project to repository, added by this handoff (section 4 still holds for the rest):
+
+| Project path (under `knowledge/`) | Here |
+|---|---|
+| `proposed/modular_restructure_2026-11-28/workbench/data/network_store.b64` | `workbench/data/network_store.b64` |
+| `proposed/modular_restructure_2026-11-28/scripts/make_network_embed.py` | `scripts/make_network_embed.py` |
+| `proposed/modular_restructure_2026-11-28/tests/{stored_network,concurrency_carriageway}.test.js` | `tests/` |
+| `proposed/modular_restructure_2026-11-28/tests/{exit_notes,exit_mileposts,county_divisions,concurrency_side}.test.js` | `tests/incident_log/` |
+| `proposed/modular_restructure_2026-11-28/tests/inputs/ncdot_{counties_divisions,sign_mileposts}_2026-12-14.txt` | `tests/fixtures/incident_log/` |
+| `proposed/embedded_routing_network_2026-12-15/full_pull/check4_{inputs.json.gz,graphs_out.json}` | `tests/fixtures/stored_network/` |
+| `claude/ncdot_route_data_ways_of_working.md`, `claude/index.md`, `proposed/LEDGER.md`, `unified/README.md`, the proposals' READMEs, the network store | `handoff/project_records_2026-12-15/` (same paths below it) |

@@ -1,0 +1,21 @@
+scenario 1, 3 mi box: devices 131/131 same
+scenario 1, 6 mi box: devices 237/237 same
+scenario 2, 3 mi box: devices 14/14 same
+scenario 2, 6 mi box: devices 15/15 same
+scenario 3, 3 mi box: devices 11/11 same
+scenario 3, 6 mi box: devices 38/38 same
+scenario 4, 3 mi box: devices 156/156 same
+scenario 4, 6 mi box: devices 222/222 same
+scenario 5, 3 mi box: devices 77/77 same
+scenario 5, 6 mi box: devices 191/191 same
+scenario 6, 3 mi box: devices 44/44 same
+scenario 6, 6 mi box: devices 271/271 same
+scenario 7, 3 mi box: devices 20/20 same
+scenario 7, 6 mi box: devices 31/31 same
+scenario 8, 3 mi box: devices 38/38 same
+scenario 8, 6 mi box: devices 247/247 same
+scenario 9, 3 mi box: devices 83/83 same
+scenario 9, 6 mi box: devices 255/255 same
+scenario 10, 3 mi box: devices 55/55 same
+scenario 10, 6 mi box: devices 149/149 same
+ALL 20 BOXES IDENTICAL

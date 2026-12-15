@@ -1,7 +1,7 @@
 {
   "template": "page.template.html",
   "output": "dist/tmc_incident_log.html",
-  "expect_sha256": "0e90ad283b9ebebeef8d14fc1d9dd0d9e5d424b7ed4d5ffa81cd70a0d77a511a",
-  "expect_bytes": 338963,
+  "expect_sha256": "a7f1b3d480b2895108b10ad63d1191369544d4f5d14c74e496caba66000d6a54",
+  "expect_bytes": 349999,
   "built_from": "tests/reference/tmc_incident_log.html"
 }

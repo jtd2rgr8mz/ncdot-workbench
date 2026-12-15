@@ -1,0 +1,5 @@
+round trip identical: True
+pieces 12573, devices 530, bridges 332, dictionary strings 10015
+plain JSON: 9,497,175 B (755 B/piece); gzip 530,112 B (42.2 B/piece)
+compact JSON: 2,235,529 B (178 B/piece); gzip 370,460 B (29.5 B/piece); gzip+base64 493,948 B
+sha256 store_compact.json.gz 1d0b67bed3ebae4753274e154ac9cac269ccd5947bb4ed9e0d355fc1dac8d21e

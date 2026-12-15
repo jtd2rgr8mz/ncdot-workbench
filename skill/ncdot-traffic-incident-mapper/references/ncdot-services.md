@@ -62,6 +62,13 @@ name alone, when building a `definitionExpression`.
 - Work in EPSG 2264 (NAD83 / North Carolina, US survey feet). `ncdot_tim.py point` converts both ways with no pyproj
   (agrees with pyproj to < 0.01 ft across the state).
 - Test point used for validation: lat 35.121944, lon -80.919724 = x 1426002, y 504859.
+- Ask NCDOT's services for `outSR=4269` (NAD83) or 2264, not 4326. Their 4326 output carries a datum shift of 2.6 to
+  2.8 ft (about 2.55 ft north, 0.9 ft west) against their own 2264 data; 4269 output matches 2264 to 0.003 ft (run
+  2026-12-14 on all 170 features of the Interstates layer, `proposed/interstate_route_segments_2026-12-14/`).
+  The shift is the real NAD83-to-WGS84 datum difference, applied by the server, not an error: use 4269 or 2264 to
+  compare, measure or join against NCDOT's own data; use 4326 only to place features on a WGS84 web basemap (Leaflet,
+  Google) or to exchange coordinates with GPS or a phone, and convert typed GPS coordinates in with `inSR=4326`.
+  Never mix 4326 and 4269 coordinates in one comparison (inferred from the measured shift).
 
 ## 3. Two milepost systems (do not mix them up)
 - **LRS route measure**: what the milepost hatch layer prints and what Identify Route Milepost returns. It **restarts at
@@ -76,12 +83,23 @@ name alone, when building a `definitionExpression`.
   `references/locating.md`. Ramp StreetNames ("S I-77 Exit 2 Ra") are weaker anchors, because a ramp can join the
   mainline well past its crossroad. State which system every milepost you report is in.
 - A third anchor, for exits: NCDOT's **HighwayExit** table gives each exit as a measure on a RouteID (fields RouteID,
-  Measure, ExitNumber, ExitName, FromDate, ToDate). It is not on any map service; it comes only in the downloadable
-  `NCRouteCharacteristics.gdb.zip`, read by HTTP range, so a tool can use it only as a stored snapshot. Checked
+  Measure, ExitNumber, ExitName, FromDate, ToDate). It is also live on a map service (found 2026-12-14, correcting this
+  note's earlier "not on any map service"): gis11 `NCDOTApp_PIMSPub/NCDOT_PIMSNetworkSourceUploaded/MapServer/0`
+  "Exits", 1,165 exits on 151 of the 170 interstate county routes, queryable by RouteID; it also comes in the
+  downloadable `NCRouteCharacteristics.gdb.zip`. It has errors: I-77 Yadkin "265A", and I-95 numbers on I-795. Checked
   2026-12-03 on Wake County I-40 (the detour record 937 work): the TMC exit list's mileposts agree with it within
   about 0.5 mi (milepost + measure 309.35-310.41 over 18 exits on WB `10600040092`; milepost − measure 282.43-283.08
   over 17 on EB `10000040092`), with two keying differences (`293` there, `293A`/`293B` in the list; `283B` on Wake's route where the
   list files 283 under Durham). That corroborates the two rules above; it doesn't change them.
+- A fourth anchor, the signs themselves: ArcGIS Online `NCDOT_Mile_Markers_Published_View/FeatureServer/0` holds
+  NCDOT's mile-marker signs (SignMP = the number on the sign, RouteID, RouteMP = its LRS measure, PermId; 4,033 on
+  interstates, newest edit 2026-11-25). The older `NCDOT_Milemarker_Signs` layer holds a subset (10-character RID with a
+  0-based 2-digit county). Between two signs, a signed milepost interpolates from the LRS measure. Do not use single
+  records blindly: some signs share one measure (stacked), carry another route's numbers (I-85 numbers on I-40 across
+  their concurrency; I-440-like numbers at I-87's south end), restart (I-485 at 0/67.6), or are plain errors (I-87
+  "429"). Use a sign only where its neighbours agree with it (rules: `proposed/interstate_route_segments_2026-12-14/`
+  README, "Mile-marker signs"). Signed miles are not always measure miles: I-85 in Guilford runs 0.947 sign-mi per
+  measure-mi, so the TMC exit list's I-85 mileposts from Orange to Warren were 1 mi high until 2026-12-14 (fixed, L75).
 
 ## 4. Export Web Map (printing)
 - HTML form: `.../Export%20Web%20Map%20Task/execute`. Submitting the form is a POST, so it has no URL-length limit; use
@@ -186,6 +204,24 @@ encode their class, number and county), `BC` + county code at a county line, `BS
 `Pseudo` connectors. The boundary readings are inferred from where they occur (I-40 in Durham starts at `BC000068`,
 the Orange County line). The last segment of each county route (`EndMp1=MaxMp1`) names the next county, which is how
 `locate.py chain` orders counties.
+
+Comparing two routes with each other (measured on all 170 Interstates features, 2026-12-14; Austin's corrections):
+- **On a concurrency, inventory sides do not line up across routes.** Each route's inventory digit is right for that
+  route's own direction, but a route signed east-west shares pavement with a north-south one in its own terms: I-74's
+  inventory 6 (westbound) side lies within 5 ft of I-73's inventory 0 (northbound) for 64.4 mi, and I-74's inventory 0
+  lies on I-73's inventory 4. Match a route against **both** carriageways of the other route. Comparing inventory 0 with
+  inventory 0 puts opposite carriageways side by side and reports the median (34 to 150 ft) as a gap.
+- **A relative offset between features of one pull is not projection.** Every feature of a pull goes through the same
+  transform, so a projection or datum error moves them together (4269 to 2264 matches NCDOT's own 2264 within 0.003
+  ft). Before calling a gap missing data, check the other carriageway, the other route's sides and the measures.
+- **The features are the route's own data: use them, not only their fields.** An ObjectID block with its county codes
+  shows which counties a route runs through (I-85 southbound = ObjectIDs 76-89, counties 001 to 093). Use ObjectIDs
+  freely to look at one pull; for a lasting filter use RouteID, RouteNumber and RouteInventory, because ObjectIDs change
+  with publication and later counties of a route carry high ObjectIDs (I-40 Haywood 356096). The geometry (with Z and
+  M) gives route crossings, shared stretches, route ends on other routes, and county handoffs, each with the measure on
+  both routes: the Project's `proposed/interstate_route_segments_2026-12-14/tools/route_junctions.py` does this.
+- **Qualifier and inventory are different codes.** 6 as a qualifier is US-19 West only; on interstates 6 is an
+  inventory code. Filter direction with `RouteInventory`, not `RouteQualifier`.
 
 ## 9. Return Route Tool: measured behaviour
 `NCDOT_Tools/NCDOTReturnRouteTool/GPServer/NCDOT%20Return%20Route%20Tool`, asynchronous (`submitJob`, poll

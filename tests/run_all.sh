@@ -19,12 +19,19 @@ echo "---- build"; build_note "$HERE/workbench" "$WC"; build_note "$HERE/inciden
 step "workbench module tests"           node "$T/workbench.test.js" "$WREF" "$WC" "$OUT/workbench"
 step "workbench look"                   node "$T/look.test.js" workbench "$WREF" "$WC" "$OUT/look"
 step "graph cross-check (workbench)"    node "$T/graph_crosscheck.js" "$WC" "$OUT/graph_crosscheck.json"
+S=$T/fixtures/stored_network
+step "workbench on the network stored in the page: same input and results as live NCDOT, 10 scenarios x 2 areas (15 Dec, ledger L79)" node "$T/stored_network.test.js" "$WC" "$S/check4_inputs.json.gz" "$S/check4_graphs_out.json"
+step "workbench carriageway across a stretch recorded under another interstate (14 Dec, ledger L77)" node "$T/concurrency_carriageway.test.js" "$WC"
 step "incident log trial and variants"  sh "$T/incident_log.test.sh" "$LREF" "$LC" "$OUT/incident_log"
 step "incident log look"                node "$T/look.test.js" incident_log "$LREF" "$LC" "$OUT/look" "$T/fixtures/saved_entries.json"
 I=$T/incident_log; F=$T/fixtures/incident_log
+step "incident log exit-list notes: movements apart from context (14 Dec, ledger L68)" node "$I/exit_notes.test.js" "$HERE/incident_log/src/log/06_exit_lookup.js" "$HERE/incident_log/data/exit_index.json"
+step "incident log exit mileposts against NCDOT's mile-marker signs (14 Dec, ledger L75)" node "$I/exit_mileposts.test.js" "$HERE/incident_log/data/exit_index.json" "$F/ncdot_sign_mileposts_2026-12-14.txt"
+step "incident log county list against NCDOT's county layer (14 Dec, ledger L71)" node "$I/county_divisions.test.js" "$HERE/incident_log/src/log/01_config.js" "$HERE/incident_log/src/log/02_small_helpers.js" "$F/ncdot_counties_divisions_2026-12-14.txt"
 step "incident log lane view (Austin's 4 Dec test entry)" node "$I/lane_view.test.js" "$LC" "$F/austin_test_2026-12-04_lane_moves.json" "$OUT/lane_view_candidate.png"
 step "incident log shoulder entry moved to a lane (Austin's 4 Dec export)" node "$I/shoulder_to_lane.test.js" "$LC" "$F/austin_export_2026-12-04_shoulder_to_lane.json"
 step "incident log snapshot on a Business route (Austin's US 70 BUS entry)" node "$I/bus_snapshot.test.js" "$LC" "$F/austin_export_2026-12-04_shoulder_to_lane.json"
+step "incident log snapshot on a stretch two interstates share: side from the route's own inventory digit (14 Dec, ledger L77)" node "$I/concurrency_side.test.js" "$LC" "$F/austin_export_2026-12-04_shoulder_to_lane.json"
 step "incident log in two tabs (Austin's cleared log refilled, 4 Dec)" node "$I/two_tabs.test.js" "$LC" "$F/austin_export_2026-12-04_stale_shift_date.json"
 step "incident log new line on an empty log (Austin's 5 identical entries, 4 Dec)" node "$I/new_line_lanes.test.js" "$LC"
 step "incident log random actions, empty log (seed 31)" node "$I/random_actions.test.js" "$LC" "$F/empty_log.json" 31 60

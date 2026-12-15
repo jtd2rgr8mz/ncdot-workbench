@@ -1,0 +1,5 @@
+source store network_store_2026-12-15.json.gz sha256 9e9340f996765fd83576000e63334f756063df8f448aa5f132812c592182bccb
+road pieces 324,311; devices kept 1,734 of 7,666 (Encoder or DMS); structures 14,372; main5 9,224; ist60 9,224; dictionary strings 139,550
+round trip identical: segs True, devs True, bridges True, main5 True, ist60 True
+gzip 8,972,146 bytes, sha256 2db9349596e3fbbb4527ce652f82276e3ccf49f5e451bc952ac8f39a0c436928
+base64 11,962,864 characters -> network_store.b64

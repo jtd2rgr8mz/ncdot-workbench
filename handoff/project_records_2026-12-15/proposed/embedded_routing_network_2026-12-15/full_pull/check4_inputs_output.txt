@@ -1,0 +1,21 @@
+scenario 1, 3 mi: P store 2076207.7,753492.3 live 2076207.7,753492.3; main 17/17 same; segs 1308/1308 same; devs 52/52 same (order differs); bridges 40/40 same
+scenario 1, 6 mi: P store 2076207.7,753492.3 live 2076207.7,753492.3; main 46/46 same; segs 5499/5499 same; devs 90/90 same (order differs); bridges 159/159 same
+scenario 2, 3 mi: P store 2338897.9,829315.5 live 2338897.9,829315.5; main 14/14 same; segs 807/807 same; devs 6/6 same (order differs); bridges 18/18 same
+scenario 2, 6 mi: P store 2338897.9,829315.5 live 2338897.9,829315.5; main 38/38 same; segs 2507/2507 same; devs 6/6 same (order differs); bridges 99/99 same
+scenario 3, 3 mi: P store 1717434.1,785239.2 live 1717434.1,785239.2; main 9/9 same; segs 1168/1168 same; devs 11/11 same (order differs); bridges 45/45 same
+scenario 3, 6 mi: P store 1717434.1,785239.2 live 1717434.1,785239.2; main 14/14 same; segs 3504/3504 same; devs 38/38 same (order differs); bridges 114/114 same
+scenario 4, 3 mi: P store 2090830.1,747988.1 live 2090830.1,747988.1; main 35/35 same; segs 1525/1525 same; devs 59/59 same (order differs); bridges 79/79 same
+scenario 4, 6 mi: P store 2090830.1,747988.1 live 2090830.1,747988.1; main 60/60 same; segs 4825/4825 same; devs 86/86 same (order differs); bridges 171/171 same
+scenario 5, 3 mi: P store 958165.1,617096.2 live 958165.1,617096.2; main 14/14 same; segs 1495/1496 DIFF; devs 10/10 DIFF; bridges 32/32 same
+scenario 5, 6 mi: P store 958165.1,617096.2 live 958165.1,617096.2; main 35/35 same; segs 5708/5708 same; devs 22/22 DIFF; bridges 105/105 same
+scenario 6, 3 mi: P store 1448670.4,584311.4 live 1448670.4,584311.4; main 18/18 same; segs 1009/1009 same; devs 21/21 same (order differs); bridges 42/42 same
+scenario 6, 6 mi: P store 1448670.4,584311.4 live 1448670.4,584311.4; main 40/40 same; segs 3463/3463 same; devs 118/117 DIFF; bridges 130/130 same
+scenario 7, 3 mi: P store 1954284.6,300921.4 live 1954284.6,300921.4; main 8/8 same; segs 534/534 same; devs 10/10 same (order differs); bridges 18/18 same
+scenario 7, 6 mi: P store 1954284.6,300921.4 live 1954284.6,300921.4; main 28/28 same; segs 1788/1788 same; devs 15/15 same (order differs); bridges 62/62 same
+scenario 8, 3 mi: P store 2123434.9,718378.8 live 2123434.9,718378.8; main 13/13 same; segs 1270/1270 same; devs 18/18 same (order differs); bridges 41/41 same
+scenario 8, 6 mi: P store 2123434.9,718378.8 live 2123434.9,718378.8; main 36/36 same; segs 4744/4744 same; devs 66/66 same (order differs); bridges 138/138 same
+scenario 9, 3 mi: P store 2055116.5,779655.0 live 2055116.5,779655.0; main 13/13 same; segs 1417/1417 same; devs 25/25 same (order differs); bridges 47/47 same
+scenario 9, 6 mi: P store 2055116.5,779655.0 live 2055116.5,779655.0; main 22/22 same; segs 5001/5001 same; devs 79/79 same (order differs); bridges 140/140 same
+scenario 10, 3 mi: P store 1749786.3,821368.1 live 1749786.3,821368.1; main 25/25 same; segs 1525/1525 same; devs 26/26 same (order differs); bridges 67/67 same
+scenario 10, 6 mi: P store 1749786.3,821368.1 live 1749786.3,821368.1; main 38/38 same; segs 4483/4483 same; devs 64/64 same (order differs); bridges 230/230 same
+INPUT DIFFERENCES ABOVE

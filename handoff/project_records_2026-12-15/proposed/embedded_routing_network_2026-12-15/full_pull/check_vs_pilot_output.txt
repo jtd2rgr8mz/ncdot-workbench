@@ -1,0 +1,7 @@
+3 mi box segs: store cut 1309, live 1309, identical True
+3 mi box devs: store cut 131, live 131, identical True
+3 mi box bridges: store cut 40, live 40, identical True
+6 mi box segs: store cut 5499, live 5499, identical True
+6 mi box devs: store cut 237, live 237, identical True
+6 mi box bridges: store cut 159, live 159, identical True
+ALL IDENTICAL

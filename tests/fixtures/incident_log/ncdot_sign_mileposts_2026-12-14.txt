@@ -1,0 +1,52 @@
+# Incident log exit mileposts checked against NCDOT's own mile-marker signs, 14 Dec 2026 (ledger L75).
+# Source: NCDOT_Mile_Markers_Published_View/FeatureServer/0 signs and gis11 NCDOTApp_PIMSPub/NCDOT_PIMSNetworkSourceUploaded/0 exit measures,
+# pulled live 14 Dec in the built-in browser (proposed/interstate_route_segments_2026-12-14/, L73, L74). For each exit: NCDOT's exit
+# point(s) on the route's county routes, the signed milepost there interpolated between the two nearest signs, averaged over the
+# directions. Rows: route;exit;county;signed milepost;how (signs = from signs at NCDOT's exit points; shift = no usable sign at
+# the exit, so the county's median correction was applied: APPROXIMATE).
+I-85;157;Orange;157.2;signs
+I-85;160;Orange;160.5;signs
+I-85;161;Orange;160.8;signs
+I-85;163;Orange;163.1;signs
+I-85;164;Orange;164.2;signs
+I-85;165;Orange;165.4;signs
+I-85;170;Orange;169.7;signs
+I-85;172;Durham;172.3;shift
+I-85;173;Durham;173.2;signs
+I-85;174A;Durham;173.8;signs
+I-85;174B;Durham;174.3;signs
+I-85;175;Durham;174.9;signs
+I-85;176;Durham;176.0;signs
+I-85;177;Durham;177.2;signs
+I-85;178;Durham;178.2;shift
+I-85;179;Durham;179.6;signs
+I-85;180;Durham;180.3;signs
+I-85;182;Durham;182.0;signs
+I-85;183;Durham;183.4;signs
+I-85;186;Granville;185.9;signs
+I-85;189;Granville;188.7;signs
+I-85;191;Granville;190.9;signs
+I-85;202;Granville;201.7;signs
+I-85;204;Granville;204.0;signs
+I-85;206;Granville;206.5;signs
+I-85;209;Vance;209.7;signs
+I-85;212;Vance;212.0;signs
+I-85;213;Vance;213.0;signs
+I-85;214;Vance;214.3;signs
+I-85;215;Vance;215.6;signs
+I-85;217;Vance;216.9;signs
+I-85;218;Vance;218.0;signs
+I-85;220;Vance;220.0;signs
+I-85;223;Warren;223.4;signs
+I-85;226;Warren;225.8;signs
+I-85;229;Warren;228.6;signs
+I-85;233;Warren;232.7;signs
+I-295;15;Cumberland;15.1;signs
+I-295;18;Cumberland;18.5;signs
+I-295;21;Cumberland;20.4;shift
+I-295;21C;Cumberland;21.1;shift
+I-295;23;Cumberland;22.5;signs
+I-295;25;Cumberland;25.2;signs
+I-295;28;Cumberland;27.8;signs
+I-295;30;Cumberland;30.6;signs
+I-295;34;Cumberland;34.3;signs

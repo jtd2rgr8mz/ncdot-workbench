@@ -8,12 +8,28 @@ function projOn(p, e) { let bd = 1e12, ba = 0, acc = 0;
   for (let i = 1; i < e.pts.length; i++) { const [ax, ay] = e.pts[i - 1], [bx, by] = e.pts[i], dx = bx - ax, dy = by - ay, l2 = dx * dx + dy * dy || 1, sl = Math.sqrt(l2);
     const t = Math.max(0, Math.min(1, ((p[0] - ax) * dx + (p[1] - ay) * dy) / l2)), d = Math.hypot(ax + t * dx - p[0], ay + t * dy - p[1]); if (d < bd) { bd = d; ba = acc + t * sl; } acc += sl; }
   return {d: bd, a: ba, L: acc || 1}; }
-// Directions a record states: NB/SB/EB/WB words, or the letter after the milepost in a sign name (I540-2.6E, I885-11.5N).
-const dirWords = s => [...String(s || "").matchAll(/\b([NSEW])B\b/gi)].map(m => m[1].toUpperCase() + "B");
-const signDirs = d => [...new Set(dirWords(d.descr).concat([...String(d.name || "").matchAll(/-\d+(?:\.\d+)?([NSEW])(?![A-Za-z0-9])/g)].map(m => m[1] + "B")))];
-// The direction of a road: words in its names, and for interstate, US and NC routes the RouteID's direction digit where it
-// names one (4 Southbound, 6 Westbound; 0 and 8 can mean north or east, so they say nothing here).
-const roadDirs = e => { const r = String(e.rid || ""), out = dirWords((e.sn || "") + " " + (e.rn || ""));
+// Direction words are of three kinds, and only one kind can make a clash (14 Dec 2026):
+//   route evidence: which carriageway a record belongs to. For a sign, the letter after the milepost in its name
+//     (I540-2.6E, I885-11.5N) and a direction word right after its own route at the start of its description, or after
+//     that route's milepost ("I-40 EB MM 291", "I-95 @ mm 09 NB"). For a road, a direction word right after its own
+//     route at the start of a mainline name ("I 40 EB", "NC 540 Hwy SB"), and for interstate, US and NC routes the
+//     RouteID's direction digit where it names one (4 Southbound, 6 Westbound; 0 and 8 can mean north or east, so they
+//     say nothing here).
+//   movement evidence: a ramp's name, or a name with "To" in it, says where the movement leads or which side of an
+//     interchange it serves ("Aviation Pkwy To I 540 Ramp EB", "I 40 Exit 293 Ramp WB"), not the direction of the
+//     piece the sign stands beside. Not compared.
+//   interchange notes: words about another road in a sign's description ("NC540 @ MM 68.7 (S of NC 54 SB)",
+//     "I-40 EB @ E of 440"). Not compared.
+// Only route evidence against route evidence makes a clash (before 14 Dec every NB/SB/EB/WB word counted).
+const dirWord = d => String(d).toUpperCase() + "B";
+const ROUTE_HEAD = "^\\s*(?:I|US|NC|SR)\\s*-?\\s*\\d+[A-Z]?(?:\\s+(?:Hwy|Highway|Bus|Byp|Alt|Toll))?";
+const SIGN_OWN = new RegExp(ROUTE_HEAD + "\\s+(?:@\\s*)?(?:mm\\s*[\\d.]+\\s*)?([NSEW])B\\b", "i");
+const ROAD_OWN = new RegExp(ROUTE_HEAD + "\\s+([NSEW])B\\s*$", "i");
+const signDirs = d => { const out = [...String(d.name || "").matchAll(/-\d+(?:\.\d+)?([NSEW])(?![A-Za-z0-9])/g)].map(m => m[1] + "B"), m = SIGN_OWN.exec(String(d.descr || ""));
+  if (m) out.push(dirWord(m[1])); return [...new Set(out)]; };
+const roadDirs = e => { const r = String(e.rid || ""), out = [];
+  if (link(e.c)) return out;                                     // a ramp: its name is movement evidence
+  [e.sn, e.rn].forEach(n => { n = String(n || ""); if (/\bTo\b/i.test(n)) return; const m = ROAD_OWN.exec(n); if (m) out.push(dirWord(m[1])); });
   if (/^[123]\d{10}$/.test(r)) { if (r[2] === "4") out.push("SB"); if (r[2] === "6") out.push("WB"); } return [...new Set(out)]; };
 const OPPOSITE = {NB: "SB", SB: "NB", EB: "WB", WB: "EB"};
 function dirClash(d, e) { const s = signDirs(d), r = roadDirs(e), c = s.find(x => r.includes(OPPOSITE[x]));
@@ -67,10 +83,10 @@ function plan() { const g = G; if (!g._plan) { const w = g.wide || g, rf1 = w.ed
 const planTurns = () => { const c = RESULT && RESULT.courses[SEL]; return c ? c.qs.map((q, n) => ({n: n + 1, q})).filter(x => x.q.p) : []; };
 // The wider download the sign rule needs: first the interstates around the incident, to trace the affected carriageway
 // SIGN_ROUTE_MI miles back; then primary roads, ramps and message signs within SIGN_ADJ_MI miles of that stretch.
-async function fetchWide(g) {
+async function fetchWide(g, src) {
+  src = src || LIVE;     // LIVE asks NCDOT; STORED (1.9.5) asks the network stored in this page the same questions
   const s = {rid: g.rid, lrs: g.lrsShown}, P = g.P, R = (SIGN_ROUTE_MI + 1) * 5280, fields = "RouteID,RouteName,StreetName,RouteClass,TravelDirection,BeginMp1,EndMp1";
-  const env = (b, off) => ({geometry: b.join(","), geometryType: "esriGeometryEnvelope", inSR: 2264, outSR: 2264, returnGeometry: true, maxAllowableOffset: off, outFields: fields});
-  const ist = await qAll(ROADS, Object.assign({where: "RouteClass='1'"}, env([P[0] - R, P[1] - R, P[0] + R, P[1] + R].map(Math.round), 60)));
+  const ist = await src.roads([P[0] - R, P[1] - R, P[0] + R, P[1] + R].map(Math.round), ["1"], 60, fields);
   const grid = new Map(), node = p => { const gx = Math.floor(p[0] / 6), gy = Math.floor(p[1] / 6);
     for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) for (const n of grid.get((gx + dx) + "," + (gy + dy)) || []) if (Math.hypot(n.p[0] - p[0], n.p[1] - p[1]) <= 6) return n;
     const n = {p}, k = gx + "," + gy; (grid.get(k) || grid.set(k, []).get(k)).push(n); return n; };
@@ -80,13 +96,15 @@ async function fetchWide(g) {
   const cw = carriageway(loose, s, SIGN_ROUTE_MI, 0.5, 0); if (!cw) throw new Error("the segment holding the incident is not among the interstates downloaded");
   const sp = [P]; cw.pos.forEach((x, e) => { if (x + e.L >= -(SIGN_ROUTE_MI + 0.3) * 5280 && x <= 2640) sp.push(...e.pts); });
   const pad = (SIGN_ADJ_MI + 0.3) * 5280, xs = sp.map(q => q[0]), ys = sp.map(q => q[1]), box = [Math.min(...xs) - pad, Math.min(...ys) - pad, Math.max(...xs) + pad, Math.max(...ys) + pad].map(Math.round);
-  const segs = await qAll(ROADS, Object.assign({where: "RouteClass IN ('1','2','3','80','81','82')"}, env(box, 15)));
-  const devs = (await qAll(ITS, {where: "DeviceType='DMS'", geometry: box.join(","), geometryType: "esriGeometryEnvelope", inSR: 2264, outSR: 2264, outFields: "Name,LocationDescr,DeviceType", returnGeometry: true})).filter(f => f.attributes.DeviceType === "DMS");
-  return graphFromFeatures({scenId: g.scen.id, lrs: s.lrs, lrsSource: g.lrsSource, box: 0, up: SIGN_ROUTE_MI, down: 0.5, taken: new Date().toISOString(),
+  const segs = await src.roads(box, ["1", "2", "3", "80", "81", "82"], 15, fields);
+  const devs = (await src.devs(box, true)).filter(f => f.attributes.DeviceType === "DMS");
+  return graphFromFeatures({scenId: g.scen.id, lrs: s.lrs, lrsSource: g.lrsSource, box: 0, up: SIGN_ROUTE_MI, down: 0.5, taken: src.taken(),
     main: segs.filter(f => f.attributes.RouteID === s.rid), segs, devs}, "wide"); }
-async function loadWide() { const g = G; if (!g || g.wide || g.wideState === "loading") return; g.wideState = "loading"; if (TAB === "plan") render();
-  log("--- signs to " + SIGN_ROUTE_MI + " mi on the route / " + SIGN_ADJ_MI + " mi on feeding roads");
-  try { const w = await fetchWide(g); g.wide = w; g._plan = null; g.wideState = "done";
+async function loadWide(src) { const g = G; if (!g || g.wide || g.wideState === "loading") return; g.wideState = "loading"; if (TAB === "plan") render();
+  log("--- signs to " + SIGN_ROUTE_MI + " mi on the route / " + SIGN_ADJ_MI + " mi on feeding roads" + (src === STORED ? ", from the stored network" : ""));
+  try { let w; try { w = await fetchWide(g, src); }
+    catch (e) { if (src === STORED) throw e; log("ERROR (signs, live) " + e.message + "; the sign area is taken from the network stored in the page instead"); w = await fetchWide(g, STORED); }
+    g.wide = w; g._plan = null; g.wideState = "done";
     log("sign area: " + w.edges.length + " segments, " + w.dms.length + " message signs; carriageway traced " + w.cw.upMi + " mi upstream (" + w.cw.rids.join(" → ") + ")" + (w.cw.short ? "; it ends inside the window" : ""));
   } catch (e) { g.wideState = "failed"; log("ERROR (signs) " + e.message); }
   if (G === g && TAB === "plan") { vb = null; render(); } }

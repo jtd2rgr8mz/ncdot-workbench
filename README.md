@@ -50,6 +50,9 @@ The test run builds both pages into the output folder and compares each one with
 |---|---|
 | workbench module tests (`workbench.test.js`, `workbench_probe.js`) | Offline, with the clock fixed: the embedded network and graph (nodes, edges, feet per road, bridge splits), course search (scenario 1: 8.70 mi then 9.22 mi), quick routes (7.46 / 8.70 / 10.41 mi), the router (ramp RMP-1108 to I-40 WB, 974 ft), the incident plan, text, JSON and KML output, and the ten saved views. Every recorded output must also equal the reference page's. |
 | incident log regression tests (`incident_log/*.test.js`, inputs in `fixtures/incident_log/`) | Nine test files (ten steps) brought from the project with the 10 Dec incident log, each from a fault found or a change made between 4 and 10 Dec (`handoff/TOOLS.md`, A2): the lane view on the user's lane test entry, a shoulder entry moved to a lane, a snapshot on a Business route, two tabs sharing one log, typing in the new line of an empty log, two fixed-seed runs of random actions, the shift buttons (Export, Import, New shift, Clear All, Undo), the 10 Dec clean-up (numbering, blank entries, the snapshot map) and the Esri map scale. NCDOT is stubbed (`incident_log/ncdot_stub.js`) or refused. |
+| workbench on the stored network (`stored_network.test.js`, inputs in `fixtures/stored_network/`) | Since 1.9.5 (D42): the page opens on the network stored in it, and for all ten scenarios and both search areas (20 runs) the stored network gives the same input as live NCDOT gave on 15 Dec, apart from changes NCDOT made between pulls, and the same courses, routes and search window. |
+| workbench carriageway on a shared stretch (`concurrency_carriageway.test.js`) | 1.9.4 (L77): the affected carriageway is followed through a stretch NCDOT records under another interstate, and stops there for files without `Route2` fields. |
+| incident log checks of 14 Dec (`incident_log/exit_notes`, `exit_mileposts`, `county_divisions`, `concurrency_side`) | Brought by the second handoff (D42): exit-list notes keep movement evidence apart from context (L68); exit mile markers agree with NCDOT's mile-marker signs within 0.15 mi (L75, `fixtures/incident_log/ncdot_sign_mileposts_2026-12-14.txt`); all 100 counties have NCDOT's code and division (L71); a snapshot on a stretch two interstates share takes its side from the route's own inventory digit (L77). |
 | ICM engine (`icm_engine/test_*.py`) | 72 tests in Python: the engine, the four schema files in SQLite, and the six real backend tables (checksums, no phone numbers, counts, the I-26 numbering jump, engine against the schemas' own view). |
 | skill self-tests (`skill/ncdot-traffic-incident-mapper/scripts/`) | `ncdot_tim.py selftest` and `locate.py selftest`, offline on the skill's stored fixtures. |
 | workbench look (`look.test.js`) | Screenshots at 1920×1080, 1366×768 and 1024×768, as loaded and on each tab. They must be pixel-identical to the reference page's. |
@@ -93,7 +96,7 @@ npm run dev                   # = node dev.mjs: builds both pages, then serves t
 PORT=9000 npm run dev
 ```
 
-**The single file** opens from disk with no install and no server (about 2.3 MB). It starts in **Demo** mode: the site lookup is answered from recorded NCDOT replies (`app/demo/recordings.json` names them), and the roads are the scenario 1 network saved in the workbench's source. **Live** mode asks NCDOT's services directly from the browser, for any point. Under `npm run dev` the same app opens at `http://127.0.0.1:8080/` and starts in Live mode. The background map (Esri tiles) needs a connection; without one the roads are still drawn.
+**The single file** opens from disk with no install and no server (about 14.3 MB since 15 Dec, D42: it carries the workbench's stored network, which it does not use yet). It starts in **Demo** mode: the site lookup is answered from recorded NCDOT replies (`app/demo/recordings.json` names them), and the roads are the scenario 1 network saved in the workbench's source. **Live** mode asks NCDOT's services directly from the browser, for any point. Under `npm run dev` the same app opens at `http://127.0.0.1:8080/` and starts in Live mode. The background map (Esri tiles) needs a connection; without one the roads are still drawn.
 
 **The logic is the two pages' own.** `app/lib/engines.js` takes the workbench's logic files (`workbench/src/app/00` to `12`) and the incident log's (`incident_log/src/log/`, the files it lists) exactly as they are and runs them inside the app, without their pages. Courses, quick routes, the sign and camera plan, the Shift Update line and the Mini-Update draft therefore come from the same code as the pages, and `workbench/` and `incident_log/` are unchanged: both pages still build IDENTICAL. The log entry is kept in the incident log's own storage and shape, so the incident log page reads the same log.
 
@@ -143,12 +146,13 @@ workbench/                and incident_log/ have the same shape:
   page.template.html      the page's HTML shell, with @@include(path)@@ markers
   css/                    styles
   vendor/                 Leaflet 1.9.4 and html2canvas 1.4.1, exactly as embedded (workbench only)
-  data/                   embedded data: the scenario network and snap data, or the exit index
+  data/                   embedded data: the scenario network and snap data and (workbench 1.9.5) network_store.b64, or the exit index
   src/                    the scripts, one file per section, numbered in page order
 icm_engine/               the ICM engine (Python), its schemas and tests, and data/ the six ICM backend tables (handoff/TOOLS.md A4)
 skill/                    the claude.ai skill ncdot-traffic-incident-mapper (4 Dec build) and its evals (handoff/TOOLS.md A5)
 geometry_map/             the offline geometry map page (handoff/TOOLS.md A6)
-handoff/                  start here: the 10 Dec handoff from the claude.ai project, and its records in handoff/project_records/
+handoff/                  start here: the 10 Dec and 15 Dec handoffs from the claude.ai project, and its records in handoff/project_records/ (10 Dec) and handoff/project_records_2026-12-15/
+scripts/                  make_network_embed.py: makes workbench/data/network_store.b64 from the project's network store (D42)
 tests/
   run_all.sh              every test
   live/live_check.js      the live check against NCDOT (npm run test:live), not part of run_all.sh

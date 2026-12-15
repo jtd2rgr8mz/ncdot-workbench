@@ -1,0 +1,6 @@
+taken 2026-12-15T03:37:49.995Z, increments 2026-12-15T03:42:53.893Z, 2026-12-15T04:47:01.204Z
+extent roads within 8.5 statute mi of any of the 170 RoadNC Interstates features (maxAllowableOffset 200; 8.5 mi covers every corner of a 6-mile search box), roads within 8.5 mi of the ICM freeway corridors US-52 and US-421 (Forsyth, Yadkin, Stokes), plus 42 ICM-named US/NC routes whole, plus every primary-class piece (1,2,3,80,81,82) statewide; all devices; all structures
+road pieces 324,311, devices 7,666, bridges 14,372, dictionary strings 247,769
+round trip identical: True
+network_store_2026-12-15.json.gz: 11,916,763 bytes gzip (36.7 B a road piece), 15,889,020 as base64
+sha256 9e9340f996765fd83576000e63334f756063df8f448aa5f132812c592182bccb

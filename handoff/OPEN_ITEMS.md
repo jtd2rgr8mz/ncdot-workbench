@@ -1,4 +1,4 @@
-# Everything still open, from both records (10 Dec 2026)
+# Everything still open, from both records (10 Dec 2026; section D added 15 Dec)
 
 One list. Items from the claude.ai project's index ("Open items", `project_records/claude/index.md`) keep their wording's substance and name where the detail is. Items from this repository's `DECISIONS.md` Open list are summarised in section C; that list stays the live one for them. Closed items are not repeated here; the index keeps them with how they closed.
 
@@ -32,6 +32,24 @@ One list. Items from the claude.ai project's index ("Open items", `project_recor
 | H1 | Closed 10 Dec (D35): the project's index now has a dated note of the handoff under its rule 7, which stands as the user asked (project ledger L62) | none |
 | H2 | Closed 11 Dec (D36): `icm_engine/README.md`, `skill/README.md` and `geometry_map/README.md` say what each tool is, which build is current, how to run it and its tests, its inputs and where they live, how it connects to the other tools, and what is not recorded. The project's ledger row and index note for it are drafted in D36, to be entered in the project | none in this repository; the project's entry is the user's step |
 | H3 | Closed 10 Dec (D34): the ICM engine's and the skill's tests passed in the first `test` check on GitHub, on its Python and SQLite (read in the check run of pull request #14). Before that they had been seen passing only on SQLite 3.53.1 | none |
+
+## D. Opened 11 to 15 Dec (the project's ledger L63 to L80, and the second handoff, D42)
+
+From the project's index, "Open items", and its ledger as of 15 Dec (`project_records_2026-12-15/`), and from bringing that work here. Sections A to C above still stand; P1 and P5 are partly answered (N1 and N2 below). Items here are numbered N1 on, so they are not confused with decisions D1 on.
+
+| # | Item | Detail | Whose step |
+|---|---|---|---|
+| N1 | The shared-segment rule (P1) is now applied in the app (D39) and, for which carriageway a piece is, in workbench 1.9.4 and the incident log (L77). Still not checked: whether the geometry map and the incident log's lists and snapshot map show a shared stretch twice | `RULES.md` 10 Dec and 14 Dec; L61, L77, D39 | anyone to check; user's yes for a change |
+| N2 | Turn-by-turn text (P5): the app writes one turn per sentence from the path, as a draft (D39); the workbench page itself still has none | D39 | user, to scope |
+| N3 | The joined incident log `a7f1b3d4…` (D42) is in neither record's working copy. The project's working copy `8adc2d96…` lacks D37's eight review fixes | D42; `TOOLS.md` A2 | user's yes, then a project ledger row |
+| N4 | The skill build of 14 Dec waits for the user to upload it (`ncdot-traffic-incident-mapper_build_2026-12-14.skill`, in the project and in `~/Downloads`); this repository's reference copy already has its two changed files | `project_records_2026-12-15/proposed/skill_build_2026-12-14/README.md`; L75, L76 | user |
+| N5 | The embedded routing network's next steps: a prebuilt graph (real junctions, directed edges, stored turns), the incident log on the same network, a script to refresh the store from NCDOT, and entering an incident at any milepost (the store covers every interstate). Device positions stay checked live: NCDOT moved one sign and removed another between pulls | `project_records_2026-12-15/proposed/embedded_routing_network_2026-12-15/README.md`; L78 to L80 | anyone, in the order the plan gives |
+| N6 | The operator app carries the stored network (its workbench header includes it, so its page is 14.3 MB) but its Demo and Live modes do not use it yet: Demo runs on the embedded scenario 1 network | `app/lib/engines.js`; D42 | anyone |
+| N7 | Exit mile markers left as they were in L75: I-87 (NCDOT's signs disagree with the exit numbers by about 0.9 mi, so the signs are in doubt), I-295 exits 1 to 12, I-485, concurrencies, I-785 and I-795 | `project_records_2026-12-15/proposed/interstate_route_segments_2026-12-14/README.md`; L75 | NCDOT data, then anyone |
+| N8 | Exit-list movements NCDOT could not confirm: of 61 movement clauses, 14 have ramps named by exit in NCDOT's data (13 agree, 1 corrected); 47 stay as the list says, unverified. A second source (HighwayExitsER, P7, or imagery) could check them | `project_records_2026-12-15/proposed/route_movement_evidence_2026-12-14/README.md`, sections 4 and 5; L68 | anyone with the second source |
+| N9 | The ERM full-row proposal (row 2's DETAILS read in full) is not in force and optional; it needs the user's yes and their ERM export, which names operators and stays with them | `project_records_2026-12-15/proposed/erm_logging_fullrow_2026-12-14/README.md`; L69 | user |
+| N10 | The embedded-versus-live recommendation for each dataset is a proposal, not in force; its Surry and Yadkin finding was applied (L71) | `project_records_2026-12-15/proposed/live_data_review_2026-12-14/README.md`; L70 | user |
+| N11 | The project's records of D36 to D42 (this repository's work since 10 Dec) are entered in the project's ledger by the session of this handoff; the project's own index rows for the joined build wait for N3 | the project's ledger after L80 | Claude in the project, then user for N3 |
 
 ## C. This repository's own open list
 

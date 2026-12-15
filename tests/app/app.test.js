@@ -215,6 +215,9 @@ const ok = (c, text) => { n++; console.log((c ? "ok   " : "FAIL ") + text); if (
   ok(pageLog.line === appLog.line && pageLog.mini === appLog.mini, "the incident log page, given the app's log, writes the same Shift Update line and Mini-Update draft");
   await lp.close();
   const wp = await ctx.newPage(); await wp.goto(pathToFileURL(WB).href); await wp.waitForFunction(() => window.__t && window.__t.RESULT);
+  // Since 1.9.5 the page opens on the network stored in it; the app's demo runs on the embedded scenario 1 network, so
+  // the page is put on that same network (its own offline load) before the two are compared (D42).
+  await wp.evaluate(() => __t.loadOffline()); await wp.waitForFunction(() => window.__t.G && window.__t.G.source !== "store" && window.__t.RESULT);
   const pageWb = await wp.evaluate(() => ({courses: __t.RESULT.courses.map(c => ({mi: (c.len / 5280).toFixed(2), turns: c.turns, unc: c.unc, ns: c.ns, legs: c.legs.map(l => l.nm)})), signs: __t.plan().signs.map(s => s.d.name), verify: __t.plan().cams.verify.c.name}));
   ok(JSON.stringify(pageWb.courses) === JSON.stringify(courses) && JSON.stringify(pageWb.signs) === JSON.stringify(plan.signs) && pageWb.verify === plan.verify, "the workbench page gives the same courses (length, turns, legs), signs and verify camera");
   await wp.close();

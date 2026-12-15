@@ -1,0 +1,29 @@
+3 mi box segs: store cut 1309, live 1309, identical True
+3 mi box devs: store cut 131, live 131, identical True
+3 mi box bridges: store cut 40, live 40, identical True
+6 mi box segs: store cut 5499, live 5499, identical True
+6 mi box devs: store cut 237, live 237, identical True
+6 mi box bridges: store cut 159, live 159, identical True
+ALL IDENTICAL
+=== check 1b, live boxes taken 2026-12-15T03:45:07.131Z
+scenario 1, 3 mi box: segs 1309/1309 same; devs 131/131 same; bridges 40/40 same
+scenario 1, 6 mi box: segs 5501/5501 same; devs 237/237 same; bridges 159/159 same
+scenario 2, 3 mi box: segs 821/821 same; devs 14/14 same; bridges 18/18 same
+scenario 2, 6 mi box: segs 2533/2533 same; devs 15/15 same; bridges 102/102 same
+scenario 3, 3 mi box: segs 1168/1168 same; devs 11/11 same; bridges 45/45 same
+scenario 3, 6 mi box: segs 3507/3507 same; devs 37/38 DIFF;   only live {"a": {"DeviceType": "Encoder", "LocationDescr": "SR1896 (E. HARTLEY DRIVE) AT W. MALL LANE/HPB INSURANCE GROUP", "Name": "HPT-HARTLEY_MALL"}, "g": {"x": 170112; bridges 114/114 same
+scenario 4, 3 mi box: segs 1529/1529 same; devs 155/156 DIFF;   only live {"a": {"DeviceType": "Server", "LocationDescr": "400205", "Name": null}, "g": {"x": 2106724.493468204, "y": 744168.9673130179}}; bridges 77/77 same
+scenario 4, 6 mi box: segs 4843/4843 same; devs 221/222 DIFF;   only live {"a": {"DeviceType": "Radio", "LocationDescr": "I-540 WB @ MM 14", "Name": "05-1214 Repeater"}, "g": {"x": 2120256.998940012, "y": 779349.0698675397}}; bridges 171/171 same
+scenario 5, 3 mi box: segs 1495/1494 DIFF;   only store {"a": {"BeginMp1": 6.225743, "EndMp1": 6.352266, "Route2Class": null, "Route2Inventory": null, "Route2Number": null, "Route2Qualifier": null, "Route3Class": nul; devs 70/77 DIFF;   only live {"a": {"DeviceType": "Conflict Monitor", "LocationDescr": "NC280 (Airport Rd) @ I-26 Eb Ramps", "Name": "13-0814 Conflict Monitor"}, "g": {"x": 946947.513797074;   only live {"a": {"DeviceType": "Switch", "LocationDescr": "I-26 Exit 40 @ NC 280 (Airport Rd)", "Name": "SW13-I26-40E_AIRPORT"}, "g": {"x": 947106.8824278691, "y": 633964; bridges 31/31 same
+scenario 5, 6 mi box: segs 5696/5697 DIFF;   only live {"a": {"BeginMp1": 0, "EndMp1": 0.224237, "Route2Class": null, "Route2Inventory": null, "Route2Number": null, "Route2Qualifier": null, "Route3Class": null, "Rou; devs 170/191 DIFF;   only live {"a": {"DeviceType": "Switch", "LocationDescr": "NC146 (Long Shoals Rd) @ SR3503 (Overlook Rd)", "Name": "13-0444 Switch"}, "g": {"x": 946836.7507528636, "y": 6;   only live {"a": {"DeviceType": "Signal Controller", "LocationDescr": "NC146 (Long Shoals Rd) @ Valley Springs Middle School", "Name": "13-0710 Signal Controller"}, "g": {; bridges 105/105 same
+scenario 6, 3 mi box: segs 1011/1011 same; devs 44/44 same; bridges 42/42 same
+scenario 6, 6 mi box: segs 3464/3464 same; devs 269/271 DIFF;   only live {"a": {"DeviceType": "Encoder", "LocationDescr": "I-85 @ MM 46.84 Galloway Rd", "Name": "CCTV10-I85-47S"}, "g": {"x": 1480705.8454034093, "y": 583239.9223643312;   only live {"a": {"DeviceType": "Switch", "LocationDescr": "I-85 @ MM 46.84 Galloway Rd", "Name": "SW10-I85-47S"}, "g": {"x": 1480705.8454034093, "y": 583239.9223643312}}; bridges 130/130 same
+scenario 7, 3 mi box: segs 534/534 same; devs 20/20 same; bridges 18/18 same
+scenario 7, 6 mi box: segs 1788/1788 same; devs 31/31 same; bridges 62/62 same
+scenario 8, 3 mi box: segs 1269/1269 same; devs 38/38 same; bridges 41/41 same
+scenario 8, 6 mi box: segs 4750/4750 same; devs 247/247 same; bridges 139/139 same
+scenario 9, 3 mi box: segs 1416/1416 same; devs 83/83 same; bridges 47/47 same
+scenario 9, 6 mi box: segs 5005/5005 same; devs 253/255 DIFF;   only live {"a": {"DeviceType": "Switch", "LocationDescr": "Edwards Mill Rd @ Duraleigh Rd", "Name": "SW05-EDWARDSMILL_DURALEIGH"}, "g": {"x": 2086883.9131459093, "y": 754;   only live {"a": {"DeviceType": "Encoder", "LocationDescr": "Edwards Mill Rd @ Duraleigh Rd", "Name": "CCTV05-EDWARDSMILL_DURALEIGH"}, "g": {"x": 2086885.1092424376, "y": ; bridges 141/141 same
+scenario 10, 3 mi box: segs 1519/1519 same; devs 53/55 DIFF;   only live {"a": {"DeviceType": "Switch", "LocationDescr": "I-40 @ Elm-Eugene St", "Name": "07-0111 Switch (GSO)"}, "g": {"x": 1766048.3970431192, "y": 833008.3072432637}};   only live {"a": {"DeviceType": "Encoder", "LocationDescr": "I-40 @ Elm-Eugene St", "Name": "07-0111 CCTV (GSO)"}, "g": {"x": 1766049.1997335395, "y": 833009.4854290285}}; bridges 71/71 same
+scenario 10, 6 mi box: segs 4482/4482 same; devs 149/149 same; bridges 231/231 same
+DIFFERENCES ABOVE
