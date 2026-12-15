@@ -1,0 +1,28 @@
+rows 256: exit not found 16, all named roads found 236, street spelled differently (accepted) 6, something missing 4
+   I26E1B-33 | exit not located | 1B
+   I26E1B-33ALT | exit not located | 1B
+   I26E1B-44 | exit not located | 1B
+   I26E1B-54 | exit not located | 1B
+   I40E189-190 | street spelled differently | HANES MILL BV ~ HANES MALL BV
+   I40E201-203 | street not within 20 mi | SHIELDS RD
+   I40W195-193 | street not within 20 mi | FRONTAGE ST
+   I40W206-203 | exit not located | 206
+   I74W65-63 | exit not located | 65
+   I95N52-56 | exit not located | 52
+   I95N65-71 | street spelled differently | LONG BRANCH RD ~ LONGBRANCH RD
+   I95N65-71/58-73 | street spelled differently | LONG BRANCH RD ~ LONGBRANCH RD
+   I95N81-87 | street spelled differently | WOODS CROSSRDS RD ~ WOOD'S CROSSRDS RD
+   US421N219-222 | exit not located | 219
+   US421N222-224 | street not within 20 mi | SHIELDS RD
+   US421N230-232 | exit not located | 230
+   US421N232-238 | exit not located | 232
+   US421S224-222 | street not within 20 mi | SHEILDS RD
+   US421S224-222 | street not within 20 mi | SHIELDS RD
+   US421S230-228 | exit not located | 230
+   US421S232-230 | exit not located | 232
+   US52N103-105 | exit not located | 103
+   US52N105-107B | exit not located | 105
+   US52N107B-109B | street spelled differently | THOMSAVILLE RD ~ THOMASVILLE RD
+   US52N107B-109B | street spelled differently | CLEMMONNSVILLE RD ~ CLEMMONSVILLE RD
+   US52S103-100 | exit not located | 103
+   US52S105-103 | exit not located | 105

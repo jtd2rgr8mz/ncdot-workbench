@@ -1,0 +1,21 @@
+1_15840 SAME | live: 2 courses, first 8.3 mi; quick 7.07/8.3/11.86 
+1_31680 SAME | live: 7 courses, first 18.65 mi; quick 17.41/18.55/19.19 
+2_15840 SAME | live: 2 courses, first 8.51 mi; quick 7.92/8.51/11.03 
+2_31680 SAME | live: 3 courses, first 14.59 mi; quick 14/14.59/16.31 
+3_15840 SAME | live: 4 courses, first 10.57 mi; quick 10.57/10.57/11.03 
+3_31680 SAME | live: 6 courses, first 15.6 mi; quick 15.6/15.6/15.88 
+4_15840 SAME | live: 3 courses, first 10.51 mi; quick 8.29/9.95/12.99 
+4_31680 SAME | live: 7 courses, first 11.09 mi; quick 11.09/11.09/14 
+5_15840 DIFF | live: 0 courses, first - mi; quick 7.9/null/null | store: 0 courses, first - mi; quick 7.9/null/null
+5_31680 SAME | live: 4 courses, first 16.56 mi; quick 15.4/16.56/17.75 
+6_15840 SAME | live: 2 courses, first 8.34 mi; quick 7.73/8.34/9.04 
+6_31680 SAME | live: 4 courses, first 14.02 mi; quick 13.39/14/14.84 
+7_15840 SAME | live: 4 courses, first 10.38 mi; quick 10.35/10.38/11.41 
+7_31680 SAME | live: 5 courses, first 15.16 mi; quick 15.13/15.15/16.44 
+8_15840 SAME | live: 4 courses, first 8.56 mi; quick 8.52/8.56/9.72 
+8_31680 SAME | live: 2 courses, first 13.97 mi; quick 13.97/13.97/14.41 
+9_15840 SAME | live: 3 courses, first 6.62 mi; quick 6.52/6.62/7.46 
+9_31680 SAME | live: 3 courses, first 9.19 mi; quick 9.09/9.19/10.03 
+10_15840 SAME | live: 4 courses, first 9.7 mi; quick 9.42/9.7/10.7 
+10_31680 SAME | live: 5 courses, first 16.6 mi; quick 16.32/16.59/17.27 
+version 1.9.4 | identical 19 of 20 | page errors 0

@@ -1,0 +1,12 @@
+Extent measurements, run 15 Dec 2026 ~03:45 UTC in the built-in browser against gis11 (returnIdsOnly, unions of object ids).
+Corridor geometry: NCDOT_RoadNC/RoadNC_CenterlinesColor/MapServer/0 ("Interstates", 170 features, outSR 2264, maxAllowableOffset 200 ft), query distance in statute miles per feature.
+
+Devices (NCDOT_ITSDevices/MapServer/0):
+  within 6 mi of an interstate: 6,195 (14 Dec run: 6,192), DMS 353
+  within 10 mi: 6,787, DMS 384
+  statewide: 7,666, DMS 421
+
+Routes named in ICM detours (icm_engine/data/tblAltDetourRouteInfo.csv TurnByTurn, 42 US/NC route names; interstates are already corridors):
+  pieces statewide (NCDOT_StateMaintainedRoadsQtr/MapServer/0, RouteName IN (...)): 40,875
+  of them inside the 6-mi interstate corridors: 21,410; outside: 19,465
+  within 25 mi of I-95/I-40/I-85/I-26 and outside the 6-mi corridors: 11,574

@@ -513,3 +513,24 @@ lists: goal, what was done, what went wrong, the fix, and the lesson the skill n
   learned the I-26 jump: MM 2 to 30.9 no longer return `DMI26E1-31` / `DMI26W31-1`, and no other lookup changed.
 - **Lesson:** a stage that says "no data yet" goes stale the day the data arrives. Update the text in the step that
   brings the data, not in a later review.
+
+## Stage 23. NCDOT's own signs and exits, read live, correct the exit list (2026-12-14)
+- **What happened:** a sweep of the whole gis11 server keyed on the 170 interstate county routes found NCDOT's exit
+  table live on a map service, and feeding those routes into NCDOT's mile-marker sign layers gave each exit's signed
+  milepost from the signs. The TMC exit list (Wikipedia, 4 Nov) had I-85 from Orange to Warren about 1 mi high and
+  I-295 in Cumberland about 1.4 mi low; 46 exits were corrected in the incident log (L75).
+- **Changed in this build (text only):** `references/ncdot-services.md` §2 (ask for 4269 or 2264, not 4326) and §3
+  (the exit table is live; the signs as a fourth anchor, and where they cannot be trusted).
+- **Not changed:** every script and fixture.
+- **Lesson:** a "not available" note is a claim about a moment. Recheck it when a wider search runs.
+
+## Stage 24. Comparing routes: both carriageways, and offsets are not projection (2026-12-14)
+- **What happened:** finding route junctions from the Interstates layer's own geometry, the first pass compared
+  inventory side to inventory side and reported I-73/I-74 as two lines 34 to 150 ft apart and I-26 as 684 ft from
+  I-240. Austin asked whether projection caused it. It did not (one pull, one transform), and it was not missing data:
+  on a concurrency the routes' inventory sides do not line up (I-74 inventory 6 lies on I-73 inventory 0). Matched
+  against both carriageways, every route end meets another route at 0 ft and the concurrencies match within 15 ft.
+- **Changed in this build (text only):** `references/ncdot-services.md` §8, "Comparing two routes with each other".
+- **Lesson:** a gap between two features of one pull is a claim to test against the other carriageway before it is
+  reported, and a filter or ID range given as an example stands for the method, not only for that range.
+
