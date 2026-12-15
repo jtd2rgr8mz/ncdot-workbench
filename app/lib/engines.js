@@ -10,11 +10,11 @@
 //   const wb = workbenchEngine(src.wb, {fetch}); // graphFromFeatures, search, plan, ... and G (the graph in use)
 //   const log = logEngine(src.log, src.exits);   // makeIncident, fold, composeIncident, miniUpdateText, ... and S (the log)
 
-// The workbench's files up to the incident plan: data, helpers, graph, turn rule, course search, quick routes, router,
-// sign and camera plan. Left out: loading (13), the map (14), outputs (15, 16), the side panel (17) and start (18),
+// The workbench's files up to the incident plan: data, helpers, graph, the two network sources (live NCDOT and, since
+// 1.9.5, the network stored in the page), turn rule, course search, quick routes, router, sign and camera plan. Left out: loading (13), the map (14), outputs (15, 16), the side panel (17) and start (18),
 // which are the page's interface.
 export const WB_FILES = ["00_header", "01_small_helpers", "02_state", "03_which_device_records_count", "04_graph_finishing_step", "05_bridge_records",
-  "06_graph_source_1", "07_graph_source_2", "08_turn_rule", "09_course_search", "10_quick_routes", "11_router", "12_incident_plan"].map(f => `workbench/src/app/${f}.js`);
+  "06_graph_source_1", "07_graph_source_2", "07b_stored_network", "08_turn_rule", "09_course_search", "10_quick_routes", "11_router", "12_incident_plan"].map(f => `workbench/src/app/${f}.js`);
 // The incident log's files that hold its rules and wording: configuration, time, state, the fold of a chronology, the exit
 // list, composing, event wording, the Mini-Update draft and criteria, lane impact. Left out: forms, NCDOT lookups, the
 // snapshot map and the v32 page interface.
