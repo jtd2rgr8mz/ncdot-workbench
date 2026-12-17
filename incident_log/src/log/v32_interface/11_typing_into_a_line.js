@@ -5,15 +5,19 @@ function applyField(inc,key,el){
     if(key==="atms"||/tims$/.test(key)){v=digits(v);}
     var changed=String(b[key]===undefined?"":b[key])!==String(v);
     setPath(b,key,v);
+    if(changed&&key==="crossStreet"){   /* typed by the operator: no longer follows the exit; an exit found from the old text is dropped */
+      b.crossBy="";
+      if(b.exitBy==="cross"){b.exit="";b.exitKey="";b.exitBy="";if(b.countyBy==="exit"){b.county="";b.countyBy="";}}
+    }
     if(changed&&/^(prefix|number|suffix)$/.test(key)){   /* another route: drop what was derived for the old one */
-      if(b.exitBy==="page"){b.exit="";b.exitKey="";b.exitBy="";}
+      if(b.exitBy==="page"||b.exitBy==="cross"){b.exit="";b.exitKey="";b.exitBy="";}
       if(b.countyBy){b.county="";b.countyBy="";}
       delete ui.countyCleared[inc.id];delete ui.exitCleared[inc.id];delete ui.countyAll[inc.id];delete ui.exitAll[inc.id];
     }
     if(changed&&key==="county"){
       b.countyBy=""; delete ui.countyAll[inc.id]; delete ui.exitAll[inc.id];
       ui.countyCleared[inc.id]=!v; delete ui.exitCleared[inc.id];
-      if(b.exitBy==="page"){b.exit="";b.exitKey="";b.exitBy="";}
+      if(b.exitBy==="page"||b.exitBy==="cross"){b.exit="";b.exitKey="";b.exitBy="";}
     }
     return "base";
   }
@@ -29,7 +33,7 @@ function applyField(inc,key,el){
       if(b.exit!==v&&b.countyBy==="exit"){b.county="";b.countyBy="";}
       b.exit=v;b.exitKey="";if(!v)ui.exitCleared[inc.id]=true;
     }
-    b.exitBy=""; delete ui.countyAll[inc.id];
+    b.exitBy=""; delete ui.countyAll[inc.id]; fillCross(inc);
     return "base";
   }
   if(key==="icmZone"){b.icmZone=parseInt(v,10)||0;return "base";}
@@ -77,7 +81,7 @@ function onField(e,isChange){
   if(r==="bad"){BAD[inc.id+"|"+key]=el.value;refreshRows();paint(el,V32_RED,BAD_TIME);return;}
   delete BAD[inc.id+"|"+key];
   if(isNew)showNew(inc);
-  if(isChange&&/^(prefix|number|suffix|direction|exit|county)$/.test(key))autofill(inc);
+  if(isChange&&/^(prefix|number|suffix|direction|exit|county|crossStreet)$/.test(key))autofill(inc,true);
   if((key==="start"||key==="reopened"||key==="cleared")&&r==="events"){var hm2=parseHM(el.value);if(hm2)el.value=fmtHM(hm2.h,hm2.m,S.fmt24);}
   touch(isNew||r==="exitFree");
   if(r==="exitFree"){var ti=$("table[data-row='"+inc.id+"'] .exitCell input[type=text]");if(ti)ti.focus();}
