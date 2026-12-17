@@ -1,0 +1,91 @@
+{
+ "note": "L97, read live 17 Dec 2026 UTC from the built-in browser on a gis11 page: the geometry map's route-number suggestions query (NCDOT_StateMaintainedRoadsQtr/MapServer/0, where MaintCntyCode=<code> AND <slot>Class=<class>, returnDistinctValues, outFields <slot>Number,<slot>Qualifier) for each of the six route slots; values are number/qualifier code. 'paging' is Wake secondary routes read 2,000 at a time with orderByFields and resultOffset.",
+ "lists": {
+  "read_utc": "2026-12-17T03:07:19.159Z",
+  "yadkin_I": {
+   "Route3": [],
+   "Route4": [],
+   "Route": [
+    "77/0"
+   ],
+   "Route6": [],
+   "Route5": [],
+   "Route2": [],
+   "secs": 3.878
+  },
+  "yadkin_US": {
+   "Route": [
+    "21/0",
+    "21/9",
+    "421/0",
+    "601/0"
+   ],
+   "Route4": [],
+   "Route3": [],
+   "Route5": [],
+   "Route6": [],
+   "Route2": [
+    "21/0",
+    "21/9"
+   ],
+   "secs": 0.409
+  },
+  "henderson_US": {
+   "Route5": [],
+   "Route6": [],
+   "Route2": [
+    "25/0",
+    "25/9",
+    "74/0",
+    "74/1"
+   ],
+   "Route3": [
+    "74/0"
+   ],
+   "Route": [
+    "176/0",
+    "25/0",
+    "25/9",
+    "64/0",
+    "74/1"
+   ],
+   "Route4": [],
+   "secs": 3.399
+  },
+  "gaston_US": {
+   "Route4": [],
+   "Route2": [
+    "29/0",
+    "74/0"
+   ],
+   "Route": [
+    "29/0",
+    "321/0",
+    "321/9",
+    "74/0",
+    "74/9"
+   ],
+   "Route3": [],
+   "Route6": [],
+   "Route5": [],
+   "secs": 3.563
+  },
+  "wake_SR_count": 2000
+ },
+ "paging": {
+  "pages": 3,
+  "n": 4137,
+  "uniq": 4137,
+  "first": [
+   "1001/0",
+   "1002/0",
+   "1003/0"
+  ],
+  "last": [
+   "6655/0",
+   "6656/0",
+   "6700/0"
+  ],
+  "secs": 0.599
+ }
+}

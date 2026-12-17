@@ -1,0 +1,8 @@
+1 10000040092 MM 289 sign measure 6.288 (err 0.0 ) between signs 288.5 and 289 | now 5.95 diff -0.34
+2 10000095064 MM 142 sign measure 17.33 (err 0.0 ) between signs 141.5 and 142 | now 16.894 diff -0.44
+3 10400085076 MM 111 sign measure 1.096 (err 0.0 ) between signs 112 and 111 | now 1.002 diff -0.09
+5 10000026045 MM 44 sign measure 3.521 (err 0.0 ) between signs 43 and 44 | now 4.009 diff 0.49
+6 10400077060 MM 18 sign measure 11.927 (err 0.0 ) between signs 18.2 and 18 | now 12.239 diff 0.31
+7 10400095078 MM 10 sign measure 28.626 (err 0.0 ) between signs 11 and 10 | now 28.269 diff -0.36
+8 10600040092 MM 303 sign measure 7.239 (err 0.0 ) between signs 304 and 302 | now 6.772 diff -0.47
+10 10000073041 MM 96 sign measure 7.251 (err 0.0 ) from sign 95, 1.00 mi away | now 7.509 diff 0.26

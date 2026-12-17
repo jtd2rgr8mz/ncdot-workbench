@@ -17,6 +17,8 @@ on this file rather than a fresh read.
 7. Data-quality issues already seen
 8. Field codes, RouteIDs and segment chains
 9. Return Route Tool: measured behaviour
+10. Identify Route Milepost on event points: measured behaviour
+11. Return Route with Identify Route Milepost: a point on the named road
 
 ## 1. Services and layers
 
@@ -34,8 +36,8 @@ on this file rather than a fresh read.
 | `NCDOT_ITSDevices/NCDOT_ITSDevices/MapServer/0` | NCDOT ITS Devices (point) | all | Fields: ObjectID, Name, LocationDescr, Lat, Long, DeviceType. An **inventory**, not live status. |
 | `Utilities/Geometry/GeometryServer` | project, buffer, distance | | distance returns `{"distance": n}` in the sr's units (feet for 2264). buffer `unit=9003` = US survey foot. |
 | `Utilities/PrintingTools/GPServer` | Export Web Map Task, Get Layout Templates Info Task | synchronous (`/execute`) | See section 4. |
-| `NCDOT_Tools/IdentifyRouteMilepostUsingPointTool/GPServer` | Identify Route Milepost Using Point Tool | **asynchronous** (`/submitJob`) | In: `PointLocations` (GPFeatureRecordSetLayer, points in 2264, needs `OBJECTID`). Out: `IdentifyRouteMPResults` (~70 fields incl. RID, MEAS, Distance, RouteID, Milepost, NEAR_DIST, BeginMp1..EndMp6). v1.1.0, pub 9/1/2026. |
-| `NCDOT_Tools/NCDOTReturnRouteTool/GPServer` | NCDOT Return Route Tool | **asynchronous** | In: `CountyName` (104 choices incl. GA/SC/TN/VA), `RouteClass` (Interstate, US Route, NC Route, Secondary Route, Non-System, Other State Agency, Federal Route, Projected Route, Ramp, Rest Area, Non-Mainline), `RouteNumber` (long), `RouteQualifier` (Normal Route, Alternate, Bypass, East, West, Connector, Ramp, Rest Area, Non-Mainline, Business, Truck). Out: `ReturnRouteResult` polylines (MaintCntyCode, RouteName). Internally: Mecklenburg = county code 060, Interstate = class 1, Normal = qualifier 0. Source NCRoadArcs quarterly, 9/1/2026. Jobs can run several minutes. |
+| `NCDOT_Tools/IdentifyRouteMilepostUsingPointTool/GPServer` | Identify Route Milepost Using Point Tool | **asynchronous** (`/submitJob`) | In: `PointLocations` (GPFeatureRecordSetLayer, points in 2264, needs `OBJECTID`). Out: `IdentifyRouteMPResults` (~70 fields incl. RID, MEAS, Distance, RouteID, Milepost, NEAR_DIST, BeginMp1..EndMp6). v1.1.0, pub 9/1/2026. Returns the **nearest route of any class** within about 100 ft (88.6 ft worked, 110 ft failed with "No route found within 50 feet"); the output point is the input moved onto that route, `Distance` ft away. Send **one point per job**: a multi-point job fills the segment fields for one point only (section 10). |
+| `NCDOT_Tools/NCDOTReturnRouteTool/GPServer` | NCDOT Return Route Tool | **asynchronous** | In: `CountyName` (104 choices incl. GA/SC/TN/VA), `RouteClass` (Interstate, US Route, NC Route, Secondary Route, Non-System, Other State Agency, Federal Route, Projected Route, Ramp, Rest Area, Non-Mainline), `RouteNumber` (long), `RouteQualifier` (Normal Route, Alternate, Bypass, East, West, Connector, Ramp, Rest Area, Non-Mainline, Business, Truck). Out: `ReturnRouteResult` polylines (MaintCntyCode, RouteName); read with `returnM=true` every vertex carries the LRS measure (section 11). Internally: Mecklenburg = county code 060, Interstate = class 1, Normal = qualifier 0. Source NCRoadArcs quarterly, 9/1/2026. Jobs can run several minutes. |
 
 Async pattern: `.../submitJob?<params>&f=json` → `{"jobId": ...}` → poll `.../jobs/<jobId>?f=json` until
 `esriJobSucceeded` → `.../jobs/<jobId>/results/<OutputParamName>?f=json`. When polling through the cloud fetcher, add a
@@ -232,7 +234,8 @@ Read from four saved responses and a live run on the ten training scenarios (202
   RouteQualifier to Normal Route. A form field left blank runs US-70 in Alamance and reports no error.
 - **The output is thin.** One dissolved multipart polyline per run, with `OBJECTID`, `MaintCntyCode`, `RouteName` and
   `Shape_Length`. `RouteName` carries a trailing space (`"US-70 "`): trim it before matching. There is no RouteID and no
-  direction, neither can be chosen on input, and the parts are not in travel order.
+  direction, neither can be chosen on input, and the parts are not in travel order. It does carry measures: read the
+  results with `returnM=true` and every vertex is `[x, y, measure]` (run 2026-12-15, L94; without it, `[x, y]`).
 - **Its length counts both directions.** `Shape_Length` is the planar State Plane length of every part. A divided road
   is stored once per direction, so the total is up to twice the road's length. I-540 in Wake came back as two
   near-parallel carriageways (24.6 and 25.2 mi); US-70 in Alamance counted five divided or one-way sections twice
@@ -242,13 +245,74 @@ Read from four saved responses and a live run on the ten training scenarios (202
 - **It includes concurrent stretches.** The job log shows it matches the county and the route in any of the six
   concurrency slots (`Route1` to `Route6`) before dissolving, so the result also covers stretches where the route is not
   the segment's main route.
-- **It cannot return ramps, rest areas or non-mainline pieces** (tested 2026-10-30). Their shapes are in the roads
-  layer. The tool's class list has no choice for the PDF's non-system ramp code (82).
-- **Recorded in an earlier version of this skill** (a 10 Nov package that the drift review of 13 Nov did not know of;
-  the run behind these lines is not on record and they were not rechecked): a succeeded job with 0 features is a valid
-  answer for a route that doesn't exist in that county, not a fault to retry; the ramp inputs returned nothing because
-  the stored qualifier is `80`, not the `0` that Normal Route sends; and the same ramp is class `8` in the public
-  centerline layer (`NCDOT_RoadNC/RoadNC_CenterlinesUnformatted/MapServer/0`) and class `80` in the tool's source.
+- **Its job messages carry the SQL it ran, and so the code of every choice** (run 2026-12-16, ledger L96: one job per
+  choice, `proposed/return_route_events_2026-12-15/data/return_route_codes_2026-12-15.json`). Example:
+  `MaintCntyCode = '060' AND ((RouteClass = '2' AND RouteNumber = '21' AND RouteQualifier = '0') OR (Route2Class = ...`
+  through `Route6`. County = its position in the tool's CountyName list (001-100 alphabetical, as section 8).
+  RouteClass: Interstate 1, US Route 2, NC Route 3, Secondary Route 4, Non-System 5, Other State Agency 6, Federal
+  Route 7, Projected Route 9, Ramp 80, Rest Area 81, Non-Mainline 89. RouteQualifier: Normal 0, Alternate 1, Bypass 2,
+  East 5, West 6, Connector 7, Truck 8, Business 9, Ramp 80, Rest Area 81, Non-Mainline 89. These are the roads
+  layer's own codes (section 8), so a RouteID gives the request directly: first digit the class, second the
+  qualifier (`32000011074` = NC Route 11 Bypass Route). Check a job with `ncdot_tim.py check gpjob <status.json>
+  --expect-request 'County|Class|Number|Qualifier'`; the geometry map checks every job it sends.
+- **Qualified routes work** (run): US-74 Business in Gaston returned one feature ("US-74 Bus", two parts, measured).
+  A succeeded job with 0 features is a valid answer for a route that does not exist in that county (US-421 Business
+  in Forsyth), not a fault to retry.
+- **It cannot return ramps, rest areas or non-mainline pieces** (run 2026-12-16, replacing a 30 Oct test and a 10 Nov
+  note that had not been rechecked): the Ramp, Rest Area and Non-Mainline qualifiers make the job fail with the tool's
+  own script error ("local variable 'new_route_qualifier' referenced before assignment"), and class Ramp with Normal
+  Route (RMP-7069 in Forsyth) succeeds with 0 features, because a ramp's qualifier is stored as 80, not 0. Their shapes
+  are in the roads layer. The tool's class list has no choice for the PDF's non-system ramp code (82). The same ramp is
+  class `8` in the public centerline layer (`NCDOT_RoadNC/RoadNC_CenterlinesUnformatted/MapServer/0`) and class `80`
+  in the tool's source (recorded 10 Nov, not rechecked).
 
 Use the roads layer (RouteID, `BeginMp1`/`EndMp1`) for anything directional or milepost-ordered, and Return Route for
-the quick outline of a whole route in one county.
+the quick outline of a whole route in one county, or to put a point on the road an event names (section 11).
+
+## 10. Identify Route Milepost on event points: measured behaviour (2026-12-15, ledger L92)
+Run on 27 live DriveNC events (`proposed/identify_route_milepost_events_2026-12-15/`, README and `results.csv`).
+- **It answers for the nearest route, whatever it is** (run: the state roads layer's nearest route was the tool's
+  route at all 14 points checked). It has no input for the road, class or direction meant. Of 27 events, 23 came back
+  on the event's road, direction and county; the others were an exit ramp 1 ft nearer than the mainline, two pins
+  miles or 2,190 ft off the named interstate (DriveNC's pin, not the tool), and a pin on the other carriageway.
+- **Check every answer against what the event says**: the event's road must be the returned route or one of
+  `Route2`-`Route6` (concurrencies: NC-96 on US-301, I-285 with US-29/52/70), and on a one-way piece `Direction` must be
+  the event's direction (NB/SB/EB/WB; I-485 CW = Inner, CC = Outer). If not, look for the event's own road near the
+  point by RouteID, and failing that place the event from its text (signs, exits) and say the pin is off.
+- **One point per job** (run): a 27-point job gave the same RouteID, measure and offset as 27 single jobs, but filled
+  the segment fields for 1 point and reordered the output; it took 3 min 53 s, single jobs a few seconds each.
+- **Search radius about 90-110 ft** (run on SR-1720 in Stanly): the error text's "50 feet" is not the limit.
+- `Distance` was negative on the right of increasing measure on the one road probed (run; not yet a rule).
+- Event points in WGS84 go in through GeometryServer `project` `inSR=4326`, `outSR=2264`; its default transformation is
+  `108190` forward (checked to 0.00 ft), 2.65-2.78 ft from no datum change (run).
+- The returned `Milepost` is the LRS measure. The signed milepost from the mile-marker signs at that measure (section 3,
+  `signed_milepost.py`) was within 0.24 mi of the event's own number on all 10 interstate events that gave one (run).
+
+## 11. Return Route with Identify Route Milepost: a point on the named road (2026-12-15, ledger L94)
+Run on the same 27 DriveNC events as section 10 (`proposed/return_route_events_2026-12-15/`, README and
+`results.csv`): 24 Return Route jobs (8-21 s each, all succeeded) and 44 single-point milepost jobs.
+- **Return Route carries the measure.** Submitted with `env:outSR=2264` and read with
+  `results/ReturnRouteResult?f=json&returnM=true`, every vertex is `[x, y, measure]`. A divided route comes back as one
+  part per carriageway, each measured from 0 in the county; a route that shares road with another carries that
+  piece's own measure (NC-96 on US-301 carries US-301's), so a part's measure need not run in one direction.
+- **The measure where a point projects onto a part is the milepost tool's answer there** (run: 43 of 43 spots on the
+  named road agreed to 0.001 mi). The milepost tool at that spot adds what Return Route lacks: the RouteID and
+  `Direction` (which carriageway), and `Route2`-`Route6`.
+- **So the two work together:** ask Return Route for the road and county the event names; project the pin onto each
+  part (`ncdot_tim.py snap <results.json> --x --y`); if the nearest part is within 100 ft, ask the milepost tool at
+  the projected spot of each part within 200 ft (one point per job) and keep the one in the event's direction. On the
+  27 events this gave the same answer as the milepost tool alone on 23, fixed the two it got wrong (#3 exit ramp: US-421
+  NB 18.600, NCDOT's exit 240 is at 18.599; #8 pin on the NB carriageway of an SB event: I-77 SB 0.496, signed 82.01 for
+  the event's MM 82), and refused to place the two pins that are not on the named road (#15 15,664 ft from I-85, #17
+  2,190 ft past I-587's recorded end in Pitt).
+- **Never move a pin that is more than ~100 ft from the named road** (the milepost tool's own radius). At a route's end
+  the projected spot is the end vertex, where the milepost tool may answer another route (#17 gave SR-1467's ramp):
+  that answer is not the event's location.
+- It also works the other way: the milepost tool's answer names the route (class and number from the RouteID), and
+  Return Route for that route and county gives both carriageways around the point (the geometry map does this when its
+  route box is empty). A ramp or rest area cannot be sent back (section 9).
+- **The roads layer gives the same measure** (run 2026-12-16, L96): the M at a pin's projection on the route's own
+  roads-layer pieces (layer 0, `returnM=true`, `outSR=2264`) equalled Return Route's measure on all 42 carriageway
+  spots of the 25 events on their named road, and the piece carries its RouteID. A tool that already pulls the route's
+  pieces (the incident log does) can place a pin with no job: within 100 ft of the carriageway in the event's
+  direction, the projection, its RouteID and the M there are the milepost tool's answer.

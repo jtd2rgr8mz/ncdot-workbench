@@ -1,0 +1,82 @@
+diff -ru a/proposed/modular_restructure_2026-11-28/workbench/src/app/00_header.js b/proposed/modular_restructure_2026-11-28/workbench/src/app/00_header.js
+--- a/proposed/modular_restructure_2026-11-28/workbench/src/app/00_header.js	2026-12-15 16:52:56.311581012 +0000
++++ b/proposed/modular_restructure_2026-11-28/workbench/src/app/00_header.js	2026-12-15 16:52:56.313496998 +0000
+@@ -1,6 +1,6 @@
+ "use strict";
+ // NCDOT Detour Workbench
+-const VERSION = "1.9.5";   // 1.9.5 (2026-12-15): the page carries NCDOT's road network (pulled 15 Dec 2026: roads within 8.5 mi of every interstate and the ICM freeways, the ICM detour routes, every primary road, cameras, message signs, structures) and loads any of the ten scenarios from it, sign plan included, with no connection; a live load is checked against it (L79). 1.9.4 (2026-12-14): on a stretch two interstates share, the affected carriageway follows the route through its Route2-Route6 slot and side, not only its own RouteID (L77). 1.9.3 (2026-12-14): the sign direction check compares route evidence only; ramp names (movement evidence) and words about other roads (interchange notes) no longer make a clash. 1.9.2 (2026-11-27): a one-way ramp named "A To B" whose end lies where a bridge record splits a junction goes with the road its name says it meets there (bridge 910348, ramp RMP-1108). 1.9.1 (2026-11-21): 1.9 with 1.8.4 (distance measure; NCDOT route shields and milepost layers; saved-view caution) and 1.8.5 (feeding-road signs: no U-turn through an interchange, facing unclear with the reason, the 20-mile download saved with the network and its date shown) carried over; 1.9's own exact distances kept in place of 1.8.4's
++const VERSION = "1.9.6";   // 1.9.6 (2026-12-15): scenario positions from NCDOT's mile-marker signs where the card gives a mile marker and the signs settle it (#1, 2, 3, 5, 6, 7, 8); #5 is no longer approximate. 1.9.5: 1.9.5 (2026-12-15): the page carries NCDOT's road network (pulled 15 Dec 2026: roads within 8.5 mi of every interstate and the ICM freeways, the ICM detour routes, every primary road, cameras, message signs, structures) and loads any of the ten scenarios from it, sign plan included, with no connection; a live load is checked against it (L79). 1.9.4 (2026-12-14): on a stretch two interstates share, the affected carriageway follows the route through its Route2-Route6 slot and side, not only its own RouteID (L77). 1.9.3 (2026-12-14): the sign direction check compares route evidence only; ramp names (movement evidence) and words about other roads (interchange notes) no longer make a clash. 1.9.2 (2026-11-27): a one-way ramp named "A To B" whose end lies where a bridge record splits a junction goes with the road its name says it meets there (bridge 910348, ramp RMP-1108). 1.9.1 (2026-11-21): 1.9 with 1.8.4 (distance measure; NCDOT route shields and milepost layers; saved-view caution) and 1.8.5 (feeding-road signs: no U-turn through an interchange, facing unclear with the reason, the 20-mile download saved with the network and its date shown) carried over; 1.9's own exact distances kept in place of 1.8.4's
+ // The two data blocks are stored unpacked (plain JSON), so the page needs no decompression support from the browser.
+ const NET_DATA = {@@include(data/net_data.json)@@
+ const SNAP_DATA = [@@include(data/snap_data.json)@@
+@@ -11,19 +11,23 @@
+ const ROADS = HOST + "NCDOT_StateMaintainedRoadsQtr/MapServer/0/query";
+ const ITS = HOST + "NCDOT_ITSDevices/NCDOT_ITSDevices/MapServer/0/query";
+ const BRIDGES = HOST + "NCDOT_Structures/MapServer/0/query";
+-// lrs: measured position (anchor device projected onto the roads line with M values). lrs2nov: an earlier estimate,
+-// offered in the Position menu. Titles carry the verified county only; a county the scenario card got wrong is stated once.
++// lrs: measured position. Since 1.9.6 (15 Dec 2026), where the card gives a mile marker and NCDOT's mile-marker signs
++// settle it (NCDOT_Mile_Markers_Published_View, read live 15 Dec, rules of tools/signed_milepost.py), the position is the
++// sign's own LRS measure ("from": sign). Elsewhere it is the anchor device projected onto the roads line with M values
++// ("from": device): #4 and #9 name a place, not a mile marker; #10 has no MM 96 sign and its nearest signs are 3 mi apart.
++// Device positions used before 1.9.6: #1 5.95, #2 16.894, #3 1.002, #5 4.009, #6 12.239, #7 28.269, #8 6.772.
++// lrs2nov: an earlier estimate, offered in the Position menu. Titles carry the verified county only; a county the scenario card got wrong is stated once.
+ const SCEN = [
+- {id:1, t:"1 Multi-vehicle crash, I-40 EB MM 289 (Wake)", rid:"10000040092", lrs:5.95, lrs2nov:6.06, card:"Partial: left+center closed, right open"},
+- {id:2, t:"2 Vehicle fire, I-95 NB MM 142 (Nash)", rid:"10000095064", lrs:16.894, lrs2nov:16.82, card:"Partial: right lane + shoulder closed", corrected:"Location corrected: the scenario card names Johnston County; MM 142 is in Nash."},
+- {id:3, t:"3 Overturned tractor trailer, I-85 SB MM 111 (Randolph)", rid:"10400085076", lrs:1.002, lrs2nov:1.06, card:"FULL CLOSURE", corrected:"Location corrected: the scenario card names Orange County; MM 111 is in Randolph."},
+- {id:4, t:"4 Fatal crash, I-440 EB near Wade Ave (Wake)", rid:"10000440092", lrs:3.882, lrs2nov:3.93, card:"FULL CLOSURE after diversion"},
+- {id:5, t:"5 Debris, I-26 EB MM 44 (Henderson)", rid:"10000026045", lrs:4.009, lrs2nov:4.10, card:"Partial: center+right closed, left narrowed", corrected:"Location corrected: the scenario card names Buncombe County; MM 44 is in Henderson.", approx:"APPROXIMATE position: the nearest anchor device is 4 signed miles away (the county is not approximate)."},
+- {id:6, t:"6 Wrong-way driver, I-77 SB MM 18 (Mecklenburg)", rid:"10400077060", lrs:12.239, lrs2nov:12.28, card:"Rolling roadblock, not a closure"},
+- {id:7, t:"7 Flooding, I-95 SB MM 10 (Robeson)", rid:"10400095078", lrs:28.269, lrs2nov:28.26, card:"Partial: right lane + shoulder closed, worsening"},
+- {id:8, t:"8 Fallen tree, I-40 WB MM 303 (Wake)", rid:"10600040092", lrs:6.772, lrs2nov:6.72, card:"Partial: center+right closed"},
+- {id:9, t:"9 Disabled bus, I-540 WB near Aviation Pkwy (Wake)", rid:"10600540092", lrs:23.675, lrs2nov:23.47, card:"Partial: right lane + shoulder closed"},
+- {id:10,t:"10 Multi-vehicle crash, I-73 NB MM 96 (Guilford)", rid:"10000073041", lrs:7.509, lrs2nov:7.30, card:"FULL CLOSURE after diversion"}];
++ {id:1, t:"1 Multi-vehicle crash, I-40 EB MM 289 (Wake)", rid:"10000040092", lrs:6.292, from:"NCDOT sign MM 289", lrs2nov:6.06, card:"Partial: left+center closed, right open"},
++ {id:2, t:"2 Vehicle fire, I-95 NB MM 142 (Nash)", rid:"10000095064", lrs:17.334, from:"NCDOT sign MM 142", lrs2nov:16.82, card:"Partial: right lane + shoulder closed", corrected:"Location corrected: the scenario card names Johnston County; MM 142 is in Nash."},
++ {id:3, t:"3 Overturned tractor trailer, I-85 SB MM 111 (Randolph)", rid:"10400085076", lrs:1.1, from:"NCDOT sign MM 111", lrs2nov:1.06, card:"FULL CLOSURE", corrected:"Location corrected: the scenario card names Orange County; MM 111 is in Randolph."},
++ {id:4, t:"4 Fatal crash, I-440 EB near Wade Ave (Wake)", rid:"10000440092", lrs:3.882, from:"device anchor (the card names a place)", lrs2nov:3.93, card:"FULL CLOSURE after diversion"},
++ {id:5, t:"5 Debris, I-26 EB MM 44 (Henderson)", rid:"10000026045", lrs:3.526, from:"NCDOT sign MM 44", lrs2nov:4.10, card:"Partial: center+right closed, left narrowed", corrected:"Location corrected: the scenario card names Buncombe County; MM 44 is in Henderson."},
++ {id:6, t:"6 Wrong-way driver, I-77 SB MM 18 (Mecklenburg)", rid:"10400077060", lrs:11.932, from:"NCDOT sign MM 18", lrs2nov:12.28, card:"Rolling roadblock, not a closure"},
++ {id:7, t:"7 Flooding, I-95 SB MM 10 (Robeson)", rid:"10400095078", lrs:28.631, from:"NCDOT sign MM 10", lrs2nov:28.26, card:"Partial: right lane + shoulder closed, worsening"},
++ {id:8, t:"8 Fallen tree, I-40 WB MM 303 (Wake)", rid:"10600040092", lrs:7.244, from:"NCDOT signs MM 302 and 304, interpolated", lrs2nov:6.72, card:"Partial: center+right closed"},
++ {id:9, t:"9 Disabled bus, I-540 WB near Aviation Pkwy (Wake)", rid:"10600540092", lrs:23.675, from:"device anchor (the card names a place)", lrs2nov:23.47, card:"Partial: right lane + shoulder closed"},
++ {id:10,t:"10 Multi-vehicle crash, I-73 NB MM 96 (Guilford)", rid:"10000073041", lrs:7.509, from:"device anchor (no usable MM 96 sign)", lrs2nov:7.30, card:"FULL CLOSURE after diversion"}];
+ const CLASS = {"1":"Interstate","2":"US","3":"NC","4":"SR","80":"Ramp","81":"Rest area","82":"Ramp","5":"Non-system","89":"Non-mainline"};
+ const TRIES = [{box: 15840, up: 2.0, down: 1.5}, {box: 31680, up: 4.0, down: 5.0}];   // 3-mi area, then one 6-mi retry
+ const CLOSE = 0.25;            // miles of the affected carriageway closed each side of the incident
+diff -ru a/proposed/modular_restructure_2026-11-28/workbench/src/app/06_graph_source_1.js b/proposed/modular_restructure_2026-11-28/workbench/src/app/06_graph_source_1.js
+--- a/proposed/modular_restructure_2026-11-28/workbench/src/app/06_graph_source_1.js	2026-12-15 16:52:56.315543947 +0000
++++ b/proposed/modular_restructure_2026-11-28/workbench/src/app/06_graph_source_1.js	2026-12-15 16:52:56.317018085 +0000
+@@ -29,7 +29,7 @@
+   const crossings = applyCrossingRule(nodes, edges);
+   const rf1 = edges.filter(e => e.rf === 1), first = rf1.reduce((a, e) => e.beg < a.beg ? e : a), last = rf1.reduce((a, e) => e.end > a.end ? e : a);
+   const g = {source: "embedded", scen: SCEN[0], nodes, edges, devsAll, src: first.u, dst: last.v, P: N.P, rid: N.rid, lrs: N.lrs, lrsShown: N.lrs,
+-    lrsSource: "measured", close: N.close, up: +(N.lrs - first.beg).toFixed(2), down: +(last.end - N.lrs).toFixed(2), box: N.box, digit: N.digit, taken: N.taken, crossings, cw: null, capF: 2, raw: null};
++    lrsSource: "measured (device anchor; the saved 2 Nov network)", close: N.close, up: +(N.lrs - first.beg).toFixed(2), down: +(last.end - N.lrs).toFixed(2), box: N.box, digit: N.digit, taken: N.taken, crossings, cw: null, capF: 2, raw: null};
+   g.countyJoins = []; g.bridgesRead = !!N.bridges; g.bridgesTaken = N.bridgesTaken || null;
+   g.bridgeSplits = applyBridgeRecords(g, (N.bridges || []).map(b => ({nbr: b[0], rid: b[1], p: [b[2], b[3]], under: b[4], carried: b[5], inter: b[6]})));
+   return finishGraph(g);
+diff -ru a/proposed/modular_restructure_2026-11-28/workbench/src/app/13_loading.js b/proposed/modular_restructure_2026-11-28/workbench/src/app/13_loading.js
+--- a/proposed/modular_restructure_2026-11-28/workbench/src/app/13_loading.js	2026-12-15 16:52:56.318840516 +0000
++++ b/proposed/modular_restructure_2026-11-28/workbench/src/app/13_loading.js	2026-12-15 16:52:56.320446193 +0000
+@@ -4,7 +4,7 @@
+ function afterLoad() { answers.clear(); RESULT = null; SEL = 0; ROUTE.a = ROUTE.b = ROUTE.res = ROUTE.pick = null; ROUTE.via = []; ROUTE.kept = []; vb = null; VIEWS = {}; SCROLL = {}; SHOWN = null; REACHED = new Set(["courses", TAB]); FIRST = true; }
+ async function loadOffline() { if (restore("0|embedded")) return; stash(); setStatus("loading…"); $("sc").value = 0; G = await graphFromEmbedded(); SV = null; afterLoad(); QUICK = quickRoutes(G); runSearch();
+   log("Offline network for scenario 1: " + G.edges.length + " segments, " + G.devsAll.length + " device records"); setStatus("Offline · data of 2 Nov 2026"); render(); }
+-function scenNow() { const s0 = SCEN[+$("sc").value], m = $("pos").value; return Object.assign({}, s0, {lrs: m === "nov2" ? s0.lrs2nov : s0.lrs, lrsSource: m === "nov2" ? "earlier estimate" : "measured"}); }
++function scenNow() { const s0 = SCEN[+$("sc").value], m = $("pos").value; return Object.assign({}, s0, {lrs: m === "nov2" ? s0.lrs2nov : s0.lrs, lrsSource: m === "nov2" ? "earlier estimate" : "measured (" + (s0.from || "device anchor") + ")"}); }
+ function useGraph(g, statusText) { stash(); G = g; SV = null; afterLoad(); $("sc").value = g.scen.id - 1; QUICK = quickRoutes(G);
+   log((g.cw ? "affected carriageway: " + g.cw.rids.join(" → ") + "; searched " + g.cw.upMi + " mi up / " + g.cw.downMi + " mi down (wanted " + g.cw.wantUpMi + " / " + g.cw.wantDownMi + ")" + (g.cw.short ? "; the carriageway ends inside the window" : "") + (g.cw.forks.length ? "; forks at " + g.cw.forks.join(", ") : "") + "; " : "")
+     + (g.countyJoins && g.countyJoins.length ? g.countyJoins.length + " county-line joins; " : "") + g.crossings.length + " ramp crossings kept apart; " + (g.bridgesRead ? g.bridgeSplits.length + " bridge crossings kept apart; " : "bridge records not read; ") + g.devsDropped + " device records not counted");
+@@ -49,7 +49,9 @@
+ let SNAPS = null;
+ async function showSaved(i, why) {
+   try { $("sc").value = i; SNAPS = SNAPS || SNAP_DATA;
+-    const z = SNAPS[i], D = z[12], M = z[13] || null, s = Object.assign({}, SCEN[z[0]], M ? {lrs: M.lrs, lrsSource: M.lrsSource} : {lrs: SCEN[z[0]].lrs2nov, lrsSource: "earlier estimate"}), t = M ? {box: M.box, up: M.up, down: M.down} : TRIES[SAVED_TRY[i]], nodes = z[11].map(p => ({p}));
++    const z = SNAPS[i], D = z[12], M = z[13] || null, s = Object.assign({}, SCEN[z[0]], M ? {lrs: M.lrs, lrsSource: M.lrsSource} : {lrs: SCEN[z[0]].lrs2nov, lrsSource: "earlier estimate"});
++    if (Math.abs(s.lrs - SCEN[z[0]].lrs) > 0.005) s.approx = `This saved view is at LRS ${s.lrs}, an earlier position; the scenario is now placed at LRS ${SCEN[z[0]].lrs} (${SCEN[z[0]].from || "device anchor"}).`;
++    const t = M ? {box: M.box, up: M.up, down: M.down} : TRIES[SAVED_TRY[i]], nodes = z[11].map(p => ({p}));
+     const R = r => r && {stored: r[0], ft: r[1].reduce((a, e) => a + e[3], 0), path: r[1].map(e => ({rn: D[e[0]], sn: D[e[1]], c: D[e[2]], L: e[3], cross: D[e[4]], pts: dec(e[7], 10), ends: [nodes[e[5]], nodes[e[6]]]}))};
+     const fix = r => { if (!r) return r; r.path.forEach((e, k) => { const nx = r.path[k + 1]; e.at = nx ? (e.ends.find(n => nx.ends.includes(n)) || e.ends[1]).p : e.ends[1].p; }); return r; };
+     SV = {s, taken: M ? M.taken : null, P: z[1], box: t.box, up: t.up, down: t.down, digit: {joins: z[3][0], pairs: z[3][1]}, normal: z[4] == null ? null : {ft: z[4]}, primary: fix(R(z[7])), alternate: fix(R(z[8])), nseg: z[5], ndev: z[6], why,

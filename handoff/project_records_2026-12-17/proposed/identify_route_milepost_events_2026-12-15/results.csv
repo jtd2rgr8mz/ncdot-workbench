@@ -1,0 +1,28 @@
+n,group,DriveNC Id,event road,event direction (text),county,event MM,event exit,tool RouteID,tool route,tool LRS measure,offset ft,segment Direction,routes on segment,county code,road matches,direction matches,signed MP from signs,signed MP how,signed - event MM
+1,A crash/incident,2432035,US-25,S,Madison,,,20000025057,US-25,26.836,-1.2,BD,US-25 US-70,057,yes,yes,,,
+2,A crash/incident,2676261,I-485 Outer,Outer,Mecklenburg,,64B,10900485060,I-485,32.22,8.4,CC,I-485,060,yes,yes,64.11,between signs 64.2 and 64,
+3,A crash/incident,2676299,US-421,N,Forsyth,,240,80007069034,RMP-7069,0.002,-7.9,OI,RMP-7069,034,no,no,,,
+4,A crash/incident,2676323,US-1,S,Moore,,,20000001063,US-1,8.863,-6.4,BD,US-1,063,yes,yes,,,
+5,A crash/incident,2676351,I-85,N,Cleveland,,5,10000085023,I-85,4.999,-5.1,NB,I-85 US-29,023,yes,yes,5.03,between signs 5 and 6,
+6,A crash/incident,2676410,I-77,S,Mecklenburg,,7,10400077060,I-77,23.632,5.1,SB,I-77 US-21,060,yes,yes,6.46,between signs 6.6 and 6.4,
+7,A crash/incident,2676427,US-15,N,Durham,,105B,20000015032,US-15,2.762,0.0,NB,US-15 US-501,032,yes,yes,,,
+8,B interstate MM,2032980,I-77,S,Yadkin,82,,10000077099,I-77,13.261,-25.8,NB,I-77 US-21,099,yes,no,82.0,between signs 81 and 82,0.0
+9,B interstate MM,2032985,I-95,N,Johnston,94.5,,10000095051,I-95,16.459,-7.0,NB,I-95,051,yes,yes,94.33,between signs 94 and 94.5,-0.17
+10,B interstate MM,2675010,I-485 Outer,Outer,Mecklenburg,0.4,,10900485060,I-485,28.531,2.7,CC,I-485,060,yes,yes,0.32,between signs 0.4 and 0.2,-0.08
+11,B interstate MM,2675046,I-485 Inner,Inner,Mecklenburg,51.2,,10800485060,I-485,20.561,-1.3,CW,I-485,060,yes,yes,51.14,between signs 50.8 and 51.2,-0.06
+12,B interstate MM,2675110,I-485,Outer,Mecklenburg,56.4,,10900485060,I-485,39.833,9.1,CC,I-485,060,yes,yes,56.41,"from sign 56.4, 0.01 mi away",0.01
+13,B interstate MM,2675453,I-26,W,Buncombe,37,,10600026011,I-26,4.258,-0.1,WB,I-26 US-74,011,yes,yes,37.13,between signs 38 and 37,0.13
+14,B interstate MM,2675690,I-40,W,Haywood,16,,10600040044,I-40,20.903,-0.9,WB,I-40,044,yes,yes,15.8,between signs 16 and 15,-0.2
+15,B interstate MM,2063733,I-85,,Davidson,87,,20400029029,US-29,14.97,2.8,SB,US-29 US-70,029,no,,,,
+16,B interstate MM,2638677,I-73,N,Montgomery,52,,10000073062,I-73,16.79,-10.9,NB,I-73 I-74 US-220,062,yes,yes,52.14,between signs 52 and 53,0.14
+17,B interstate MM,2657148,I-587,E,Pitt,74,,20000264074,US-264,15.934,0.5,EB,US-264 NC-11,074,no,yes,,,
+18,B interstate MM,2658016,I-140,W,Brunswick,10.5,,10600140010,I-140,0.932,-0.3,WB,I-140,010,yes,yes,10.28,between signs 10.5 and 10,-0.22
+19,B interstate MM,2667578,I-795,N,Wayne,16.5,,10000795096,I-795,8.604,1.2,NB,I-795,096,yes,yes,16.74,between signs 17 and 16.5,0.24
+20,B interstate MM,2669717,I-285,N,Davidson,86,,10000285029,I-285,3.052,3.8,NB,I-285 US-29 US-52 US-70,029,yes,yes,,,
+21,C secondary road,2536199,SR 1155 (U.S. 70 Westbound Service Road),W,Craven,,,40001155025,SR-1155,0.227,6.5,BD,SR-1155,025,yes,yes,,,
+22,C secondary road,2676171,SR-1720,,Stanly,,,40001720084,SR-1720,5.506,-0.2,BD,SR-1720,084,yes,,,,
+23,C secondary road,2031362,NC 96,,Johnston,,,20000301051,US-301,14.272,2.9,BD,US-301 NC-96,051,yes,,,,
+24,C secondary road,2034688,NC 9,,Buncombe,,,30000009011,NC-9,0.209,-6.7,BD,NC-9,011,yes,,,,
+25,C secondary road,2034711,NC 9,,Henderson,,,20000064045,US-64,25.614,-1.0,BD,US-64 US-74 NC-9,045,yes,,,,
+26,C secondary road,2034734,NC 53,,Onslow,,,30400053067,NC-53,22.939,3.5,SB,NC-53,067,yes,,,,
+27,C secondary road,2037891,NC 42,,Lee,,,30000042053,NC-42,16.683,9.3,BD,NC-42,053,yes,,,,

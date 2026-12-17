@@ -20,7 +20,7 @@ step "workbench module tests"           node "$T/workbench.test.js" "$WREF" "$WC
 step "workbench look"                   node "$T/look.test.js" workbench "$WREF" "$WC" "$OUT/look"
 step "graph cross-check (workbench)"    node "$T/graph_crosscheck.js" "$WC" "$OUT/graph_crosscheck.json"
 S=$T/fixtures/stored_network
-step "workbench on the network stored in the page: same input and results as live NCDOT, 10 scenarios x 2 areas (15 Dec, ledger L79)" node "$T/stored_network.test.js" "$WC" "$S/check4_inputs.json.gz" "$S/check4_graphs_out.json"
+step "workbench on the network stored in the page: same input as live NCDOT, results as 1.9.7, 10 scenarios x 2 areas (15 Dec, ledger L79, L88)" node "$T/stored_network.test.js" "$WC" "$S/check4_inputs.json.gz" "$S/check4_graphs_out.json" "$S/stored_network_expect_1.9.7.json"
 step "workbench carriageway across a stretch recorded under another interstate (14 Dec, ledger L77)" node "$T/concurrency_carriageway.test.js" "$WC"
 step "incident log trial and variants"  sh "$T/incident_log.test.sh" "$LREF" "$LC" "$OUT/incident_log"
 step "incident log look"                node "$T/look.test.js" incident_log "$LREF" "$LC" "$OUT/look" "$T/fixtures/saved_entries.json"
@@ -32,8 +32,11 @@ step "incident log lane view (Austin's 4 Dec test entry)" node "$I/lane_view.tes
 step "incident log shoulder entry moved to a lane (Austin's 4 Dec export)" node "$I/shoulder_to_lane.test.js" "$LC" "$F/austin_export_2026-12-04_shoulder_to_lane.json"
 step "incident log snapshot on a Business route (Austin's US 70 BUS entry)" node "$I/bus_snapshot.test.js" "$LC" "$F/austin_export_2026-12-04_shoulder_to_lane.json"
 step "incident log snapshot on a stretch two interstates share: side from the route's own inventory digit (14 Dec, ledger L77)" node "$I/concurrency_side.test.js" "$LC" "$F/austin_export_2026-12-04_shoulder_to_lane.json"
+step "incident log snapshot at typed coordinates: placed on the entry's carriageway within 100 ft, else not placed (15-16 Dec, ledger L93, L96)" node "$I/typed_coordinates.test.js" "$LC" "$F/austin_export_2026-12-04_shoulder_to_lane.json"
 step "incident log in two tabs (Austin's cleared log refilled, 4 Dec)" node "$I/two_tabs.test.js" "$LC" "$F/austin_export_2026-12-04_stale_shift_date.json"
 step "incident log new line on an empty log (Austin's 5 identical entries, 4 Dec)" node "$I/new_line_lanes.test.js" "$LC"
+step "incident log one record per moment: no reopened, cleared or initial closure logged twice (16 Dec, ledger L98)" node "$I/one_record.test.js" "$LC" "$F/austin_test_2026-12-04_lane_moves.json"
+step "incident log lane counts kept after clearing (17 Dec, ledger L99)" node "$I/kept_lanes.test.js" "$LC" "$F/austin_screenshot_2026-12-17_cleared_lanes.json"
 step "incident log random actions, empty log (seed 31)" node "$I/random_actions.test.js" "$LC" "$F/empty_log.json" 31 60
 step "incident log random actions, Austin's lane test (seed 42)" node "$I/random_actions.test.js" "$LC" "$F/austin_test_2026-12-04_lane_moves.json" 42 60
 step "incident log shift buttons: Export, Import, New shift, Clear All, Undo (5 Dec)" node "$I/shift_flows.test.js" "$LC" "$F/austin_export_2026-12-04_stale_shift_date.json" "$F/austin_test_2026-12-04_lane_moves.json"
@@ -48,6 +51,9 @@ step "app: the workbench's and the incident log's logic run from their source, a
 step "app: map editing (snap, follow roads, control points, undo, polygon select, turn by turn)" node "$T/app/editor.test.mjs"
 app_file() { node "$HERE/app/build.mjs" "$OUT/ncdot_operator_app.html" && node "$T/app/app.test.js" "$OUT/ncdot_operator_app.html" "$OUT/app" "$WC" "$LC"; }
 step "app: one incident through the one interface, edited on the map, same results as the two pages (demo)" app_file
+# The geometry map (since the third handoff, 17 Dec, D43): its offline test answers every NCDOT request from the stored live runs
+# of 15-16 Dec kept in the project's records snapshot (ledger L94 to L97).
+step "geometry map: pin placed on the named road, form filled from the milepost tool, choice lists, Return Route SQL checked (ledger L94-L97)" node "$HERE/handoff/project_records_2026-12-17/proposed/return_route_events_2026-12-15/tests/geometry_map_place.test.js" "$HERE/geometry_map/ncdot_geometry_map_offline.html"
 # The other tools (since the 10 Dec handoff; see handoff/TOOLS.md). Python 3 standard library only.
 icm() { (cd "$HERE/icm_engine" && for t in test_icm_matrix test_icm_schema_sqlite test_icm_schema_variants test_icm_real_data; do python3 -B -W ignore "$t.py" || exit 1; done); }
 step "ICM engine: 72 tests (11 engine, 35 SQLite schema, 14 schema variants, 12 on the real backend rows)" icm

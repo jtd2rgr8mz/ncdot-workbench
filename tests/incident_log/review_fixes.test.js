@@ -164,9 +164,12 @@ async function snapshot(p,incId){
     const form=await p.evaluate(()=>({n:document.querySelector("#evform select[data-lc='n']").value,special:document.querySelector("#evform select[data-lc='special']").value,
       blocked:[...document.querySelectorAll('#lanediag .bk')].map(x=>x.getAttribute('data-lane')+':'+x.querySelector('.nm').textContent)}));
     await p.click("[data-act='saveEv']"); await p.waitForTimeout(300);
-    const saved=await p.evaluate(()=>{const ev=IncidentLog.state.incidents[0].events.filter(x=>x.type==='lanes').slice(-1)[0];return {names:ev.patch.layout.names,blocked:ev.patch.blocked,special:ev.patch.special};});
+    // Since the project's L98 and L99 (17 Dec, D43) a lanes entry saved at a time that already holds one saying the same thing is
+    // not added again (one record per moment), so the saved state is read from the lanes entry at the start time, and the
+    // number of lanes entries must not grow.
+    const saved=await p.evaluate(()=>{const evs=IncidentLog.state.incidents[0].events.filter(x=>x.type==='lanes'),ev=evs.filter(x=>x.at==='2026-12-10T08:00').slice(-1)[0];return {count:evs.length,names:ev.patch.layout.names,blocked:ev.patch.blocked,special:ev.patch.special};});
     check('5. Start resets the Lanes form to the start’s 2-lane layout, its blocked lane and no special location',
-      form.n==='2'&&form.special===''&&form.blocked.join()==='L1:Center Right'&&saved.names.length===2&&saved.blocked.join()==='L1'&&saved.special==='',{form,saved});
+      form.n==='2'&&form.special===''&&form.blocked.join()==='L1:Center Right'&&saved.count===2&&saved.names.length===2&&saved.blocked.join()==='L1'&&saved.special==='',{form,saved});
     await ctx.close();
   }
 

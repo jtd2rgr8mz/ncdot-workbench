@@ -18,8 +18,12 @@ that isn't one, then ranking what remains. Laying out the courses is how the bes
 choosing. Removing options that have no reality or value before anything is ranked is what stops accidental or
 incorrect planning: a choice can't land on a course that doesn't exist or doesn't help.
 
-Where NCDOT's data can't settle something, that is not a failure of the method. It is where the machine hands the
-question to a human reviewer, and the method is built around those points.
+Where the search can't settle something, that is not a failure of the method and is never reported as a failed route.
+It becomes a named Claude-review question: Claude works it from every source it can reach and settles it where the
+evidence does. Only a question that every source leaves open goes to the human reviewer (Austin), with what was checked.
+The method is built around those points. (Austin, 15 Dec 2026: "Gaps in route rules should be identified as specific
+Claude-review (You) questions, not treated as route failures or passed to me the user until you're sure you've
+exhausted your options." See "Claude review, then the reviewer" below.)
 
 ## What a course is
 A course leaves the affected carriageway by one of its own off-ramps upstream of the closure, follows surface roads,
@@ -27,7 +31,7 @@ and rejoins the same carriageway by one of its own on-ramps downstream of the cl
 - the message signs upstream of its exit;
 - the camera that can see each turn;
 - its added distance compared with the normal route;
-- its open reviewer questions.
+- its open questions: first Claude-review questions, then whatever Claude review leaves for the reviewer.
 
 ## Rules that remove options
 Each rule can be checked on the NCDOT road data already pulled for locating and mapping (segment geometry, RouteID,
@@ -246,9 +250,47 @@ courses on its own, and live NCDOT data wins wherever the two disagree:
   them to the public;
 - the county and division polygons give an independent cross-check of the county for a given point.
 
-## Handing off to the reviewer
-Each gap the data can't settle becomes a yes/no question at a specific place on a specific course, with the camera that
-can answer it. For example: "SR-1652 at NC-54: is this an at-grade intersection? Camera CCTV05-I40-287W_HARRISON is
+## Claude review, then the reviewer
+Each gap the search can't settle becomes a yes/no question at a specific place on a specific course, with the camera that
+can answer it. Since 15 Dec 2026 it is first a **Claude-review question**: Claude works it before anyone else sees it.
+
+**What Claude checks, by kind of question** (sources read on 15 Dec 2026; all reachable from the built-in browser, none
+from the container). Each answer records the source, the RouteID and measures, and whether it was run, read or inferred.
+- *At-grade or not* (any surface-road contact): NCDOT structure records (`NCDOT_Structures`, already in the workbench's
+  bridge rule); the roads attribute layers `NCDOT_RoadNC/RoadNC_RoadData/MapServer` 41 Facility (`GS Ramp` = grade
+  separated, `Non-GS Ramp` = at grade) and 4 Access Control (`Full` = no at-grade access); then aerial imagery at the
+  point.
+- *Which way a ramp runs*: RoadData 16 Travel Direction. Its `Direction` codes name the carriageway, not the
+  measure direction (domain read live 15 Dec 2026): `OI` Oneway Inventory, `OO` Oneway Opposite, `BD` Bidirectional,
+  also `NB`, `SB`, `EB`, `WB`, `CW`, `CC`. A one-way piece runs along its own digitized geometry, first vertex to last,
+  whether it is `OI` or `OO` (checked: Western Blvd 40401012092 is `OO` and is digitized with measure rising 0.157 to
+  4.502 in its travel direction). So set the course's travel against the piece's geometry, not against the code; then
+  the ramp's own name ("… To I 40 Ramp EB"); NCDOT's exit table.
+- *Whether a turn is permitted*: RoadData 22 and 27 turn-lane types (a turn lane shows the movement is provided; `No
+  Peak` restricts it), 23 Median (a positive barrier blocks a left turn across it except at an opening), 16 one-way
+  direction of the road turned onto; then aerial imagery (turn lanes, arrows, median openings) and the named camera.
+- *Trucks*: RoadData 13 Truck Network (2, 3, 4 = trucks prohibited, 5 = designated truck route), 11 Strategic Highway
+  Network, 6 Functional Class, structure clearances; imagery for tight turns.
+- *Capacity*: RoadData 29 Through Lane count, 6 Functional Class, 23 Median, 28 Speed Limit (sparse: 223 rows
+  statewide).
+- *Toll roads*: RoadData 12 Toll.
+- *Another incident or a work zone*: live TIMS incidents (ArcGIS Online `NCDOT_TIMS_Incidents`), NCDOT active
+  construction projects (`NCDOT_RoadProjects/NCDOT_ActiveConstructionProjects`), MS2 traffic events.
+- *Where the incident sits relative to the ramps*: the incident's measure (from NCDOT's mile-marker signs where they
+  settle it) against the ramps' measures.
+- *Which carriageway a ramp serves*: the ramp's name, its travel direction, NCDOT's exit table.
+- *A location the computed one corrected*: NCDOT's signs, county layer and exit table.
+- *No course found* (never reported as a failure): the 6 mi area after the 3 mi one; county-line joins; a stretch
+  recorded under another route (both carriageways); the stored network against live NCDOT; the incident's position
+  against the ramps; agency ICM routes. Only then "no course", with what was tried.
+
+**Outcome of each question**, shown with it: *settled by Claude* (yes or no, with the evidence; a "no" removes the movement
+exactly as a reviewer's "no" does), *evidence, not settled* (what the data shows and what is still missing), or *for the
+reviewer after Claude review* (every source above was tried; it names them). Signal retiming with the local owner and
+policy questions (for example whether approval has been given) can't be settled from data: Claude records what the data
+shows and passes them on.
+
+The questions that remain go to the reviewer as before: For example: "SR-1652 at NC-54: is this an at-grade intersection? Camera CCTV05-I40-287W_HARRISON is
 706 ft away."
 
 Questions go out for the leading course. A "yes" confirms it as the best detour. A "no" removes that movement or ramp
@@ -282,28 +324,45 @@ A "no" on a manual-based question does not remove a movement the way a junction 
 the flag on that course. The exception is a "no" to "has approval been given" for a course in the prohibited band, which
 leaves that course unusable until approval is given.
 
-## Where the tools stand (brought to 2026-11-27)
+## Where the tools stand (brought to 2026-12-15)
 None of these is part of this skill; they live in Austin's files and the "transport" Project, whose `claude/index.md`
-says which copy of each tool is current. As of 2026-11-27:
-- **The workbench is the one detour tool:** `unified/ncdot_detour_workbench.html`, version 1.9.2. Since 1.8.4 it adds
+says which copy of each tool is current. As of 2026-12-15:
+- **The workbench is the one detour tool:** `unified/ncdot_detour_workbench.html`, version 1.9.7. Since 1.8.4 it adds
   the 1.9 search rules (each junction once, no second exit, a same-street reversal over 150 degrees is a U-turn, decided
   2026-11-21), the 40 ft tie for equally near cameras, county pieces joined within 60 ft, reviewer answers kept per
-  movement, the feeding-road sign checks of 1.8.5, and in 1.9.2 the ramp exception to the bridge rule (above). The page
-  was seen loading live for all ten scenarios on 2026-11-27 (NCDOT replies relayed from a browser): #1 gave the same two
-  courses as on the 2 Nov network, +1.23 and +1.75 mi on live data (8.30 and 8.82 mi in total; the totals differ from the
-  2 Nov network's 8.70 and 9.22 because the loaded stretch of I-40 differs, so quote added miles).
+  movement, the feeding-road sign checks of 1.8.5, the ramp exception to the bridge rule (1.9.2, above), the sign check
+  on route evidence only (1.9.3, 14 Dec), the affected carriageway followed across a stretch NCDOT records under another
+  interstate (1.9.4, 14 Dec), NCDOT's road network stored in the page so any of the ten scenarios loads with no
+  connection and live loads are checked against it (1.9.5, 15 Dec), and the scenario positions taken from NCDOT's
+  mile-marker signs wherever the scenario card gives a mile marker and the signs settle it (1.9.6, 15 Dec: #1, 2, 3, 5,
+  6, 7, 8; #5 is no longer APPROXIMATE). #4 and #9 name a place, and #10 has no usable sign near MM 96, so those three
+  stay on their device anchors. 1.9.7 (15 Dec) keeps a ramp apart from any road it bridges over or under, not only an
+  interstate, where the ramp's route goes on through the contact and an NCDOT bridge record (or a contact Claude
+  checked on imagery) places the two at different levels: the Claude review found #6's and #10's leading courses
+  turning off a ramp onto a road it crossed on a bridge.
 - **Route Tracer V8** is a record since 2026-11-19, not a working tool.
 - **The detour engine** (`detour_engine/`) is a record of the 2026-11-11 rules on the 2 Nov capture; it reruns from the
   Project's lineage folder and reproduces the 2026-11-11 report, and it still returns #1's superseded set (no bridge
   records in the capture).
-- **Course lists:** the current live lists for all ten scenarios, on 1.9.2, are in the Project's
-  `proposed/workbench_1.9.2_2026-11-27/checks/`. `claude/ncdot_ten_scenario_detours_2026-11-14.md` (the workbench 1.8
-  engine) still shows how each rule changes the results; it predates the 1.9 rules, so its lists for #3, #7, #8 and #9
-  may include courses no longer returned.
+- **Course lists:** the current lists for all ten scenarios, on 1.9.7 and the network stored in the page, are in the
+  Project's `proposed/claude_review_2026-12-15/` (with every leading course's questions worked by Claude); the 1.9.6
+  lists, in `proposed/scenario_positions_from_signs_2026-12-15/`, differ for #6 and #10 only.
+  Moving onto the signs changed the lists of #2, #7 and #8 and the totals of #1, #5 and #6 (run). The 1.9.2 lists of
+  2026-11-27 in `proposed/workbench_1.9.2_2026-11-27/checks/` are at the old positions: a record.
+  `claude/ncdot_ten_scenario_detours_2026-11-14.md` (the workbench 1.8 engine) still shows how each rule changes the
+  results; its lists are at the old positions and predate the 1.9 rules.
 - **The ICM engine** (`icm_engine/`, engine 1.1) has the center's matrix rows since 2026-12-04, so stage I resolves
   real responses; signal plans and trailblazers are out of scope (decided 2026-12-04). The incident log's ICM zones
   include I-26 exit 1B since 2026-12-04 (the backend's `DMI26E1-31` start).
-- **Still in no tool:** the SOP flags and question kinds of 2026-11-09, as listed below.
+- **Still in no tool:** the SOP flags and question kinds of 2026-11-09, as listed below, and the Claude-review step
+  (above): the workbench lists its questions for the reviewer but does not yet mark which ones Claude has worked.
+
+### The state on 2026-11-27
+Kept as the record; the section above supersedes it. On 2026-11-27 the working copy was 1.9.2, seen loading live for
+all ten scenarios (NCDOT replies relayed from a browser): #1 gave the same two courses as on the 2 Nov network, +1.23
+and +1.75 mi on live data (8.30 and 8.82 mi in total; the totals differ from the 2 Nov network's 8.70 and 9.22 because
+the loaded stretch of I-40 differs, so quote added miles). The live lists of that day are in
+`proposed/workbench_1.9.2_2026-11-27/checks/`.
 
 ### The state on 2026-11-19
 Kept as the record; the section above supersedes it.

@@ -1,0 +1,28 @@
+n,DriveNC Id,event road,event direction (text),county,event MM,Return Route request,parts returned,Shape_Length ft,pin to named route ft,other carriageway ft,part used,part distance ft,Return Route M at snap,Identify on snap RouteID,route,Direction,Identify milepost,offset of snap ft,M equals milepost,Identify alone (15 Dec),signed MP from signs,signed - event MM,verdict
+1,2432035,US-25,S,Madison,,US Route 25 Normal Route,3,160259,1.2,,2,1.2,26.836,20000025057,US-25,BD,26.836,-0.0,yes,US-25 BD 26.836,,,same as Identify alone
+2,2676261,I-485 Outer,Outer,Mecklenburg,,Interstate 485 Normal Route,2,692908,8.4,94.6,1,8.4,32.22,10900485060,I-485,CC,32.22,-0.0,yes,I-485 CC 32.22,64.11,,same as Identify alone
+3,2676299,US-421,N,Forsyth,,US Route 421 Normal Route,2,291773,8.7,77.2,0,8.7,18.6,20000421034,US-421,NB,18.6,-0.0,yes,RMP-7069 OI 0.002,,,corrected: Identify alone gave RMP-7069 OI
+4,2676323,US-1,S,Moore,,US Route 1 Normal Route,11,256241,6.4,,8,6.4,8.863,20000001063,US-1,BD,8.863,0.0,yes,US-1 BD 8.863,,,same as Identify alone
+5,2676351,I-85,N,Cleveland,,Interstate 85 Normal Route,2,86830,5.1,81.1,0,5.1,4.999,10000085023,I-85,NB,4.999,0.0,yes,I-85 NB 4.999,5.03,,same as Identify alone
+6,2676410,I-77,S,Mecklenburg,,Interstate 77 Normal Route,6,319421,5.1,49.9,1,5.1,23.632,10400077060,I-77,SB,23.632,-0.0,yes,I-77 SB 23.632,6.46,,same as Identify alone
+7,2676427,US-15,N,Durham,,US Route 15 Normal Route,2,188198,0.0,91.3,0,0.0,2.762,20000015032,US-15,NB,2.762,-0.0,yes,US-15 NB 2.762,,,same as Identify alone
+8,2032980,I-77,S,Yadkin,82,Interstate 77 Normal Route,2,145230,25.8,92.4,1,92.4,0.496,10400077099,I-77,SB,0.496,-0.0,yes,I-77 NB 13.261,82.01,0.01,corrected: Identify alone gave I-77 NB
+9,2032985,I-95,N,Johnston,94.5,Interstate 95 Normal Route,2,320504,7.0,53.9,0,7.0,16.459,10000095051,I-95,NB,16.459,-0.0,yes,I-95 NB 16.459,94.33,-0.17,same as Identify alone
+10,2675010,I-485 Outer,Outer,Mecklenburg,0.4,Interstate 485 Normal Route,2,692908,2.7,125.3,1,2.7,28.531,10900485060,I-485,CC,28.531,0.0,yes,I-485 CC 28.531,0.32,-0.08,same as Identify alone
+11,2675046,I-485 Inner,Inner,Mecklenburg,51.2,Interstate 485 Normal Route,2,692908,1.3,93.8,0,1.3,20.561,10800485060,I-485,CW,20.561,0.0,yes,I-485 CW 20.561,51.14,-0.06,same as Identify alone
+12,2675110,I-485,Outer,Mecklenburg,56.4,Interstate 485 Normal Route,2,692908,9.1,85.2,1,9.1,39.833,10900485060,I-485,CC,39.833,-0.0,yes,I-485 CC 39.833,56.41,0.01,same as Identify alone
+13,2675453,I-26,W,Buncombe,37,Interstate 26 Normal Route,6,112039,0.1,70.0,2,0.1,4.258,10600026011,I-26,WB,4.258,0.0,yes,I-26 WB 4.258,37.13,0.13,same as Identify alone
+14,2675690,I-40,W,Haywood,16,Interstate 40 Normal Route,2,386939,0.9,33.2,0,0.9,20.903,10600040044,I-40,WB,20.903,0.0,yes,I-40 WB 20.903,15.8,-0.2,same as Identify alone
+15,2063733,I-85,,Davidson,87,Interstate 85 Normal Route,6,237313,15663.7,,1,15663.7,13.838,10400085029,I-85,SB,13.838,0.0,yes,US-29 SB 14.97,,,"pin is 15,664 ft from I-85 in Davidson: not placed"
+16,2638677,I-73,N,Montgomery,52,Interstate 73 Normal Route,2,258506,10.9,117.6,0,10.9,16.79,10000073062,I-73,NB,16.79,-0.0,yes,I-73 NB 16.79,52.14,0.14,same as Identify alone
+17,2657148,I-587,E,Pitt,74,Interstate 587 Normal Route,2,139839,2189.6,,0,2189.6,0.0,40401467074,SR-1467,OO,2.515,-0.01,no (+2.515),US-264 EB 15.934,,,"pin is 2,190 ft from I-587 in Pitt: not placed"
+18,2658016,I-140,W,Brunswick,10.5,Interstate 140 Normal Route,2,109713,0.3,70.5,1,0.3,0.932,10600140010,I-140,WB,0.932,-0.0,yes,I-140 WB 0.932,10.28,-0.22,same as Identify alone
+19,2667578,I-795,N,Wayne,16.5,Interstate 795 Normal Route,2,142993,1.2,64.5,0,1.2,8.604,10000795096,I-795,NB,8.604,-0.0,yes,I-795 NB 8.604,16.74,0.24,same as Identify alone
+20,2669717,I-285,N,Davidson,86,Interstate 285 Normal Route,2,194787,3.8,94.9,0,3.8,3.052,10000285029,I-285,NB,3.052,0.0,yes,I-285 NB 3.052,,,same as Identify alone
+21,2536199,SR 1155 (U.S. 70 Westbound Service Road),W,Craven,,Secondary Route 1155 Normal Route,1,11307,6.5,,0,6.5,0.227,40001155025,SR-1155,BD,0.227,0.0,yes,SR-1155 BD 0.227,,,same as Identify alone
+22,2676171,SR-1720,,Stanly,,Secondary Route 1720 Normal Route,1,44640,0.2,,0,0.2,5.506,40001720084,SR-1720,BD,5.506,0.0,yes,SR-1720 BD 5.506,,,same as Identify alone
+23,2031362,NC 96,,Johnston,,NC Route 96 Normal Route,4,225939,2.9,,0,2.9,14.272,20000301051,US-301,BD,14.272,0.0,yes,US-301 BD 14.272,,,same as Identify alone
+24,2034688,NC 9,,Buncombe,,NC Route 9 Normal Route,1,88381,6.7,,0,6.7,0.209,30000009011,NC-9,BD,0.209,-0.0,yes,NC-9 BD 0.209,,,same as Identify alone
+25,2034711,NC 9,,Henderson,,NC Route 9 Normal Route,1,14719,1.0,,0,1.0,25.614,20000064045,US-64,BD,25.614,0.0,yes,US-64 BD 25.614,,,same as Identify alone
+26,2034734,NC 53,,Onslow,,NC Route 53 Normal Route,6,184824,3.5,65.6,4,3.5,22.939,30400053067,NC-53,SB,22.939,0.0,yes,NC-53 SB 22.939,,,same as Identify alone
+27,2037891,NC 42,,Lee,,NC Route 42 Normal Route,4,130587,9.3,,0,9.3,16.683,30000042053,NC-42,BD,16.683,0.0,yes,NC-42 BD 16.683,,,same as Identify alone

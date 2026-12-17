@@ -8,10 +8,14 @@
 //     (check4_graphs_out.json); junction and edge counts too, except scenario 5's 3-mile run (the edge piece);
 //  3. the page opens on the stored network for scenario 1 (pulled 15 Dec 03:37 UTC, which is 14 Dec 10:37 PM in North Carolina;
 //     the page shows the local date), with the sign area from the store, and no page errors.
-// Usage: node stored_network.test.js <workbench page> <check4_inputs.json.gz> <check4_graphs_out.json>
+//  Since 1.9.7 (15 Dec 2026, L88) step 2 compares with 1.9.7's own results on the stored input (<expect>), because the
+//  ramp-crossing rule changes junctions in every scenario; how they differ from 1.9.4's, and the imagery checks of every
+//  course that went away, are in proposed/claude_review_2026-12-15/. Without <expect>, step 2 compares with 1.9.4 as before.
+// Usage: node stored_network.test.js <workbench page> <check4_inputs.json.gz> <check4_graphs_out.json> [<expect>]
 const {chromium} = require("playwright"), fs = require("fs"), zlib = require("zlib"), path = require("path");
-const [page_, inputs_, graphs_] = process.argv.slice(2);
+const [page_, inputs_, graphs_, expect_] = process.argv.slice(2);
 const runs = JSON.parse(zlib.gunzipSync(fs.readFileSync(inputs_))), ref = JSON.parse(fs.readFileSync(graphs_, "utf8")).runs;
+const EXP = expect_ ? JSON.parse(fs.readFileSync(expect_, "utf8")).runs : null, VS = EXP ? "1.9.7 on the stored input" : "1.9.4 on live";
 const canon = f => JSON.stringify(Object.keys(f.attributes).sort().map(k => [k, f.attributes[k]])) + JSON.stringify(f.geometry);
 const KNOWN_LIVE = {"5_15840": ["segs", "devs"], "5_31680": ["devs"], "6_31680": ["devs"]};   // check 4's own findings
 (async () => {
@@ -38,9 +42,9 @@ const KNOWN_LIVE = {"5_15840": ["segs", "devs"], "5_31680": ["devs"], "6_31680":
     const want = KNOWN_LIVE[key] || [];
     ok(exact, `${key}: stored input = check 4's cut from the full store (${kinds.map(k => k + " " + got.raw[k].length).join(", ")})`);
     ok(JSON.stringify(vsLive) === JSON.stringify(want), `${key}: against live 15 Dec 05:00 UTC, differs only where check 4 found NCDOT changes (${vsLive.join(", ") || "none"})`);
-    const r = ref[key].live, s = got.res, drop = o => Object.assign({}, o, {nodes: 0, edges: 0});
+    const r = EXP ? EXP[key] : ref[key].live, s = got.res, drop = o => Object.assign({}, o, {nodes: 0, edges: 0});
     const same = JSON.stringify(key === "5_15840" ? drop(s) : s) === JSON.stringify(key === "5_15840" ? drop(r) : r);
-    ok(same, `${key}: courses, routes and window = 1.9.4 on live (${s.courses.length} courses; quick ${s.quick.normal}/${s.quick.primary && s.quick.primary.mi}/${s.quick.alternate && s.quick.alternate.mi})` + (key === "5_15840" ? `; junctions/edges ${s.nodes}/${s.edges} vs live ${r.nodes}/${r.edges}` : ""));
+    ok(same, `${key}: courses, routes and window = ${VS} (${s.courses.length} courses; quick ${s.quick.normal}/${s.quick.primary && s.quick.primary.mi}/${s.quick.alternate && s.quick.alternate.mi})` + (key === "5_15840" ? `; junctions/edges ${s.nodes}/${s.edges} vs live ${r.nodes}/${r.edges}` : ""));
   }
   ok(errs.length === 0, "no page errors" + (errs.length ? ": " + errs.join(" | ") : ""));
   await b.close(); console.log(fail ? "FAILED " + fail : "ALL PASS"); process.exit(fail ? 1 : 0);
