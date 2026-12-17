@@ -1,4 +1,4 @@
-# Everything still open, from both records (10 Dec 2026; section D added 15 Dec)
+# Everything still open, from both records (10 Dec 2026; section D added 15 Dec, section E 17 Dec)
 
 One list. Items from the claude.ai project's index ("Open items", `project_records/claude/index.md`) keep their wording's substance and name where the detail is. Items from this repository's `DECISIONS.md` Open list are summarised in section C; that list stays the live one for them. Closed items are not repeated here; the index keeps them with how they closed.
 
@@ -41,16 +41,31 @@ From the project's index, "Open items", and its ledger as of 15 Dec (`project_re
 |---|---|---|---|
 | N1 | The shared-segment rule (P1) is now applied in the app (D39) and, for which carriageway a piece is, in workbench 1.9.4 and the incident log (L77). Still not checked: whether the geometry map and the incident log's lists and snapshot map show a shared stretch twice | `RULES.md` 10 Dec and 14 Dec; L61, L77, D39 | anyone to check; user's yes for a change |
 | N2 | Turn-by-turn text (P5): the app writes one turn per sentence from the path, as a draft (D39); the workbench page itself still has none | D39 | user, to scope |
-| N3 | The joined incident log `a7f1b3d4…` (D42) is in neither record's working copy. The project's working copy `8adc2d96…` lacks D37's eight review fixes | D42; `TOOLS.md` A2 | user's yes, then a project ledger row |
-| N4 | The skill build of 14 Dec waits for the user to upload it (`ncdot-traffic-incident-mapper_build_2026-12-14.skill`, in the project and in `~/Downloads`); this repository's reference copy already has its two changed files | `project_records_2026-12-15/proposed/skill_build_2026-12-14/README.md`; L75, L76 | user |
+| N3 | Updated 17 Dec (D43): the joined incident log is now `c077c23c7f95e535…` (the project's source to L100 with D37), and it is in neither record's working copy. The project's working copy `3c507bbd…` still lacks D37's eight review fixes. Adopting D37 in the project is the user's call | D42, D43; `TOOLS.md` A2 | user's yes, then a project ledger row |
+| N4 | Closed 15 Dec: the 14 Dec build was never uploaded; it was superseded by the 15 Dec build, which the user installed (L83, L85), and later builds (N12) | L85 | none |
 | N5 | The embedded routing network's next steps: a prebuilt graph (real junctions, directed edges, stored turns), the incident log on the same network, a script to refresh the store from NCDOT, and entering an incident at any milepost (the store covers every interstate). Device positions stay checked live: NCDOT moved one sign and removed another between pulls | `project_records_2026-12-15/proposed/embedded_routing_network_2026-12-15/README.md`; L78 to L80 | anyone, in the order the plan gives |
 | N6 | The operator app carries the stored network (its workbench header includes it, so its page is 14.3 MB) but its Demo and Live modes do not use it yet: Demo runs on the embedded scenario 1 network | `app/lib/engines.js`; D42 | anyone |
 | N7 | Exit mile markers left as they were in L75: I-87 (NCDOT's signs disagree with the exit numbers by about 0.9 mi, so the signs are in doubt), I-295 exits 1 to 12, I-485, concurrencies, I-785 and I-795 | `project_records_2026-12-15/proposed/interstate_route_segments_2026-12-14/README.md`; L75 | NCDOT data, then anyone |
 | N8 | Exit-list movements NCDOT could not confirm: of 61 movement clauses, 14 have ramps named by exit in NCDOT's data (13 agree, 1 corrected); 47 stay as the list says, unverified. A second source (HighwayExitsER, P7, or imagery) could check them | `project_records_2026-12-15/proposed/route_movement_evidence_2026-12-14/README.md`, sections 4 and 5; L68 | anyone with the second source |
 | N9 | The ERM full-row proposal (row 2's DETAILS read in full) is not in force and optional; it needs the user's yes and their ERM export, which names operators and stays with them | `project_records_2026-12-15/proposed/erm_logging_fullrow_2026-12-14/README.md`; L69 | user |
 | N10 | The embedded-versus-live recommendation for each dataset is a proposal, not in force; its Surry and Yadkin finding was applied (L71) | `project_records_2026-12-15/proposed/live_data_review_2026-12-14/README.md`; L70 | user |
-| N11 | The project's records of D36 to D42 (this repository's work since 10 Dec) are entered in the project's ledger by the session of this handoff; the project's own index rows for the joined build wait for N3 | the project's ledger after L80 | Claude in the project, then user for N3 |
+| N11 | Closed 15 Dec: entered in the project's ledger as L81 and L82 | L81, L82 | none |
 
 ## C. This repository's own open list
 
 Kept in `DECISIONS.md`, "Open" (read, 10 Dec): replacing the stored test networks; a live check for the incident log's NCDOT lookups; the GitHub ruleset on `main` (only the user can set it); deleting ten merged branches (decided D30, the user's step on GitHub); turning the push check on automatically in cloud sessions; whether a variant-recording mismatch should fail `npm test`; the decisions in agenda item 1's plan (the bridge check's 300 ft and exact names); hosting, sign-in and storage for the app (D22); return-later items R1 to R5, R7 and R8 (D24); whether the SOP text should be kept here (D23); continuing the Courses question export through all scenarios (D31).
+
+## E. Opened 15 to 17 Dec (the project's ledger L83 to L100, and the third handoff, D43)
+
+From the project's index, "Open items", and its ledger as of 17 Dec (`project_records_2026-12-17/`), and from bringing that work here. Sections A to D still stand, with N3, N4 and N11 updated above.
+
+| # | Item | Detail | Whose step |
+|---|---|---|---|
+| N12 | The skill's 16b build (`ncdot-traffic-incident-mapper_build_2026-12-16b.skill`, `93db7288…`, tree `230770dd030d`) waits for the user to upload it in claude.ai; the 16 Dec build is installed. This repository's `skill/` already holds 16b's files. After the upload, the installed tree is checked with `scripts/skill_tree_hash.py` | `project_records_2026-12-17/proposed/skill_build_2026-12-16b/README.md`; L97 | user |
+| N13 | The workbench does not mark a course's turn questions as Claude-review questions or record what Claude checked for each (the rule, route-data rule 10, is followed by hand; the 15 Dec review's records are in `project_records_2026-12-17/proposed/claude_review_2026-12-15/`) | L84, L89 | anyone, then the user's yes |
+| N14 | The workbench does not check whether a rest area on a course is open; the reviewer checks DriveNC (route-data rule 13). An automatic check was offered, not requested | L91 | user, if wanted |
+| N15 | From the Identify Route Milepost and Return Route tests: where I-587 ends (an event pin 2,190 ft past the route's recorded end), and where the "I-85 MM 87" DriveNC event is; the sign of the tool's `Distance` field rests on one road | `project_records_2026-12-17/proposed/identify_route_milepost_events_2026-12-15/README.md`; L92, L96 | NCDOT data, then anyone |
+| N16 | The geometry map has not been run end to end live (its requests were run live in the tests of 15 and 16 Dec, but the browser used cannot open a local file). Where the map belongs among the apps was answered only as a recommendation | `geometry_map/README.md`; L94, L95 | a person with a browser |
+| N17 | The full location snapshot of the incident log has not been run end to end live (injecting its code by hand would break the no-hand-copy rule) | project memory; L60 | a person with a browser |
+| N18 | The project's record of this third handoff (D43) is a row in the project's ledger after L100, entered by the session of this handoff; the project's working copies do not change | the project's ledger | Claude in the project |
+

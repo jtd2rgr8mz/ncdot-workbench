@@ -1,13 +1,13 @@
 # The claude.ai project's records, copied on 17 Dec 2026
 
-Byte-for-byte copies of the claude.ai project "transport" files that the third handoff (`../README.md` section 7, decision D43) brought, taken on 17 Dec 2026 with the project's ledger at row L99. `SHA256SUMS` lists each file's checksum, which equalled the project file's when copied (run). Like `../project_records/` (10 Dec) and `../project_records_2026-12-15/` (15 Dec), both unchanged, these are records: they are not edited here.
+Byte-for-byte copies of the claude.ai project "transport" files that the third handoff (`../README.md` section 7, decision D43) brought, taken on 17 Dec 2026 with the project's ledger at row L100. `SHA256SUMS` lists each file's checksum, which equalled the project file's when copied (run). Like `../project_records/` (10 Dec) and `../project_records_2026-12-15/` (15 Dec), both unchanged, these are records: they are not edited here.
 
 Read them as `../project_records/README.md` says: paths inside them are the project's paths under its `knowledge/` folder (`../RECONCILIATION.md` sections 4, 6 and 7 map them to this repository); "working copy", "current" and "in force" mean the project's state on 17 Dec; "Austin" is the user; "L<n>" is a row of the project's ledger and "D<n>" a decision of this repository.
 
 | File | What it is |
 |---|---|
-| `claude/index.md` | The project's index on 17 Dec: every tool's working copy, version, checksum and history, the proposals, findings and open items. Its header line lists every change from L83 to L99 |
-| `proposed/LEDGER.md` | Every decision on a proposal, L1 to L99, and the list of undo diffs (`proposed/_history/`, kept in the project) |
+| `claude/index.md` | The project's index on 17 Dec: every tool's working copy, version, checksum and history, the proposals, findings and open items. Its header line lists every change from L83 to L100 |
+| `proposed/LEDGER.md` | Every decision on a proposal, L1 to L100, and the list of undo diffs (`proposed/_history/`, kept in the project) |
 | `claude/ncdot_route_data_ways_of_working.md` | The standing rules for NCDOT route data, now rules 1 to 16 (9 to 16 are new since 15 Dec: positions from mile-marker signs, Claude-review questions, read a field's domain, a junction in the data is a claim about the ground, rest areas, Identify Route Milepost, Return Route, Return Route's codes). Read before any work on routes, mileposts or concurrencies |
 | `unified/README.md` | Workbench builds 1.8.4 to 1.9.7 |
 | `proposed/scenario_positions_from_signs_2026-12-15/` | Workbench 1.9.6 (L83): the scenarios placed at NCDOT's mile-marker signs; README, the source diff from 1.9.5, the scripts and their outputs |

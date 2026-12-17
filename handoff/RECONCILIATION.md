@@ -99,3 +99,41 @@ Paths, project to repository, added by this handoff (section 4 still holds for t
 | `proposed/modular_restructure_2026-11-28/tests/inputs/ncdot_{counties_divisions,sign_mileposts}_2026-12-14.txt` | `tests/fixtures/incident_log/` |
 | `proposed/embedded_routing_network_2026-12-15/full_pull/check4_{inputs.json.gz,graphs_out.json}` | `tests/fixtures/stored_network/` |
 | `claude/ncdot_route_data_ways_of_working.md`, `claude/index.md`, `proposed/LEDGER.md`, `unified/README.md`, the proposals' READMEs, the network store | `handoff/project_records_2026-12-15/` (same paths below it) |
+
+## 7. The third handoff, 17 Dec 2026 (D43)
+
+The user connected this session to the repository on 17 Dec ("We need to update from Code now, for the repo", 9:45 AM ET, read), as section 1 provides. Between the second and third handoffs only the project had changed: this repository's `main` was still the merge of the second handoff (`959b116`, run: no commit since).
+
+| Project (ledger, L83 to L100) | Repository |
+|---|---|
+| L83, L88, L89: workbench 1.9.6 and 1.9.7 | none |
+| L93, L96, L98, L99, L100: incident log builds `91a3fd8e…`, `12b683b8…`, `0aa26eb9…`, `5a1b0fb9…`, `3c507bbd…` | none (the joined build of D42 stood) |
+| L92, L94 to L97: geometry map, five steps to `f6011b41…` | none |
+| L83 to L97: skill builds 15 Dec to 16b | none |
+| L84, L87, L91, L92, L94, L96: route-data rules 9 to 16 | none |
+| L85, L86, L90: records (installs, the ICM row) | none |
+
+How they were joined:
+
+- **Workbench:** only the project had changed it, so its source was taken as is; the page built here equals the project's working copy `d3cd320c…` (run).
+- **Incident log:** the project's changes since 15 Dec start from its own line (`8adc2d96…`), which never took D37. The project's current source was committed on top of the commit that held its 15 Dec source (`a7e0eea`, branch `side/project-l99` locally) and merged into the handoff branch, so git applied only the project's new changes to the joined source. One conflict, in the import handler of `src/log/15_page_wiring.js`: D37 clears the set of checked fields on import; L98 joins duplicate entries on import. Both kept. The result is `c077c23c7f95e535…`, new to both records, as `a7f1b3d4…` was.
+- **Skill:** the 16b package's 59 files replace `skill/ncdot-traffic-incident-mapper/` (tree `230770dd030d`, run).
+- **Geometry map:** the project's working copy replaces the page (`f6011b41…`, run).
+- **Tests:** the project's three new incident log tests (`typed_coordinates`, `one_record`, `kept_lanes`, `exit_cross`) go to `tests/incident_log/` with their fixture in `tests/fixtures/incident_log/`; the changed `stored_network.test.js` goes to `tests/` with its 1.9.7 expectation in `tests/fixtures/stored_network/`; the geometry map's test runs from the records copy (below). Two of this repository's tests follow the project's intended changes: `tests/app/engines.test.mjs` expects workbench 1.9.7; the operator app (this repository's own) loads one more incident log file, `v32_interface/07_county_and_exit_narrow.js`, because L100's exit list calls `exitCross` from it (`app/lib/engines.js`); the eight stored variant recordings are this build's (they differ from D42's only in exit-list labels, L100); and check 5 of `tests/incident_log/review_fixes.test.js` reads the lanes entry at the start time (L98 no longer adds a second identical one). The project's other test files changed only in comments and paths since 15 Dec, so the repository's versions were kept.
+- **Records:** `project_records_2026-12-17/` holds the project's index, ledger, route-data rules and workbench README, the folders of the 15 to 17 Dec tests and reviews, and the skill builds' READMEs, byte for byte (`SHA256SUMS`, run; kept `-text` by `.gitattributes`, `CONTRIBUTING.md`). `project_records/` and `project_records_2026-12-15/` stay as they were.
+- **The project's tree-checksum script** for the skill is copied as `scripts/skill_tree_hash.py`.
+- **Not taken:** the project's standalone source zip (`downloads/ncdot-detour-workbench-and-incident-log.zip`, now `d0998b69…`, 133 files, building `d3cd320c…` and `3c507bbd…`): this repository replaces it (section 4). Also not taken: changes another project thread had made to the workbench source after 1.9.7 and not installed (for example `12b_answer_questions.js`); only installed work is handed off, so the workbench here is exactly the project's working copy 1.9.7.
+
+Paths, project to repository, added by this handoff (sections 4 and 6 still hold for the rest):
+
+| Project path (under `knowledge/`) | Here |
+|---|---|
+| `proposed/modular_restructure_2026-11-28/tests/{typed_coordinates,one_record,kept_lanes}.test.js` | `tests/incident_log/` |
+| `proposed/modular_restructure_2026-11-28/tests/inputs/austin_screenshot_2026-12-17_cleared_lanes.json` | `tests/fixtures/incident_log/` |
+| `proposed/modular_restructure_2026-11-28/tests/inputs/stored_network_expect_1.9.7.json` | `tests/fixtures/stored_network/` |
+| `proposed/skill_build_2026-12-16b/for_install/*.skill` (unpacked) | `skill/ncdot-traffic-incident-mapper/` |
+| `proposed/skill_build_2026-11-27/scripts/tree_hash.py` | `scripts/skill_tree_hash.py` |
+| `proposed/return_route_events_2026-12-15/tests/geometry_map_place.test.js` and the folders it reads | `handoff/project_records_2026-12-17/proposed/` (same paths below it) |
+| `claude/index.md`, `claude/ncdot_route_data_ways_of_working.md`, `proposed/LEDGER.md`, `unified/README.md`, the 15 to 17 Dec folders and READMEs | `handoff/project_records_2026-12-17/` |
+
+After this handoff the repository is read-only context again until the user connects a thread or session to it (section 1).
