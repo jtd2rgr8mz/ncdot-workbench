@@ -37,6 +37,7 @@ step "incident log in two tabs (Austin's cleared log refilled, 4 Dec)" node "$I/
 step "incident log new line on an empty log (Austin's 5 identical entries, 4 Dec)" node "$I/new_line_lanes.test.js" "$LC"
 step "incident log one record per moment: no reopened, cleared or initial closure logged twice (16 Dec, ledger L98)" node "$I/one_record.test.js" "$LC" "$F/austin_test_2026-12-04_lane_moves.json"
 step "incident log lane counts kept after clearing (17 Dec, ledger L99)" node "$I/kept_lanes.test.js" "$LC" "$F/austin_screenshot_2026-12-17_cleared_lanes.json"
+step "incident log cross street and exit fill each other (17 Dec, ledger L100)" node "$I/exit_cross.test.js" "$LC"
 step "incident log random actions, empty log (seed 31)" node "$I/random_actions.test.js" "$LC" "$F/empty_log.json" 31 60
 step "incident log random actions, Austin's lane test (seed 42)" node "$I/random_actions.test.js" "$LC" "$F/austin_test_2026-12-04_lane_moves.json" 42 60
 step "incident log shift buttons: Export, Import, New shift, Clear All, Undo (5 Dec)" node "$I/shift_flows.test.js" "$LC" "$F/austin_export_2026-12-04_stale_shift_date.json" "$F/austin_test_2026-12-04_lane_moves.json"

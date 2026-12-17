@@ -193,7 +193,8 @@
       "exit": "7",
       "mile": "6.7",
       "county": "Haywood",
-      "loc": "Cold Springs Creek Road – Harmon Den",
+      "loc": "Cold Springs Creek Road",
+      "full": "Cold Springs Creek Road – Harmon Den",
       "hidden": "",
       "isCur": false
      },
@@ -204,6 +205,7 @@
       "mile": "14.8",
       "county": "Haywood",
       "loc": "Fines Creek Road",
+      "full": "Fines Creek Road",
       "hidden": "",
       "isCur": false
      },
@@ -213,7 +215,8 @@
       "exit": "20",
       "mile": "20.5",
       "county": "Haywood",
-      "loc": "Cove Creek",
+      "loc": "US 276 south",
+      "full": "US 276 south – Waynesville, Maggie Valley · Cove Creek",
       "hidden": "",
       "isCur": false
      },
@@ -223,7 +226,8 @@
       "exit": "24",
       "mile": "24.2",
       "county": "Haywood",
-      "loc": "NC 209 – Lake Junaluska, Hot Springs",
+      "loc": "NC 209",
+      "full": "NC 209 – Lake Junaluska, Hot Springs",
       "hidden": "",
       "isCur": false
      },
@@ -233,7 +237,8 @@
       "exit": "27",
       "mile": "27.3",
       "county": "Haywood",
-      "loc": "US 19 / US 23 / US 74 west – Clyde, Waynesville",
+      "loc": "US 19 / US 23 / US 74 west",
+      "full": "US 19 / US 23 / US 74 west – Clyde, Waynesville",
       "hidden": "",
       "isCur": false
      },
@@ -243,7 +248,8 @@
       "exit": "31",
       "mile": "31.2",
       "county": "Haywood",
-      "loc": "Canton",
+      "loc": "NC 215",
+      "full": "NC 215 – Canton · Canton",
       "hidden": "",
       "isCur": false
      },
@@ -253,7 +259,8 @@
       "exit": "33",
       "mile": "33.2",
       "county": "Haywood",
-      "loc": "Canton",
+      "loc": "Newfound Road",
+      "full": "Newfound Road – Canton · Canton",
       "hidden": "",
       "isCur": false
      },
@@ -263,7 +270,8 @@
       "exit": "37",
       "mile": "37.4",
       "county": "Buncombe",
-      "loc": "Wiggins Road – Candler, East Canton",
+      "loc": "Wiggins Road",
+      "full": "Wiggins Road – Candler, East Canton",
       "hidden": "",
       "isCur": false
      },
@@ -274,6 +282,7 @@
       "mile": "41.9",
       "county": "Buncombe",
       "loc": "Liberty Road",
+      "full": "Liberty Road",
       "hidden": "closed or unopened",
       "isCur": false
      },
@@ -283,7 +292,8 @@
       "exit": "44",
       "mile": "44.3",
       "county": "Buncombe",
-      "loc": "Asheville",
+      "loc": "US 19 / US 23 / US 74A east",
+      "full": "US 19 / US 23 / US 74A east – West Asheville, Enka, Candler · Asheville",
       "hidden": "",
       "isCur": false
      },
@@ -293,7 +303,8 @@
       "exit": "46A",
       "mile": "45.9",
       "county": "Buncombe",
-      "loc": "Asheville",
+      "loc": "I-26 / US 74 east",
+      "full": "I-26 / US 74 east – Hendersonville, Spartanburg · Asheville",
       "hidden": "",
       "isCur": false
      },
@@ -303,7 +314,8 @@
       "exit": "46B",
       "mile": "45.9",
       "county": "Buncombe",
-      "loc": "Asheville",
+      "loc": "Future I-26 west / I-240 east",
+      "full": "Future I-26 west / I-240 east – Asheville, Johnson City · Asheville",
       "hidden": "",
       "isCur": false
      },
@@ -313,7 +325,8 @@
       "exit": "47",
       "mile": "46.7",
       "county": "Buncombe",
-      "loc": "Asheville",
+      "loc": "NC 191",
+      "full": "NC 191 – West Asheville · Asheville",
       "hidden": "",
       "isCur": false
      },
@@ -323,7 +336,8 @@
       "exit": "50",
       "mile": "50.2",
       "county": "Buncombe",
-      "loc": "Asheville",
+      "loc": "US 25",
+      "full": "US 25 – South Asheville, Biltmore House · Asheville",
       "hidden": "",
       "isCur": false
      },
@@ -333,7 +347,8 @@
       "exit": "51",
       "mile": "51.3",
       "county": "Buncombe",
-      "loc": "Asheville",
+      "loc": "US 25A",
+      "full": "US 25A – Asheville · Asheville",
       "hidden": "",
       "isCur": false
      },
@@ -343,7 +358,8 @@
       "exit": "53A",
       "mile": "52.8",
       "county": "Buncombe",
-      "loc": "Asheville",
+      "loc": "US 74A east / Blue Ridge Parkway",
+      "full": "US 74A east / Blue Ridge Parkway – Bat Cave · Asheville",
       "hidden": "",
       "isCur": false
      },
@@ -353,7 +369,8 @@
       "exit": "53B",
       "mile": "52.8",
       "county": "Buncombe",
-      "loc": "Asheville",
+      "loc": "I-240 / US 74A west",
+      "full": "I-240 / US 74A west – East Asheville · Asheville",
       "hidden": "",
       "isCur": false
      },
@@ -363,7 +380,8 @@
       "exit": "55",
       "mile": "55.1",
       "county": "Buncombe",
-      "loc": "Asheville",
+      "loc": "US 70",
+      "full": "To US 70 – East Asheville · Asheville",
       "hidden": "",
       "isCur": false
      },
@@ -373,7 +391,8 @@
       "exit": "59",
       "mile": "58.8",
       "county": "Buncombe",
-      "loc": "Patton Cove Road – Swannanoa",
+      "loc": "Patton Cove Road",
+      "full": "Patton Cove Road – Swannanoa",
       "hidden": "",
       "isCur": false
      },
@@ -383,7 +402,8 @@
       "exit": "64",
       "mile": "63.8",
       "county": "Buncombe",
-      "loc": "Black Mountain",
+      "loc": "NC 9",
+      "full": "NC 9 – Black Mountain, Montreat · Black Mountain",
       "hidden": "",
       "isCur": false
      },
@@ -393,7 +413,8 @@
       "exit": "65",
       "mile": "64.8",
       "county": "Buncombe",
-      "loc": "Black Mountain",
+      "loc": "US 70 west",
+      "full": "US 70 west – Black Mountain · Black Mountain",
       "hidden": "no exit for this direction of travel",
       "isCur": false
      },
@@ -403,7 +424,8 @@
       "exit": "66",
       "mile": "65.7",
       "county": "Buncombe",
-      "loc": "Dunsmore Avenue – Ridgecrest",
+      "loc": "Dunsmore Avenue",
+      "full": "Dunsmore Avenue – Ridgecrest",
       "hidden": "",
       "isCur": false
      },
@@ -413,7 +435,8 @@
       "exit": "72",
       "mile": "71.4",
       "county": "McDowell",
-      "loc": "Old Fort",
+      "loc": "US 70 east",
+      "full": "US 70 east – Old Fort · Old Fort",
       "hidden": "",
       "isCur": false
      },
@@ -423,7 +446,8 @@
       "exit": "73",
       "mile": "72.4",
       "county": "McDowell",
-      "loc": "Old Fort",
+      "loc": "Catawaba Avenue",
+      "full": "Catawaba Avenue – Old Fort · Old Fort",
       "hidden": "",
       "isCur": false
      },
@@ -433,7 +457,8 @@
       "exit": "75",
       "mile": "74.8",
       "county": "McDowell",
-      "loc": "Old Fort",
+      "loc": "Parker Padgett Road",
+      "full": "Parker Padgett Road · Old Fort",
       "hidden": "",
       "isCur": false
      },
@@ -444,6 +469,7 @@
       "mile": "79",
       "county": "McDowell",
       "loc": "Nix Creek Road",
+      "full": "Nix Creek Road",
       "hidden": "closed or unopened",
       "isCur": false
      },
@@ -453,7 +479,8 @@
       "exit": "81",
       "mile": "81.2",
       "county": "McDowell",
-      "loc": "Marion",
+      "loc": "Sugar Hill Road",
+      "full": "Sugar Hill Road – Marion · Marion",
       "hidden": "",
       "isCur": false
      },
@@ -463,7 +490,8 @@
       "exit": "83",
       "mile": "83.4",
       "county": "McDowell",
-      "loc": "Marion",
+      "loc": "Ashworth Road",
+      "full": "Ashworth Road · Marion",
       "hidden": "",
       "isCur": false
      },
@@ -473,7 +501,8 @@
       "exit": "85",
       "mile": "84.6",
       "county": "McDowell",
-      "loc": "Marion",
+      "loc": "US 221",
+      "full": "US 221 – Marion, Rutherfordton · Marion",
       "hidden": "",
       "isCur": false
      },
@@ -483,7 +512,8 @@
       "exit": "86",
       "mile": "86.3",
       "county": "McDowell",
-      "loc": "Marion",
+      "loc": "NC 226",
+      "full": "NC 226 – Marion, Shelby · Marion",
       "hidden": "",
       "isCur": false
      },
@@ -493,7 +523,8 @@
       "exit": "90",
       "mile": "89.8",
       "county": "McDowell",
-      "loc": "Harmony Grove Road – Nebo, Lake James",
+      "loc": "Harmony Grove Road",
+      "full": "Harmony Grove Road – Nebo, Lake James",
       "hidden": "",
       "isCur": false
      },
@@ -504,6 +535,7 @@
       "mile": "94.1",
       "county": "Burke",
       "loc": "Dysartsville Road",
+      "full": "Dysartsville Road",
       "hidden": "",
       "isCur": false
      },
@@ -514,6 +546,7 @@
       "mile": "95.8",
       "county": "Burke",
       "loc": "Kathy Road",
+      "full": "Kathy Road",
       "hidden": "",
       "isCur": false
      },
@@ -523,7 +556,8 @@
       "exit": "98",
       "mile": "97.5",
       "county": "Burke",
-      "loc": "Glen Alpine",
+      "loc": "Causby Road",
+      "full": "Causby Road – Glen Alpine · Glen Alpine",
       "hidden": "",
       "isCur": false
      },
@@ -533,7 +567,8 @@
       "exit": "100",
       "mile": "99.5",
       "county": "Burke",
-      "loc": "Glen Alpine",
+      "loc": "Jamestown Road / Dixie Boulevard",
+      "full": "Jamestown Road / Dixie Boulevard – Glen Alpine · Glen Alpine",
       "hidden": "",
       "isCur": false
      },
@@ -543,7 +578,8 @@
       "exit": "103",
       "mile": "102.9",
       "county": "Burke",
-      "loc": "Morganton",
+      "loc": "US 64",
+      "full": "US 64 – Morganton, Rutherfordton · Morganton",
       "hidden": "",
       "isCur": false
      },
@@ -553,7 +589,8 @@
       "exit": "104",
       "mile": "104.1",
       "county": "Burke",
-      "loc": "Morganton",
+      "loc": "Enola Road",
+      "full": "Enola Road · Morganton",
       "hidden": "",
       "isCur": false
      },
@@ -563,7 +600,8 @@
       "exit": "105",
       "mile": "105.1",
       "county": "Burke",
-      "loc": "Morganton",
+      "loc": "NC 18",
+      "full": "NC 18 – Morganton, Shelby · Morganton",
       "hidden": "",
       "isCur": false
      },
@@ -574,6 +612,7 @@
       "mile": "106.2",
       "county": "Burke",
       "loc": "Bethel Road",
+      "full": "Bethel Road",
       "hidden": "",
       "isCur": false
      },
@@ -583,7 +622,8 @@
       "exit": "107",
       "mile": "107.4",
       "county": "Burke",
-      "loc": "NC 114 – Drexel",
+      "loc": "NC 114",
+      "full": "NC 114 – Drexel",
       "hidden": "",
       "isCur": false
      },
@@ -593,7 +633,8 @@
       "exit": "111",
       "mile": "110.7",
       "county": "Burke",
-      "loc": "Valdese",
+      "loc": "Abees Grove Church Road / Milestone Avenue",
+      "full": "Abees Grove Church Road / Milestone Avenue – Valdese · Valdese",
       "hidden": "",
       "isCur": false
      },
@@ -603,7 +644,8 @@
       "exit": "112",
       "mile": "111.4",
       "county": "Burke",
-      "loc": "Valdese",
+      "loc": "Mineral Springs Mountain Road",
+      "full": "Mineral Springs Mountain Road – Valdese · Valdese",
       "hidden": "",
       "isCur": false
      },
@@ -613,7 +655,8 @@
       "exit": "113",
       "mile": "112.3",
       "county": "Burke",
-      "loc": "Rutherford College",
+      "loc": "Rutherford College Road / Malcom Boulevard",
+      "full": "Rutherford College Road / Malcom Boulevard – Connelly Springs, Rutherford College · Rutherford College",
       "hidden": "",
       "isCur": false
      },
@@ -623,7 +666,8 @@
       "exit": "116",
       "mile": "116.2",
       "county": "Burke",
-      "loc": "Icard",
+      "loc": "Old NC 10",
+      "full": "Old NC 10 – Icard · Icard",
       "hidden": "",
       "isCur": false
      },
@@ -633,7 +677,8 @@
       "exit": "118",
       "mile": "117.9",
       "county": "Burke",
-      "loc": "Hildebran",
+      "loc": "Old NC 10",
+      "full": "Old NC 10 · Hildebran",
       "hidden": "",
       "isCur": false
      },
@@ -643,7 +688,8 @@
       "exit": "119",
       "mile": "118.8",
       "county": "Burke",
-      "loc": "Hildebran",
+      "loc": "Henry River Road / Center Street",
+      "full": "Henry River Road / Center Street – Henry River, Hildebran · Hildebran",
       "hidden": "",
       "isCur": false
      },
@@ -653,7 +699,8 @@
       "exit": "121",
       "mile": "120.6",
       "county": "Catawba",
-      "loc": "Long View",
+      "loc": "33rd Street",
+      "full": "33rd Street – Long View · Long View",
       "hidden": "",
       "isCur": false
      },
@@ -663,7 +710,8 @@
       "exit": "123A",
       "mile": "122.8",
       "county": "Catawba",
-      "loc": "Hickory",
+      "loc": "US 321 south to NC 127",
+      "full": "US 321 south to NC 127 – Lincolnton, Gastonia · Hickory",
       "hidden": "",
       "isCur": false
      },
@@ -673,7 +721,8 @@
       "exit": "123B",
       "mile": "122.8",
       "county": "Catawba",
-      "loc": "Hickory",
+      "loc": "US 321 north to US 70",
+      "full": "US 321 north to US 70 – Hickory, Lenoir, Boone · Hickory",
       "hidden": "",
       "isCur": false
      },
@@ -683,7 +732,8 @@
       "exit": "125",
       "mile": "125.1",
       "county": "Catawba",
-      "loc": "Hickory",
+      "loc": "Lenoir Rhyne Boulevard",
+      "full": "Lenoir Rhyne Boulevard – Hickory · Hickory",
       "hidden": "",
       "isCur": false
      },
@@ -693,7 +743,8 @@
       "exit": "126",
       "mile": "126.2",
       "county": "Catawba",
-      "loc": "Hickory",
+      "loc": "US 70",
+      "full": "To US 70 – Hickory, Newton · Hickory",
       "hidden": "",
       "isCur": false
      },
@@ -703,7 +754,8 @@
       "exit": "128",
       "mile": "128.1",
       "county": "Catawba",
-      "loc": "Conover",
+      "loc": "Fairgrove Church Road",
+      "full": "Fairgrove Church Road · Conover",
       "hidden": "",
       "isCur": false
      },
@@ -713,7 +765,8 @@
       "exit": "130",
       "mile": "130.2",
       "county": "Catawba",
-      "loc": "Conover",
+      "loc": "Old US 70",
+      "full": "Old US 70 · Conover",
       "hidden": "",
       "isCur": false
      },
@@ -723,7 +776,8 @@
       "exit": "131",
       "mile": "131.1",
       "county": "Catawba",
-      "loc": "Conover",
+      "loc": "NC 16",
+      "full": "NC 16 · Conover",
       "hidden": "closed or unopened",
       "isCur": false
      },
@@ -733,7 +787,8 @@
       "exit": "132",
       "mile": "131.6",
       "county": "Catawba",
-      "loc": "Conover",
+      "loc": "NC 16",
+      "full": "NC 16 – Newton, Conover, Taylorsville · Conover",
       "hidden": "",
       "isCur": false
      },
@@ -743,7 +798,8 @@
       "exit": "133",
       "mile": "132.6",
       "county": "Catawba",
-      "loc": "Conover",
+      "loc": "Rock Barn Road",
+      "full": "Rock Barn Road · Conover",
       "hidden": "",
       "isCur": false
      },
@@ -753,7 +809,8 @@
       "exit": "135",
       "mile": "134.3",
       "county": "Catawba",
-      "loc": "Claremont",
+      "loc": "Oxford Street",
+      "full": "Oxford Street – Claremont · Claremont",
       "hidden": "",
       "isCur": false
      },
@@ -763,7 +820,8 @@
       "exit": "138",
       "mile": "138.1",
       "county": "Catawba",
-      "loc": "Catawba",
+      "loc": "NC 10 west (Oxford School Road)",
+      "full": "NC 10 west (Oxford School Road) – Catawba · Catawba",
       "hidden": "",
       "isCur": false
      },
@@ -774,6 +832,7 @@
       "mile": "140.4",
       "county": "Iredell",
       "loc": "Sharon School Road",
+      "full": "Sharon School Road",
       "hidden": "",
       "isCur": false
      },
@@ -783,7 +842,8 @@
       "exit": "144",
       "mile": "144.0",
       "county": "Iredell",
-      "loc": "Old Mountain Road – West Iredell",
+      "loc": "Old Mountain Road",
+      "full": "Old Mountain Road – West Iredell",
       "hidden": "",
       "isCur": false
      },
@@ -794,6 +854,7 @@
       "mile": "145.4",
       "county": "Iredell",
       "loc": "Stamey Farm Road",
+      "full": "Stamey Farm Road",
       "hidden": "",
       "isCur": false
      },
@@ -803,7 +864,8 @@
       "exit": "148",
       "mile": "147.7",
       "county": "Iredell",
-      "loc": "Statesville",
+      "loc": "US 64 / NC 90",
+      "full": "US 64 / NC 90 – West Statesville, Taylorsville · Statesville",
       "hidden": "",
       "isCur": false
      },
@@ -813,7 +875,8 @@
       "exit": "150",
       "mile": "149.5",
       "county": "Iredell",
-      "loc": "Statesville",
+      "loc": "NC 115",
+      "full": "NC 115 – Downtown Statesville, North Wilkesboro · Statesville",
       "hidden": "",
       "isCur": false
      },
@@ -823,7 +886,8 @@
       "exit": "151",
       "mile": "151.2",
       "county": "Iredell",
-      "loc": "Statesville",
+      "loc": "US 21",
+      "full": "US 21 – East Statesville, Harmony · Statesville",
       "hidden": "",
       "isCur": false
      },
@@ -833,7 +897,8 @@
       "exit": "152",
       "mile": "152.0",
       "county": "Iredell",
-      "loc": "Statesville",
+      "loc": "I-77",
+      "full": "I-77 – Charlotte, Wytheville · Statesville",
       "hidden": "",
       "isCur": false
      },
@@ -843,7 +908,8 @@
       "exit": "153",
       "mile": "152.9",
       "county": "Iredell",
-      "loc": "Statesville",
+      "loc": "US 64",
+      "full": "US 64 – Statesville · Statesville",
       "hidden": "closed or unopened",
       "isCur": false
      },
@@ -853,7 +919,8 @@
       "exit": "154",
       "mile": "153.7",
       "county": "Iredell",
-      "loc": "Statesville",
+      "loc": "US 64 (Old Mocksville Road)",
+      "full": "US 64 (Old Mocksville Road) · Statesville",
       "hidden": "",
       "isCur": false
      },
@@ -864,6 +931,7 @@
       "mile": "161.8",
       "county": "Iredell",
       "loc": "US 64",
+      "full": "US 64",
       "hidden": "",
       "isCur": false
      },
@@ -873,7 +941,8 @@
       "exit": "168",
       "mile": "167.8",
       "county": "Davie",
-      "loc": "Mocksville",
+      "loc": "US 64",
+      "full": "US 64 – Mocksville · Mocksville",
       "hidden": "",
       "isCur": false
      },
@@ -883,7 +952,8 @@
       "exit": "170",
       "mile": "169.5",
       "county": "Davie",
-      "loc": "Mocksville",
+      "loc": "US 601",
+      "full": "US 601 – Mocksville, Yadkinville · Mocksville",
       "hidden": "",
       "isCur": false
      },
@@ -894,6 +964,7 @@
       "mile": "173.5",
       "county": "Davie",
       "loc": "Farmington Road",
+      "full": "Farmington Road",
       "hidden": "",
       "isCur": false
      },
@@ -903,7 +974,8 @@
       "exit": "180",
       "mile": "179.8",
       "county": "Davie",
-      "loc": "NC 801 – Bermuda Run, Tanglewood",
+      "loc": "NC 801",
+      "full": "NC 801 – Bermuda Run, Tanglewood",
       "hidden": "",
       "isCur": false
      },
@@ -913,7 +985,8 @@
       "exit": "182",
       "mile": "182.1",
       "county": "Forsyth",
-      "loc": "Clemmons",
+      "loc": "Harper Road",
+      "full": "Harper Road – Tanglewood, Bermuda Run · Clemmons",
       "hidden": "",
       "isCur": false
      },
@@ -923,7 +996,8 @@
       "exit": "184",
       "mile": "183.5",
       "county": "Forsyth",
-      "loc": "Clemmons",
+      "loc": "Lewisville–Clemmons Road",
+      "full": "Lewisville–Clemmons Road – Lewisville, Clemmons · Clemmons",
       "hidden": "",
       "isCur": false
      },
@@ -933,7 +1007,8 @@
       "exit": "188",
       "mile": "187.7",
       "county": "Forsyth",
-      "loc": "Winston-Salem",
+      "loc": "US 421 (Salem Parkway)",
+      "full": "US 421 (Salem Parkway) – Downtown Winston-Salem, Yadkinville · Winston-Salem",
       "hidden": "",
       "isCur": false
      },
@@ -943,7 +1018,8 @@
       "exit": "189",
       "mile": "188.6",
       "county": "Forsyth",
-      "loc": "Winston-Salem",
+      "loc": "US 158 (Stratford Road)",
+      "full": "US 158 (Stratford Road) · Winston-Salem",
       "hidden": "",
       "isCur": false
      },
@@ -953,7 +1029,8 @@
       "exit": "190",
       "mile": "189.3",
       "county": "Forsyth",
-      "loc": "Winston-Salem",
+      "loc": "Hanes Mall Boulevard",
+      "full": "Hanes Mall Boulevard · Winston-Salem",
       "hidden": "no exit for this direction of travel",
       "isCur": false
      },
@@ -963,7 +1040,8 @@
       "exit": "192",
       "mile": "191.3",
       "county": "Forsyth",
-      "loc": "Winston-Salem",
+      "loc": "NC 150 (Peters Creek Parkway)",
+      "full": "NC 150 (Peters Creek Parkway) – Downtown Winston-Salem · Winston-Salem",
       "hidden": "",
       "isCur": false
      },
@@ -973,7 +1051,8 @@
       "exit": "193C",
       "mile": "192.5",
       "county": "Forsyth",
-      "loc": "Winston-Salem",
+      "loc": "Silas Creek Parkway, South Main Street",
+      "full": "Silas Creek Parkway, South Main Street · Winston-Salem",
       "hidden": "no exit for this direction of travel",
       "isCur": false
      },
@@ -983,7 +1062,8 @@
       "exit": "193A",
       "mile": "193.2",
       "county": "Forsyth",
-      "loc": "Winston-Salem",
+      "loc": "I-285 south / US 52 south / NC 8 south",
+      "full": "I-285 south / US 52 south / NC 8 south – Lexington · Winston-Salem",
       "hidden": "",
       "isCur": false
      },
@@ -993,7 +1073,8 @@
       "exit": "193B",
       "mile": "193.2",
       "county": "Forsyth",
-      "loc": "Winston-Salem",
+      "loc": "US 52 north / NC 8 north",
+      "full": "US 52 north / NC 8 north – Mount Airy · Winston-Salem",
       "hidden": "",
       "isCur": false
      },
@@ -1003,7 +1084,8 @@
       "exit": "195",
       "mile": "194.3",
       "county": "Forsyth",
-      "loc": "Winston-Salem",
+      "loc": "NC 109 / Clemmonsville Road",
+      "full": "NC 109 / Clemmonsville Road – Thomasville · Winston-Salem",
       "hidden": "",
       "isCur": false
      },
@@ -1013,7 +1095,8 @@
       "exit": "196",
       "mile": "195.9",
       "county": "Forsyth",
-      "loc": "Winston-Salem",
+      "loc": "NC 192 east TO Ridgewood Road",
+      "full": "NC 192 east TO Ridgewood Road · Winston-Salem",
       "hidden": "",
       "isCur": false
      },
@@ -1023,7 +1106,8 @@
       "exit": "198",
       "mile": "",
       "county": "Forsyth",
-      "loc": "I-74 (Winston-Salem Beltway) – High Point, Wytheville",
+      "loc": "I-74 (Winston-Salem Beltway)",
+      "full": "I-74 (Winston-Salem Beltway) – High Point, Wytheville",
       "hidden": "",
       "isCur": false
      },
@@ -1033,7 +1117,8 @@
       "exit": "201",
       "mile": "200.7",
       "county": "Forsyth",
-      "loc": "Kernersville",
+      "loc": "Union Cross Road",
+      "full": "Union Cross Road · Kernersville",
       "hidden": "",
       "isCur": false
      },
@@ -1043,7 +1128,8 @@
       "exit": "203",
       "mile": "203.5",
       "county": "Forsyth",
-      "loc": "Kernersville",
+      "loc": "NC 66 / Regional Road",
+      "full": "NC 66 / Regional Road – Kernersville, High Point · Kernersville",
       "hidden": "",
       "isCur": false
      },
@@ -1053,7 +1139,8 @@
       "exit": "206",
       "mile": "206.4",
       "county": "Guilford",
-      "loc": "Colfax",
+      "loc": "US 421 north (Salem Parkway)",
+      "full": "US 421 north (Salem Parkway) – Kernersville · Colfax",
       "hidden": "no exit for this direction of travel",
       "isCur": false
      },
@@ -1063,7 +1150,8 @@
       "exit": "208",
       "mile": "207.4",
       "county": "Guilford",
-      "loc": "Greensboro",
+      "loc": "Sandy Ridge Road",
+      "full": "Sandy Ridge Road · Greensboro",
       "hidden": "",
       "isCur": false
      },
@@ -1073,7 +1161,8 @@
       "exit": "210",
       "mile": "209.7",
       "county": "Guilford",
-      "loc": "Greensboro",
+      "loc": "NC 68",
+      "full": "NC 68 – High Point, Piedmont Triad International Airport · Greensboro",
       "hidden": "",
       "isCur": false
      },
@@ -1083,7 +1172,8 @@
       "exit": "211",
       "mile": "210.7",
       "county": "Guilford",
-      "loc": "Greensboro",
+      "loc": "Gallimore Dairy Road",
+      "full": "Gallimore Dairy Road · Greensboro",
       "hidden": "",
       "isCur": false
      },
@@ -1093,7 +1183,8 @@
       "exit": "212A",
       "mile": "212.1",
       "county": "Guilford",
-      "loc": "Greensboro",
+      "loc": "I-73 / US 421 south to I-85",
+      "full": "I-73 / US 421 south to I-85 – Asheboro, Durham · Greensboro",
       "hidden": "",
       "isCur": false
      },
@@ -1103,7 +1194,8 @@
       "exit": "212B",
       "mile": "212.1",
       "county": "Guilford",
-      "loc": "Greensboro",
+      "loc": "I-73 north / I-840 east",
+      "full": "I-73 north / I-840 east – PTI-GSO Airport, Martinsville · Greensboro",
       "hidden": "",
       "isCur": false
      },
@@ -1113,7 +1205,8 @@
       "exit": "213",
       "mile": "213.0",
       "county": "Guilford",
-      "loc": "Greensboro",
+      "loc": "Guilford College Road",
+      "full": "Guilford College Road · Greensboro",
       "hidden": "",
       "isCur": false
      },
@@ -1123,7 +1216,8 @@
       "exit": "214",
       "mile": "213.8",
       "county": "Guilford",
-      "loc": "Greensboro",
+      "loc": "US 70 (Wendover Avenue)",
+      "full": "US 70 (Wendover Avenue) · Greensboro",
       "hidden": "",
       "isCur": false
      },
@@ -1133,7 +1227,8 @@
       "exit": "216",
       "mile": "215.3",
       "county": "Guilford",
-      "loc": "Greensboro",
+      "loc": "Patterson Street",
+      "full": "Patterson Street · Greensboro",
       "hidden": "",
       "isCur": false
      },
@@ -1143,7 +1238,8 @@
       "exit": "217",
       "mile": "216.8",
       "county": "Guilford",
-      "loc": "Greensboro",
+      "loc": "Gate City Boulevard, Koury Boulevard",
+      "full": "Gate City Boulevard, Koury Boulevard · Greensboro",
       "hidden": "",
       "isCur": false
      },
@@ -1153,7 +1249,8 @@
       "exit": "218",
       "mile": "218.2",
       "county": "Guilford",
-      "loc": "Greensboro",
+      "loc": "US 220 south / Freeman Mill Road",
+      "full": "US 220 south / Freeman Mill Road – Asheboro · Greensboro",
       "hidden": "",
       "isCur": false
      },
@@ -1163,7 +1260,8 @@
       "exit": "219",
       "mile": "219.0",
       "county": "Guilford",
-      "loc": "Greensboro",
+      "loc": "US 29 south",
+      "full": "US 29 south – Charlotte · Greensboro",
       "hidden": "",
       "isCur": false
      },
@@ -1173,7 +1271,8 @@
       "exit": "220",
       "mile": "219.3",
       "county": "Guilford",
-      "loc": "Greensboro",
+      "loc": "Randleman Road",
+      "full": "Randleman Road · Greensboro",
       "hidden": "",
       "isCur": false
      },
@@ -1183,7 +1282,8 @@
       "exit": "221",
       "mile": "219.9",
       "county": "Guilford",
-      "loc": "Greensboro",
+      "loc": "South Elm-Eugene Street",
+      "full": "South Elm-Eugene Street – Downtown Greensboro · Greensboro",
       "hidden": "",
       "isCur": false
      },
@@ -1193,7 +1293,8 @@
       "exit": "222",
       "mile": "221.0",
       "county": "Guilford",
-      "loc": "Greensboro",
+      "loc": "Martin Luther King Jr. Drive",
+      "full": "Martin Luther King Jr. Drive · Greensboro",
       "hidden": "",
       "isCur": false
      },
@@ -1203,7 +1304,8 @@
       "exit": "223",
       "mile": "221.1",
       "county": "Guilford",
-      "loc": "Greensboro",
+      "loc": "US 29 north / US 220 north",
+      "full": "US 29 north / US 220 north – Reidsville · Greensboro",
       "hidden": "",
       "isCur": false
      },
@@ -1213,7 +1315,8 @@
       "exit": "224",
       "mile": "223.3",
       "county": "Guilford",
-      "loc": "Greensboro",
+      "loc": "Gate City Boulevard, Lee Street",
+      "full": "Gate City Boulevard, Lee Street · Greensboro",
       "hidden": "",
       "isCur": false
      },
@@ -1223,7 +1326,8 @@
       "exit": "226",
       "mile": "225.7",
       "county": "Guilford",
-      "loc": "Greensboro",
+      "loc": "McConnell Road",
+      "full": "McConnell Road · Greensboro",
       "hidden": "",
       "isCur": false
      },
@@ -1233,7 +1337,8 @@
       "exit": "227",
       "mile": "226.5",
       "county": "Guilford",
-      "loc": "Greensboro",
+      "loc": "I-85 south / I-785 north / I-840 west",
+      "full": "I-85 south / I-785 north / I-840 west – Danville, Charlotte · Greensboro",
       "hidden": "",
       "isCur": false
      },
@@ -1243,7 +1348,8 @@
       "exit": "259",
       "mile": "258.3",
       "county": "Orange",
-      "loc": "Hillsborough",
+      "loc": "I-85 north",
+      "full": "I-85 north – Durham · Hillsborough",
       "hidden": "",
       "isCur": false
      },
@@ -1253,7 +1359,8 @@
       "exit": "261",
       "mile": "260.8",
       "county": "Orange",
-      "loc": "Hillsborough",
+      "loc": "Old NC Highway 86",
+      "full": "Old NC Highway 86 – Hillsborough · Hillsborough",
       "hidden": "",
       "isCur": false
      },
@@ -1263,7 +1370,8 @@
       "exit": "263",
       "mile": "262.9",
       "county": "Orange",
-      "loc": "Hillsborough",
+      "loc": "New Hope Church Road",
+      "full": "New Hope Church Road · Hillsborough",
       "hidden": "",
       "isCur": false
      },
@@ -1273,7 +1381,8 @@
       "exit": "266",
       "mile": "265.8",
       "county": "Orange",
-      "loc": "Hillsborough",
+      "loc": "NC 86",
+      "full": "NC 86 – Chapel Hill, Hillsborough · Hillsborough",
       "hidden": "",
       "isCur": false
      },
@@ -1283,7 +1392,8 @@
       "exit": "270",
       "mile": "269.9",
       "county": "Durham",
-      "loc": "Chapel Hill",
+      "loc": "US 15 / US 501",
+      "full": "US 15 / US 501 – Chapel Hill, Durham · Chapel Hill",
       "hidden": "",
       "isCur": false
      },
@@ -1293,7 +1403,8 @@
       "exit": "273",
       "mile": "272.7",
       "county": "Durham",
-      "loc": "Chapel Hill",
+      "loc": "NC 54",
+      "full": "NC 54 – Chapel Hill, Durham · Chapel Hill",
       "hidden": "",
       "isCur": false
      },
@@ -1303,7 +1414,8 @@
       "exit": "274",
       "mile": "274.2",
       "county": "Durham",
-      "loc": "Durham",
+      "loc": "NC 751",
+      "full": "NC 751 – Jordan Lake · Durham",
       "hidden": "",
       "isCur": false
      },
@@ -1313,7 +1425,8 @@
       "exit": "276",
       "mile": "275.6",
       "county": "Durham",
-      "loc": "Durham",
+      "loc": "Fayetteville Road",
+      "full": "Fayetteville Road – Southpoint, North Carolina Central University · Durham",
       "hidden": "",
       "isCur": false
      },
@@ -1323,7 +1436,8 @@
       "exit": "278",
       "mile": "277.8",
       "county": "Durham",
-      "loc": "Durham",
+      "loc": "NC 55 to NC 54",
+      "full": "NC 55 to NC 54 – Apex · Durham",
       "hidden": "",
       "isCur": false
      },
@@ -1333,7 +1447,8 @@
       "exit": "279A",
       "mile": "279.1",
       "county": "Durham",
-      "loc": "Research Triangle Park",
+      "loc": "NC 885 Toll south (Triangle Expressway)",
+      "full": "NC 885 Toll south (Triangle Expressway) – Morrisville · Research Triangle Park",
       "hidden": "",
       "isCur": false
      },
@@ -1343,7 +1458,8 @@
       "exit": "279B",
       "mile": "279.1",
       "county": "Durham",
-      "loc": "Research Triangle Park",
+      "loc": "I-885 north (Durham Freeway) to NC 147",
+      "full": "I-885 north (Durham Freeway) to NC 147 – Downtown Durham · Research Triangle Park",
       "hidden": "",
       "isCur": false
      },
@@ -1353,7 +1469,8 @@
       "exit": "280",
       "mile": "280.1",
       "county": "Durham",
-      "loc": "Research Triangle Park",
+      "loc": "Davis Drive",
+      "full": "Davis Drive · Research Triangle Park",
       "hidden": "",
       "isCur": false
      },
@@ -1363,7 +1480,8 @@
       "exit": "281",
       "mile": "280.8",
       "county": "Durham",
-      "loc": "Durham",
+      "loc": "Miami Boulevard",
+      "full": "Miami Boulevard · Durham",
       "hidden": "",
       "isCur": false
      },
@@ -1373,7 +1491,8 @@
       "exit": "282",
       "mile": "281.4",
       "county": "Durham",
-      "loc": "Durham",
+      "loc": "Page Road",
+      "full": "Page Road · Durham",
       "hidden": "",
       "isCur": false
      },
@@ -1383,7 +1502,8 @@
       "exit": "283",
       "mile": "282.3",
       "county": "Durham",
-      "loc": "Durham",
+      "loc": "I-540 east / NC 540 west to NC 540 Toll / US 1 south",
+      "full": "I-540 east / NC 540 west to NC 540 Toll / US 1 south – North Raleigh · Durham",
       "hidden": "",
       "isCur": false
      },
@@ -1393,7 +1513,8 @@
       "exit": "284",
       "mile": "283.5",
       "county": "Wake",
-      "loc": "Morrisville",
+      "loc": "Airport Boulevard",
+      "full": "Airport Boulevard – RDU International Airport · Morrisville",
       "hidden": "",
       "isCur": false
      },
@@ -1403,7 +1524,8 @@
       "exit": "285",
       "mile": "284.7",
       "county": "Wake",
-      "loc": "Cary",
+      "loc": "Aviation Parkway",
+      "full": "Aviation Parkway – Morrisville, RDU International Airport · Cary",
       "hidden": "",
       "isCur": false
      },
@@ -1413,7 +1535,8 @@
       "exit": "287",
       "mile": "287.0",
       "county": "Wake",
-      "loc": "Cary",
+      "loc": "Harrison Avenue",
+      "full": "Harrison Avenue – Cary · Cary",
       "hidden": "",
       "isCur": false
      },
@@ -1423,7 +1546,8 @@
       "exit": "289",
       "mile": "288.6",
       "county": "Wake",
-      "loc": "Raleigh",
+      "loc": "I-440 / US 1 north / Wade Avenue",
+      "full": "To I-440 / US 1 north / Wade Avenue – Downtown Raleigh · Raleigh",
       "hidden": "",
       "isCur": false
      },
@@ -1433,7 +1557,8 @@
       "exit": "290",
       "mile": "290.5",
       "county": "Wake",
-      "loc": "Raleigh",
+      "loc": "NC 54",
+      "full": "NC 54 – Cary · Raleigh",
       "hidden": "",
       "isCur": false
      },
@@ -1443,7 +1568,8 @@
       "exit": "291",
       "mile": "291.4",
       "county": "Wake",
-      "loc": "Raleigh",
+      "loc": "Cary Towne Boulevard",
+      "full": "Cary Towne Boulevard – Cary · Raleigh",
       "hidden": "",
       "isCur": false
      },
@@ -1453,7 +1579,8 @@
       "exit": "293A",
       "mile": "292.6",
       "county": "Wake",
-      "loc": "Raleigh",
+      "loc": "US 1 south / US 64 west",
+      "full": "US 1 south / US 64 west – Cary, Asheboro · Raleigh",
       "hidden": "",
       "isCur": true
      },
@@ -1463,7 +1590,8 @@
       "exit": "293B",
       "mile": "292.6",
       "county": "Wake",
-      "loc": "Raleigh",
+      "loc": "I-440 east / US 1 north",
+      "full": "I-440 east / US 1 north – Raleigh, Wake Forest · Raleigh",
       "hidden": "",
       "isCur": false
      },
@@ -1473,7 +1601,8 @@
       "exit": "295",
       "mile": "295.0",
       "county": "Wake",
-      "loc": "Raleigh",
+      "loc": "Gorman Street",
+      "full": "Gorman Street · Raleigh",
       "hidden": "",
       "isCur": false
      },
@@ -1483,7 +1612,8 @@
       "exit": "297",
       "mile": "297.1",
       "county": "Wake",
-      "loc": "Raleigh",
+      "loc": "Lake Wheeler Road",
+      "full": "Lake Wheeler Road · Raleigh",
       "hidden": "",
       "isCur": false
      },
@@ -1493,7 +1623,8 @@
       "exit": "298",
       "mile": "298.0",
       "county": "Wake",
-      "loc": "Raleigh",
+      "loc": "US 70 / US 401 / NC 50 (S. Saunders Street)",
+      "full": "US 70 / US 401 / NC 50 (S. Saunders Street) – Raleigh Downtown, Garner · Raleigh",
       "hidden": "",
       "isCur": false
      },
@@ -1503,7 +1634,8 @@
       "exit": "299",
       "mile": "298.8",
       "county": "Wake",
-      "loc": "Raleigh",
+      "loc": "Person Street, Hammond Road",
+      "full": "Person Street, Hammond Road · Raleigh",
       "hidden": "",
       "isCur": false
      },
@@ -1513,7 +1645,8 @@
       "exit": "300",
       "mile": "300.3",
       "county": "Wake",
-      "loc": "Raleigh",
+      "loc": "Rock Quarry Road",
+      "full": "Rock Quarry Road · Raleigh",
       "hidden": "",
       "isCur": false
      },
@@ -1523,7 +1656,8 @@
       "exit": "301",
       "mile": "301.1",
       "county": "Wake",
-      "loc": "Raleigh",
+      "loc": "I-87 north / I-440 west / US 64 east",
+      "full": "I-87 north / I-440 west / US 64 east – Rocky Mount · Raleigh",
       "hidden": "",
       "isCur": false
      },
@@ -1534,6 +1668,7 @@
       "mile": "303.5",
       "county": "Wake",
       "loc": "Jones Sausage Road",
+      "full": "Jones Sausage Road",
       "hidden": "",
       "isCur": false
      },
@@ -1543,7 +1678,8 @@
       "exit": "306",
       "mile": "305.6",
       "county": "Wake",
-      "loc": "Garner",
+      "loc": "US 70",
+      "full": "US 70 – Garner, Clayton · Garner",
       "hidden": "",
       "isCur": false
      },
@@ -1553,7 +1689,8 @@
       "exit": "309",
       "mile": "309.6",
       "county": "Wake",
-      "loc": "Garner",
+      "loc": "I-42 east",
+      "full": "I-42 east – Smithfield, Goldsboro · Garner",
       "hidden": "",
       "isCur": false
      },
@@ -1563,7 +1700,8 @@
       "exit": "310",
       "mile": "309.8",
       "county": "Wake",
-      "loc": "Garner",
+      "loc": "NC 540 Toll west (Triangle Expressway)",
+      "full": "NC 540 Toll west (Triangle Expressway) · Garner",
       "hidden": "",
       "isCur": false
      },
@@ -1573,7 +1711,8 @@
       "exit": "312A",
       "mile": "311.8",
       "county": "Johnston",
-      "loc": "NC 36 – Clayton, Fuquay-Varina",
+      "loc": "NC 36",
+      "full": "NC 36 – Clayton, Fuquay-Varina",
       "hidden": "",
       "isCur": false
      },
@@ -1584,6 +1723,7 @@
       "mile": "312.4",
       "county": "Johnston",
       "loc": "Cleveland Road",
+      "full": "Cleveland Road",
       "hidden": "",
       "isCur": false
      },
@@ -1593,7 +1733,8 @@
       "exit": "319",
       "mile": "318.6",
       "county": "Johnston",
-      "loc": "McGee's Crossroads",
+      "loc": "NC 210",
+      "full": "NC 210 – Smithfield, Angier · McGee's Crossroads",
       "hidden": "",
       "isCur": false
      },
@@ -1603,7 +1744,8 @@
       "exit": "325",
       "mile": "325.4",
       "county": "Johnston",
-      "loc": "Benson",
+      "loc": "NC 242 south to US 301",
+      "full": "NC 242 south to US 301 – Benson · Benson",
       "hidden": "",
       "isCur": false
      },
@@ -1613,7 +1755,8 @@
       "exit": "328",
       "mile": "327.8",
       "county": "Johnston",
-      "loc": "Benson",
+      "loc": "I-95",
+      "full": "I-95 – Benson, Fayetteville, Rocky Mount, Smithfield · Benson",
       "hidden": "",
       "isCur": false
      },
@@ -1623,7 +1766,8 @@
       "exit": "334",
       "mile": "333.6",
       "county": "Johnston",
-      "loc": "NC 96 – Meadow",
+      "loc": "NC 96",
+      "full": "NC 96 – Meadow",
       "hidden": "",
       "isCur": false
      },
@@ -1633,7 +1777,8 @@
       "exit": "341",
       "mile": "341.0",
       "county": "Sampson",
-      "loc": "Newton Grove",
+      "loc": "NC 50 / NC 55 to US 13",
+      "full": "NC 50 / NC 55 to US 13 – Newton Grove · Newton Grove",
       "hidden": "",
       "isCur": false
      },
@@ -1643,7 +1788,8 @@
       "exit": "343",
       "mile": "343.3",
       "county": "Sampson",
-      "loc": "Newton Grove",
+      "loc": "US 701 to US 13",
+      "full": "US 701 to US 13 – Clinton, Newton Grove · Newton Grove",
       "hidden": "",
       "isCur": false
      },
@@ -1654,6 +1800,7 @@
       "mile": "348.0",
       "county": "Sampson",
       "loc": "Suttontown Road",
+      "full": "Suttontown Road",
       "hidden": "",
       "isCur": false
      },
@@ -1663,7 +1810,8 @@
       "exit": "355",
       "mile": "355.4",
       "county": "Sampson",
-      "loc": "NC 403 – Faison",
+      "loc": "NC 403",
+      "full": "NC 403 – Faison",
       "hidden": "",
       "isCur": false
      },
@@ -1673,7 +1821,8 @@
       "exit": "364",
       "mile": "364.5",
       "county": "Duplin",
-      "loc": "Warsaw",
+      "loc": "NC 24 west / NC 24 Bus. east to NC 50",
+      "full": "NC 24 west / NC 24 Bus. east to NC 50 – Warsaw, Clinton · Warsaw",
       "hidden": "",
       "isCur": false
      },
@@ -1683,7 +1832,8 @@
       "exit": "369",
       "mile": "369.6",
       "county": "Duplin",
-      "loc": "Warsaw",
+      "loc": "US 117",
+      "full": "US 117 – Warsaw · Warsaw",
       "hidden": "",
       "isCur": false
      },
@@ -1693,7 +1843,8 @@
       "exit": "373",
       "mile": "372.9",
       "county": "Duplin",
-      "loc": "NC 24 east / NC 903 – Magnolia, Kenansville, Beulaville",
+      "loc": "NC 24 east / NC 903",
+      "full": "NC 24 east / NC 903 – Magnolia, Kenansville, Beulaville",
       "hidden": "",
       "isCur": false
      },
@@ -1703,7 +1854,8 @@
       "exit": "380",
       "mile": "380.0",
       "county": "Duplin",
-      "loc": "Rose Hill",
+      "loc": "Charity Road",
+      "full": "Charity Road – Rose Hill · Rose Hill",
       "hidden": "",
       "isCur": false
      },
@@ -1713,7 +1865,8 @@
       "exit": "384",
       "mile": "384.1",
       "county": "Duplin",
-      "loc": "NC 11 – Wallace, Greenevers",
+      "loc": "NC 11",
+      "full": "NC 11 – Wallace, Greenevers",
       "hidden": "",
       "isCur": false
      },
@@ -1723,7 +1876,8 @@
       "exit": "385",
       "mile": "385.4",
       "county": "Duplin",
-      "loc": "NC 41 – Wallace, Beulaville",
+      "loc": "NC 41",
+      "full": "NC 41 – Wallace, Beulaville",
       "hidden": "",
       "isCur": false
      },
@@ -1733,7 +1887,8 @@
       "exit": "390",
       "mile": "390.2",
       "county": "Pender",
-      "loc": "US 117 – Wallace",
+      "loc": "US 117",
+      "full": "US 117 – Wallace",
       "hidden": "",
       "isCur": false
      },
@@ -1743,7 +1898,8 @@
       "exit": "398",
       "mile": "398.5",
       "county": "Pender",
-      "loc": "Burgaw",
+      "loc": "NC 53",
+      "full": "NC 53 – Burgaw, Jacksonville · Burgaw",
       "hidden": "",
       "isCur": false
      },
@@ -1753,7 +1909,8 @@
       "exit": "408",
       "mile": "408.1",
       "county": "Pender",
-      "loc": "Rocky Point",
+      "loc": "NC 210",
+      "full": "NC 210 – Rocky Point · Rocky Point",
       "hidden": "",
       "isCur": false
      },
@@ -1763,7 +1920,8 @@
       "exit": "414",
       "mile": "414.5",
       "county": "New Hanover",
-      "loc": "Castle Hayne",
+      "loc": "Holly Shelter Road",
+      "full": "Holly Shelter Road – Castle Hayne · Castle Hayne",
       "hidden": "",
       "isCur": false
      },
@@ -1773,7 +1931,8 @@
       "exit": "416",
       "mile": "416.9",
       "county": "New Hanover",
-      "loc": "Murraysville",
+      "loc": "I-140 west / NC 140",
+      "full": "I-140 west / NC 140 – Jacksonville, Myrtle Beach, Topsail Island, New Bern · Murraysville",
       "hidden": "",
       "isCur": false
      },
@@ -1783,7 +1942,8 @@
       "exit": "420",
       "mile": "419.9",
       "county": "New Hanover",
-      "loc": "Wilmington",
+      "loc": "US 117 / NC 132 north / Gordon Road",
+      "full": "US 117 / NC 132 north / Gordon Road – Castle Hayne · Wilmington",
       "hidden": "",
       "isCur": false
      }
@@ -1798,7 +1958,8 @@
       "exit": "131",
       "mile": "131.9",
       "county": "Guilford",
-      "loc": "Greensboro",
+      "loc": "Northbound: I-785 north / I-840 west to I-40 west",
+      "full": "Northbound: I-785 north / I-840 west to I-40 west – Greensboro, Danville Southbound: I-40  · Greensboro",
       "hidden": "",
       "isCur": false
      },
@@ -1809,6 +1970,7 @@
       "mile": "132.6",
       "county": "Guilford",
       "loc": "Mount Hope Church Road",
+      "full": "Mount Hope Church Road",
       "hidden": "",
       "isCur": false
      },
@@ -1818,7 +1980,8 @@
       "exit": "135",
       "mile": "136.3",
       "county": "Guilford",
-      "loc": "Whitsett",
+      "loc": "Rock Creek Dairy Road",
+      "full": "Rock Creek Dairy Road · Whitsett",
       "hidden": "",
       "isCur": false
      },
@@ -1828,7 +1991,8 @@
       "exit": "138",
       "mile": "138.6",
       "county": "Guilford",
-      "loc": "Whitsett",
+      "loc": "NC 61",
+      "full": "NC 61 – Gibsonville · Whitsett",
       "hidden": "",
       "isCur": false
      },
@@ -1838,7 +2002,8 @@
       "exit": "140",
       "mile": "141.5",
       "county": "Alamance",
-      "loc": "Burlington",
+      "loc": "University Drive",
+      "full": "University Drive – Elon · Burlington",
       "hidden": "",
       "isCur": false
      },
@@ -1848,7 +2013,8 @@
       "exit": "141",
       "mile": "142.5",
       "county": "Alamance",
-      "loc": "Burlington",
+      "loc": "Huffman Mill Road",
+      "full": "Huffman Mill Road · Burlington",
       "hidden": "",
       "isCur": false
      },
@@ -1858,7 +2024,8 @@
       "exit": "143",
       "mile": "144.2",
       "county": "Alamance",
-      "loc": "Burlington",
+      "loc": "NC 62",
+      "full": "NC 62 – Downtown Burlington, Alamance · Burlington",
       "hidden": "",
       "isCur": false
      },
@@ -1868,7 +2035,8 @@
       "exit": "145",
       "mile": "146.3",
       "county": "Alamance",
-      "loc": "Burlington",
+      "loc": "NC 49",
+      "full": "NC 49 – Downtown Burlington, Liberty · Burlington",
       "hidden": "",
       "isCur": false
      },
@@ -1878,7 +2046,8 @@
       "exit": "147",
       "mile": "148.0",
       "county": "Alamance",
-      "loc": "Graham",
+      "loc": "NC 87",
+      "full": "NC 87 – Graham, Pittsboro · Graham",
       "hidden": "",
       "isCur": false
      },
@@ -1888,7 +2057,8 @@
       "exit": "148",
       "mile": "149.0",
       "county": "Alamance",
-      "loc": "Graham",
+      "loc": "NC 54",
+      "full": "NC 54 – Chapel Hill, Carrboro · Graham",
       "hidden": "",
       "isCur": false
      },
@@ -1898,7 +2068,8 @@
       "exit": "150",
       "mile": "150.8",
       "county": "Alamance",
-      "loc": "Haw River",
+      "loc": "Jimmie Kerr Road",
+      "full": "Jimmie Kerr Road – Haw River, Roxboro · Haw River",
       "hidden": "",
       "isCur": false
      },
@@ -1908,7 +2079,8 @@
       "exit": "152",
       "mile": "153.2",
       "county": "Alamance",
-      "loc": "Mebane",
+      "loc": "Trollingwood Road",
+      "full": "Trollingwood Road · Mebane",
       "hidden": "",
       "isCur": false
      },
@@ -1918,7 +2090,8 @@
       "exit": "153",
       "mile": "154.0",
       "county": "Alamance",
-      "loc": "Mebane",
+      "loc": "NC 119",
+      "full": "NC 119 – Mebane · Mebane",
       "hidden": "",
       "isCur": false
      },
@@ -1928,7 +2101,8 @@
       "exit": "154",
       "mile": "155.5",
       "county": "Alamance",
-      "loc": "Mebane",
+      "loc": "Mebane–Oaks Road",
+      "full": "Mebane–Oaks Road – Mebane · Mebane",
       "hidden": "",
       "isCur": false
      },
@@ -1939,6 +2113,7 @@
       "mile": "157.2",
       "county": "Orange",
       "loc": "Buckhorn Road",
+      "full": "Buckhorn Road",
       "hidden": "",
       "isCur": false
      },
@@ -1948,7 +2123,8 @@
       "exit": "160",
       "mile": "160.5",
       "county": "Orange",
-      "loc": "Efland",
+      "loc": "Mount Willing Road",
+      "full": "Mount Willing Road – Efland · Efland",
       "hidden": "",
       "isCur": false
      },
@@ -1958,7 +2134,8 @@
       "exit": "161",
       "mile": "160.8",
       "county": "Orange",
-      "loc": "Efland",
+      "loc": "NC 86 Truck north to US 70 east",
+      "full": "NC 86 Truck north to US 70 east · Efland",
       "hidden": "",
       "isCur": false
      },
@@ -1968,7 +2145,8 @@
       "exit": "163",
       "mile": "163.1",
       "county": "Orange",
-      "loc": "Hillsborough",
+      "loc": "I-40 east",
+      "full": "I-40 east – Raleigh · Hillsborough",
       "hidden": "",
       "isCur": false
      }
@@ -2020,7 +2198,7 @@
   },
   null
  ],
- "dom.entries": "#1\n\t −+ ,  \n-(type)-\nI-\nUS\nNC\nSR\n   \n-(no suffix)-\nALT\nBUS\nBYP\nCONN\nEXP\nTRK\nTOLL\nE\nW\n  \n-(direction)-\nEast\nWest\nin Both Directions\n  (  )  near Exit  \n-(exit)-\nExit 7 · MM 6.7 · Cold Springs Creek Road – Harmon Den (Haywood)\nExit 15 · MM 14.8 · Fines Creek Road (Haywood)\nExit 20 · MM 20.5 · Cove Creek (Haywood)\nExit 24 · MM 24.2 · NC 209 – Lake Junaluska, Hot Springs (Haywood)\nExit 27 · MM 27.3 · US 19 / US 23 / US 74 west – Clyde, Waynesville (Haywood)\nExit 31 · MM 31.2 · Canton (Haywood)\nExit 33 · MM 33.2 · Canton (Haywood)\nExit 37 · MM 37.4 · Wiggins Road – Candler, East Canton (Buncombe)\nExit 44 · MM 44.3 · Asheville (Buncombe)\nExit 46A · MM 45.9 · Asheville (Buncombe)\nExit 46B · MM 45.9 · Asheville (Buncombe)\nExit 47 · MM 46.7 · Asheville (Buncombe)\nExit 50 · MM 50.2 · Asheville (Buncombe)\nExit 51 · MM 51.3 · Asheville (Buncombe)\nExit 53A · MM 52.8 · Asheville (Buncombe)\nExit 53B · MM 52.8 · Asheville (Buncombe)\nExit 55 · MM 55.1 · Asheville (Buncombe)\nExit 59 · MM 58.8 · Patton Cove Road – Swannanoa (Buncombe)\nExit 64 · MM 63.8 · Black Mountain (Buncombe)\nExit 66 · MM 65.7 · Dunsmore Avenue – Ridgecrest (Buncombe)\nExit 72 · MM 71.4 · Old Fort (McDowell)\nExit 73 · MM 72.4 · Old Fort (McDowell)\nExit 75 · MM 74.8 · Old Fort (McDowell)\nExit 81 · MM 81.2 · Marion (McDowell)\nExit 83 · MM 83.4 · Marion (McDowell)\nExit 85 · MM 84.6 · Marion (McDowell)\nExit 86 · MM 86.3 · Marion (McDowell)\nExit 90 · MM 89.8 · Harmony Grove Road – Nebo, Lake James (McDowell)\nExit 94 · MM 94.1 · Dysartsville Road (Burke)\nExit 96 · MM 95.8 · Kathy Road (Burke)\nExit 98 · MM 97.5 · Glen Alpine (Burke)\nExit 100 · MM 99.5 · Glen Alpine (Burke)\nExit 103 · MM 102.9 · Morganton (Burke)\nExit 104 · MM 104.1 · Morganton (Burke)\nExit 105 · MM 105.1 · Morganton (Burke)\nExit 106 · MM 106.2 · Bethel Road (Burke)\nExit 107 · MM 107.4 · NC 114 – Drexel (Burke)\nExit 111 · MM 110.7 · Valdese (Burke)\nExit 112 · MM 111.4 · Valdese (Burke)\nExit 113 · MM 112.3 · Rutherford College (Burke)\nExit 116 · MM 116.2 · Icard (Burke)\nExit 118 · MM 117.9 · Hildebran (Burke)\nExit 119 · MM 118.8 · Hildebran (Burke)\nExit 121 · MM 120.6 · Long View (Catawba)\nExit 123A · MM 122.8 · Hickory (Catawba)\nExit 123B · MM 122.8 · Hickory (Catawba)\nExit 125 · MM 125.1 · Hickory (Catawba)\nExit 126 · MM 126.2 · Hickory (Catawba)\nExit 128 · MM 128.1 · Conover (Catawba)\nExit 130 · MM 130.2 · Conover (Catawba)\nExit 132 · MM 131.6 · Conover (Catawba)\nExit 133 · MM 132.6 · Conover (Catawba)\nExit 135 · MM 134.3 · Claremont (Catawba)\nExit 138 · MM 138.1 · Catawba (Catawba)\nExit 141 · MM 140.4 · Sharon School Road (Iredell)\nExit 144 · MM 144.0 · Old Mountain Road – West Iredell (Iredell)\nExit 146 · MM 145.4 · Stamey Farm Road (Iredell)\nExit 148 · MM 147.7 · Statesville (Iredell)\nExit 150 · MM 149.5 · Statesville (Iredell)\nExit 151 · MM 151.2 · Statesville (Iredell)\nExit 152 · MM 152.0 · Statesville (Iredell)\nExit 154 · MM 153.7 · Statesville (Iredell)\nExit 162 · MM 161.8 · US 64 (Iredell)\nExit 168 · MM 167.8 · Mocksville (Davie)\nExit 170 · MM 169.5 · Mocksville (Davie)\nExit 174 · MM 173.5 · Farmington Road (Davie)\nExit 180 · MM 179.8 · NC 801 – Bermuda Run, Tanglewood (Davie)\nExit 182 · MM 182.1 · Clemmons (Forsyth)\nExit 184 · MM 183.5 · Clemmons (Forsyth)\nExit 188 · MM 187.7 · Winston-Salem (Forsyth)\nExit 189 · MM 188.6 · Winston-Salem (Forsyth)\nExit 192 · MM 191.3 · Winston-Salem (Forsyth)\nExit 193A · MM 193.2 · Winston-Salem (Forsyth)\nExit 193B · MM 193.2 · Winston-Salem (Forsyth)\nExit 195 · MM 194.3 · Winston-Salem (Forsyth)\nExit 196 · MM 195.9 · Winston-Salem (Forsyth)\nExit 198 · I-74 (Winston-Salem Beltway) – High Point… (Forsyth)\nExit 201 · MM 200.7 · Kernersville (Forsyth)\nExit 203 · MM 203.5 · Kernersville (Forsyth)\nExit 208 · MM 207.4 · Greensboro (Guilford)\nExit 210 · MM 209.7 · Greensboro (Guilford)\nExit 211 · MM 210.7 · Greensboro (Guilford)\nExit 212A · MM 212.1 · Greensboro (Guilford)\nExit 212B · MM 212.1 · Greensboro (Guilford)\nExit 213 · MM 213.0 · Greensboro (Guilford)\nExit 214 · MM 213.8 · Greensboro (Guilford)\nExit 216 · MM 215.3 · Greensboro (Guilford)\nExit 217 · MM 216.8 · Greensboro (Guilford)\nExit 218 · MM 218.2 · Greensboro (Guilford)\nExit 219 · MM 219.0 · Greensboro (Guilford)\nExit 220 · MM 219.3 · Greensboro (Guilford)\nExit 221 · MM 219.9 · Greensboro (Guilford)\nExit 222 · MM 221.0 · Greensboro (Guilford)\nExit 223 · MM 221.1 · Greensboro (Guilford)\nExit 224 · MM 223.3 · Greensboro (Guilford)\nExit 226 · MM 225.7 · Greensboro (Guilford)\nExit 227 · MM 226.5 · Greensboro (Guilford)\nExit 259 · MM 258.3 · Hillsborough (Orange)\nExit 261 · MM 260.8 · Hillsborough (Orange)\nExit 263 · MM 262.9 · Hillsborough (Orange)\nExit 266 · MM 265.8 · Hillsborough (Orange)\nExit 270 · MM 269.9 · Chapel Hill (Durham)\nExit 273 · MM 272.7 · Chapel Hill (Durham)\nExit 274 · MM 274.2 · Durham (Durham)\nExit 276 · MM 275.6 · Durham (Durham)\nExit 278 · MM 277.8 · Durham (Durham)\nExit 279A · MM 279.1 · Research Triangle Park (Durham)\nExit 279B · MM 279.1 · Research Triangle Park (Durham)\nExit 280 · MM 280.1 · Research Triangle Park (Durham)\nExit 281 · MM 280.8 · Durham (Durham)\nExit 282 · MM 281.4 · Durham (Durham)\nExit 283 · MM 282.3 · Durham (Durham)\nExit 284 · MM 283.5 · Morrisville (Wake)\nExit 285 · MM 284.7 · Cary (Wake)\nExit 287 · MM 287.0 · Cary (Wake)\nExit 289 · MM 288.6 · Raleigh (Wake)\nExit 290 · MM 290.5 · Raleigh (Wake)\nExit 291 · MM 291.4 · Raleigh (Wake)\nExit 293A · MM 292.6 · Raleigh (Wake)\nExit 293B · MM 292.6 · Raleigh (Wake)\nExit 295 · MM 295.0 · Raleigh (Wake)\nExit 297 · MM 297.1 · Raleigh (Wake)\nExit 298 · MM 298.0 · Raleigh (Wake)\nExit 299 · MM 298.8 · Raleigh (Wake)\nExit 300 · MM 300.3 · Raleigh (Wake)\nExit 301 · MM 301.1 · Raleigh (Wake)\nExit 303 · MM 303.5 · Jones Sausage Road (Wake)\nExit 306 · MM 305.6 · Garner (Wake)\nExit 309 · MM 309.6 · Garner (Wake)\nExit 310 · MM 309.8 · Garner (Wake)\nExit 312A · MM 311.8 · NC 36 – Clayton, Fuquay-Varina (Johnston)\nExit 312B · MM 312.4 · Cleveland Road (Johnston)\nExit 319 · MM 318.6 · McGee's Crossroads (Johnston)\nExit 325 · MM 325.4 · Benson (Johnston)\nExit 328 · MM 327.8 · Benson (Johnston)\nExit 334 · MM 333.6 · NC 96 – Meadow (Johnston)\nExit 341 · MM 341.0 · Newton Grove (Sampson)\nExit 343 · MM 343.3 · Newton Grove (Sampson)\nExit 348 · MM 348.0 · Suttontown Road (Sampson)\nExit 355 · MM 355.4 · NC 403 – Faison (Sampson)\nExit 364 · MM 364.5 · Warsaw (Duplin)\nExit 369 · MM 369.6 · Warsaw (Duplin)\nExit 373 · MM 372.9 · NC 24 east / NC 903 – Magnolia, Kenansville… (Duplin)\nExit 380 · MM 380.0 · Rose Hill (Duplin)\nExit 384 · MM 384.1 · NC 11 – Wallace, Greenevers (Duplin)\nExit 385 · MM 385.4 · NC 41 – Wallace, Beulaville (Duplin)\nExit 390 · MM 390.2 · US 117 – Wallace (Pender)\nExit 398 · MM 398.5 · Burgaw (Pender)\nExit 408 · MM 408.1 · Rocky Point (Pender)\nExit 414 · MM 414.5 · Castle Hayne (New Hanover)\nExit 416 · MM 416.9 · Murraysville (New Hanover)\nExit 420 · MM 419.9 · Wilmington (New Hanover)\nExit 131 · MM 131.9 · Greensboro (Guilford)\nExit 132 · MM 132.6 · Mount Hope Church Road (Guilford)\nExit 135 · MM 136.3 · Whitsett (Guilford)\nExit 138 · MM 138.6 · Whitsett (Guilford)\nExit 140 · MM 141.5 · Burlington (Alamance)\nExit 141 · MM 142.5 · Burlington (Alamance)\nExit 143 · MM 144.2 · Burlington (Alamance)\nExit 145 · MM 146.3 · Burlington (Alamance)\nExit 147 · MM 148.0 · Graham (Alamance)\nExit 148 · MM 149.0 · Graham (Alamance)\nExit 150 · MM 150.8 · Haw River (Alamance)\nExit 152 · MM 153.2 · Mebane (Alamance)\nExit 153 · MM 154.0 · Mebane (Alamance)\nExit 154 · MM 155.5 · Mebane (Alamance)\nExit 157 · MM 157.2 · Buckhorn Road (Orange)\nExit 160 · MM 160.5 · Efland (Orange)\nExit 161 · MM 160.8 · Efland (Orange)\nExit 163 · MM 163.1 · Hillsborough (Orange)\nOther exit… (type it)\n  show 8 hiddenExit 293A on I-40 (Wake), exit-list note:Connected roads and destinations: Western end of US 64 overlap  (  )  -  \n-(county)-\nWake\nAll counties…\n ,  −+ of  −+  Lane(s) Closed,  Detected via  \n-(source)-\nCCTV\nRadio Traffic\nCAD Feed\nmaps\nMedia\nIMAP\nSHP\nLEO\nCitizen\nDOT\nContractor\n ,  Lane(s) Reopened at  −+ ,  Incident Cleared at  −+ ,  Queue of  −+  mile(s),  ATMS  U  .\n\n13:45\nLeft Shoulder\nnot marked\n?\n?\n?\nRight Shoulder\nnot marked\n1 of 3 lanes closed (which not recorded)\n13:56\nLeft Shoulder\nBLOCKED\nInner Left\nBLOCKED\nCenter\nopen\nInner Right\nopen\nRight Shoulder\nopen\nleft shoulder closed; 1 of 3 lanes closed (Inner Left)\nLanes / shoulders now\nLeft Shoulder\nBLOCKED\n▲\nInner Left\nopen\n▲\nCenter\nopen\n▲\nInner Right\nopen\nRight Shoulder\nopen\nFrom the diagram: left shoulder closed; all 3 lanes open. Lanes reopened at 13:57. \n\n   |       |      \n\nLocation snapshot · 35.766608, -78.735853 · Wake County · taken 14:03 on 2026-11-26 · no map image kept\n\n Affecting  \nPrimary Lanes\nRamp Lanes\nShoulder Closed\nExit Closed\nRoad Closed\n   \n-(not in an ICM zone)-\nI-6064 I-95 Work Zone Activity (MM 10-22) - ICM\nI-5987A/B I-95 Work Zone Activity (MM 22-46) - ICM\nI-5986B I-95 Work Zone Activity (MM 52-87) - ICM\nI-40 Monitoring Zone (MM 298-319) - ICM\nI-3306 — I-40 Work Zone Activity (MM 259-270) - ICM\nI-85 Monitoring Zone Activity (MM 10-32) - ICM\nI-4700/4400 - I-26 Work Zone Activity (MM 31-54) - ICM\nI-26 ICM Zone at Brevard Rd (MM 1-1) - ICM\n    Special Conditions:   IMAP Responded   Overturned Commercial Vehicle   Fatality   Hazardous Material   DOT Responded \n Type  \n-(type)-\nVehicle crash\nDismissed report\n     \n Include in Shift Update:   Later updates (on unless unticked)  Blocked Lane(s): Inner Left  Left Shoulder Closed  Weather: Heavy rain  Road Condition: Wet  Reference Point (interchange or crossing): 35.766608, -78.735853 Shift Update reports the highest closure, 1 of 3 lanes closed (13:45). To correct a wrong one, edit it in the chronology · Lanes reopened 13:57 is taken from the lanes entry showing none closed; type another time to replace it\n#2\t −+ ,  \n-(type)-\nI-\nUS\nNC\nSR\n   \n-(no suffix)-\nALT\nBUS\nBYP\nCONN\nEXP\nTRK\nTOLL\nE\nW\n  \n-(direction)-\nNorth\nSouth\nEast\nWest\nin Both Directions\nInbound\nOutbound\n  (  )  near Exit    (  )  -  \n-(county)-\nAlamance\nAlexander\nAlleghany\nAnson\nAshe\nAvery\nBeaufort\nBertie\nBladen\nBrunswick\nBuncombe\nBurke\nCabarrus\nCaldwell\nCamden\nCarteret\nCaswell\nCatawba\nChatham\nCherokee\nChowan\nClay\nCleveland\nColumbus\nCraven\nCumberland\nCurrituck\nDare\nDavidson\nDavie\nDuplin\nDurham\nEdgecombe\nForsyth\nFranklin\nGaston\nGates\nGraham\nGranville\nGreene\nGuilford\nHalifax\nHarnett\nHaywood\nHenderson\nHertford\nHoke\nHyde\nIredell\nJackson\nJohnston\nJones\nLee\nLenoir\nLincoln\nMacon\nMadison\nMartin\nMcDowell\nMecklenburg\nMitchell\nMontgomery\nMoore\nNash\nNew Hanover\nNorthampton\nOnslow\nOrange\nPamlico\nPasquotank\nPender\nPerquimans\nPerson\nPitt\nPolk\nRandolph\nRichmond\nRobeson\nRockingham\nRowan\nRutherford\nSampson\nScotland\nStanly\nStokes\nSurry\nSwain\nTransylvania\nTyrrell\nUnion\nVance\nWake\nWarren\nWashington\nWatauga\nWayne\nWilkes\nWilson\nYadkin\nYancey\n ,  −+ of  −+  Lane(s) Closed,  Detected via  \n-(source)-\nCCTV\nRadio Traffic\nCAD Feed\nmaps\nMedia\nIMAP\nSHP\nLEO\nCitizen\nDOT\nContractor\n ,  Lane(s) Reopened at  −+ ,  Incident Cleared at  −+ ,  Queue of  −+  mile(s),  ATMS  U  .\n   |       |      \n Affecting  \nPrimary Lanes\nRamp Lanes\nShoulder Closed\nExit Closed\nRoad Closed\n   \n-(not in an ICM zone)-\nI-6064 I-95 Work Zone Activity (MM 10-22) - ICM\nI-5987A/B I-95 Work Zone Activity (MM 22-46) - ICM\nI-5986B I-95 Work Zone Activity (MM 52-87) - ICM\nI-40 Monitoring Zone (MM 298-319) - ICM\nI-3306 — I-40 Work Zone Activity (MM 259-270) - ICM\nI-85 Monitoring Zone Activity (MM 10-32) - ICM\nI-4700/4400 - I-26 Work Zone Activity (MM 31-54) - ICM\nI-26 ICM Zone at Brevard Rd (MM 1-1) - ICM\n    Special Conditions:   IMAP Responded   Overturned Commercial Vehicle   Fatality   Hazardous Material   DOT Responded \n Type  \n-(type)-\nVehicle crash\nDismissed report\n     ",
+ "dom.entries": "#1\n\t −+ ,  \n-(type)-\nI-\nUS\nNC\nSR\n   \n-(no suffix)-\nALT\nBUS\nBYP\nCONN\nEXP\nTRK\nTOLL\nE\nW\n  \n-(direction)-\nEast\nWest\nin Both Directions\n  (  )  near Exit  \n-(exit)-\nExit 7 · MM 6.7 · Cold Springs Creek Road (Haywood)\nExit 15 · MM 14.8 · Fines Creek Road (Haywood)\nExit 20 · MM 20.5 · US 276 south (Haywood)\nExit 24 · MM 24.2 · NC 209 (Haywood)\nExit 27 · MM 27.3 · US 19 / US 23 / US 74 west (Haywood)\nExit 31 · MM 31.2 · NC 215 (Haywood)\nExit 33 · MM 33.2 · Newfound Road (Haywood)\nExit 37 · MM 37.4 · Wiggins Road (Buncombe)\nExit 44 · MM 44.3 · US 19 / US 23 / US 74A east (Buncombe)\nExit 46A · MM 45.9 · I-26 / US 74 east (Buncombe)\nExit 46B · MM 45.9 · Future I-26 west / I-240 east (Buncombe)\nExit 47 · MM 46.7 · NC 191 (Buncombe)\nExit 50 · MM 50.2 · US 25 (Buncombe)\nExit 51 · MM 51.3 · US 25A (Buncombe)\nExit 53A · MM 52.8 · US 74A east / Blue Ridge Parkway (Buncombe)\nExit 53B · MM 52.8 · I-240 / US 74A west (Buncombe)\nExit 55 · MM 55.1 · US 70 (Buncombe)\nExit 59 · MM 58.8 · Patton Cove Road (Buncombe)\nExit 64 · MM 63.8 · NC 9 (Buncombe)\nExit 66 · MM 65.7 · Dunsmore Avenue (Buncombe)\nExit 72 · MM 71.4 · US 70 east (McDowell)\nExit 73 · MM 72.4 · Catawaba Avenue (McDowell)\nExit 75 · MM 74.8 · Parker Padgett Road (McDowell)\nExit 81 · MM 81.2 · Sugar Hill Road (McDowell)\nExit 83 · MM 83.4 · Ashworth Road (McDowell)\nExit 85 · MM 84.6 · US 221 (McDowell)\nExit 86 · MM 86.3 · NC 226 (McDowell)\nExit 90 · MM 89.8 · Harmony Grove Road (McDowell)\nExit 94 · MM 94.1 · Dysartsville Road (Burke)\nExit 96 · MM 95.8 · Kathy Road (Burke)\nExit 98 · MM 97.5 · Causby Road (Burke)\nExit 100 · MM 99.5 · Jamestown Road / Dixie Boulevard (Burke)\nExit 103 · MM 102.9 · US 64 (Burke)\nExit 104 · MM 104.1 · Enola Road (Burke)\nExit 105 · MM 105.1 · NC 18 (Burke)\nExit 106 · MM 106.2 · Bethel Road (Burke)\nExit 107 · MM 107.4 · NC 114 (Burke)\nExit 111 · MM 110.7 · Abees Grove Church Road / Milestone… (Burke)\nExit 112 · MM 111.4 · Mineral Springs Mountain Road (Burke)\nExit 113 · MM 112.3 · Rutherford College Road / Malcom… (Burke)\nExit 116 · MM 116.2 · Old NC 10 (Burke)\nExit 118 · MM 117.9 · Old NC 10 (Burke)\nExit 119 · MM 118.8 · Henry River Road / Center Street (Burke)\nExit 121 · MM 120.6 · 33rd Street (Catawba)\nExit 123A · MM 122.8 · US 321 south to NC 127 (Catawba)\nExit 123B · MM 122.8 · US 321 north to US 70 (Catawba)\nExit 125 · MM 125.1 · Lenoir Rhyne Boulevard (Catawba)\nExit 126 · MM 126.2 · US 70 (Catawba)\nExit 128 · MM 128.1 · Fairgrove Church Road (Catawba)\nExit 130 · MM 130.2 · Old US 70 (Catawba)\nExit 132 · MM 131.6 · NC 16 (Catawba)\nExit 133 · MM 132.6 · Rock Barn Road (Catawba)\nExit 135 · MM 134.3 · Oxford Street (Catawba)\nExit 138 · MM 138.1 · NC 10 west (Oxford School Road) (Catawba)\nExit 141 · MM 140.4 · Sharon School Road (Iredell)\nExit 144 · MM 144.0 · Old Mountain Road (Iredell)\nExit 146 · MM 145.4 · Stamey Farm Road (Iredell)\nExit 148 · MM 147.7 · US 64 / NC 90 (Iredell)\nExit 150 · MM 149.5 · NC 115 (Iredell)\nExit 151 · MM 151.2 · US 21 (Iredell)\nExit 152 · MM 152.0 · I-77 (Iredell)\nExit 154 · MM 153.7 · US 64 (Old Mocksville Road) (Iredell)\nExit 162 · MM 161.8 · US 64 (Iredell)\nExit 168 · MM 167.8 · US 64 (Davie)\nExit 170 · MM 169.5 · US 601 (Davie)\nExit 174 · MM 173.5 · Farmington Road (Davie)\nExit 180 · MM 179.8 · NC 801 (Davie)\nExit 182 · MM 182.1 · Harper Road (Forsyth)\nExit 184 · MM 183.5 · Lewisville–Clemmons Road (Forsyth)\nExit 188 · MM 187.7 · US 421 (Salem Parkway) (Forsyth)\nExit 189 · MM 188.6 · US 158 (Stratford Road) (Forsyth)\nExit 192 · MM 191.3 · NC 150 (Peters Creek Parkway) (Forsyth)\nExit 193A · MM 193.2 · I-285 south / US 52 south / NC 8… (Forsyth)\nExit 193B · MM 193.2 · US 52 north / NC 8 north (Forsyth)\nExit 195 · MM 194.3 · NC 109 / Clemmonsville Road (Forsyth)\nExit 196 · MM 195.9 · NC 192 east TO Ridgewood Road (Forsyth)\nExit 198 · I-74 (Winston-Salem Beltway) (Forsyth)\nExit 201 · MM 200.7 · Union Cross Road (Forsyth)\nExit 203 · MM 203.5 · NC 66 / Regional Road (Forsyth)\nExit 208 · MM 207.4 · Sandy Ridge Road (Guilford)\nExit 210 · MM 209.7 · NC 68 (Guilford)\nExit 211 · MM 210.7 · Gallimore Dairy Road (Guilford)\nExit 212A · MM 212.1 · I-73 / US 421 south to I-85 (Guilford)\nExit 212B · MM 212.1 · I-73 north / I-840 east (Guilford)\nExit 213 · MM 213.0 · Guilford College Road (Guilford)\nExit 214 · MM 213.8 · US 70 (Wendover Avenue) (Guilford)\nExit 216 · MM 215.3 · Patterson Street (Guilford)\nExit 217 · MM 216.8 · Gate City Boulevard, Koury Boulevard (Guilford)\nExit 218 · MM 218.2 · US 220 south / Freeman Mill Road (Guilford)\nExit 219 · MM 219.0 · US 29 south (Guilford)\nExit 220 · MM 219.3 · Randleman Road (Guilford)\nExit 221 · MM 219.9 · South Elm-Eugene Street (Guilford)\nExit 222 · MM 221.0 · Martin Luther King Jr. Drive (Guilford)\nExit 223 · MM 221.1 · US 29 north / US 220 north (Guilford)\nExit 224 · MM 223.3 · Gate City Boulevard, Lee Street (Guilford)\nExit 226 · MM 225.7 · McConnell Road (Guilford)\nExit 227 · MM 226.5 · I-85 south / I-785 north / I-840… (Guilford)\nExit 259 · MM 258.3 · I-85 north (Orange)\nExit 261 · MM 260.8 · Old NC Highway 86 (Orange)\nExit 263 · MM 262.9 · New Hope Church Road (Orange)\nExit 266 · MM 265.8 · NC 86 (Orange)\nExit 270 · MM 269.9 · US 15 / US 501 (Durham)\nExit 273 · MM 272.7 · NC 54 (Durham)\nExit 274 · MM 274.2 · NC 751 (Durham)\nExit 276 · MM 275.6 · Fayetteville Road (Durham)\nExit 278 · MM 277.8 · NC 55 to NC 54 (Durham)\nExit 279A · MM 279.1 · NC 885 Toll south (Triangle Expressway) (Durham)\nExit 279B · MM 279.1 · I-885 north (Durham Freeway) to NC… (Durham)\nExit 280 · MM 280.1 · Davis Drive (Durham)\nExit 281 · MM 280.8 · Miami Boulevard (Durham)\nExit 282 · MM 281.4 · Page Road (Durham)\nExit 283 · MM 282.3 · I-540 east / NC 540 west to NC 540… (Durham)\nExit 284 · MM 283.5 · Airport Boulevard (Wake)\nExit 285 · MM 284.7 · Aviation Parkway (Wake)\nExit 287 · MM 287.0 · Harrison Avenue (Wake)\nExit 289 · MM 288.6 · I-440 / US 1 north / Wade Avenue (Wake)\nExit 290 · MM 290.5 · NC 54 (Wake)\nExit 291 · MM 291.4 · Cary Towne Boulevard (Wake)\nExit 293A · MM 292.6 · US 1 south / US 64 west (Wake)\nExit 293B · MM 292.6 · I-440 east / US 1 north (Wake)\nExit 295 · MM 295.0 · Gorman Street (Wake)\nExit 297 · MM 297.1 · Lake Wheeler Road (Wake)\nExit 298 · MM 298.0 · US 70 / US 401 / NC 50 (S. Saunders… (Wake)\nExit 299 · MM 298.8 · Person Street, Hammond Road (Wake)\nExit 300 · MM 300.3 · Rock Quarry Road (Wake)\nExit 301 · MM 301.1 · I-87 north / I-440 west / US 64 east (Wake)\nExit 303 · MM 303.5 · Jones Sausage Road (Wake)\nExit 306 · MM 305.6 · US 70 (Wake)\nExit 309 · MM 309.6 · I-42 east (Wake)\nExit 310 · MM 309.8 · NC 540 Toll west (Triangle Expressway) (Wake)\nExit 312A · MM 311.8 · NC 36 (Johnston)\nExit 312B · MM 312.4 · Cleveland Road (Johnston)\nExit 319 · MM 318.6 · NC 210 (Johnston)\nExit 325 · MM 325.4 · NC 242 south to US 301 (Johnston)\nExit 328 · MM 327.8 · I-95 (Johnston)\nExit 334 · MM 333.6 · NC 96 (Johnston)\nExit 341 · MM 341.0 · NC 50 / NC 55 to US 13 (Sampson)\nExit 343 · MM 343.3 · US 701 to US 13 (Sampson)\nExit 348 · MM 348.0 · Suttontown Road (Sampson)\nExit 355 · MM 355.4 · NC 403 (Sampson)\nExit 364 · MM 364.5 · NC 24 west / NC 24 Bus. east to NC… (Duplin)\nExit 369 · MM 369.6 · US 117 (Duplin)\nExit 373 · MM 372.9 · NC 24 east / NC 903 (Duplin)\nExit 380 · MM 380.0 · Charity Road (Duplin)\nExit 384 · MM 384.1 · NC 11 (Duplin)\nExit 385 · MM 385.4 · NC 41 (Duplin)\nExit 390 · MM 390.2 · US 117 (Pender)\nExit 398 · MM 398.5 · NC 53 (Pender)\nExit 408 · MM 408.1 · NC 210 (Pender)\nExit 414 · MM 414.5 · Holly Shelter Road (New Hanover)\nExit 416 · MM 416.9 · I-140 west / NC 140 (New Hanover)\nExit 420 · MM 419.9 · US 117 / NC 132 north / Gordon Road (New Hanover)\nExit 131 · MM 131.9 · Northbound: I-785 north / I-840 west… (Guilford)\nExit 132 · MM 132.6 · Mount Hope Church Road (Guilford)\nExit 135 · MM 136.3 · Rock Creek Dairy Road (Guilford)\nExit 138 · MM 138.6 · NC 61 (Guilford)\nExit 140 · MM 141.5 · University Drive (Alamance)\nExit 141 · MM 142.5 · Huffman Mill Road (Alamance)\nExit 143 · MM 144.2 · NC 62 (Alamance)\nExit 145 · MM 146.3 · NC 49 (Alamance)\nExit 147 · MM 148.0 · NC 87 (Alamance)\nExit 148 · MM 149.0 · NC 54 (Alamance)\nExit 150 · MM 150.8 · Jimmie Kerr Road (Alamance)\nExit 152 · MM 153.2 · Trollingwood Road (Alamance)\nExit 153 · MM 154.0 · NC 119 (Alamance)\nExit 154 · MM 155.5 · Mebane–Oaks Road (Alamance)\nExit 157 · MM 157.2 · Buckhorn Road (Orange)\nExit 160 · MM 160.5 · Mount Willing Road (Orange)\nExit 161 · MM 160.8 · NC 86 Truck north to US 70 east (Orange)\nExit 163 · MM 163.1 · I-40 east (Orange)\nOther exit… (type it)\n  show 8 hiddenExit 293A on I-40 (Wake), exit-list note:Connected roads and destinations: Western end of US 64 overlap  (  )  -  \n-(county)-\nWake\nAll counties…\n ,  −+ of  −+  Lane(s) Closed,  Detected via  \n-(source)-\nCCTV\nRadio Traffic\nCAD Feed\nmaps\nMedia\nIMAP\nSHP\nLEO\nCitizen\nDOT\nContractor\n ,  Lane(s) Reopened at  −+ ,  Incident Cleared at  −+ ,  Queue of  −+  mile(s),  ATMS  U  .\n\n13:45\nLeft Shoulder\nnot marked\n?\n?\n?\nRight Shoulder\nnot marked\n1 of 3 lanes closed (which not recorded)\n13:56\nLeft Shoulder\nBLOCKED\nInner Left\nBLOCKED\nCenter\nopen\nInner Right\nopen\nRight Shoulder\nopen\nleft shoulder closed; 1 of 3 lanes closed (Inner Left)\nLanes / shoulders now\nLeft Shoulder\nBLOCKED\n▲\nInner Left\nopen\n▲\nCenter\nopen\n▲\nInner Right\nopen\nRight Shoulder\nopen\nFrom the diagram: left shoulder closed; all 3 lanes open. Lanes reopened at 13:57. \n\n   |       |      \n\nLocation snapshot · 35.766608, -78.735853 · Wake County · taken 14:03 on 2026-11-26 · no map image kept\n\n Affecting  \nPrimary Lanes\nRamp Lanes\nShoulder Closed\nExit Closed\nRoad Closed\n   \n-(not in an ICM zone)-\nI-6064 I-95 Work Zone Activity (MM 10-22) - ICM\nI-5987A/B I-95 Work Zone Activity (MM 22-46) - ICM\nI-5986B I-95 Work Zone Activity (MM 52-87) - ICM\nI-40 Monitoring Zone (MM 298-319) - ICM\nI-3306 — I-40 Work Zone Activity (MM 259-270) - ICM\nI-85 Monitoring Zone Activity (MM 10-32) - ICM\nI-4700/4400 - I-26 Work Zone Activity (MM 31-54) - ICM\nI-26 ICM Zone at Brevard Rd (MM 1-1) - ICM\n    Special Conditions:   IMAP Responded   Overturned Commercial Vehicle   Fatality   Hazardous Material   DOT Responded \n Type  \n-(type)-\nVehicle crash\nDismissed report\n     \n Include in Shift Update:   Later updates (on unless unticked)  Blocked Lane(s): Inner Left  Left Shoulder Closed  Weather: Heavy rain  Road Condition: Wet  Reference Point (interchange or crossing): 35.766608, -78.735853 Shift Update reports the highest closure, 1 of 3 lanes closed (13:45). To correct a wrong one, edit it in the chronology · Lanes reopened 13:57 is taken from the lanes entry showing none closed; type another time to replace it\n#2\t −+ ,  \n-(type)-\nI-\nUS\nNC\nSR\n   \n-(no suffix)-\nALT\nBUS\nBYP\nCONN\nEXP\nTRK\nTOLL\nE\nW\n  \n-(direction)-\nNorth\nSouth\nEast\nWest\nin Both Directions\nInbound\nOutbound\n  (  )  near Exit    (  )  -  \n-(county)-\nAlamance\nAlexander\nAlleghany\nAnson\nAshe\nAvery\nBeaufort\nBertie\nBladen\nBrunswick\nBuncombe\nBurke\nCabarrus\nCaldwell\nCamden\nCarteret\nCaswell\nCatawba\nChatham\nCherokee\nChowan\nClay\nCleveland\nColumbus\nCraven\nCumberland\nCurrituck\nDare\nDavidson\nDavie\nDuplin\nDurham\nEdgecombe\nForsyth\nFranklin\nGaston\nGates\nGraham\nGranville\nGreene\nGuilford\nHalifax\nHarnett\nHaywood\nHenderson\nHertford\nHoke\nHyde\nIredell\nJackson\nJohnston\nJones\nLee\nLenoir\nLincoln\nMacon\nMadison\nMartin\nMcDowell\nMecklenburg\nMitchell\nMontgomery\nMoore\nNash\nNew Hanover\nNorthampton\nOnslow\nOrange\nPamlico\nPasquotank\nPender\nPerquimans\nPerson\nPitt\nPolk\nRandolph\nRichmond\nRobeson\nRockingham\nRowan\nRutherford\nSampson\nScotland\nStanly\nStokes\nSurry\nSwain\nTransylvania\nTyrrell\nUnion\nVance\nWake\nWarren\nWashington\nWatauga\nWayne\nWilkes\nWilson\nYadkin\nYancey\n ,  −+ of  −+  Lane(s) Closed,  Detected via  \n-(source)-\nCCTV\nRadio Traffic\nCAD Feed\nmaps\nMedia\nIMAP\nSHP\nLEO\nCitizen\nDOT\nContractor\n ,  Lane(s) Reopened at  −+ ,  Incident Cleared at  −+ ,  Queue of  −+  mile(s),  ATMS  U  .\n   |       |      \n Affecting  \nPrimary Lanes\nRamp Lanes\nShoulder Closed\nExit Closed\nRoad Closed\n   \n-(not in an ICM zone)-\nI-6064 I-95 Work Zone Activity (MM 10-22) - ICM\nI-5987A/B I-95 Work Zone Activity (MM 22-46) - ICM\nI-5986B I-95 Work Zone Activity (MM 52-87) - ICM\nI-40 Monitoring Zone (MM 298-319) - ICM\nI-3306 — I-40 Work Zone Activity (MM 259-270) - ICM\nI-85 Monitoring Zone Activity (MM 10-32) - ICM\nI-4700/4400 - I-26 Work Zone Activity (MM 31-54) - ICM\nI-26 ICM Zone at Brevard Rd (MM 1-1) - ICM\n    Special Conditions:   IMAP Responded   Overturned Commercial Vehicle   Fatality   Hazardous Material   DOT Responded \n Type  \n-(type)-\nVehicle crash\nDismissed report\n     ",
  "dom.outputAfterCompose": "TRIANGLE (DIVISION 5)\n\n1:45 PM, I-40 East near Exit 293A - Wake County, 1 of 3 Lanes Closed, Detected via Radio Traffic, Lane Reopened at 1:57 PM, Incident Ongoing, Queue of less than a mile, ATMS U12345678901, IMAP Responded. Updates: 1:56 PM 1 of 3 Lanes Closed (Inner Left), Left Shoulder Closed; 1:57 PM All Lanes Open, Left Shoulder Closed.",
  "pageErrors": [
   "console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
