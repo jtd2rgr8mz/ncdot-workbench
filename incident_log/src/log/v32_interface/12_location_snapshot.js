@@ -56,8 +56,11 @@ function snapLines(inc,s){
   L.push("Reference point: "+s.lat+", "+s.lon+" (NC State Plane "+s.x+", "+s.y+" ft)");
   L.push("Fixed by: "+s.method+". It marks the interchange or crossing, not the verified incident position.");
   if(s.routeNote)L.push("Route: "+s.routeNote);
+  if(s.coordNote)L.push("Typed coordinates: "+s.coordNote+".");
+  if(s.placed)L.push("Placed on "+s.placed.route+(s.carriageway?" "+s.carriageway:"")+": RouteID "+s.placed.routeId+", NCDOT milepost "+s.placed.milepost.toFixed(3)+(s.measureRoute?" (measured along "+s.measureRoute+", which NCDOT records for this shared stretch)":"")+", "+s.placed.ft+" ft from the typed point"+(s.placed.lat!=null?", at "+s.placed.lat+", "+s.placed.lon:"")+". This is the milepost NCDOT's Identify Route Milepost tool gives at that spot (not the signed mile marker).");
+  if(s.notPlaced)L.push("Not placed on "+s.notPlaced.route+": the typed point is "+(s.notPlaced.ft==null?"not near it":s.notPlaced.ft+" ft from it")+" (more than 100 ft), so no road measure is given. The pin is not moved; check the coordinates against the entry's route, exit or cross street.");
   if(s.county)L.push("County at that point: "+s.county+(s.county.toUpperCase()!==String(inc.base.county).toUpperCase()?" — NOTE: the entry says "+inc.base.county:""));
-  if(s.lrs!=null)L.push("NCDOT road measure: "+s.lrs+" mi"+(s.carriageway?" on the "+s.carriageway+" carriageway":"")+(s.measureRoute?", measured along "+s.measureRoute+", which NCDOT records for this shared stretch":"")+" (not the signed mile marker)"+(s.offsetFt>100?"; the point is "+s.offsetFt+" ft from the route":""));
+  if(s.lrs!=null&&!s.placed)L.push("NCDOT road measure: "+s.lrs+" mi"+(s.carriageway?" on the "+s.carriageway+" carriageway":"")+(s.measureRoute?", measured along "+s.measureRoute+", which NCDOT records for this shared stretch":"")+" (not the signed mile marker)"+(s.offsetFt>100?"; the point is "+s.offsetFt+" ft from the route":""));
   if(inc.base.exitBy==="page")L.push("Note: the exit was filled in by the page and has not been confirmed.");
   var n=neighbourExits(inc); if(n)L.push(n);
   if(s.structures)L.push("Structures within 2500 ft: "+ft(s.structures,function(a){return a.kind+" "+a.no+" ("+a.ft+" ft)";}));
@@ -119,10 +122,11 @@ function snapShow(id){
 }
 /* what the map says about the entry: its title, and the pop-up box beside the pin, as the log stands when it is taken */
 function mapInfo(inc,s,title){
-  var b=inc.base, st=fold(inc), lanes="";
-  if(st.affecting==="road")lanes="road closed";
-  else if(st.lanesTotal!==""&&st.lanesClosed!=="")lanes=st.lanesClosed+" of "+st.lanesTotal+" lanes closed"+(st.affecting&&st.affecting!=="primary"&&AFFECT_LABEL[st.affecting]?" ("+AFFECT_LABEL[st.affecting]+")":"");
-  else if(st.affecting==="shoulder")lanes="shoulder";
+  var b=inc.base, st=fold(inc), lanes="", sl=shownLanes(st);   /* 17 Dec: the highest closure is kept after the lanes reopen */
+  if(sl.affecting==="road")lanes="road closed";
+  else if(sl.lanesTotal!==""&&sl.lanesClosed!=="")lanes=sl.lanesClosed+" of "+sl.lanesTotal+" lanes closed"+(sl.affecting&&sl.affecting!=="primary"&&AFFECT_LABEL[sl.affecting]?" ("+AFFECT_LABEL[sl.affecting]+")":"");
+  else if(sl.affecting==="shoulder")lanes="shoulder";
+  if(sl.kept)lanes+=" (highest, "+atTime(sl.at,S.fmt24)+")";
   if(st.clearedAt)lanes=(lanes?lanes+", ":"")+"cleared "+atTime(st.clearedAt,S.fmt24);else if(st.reopenedAt)lanes=(lanes?lanes+", ":"")+"lanes reopened "+atTime(st.reopenedAt,S.fmt24);
   var where=[b.exit?"Exit "+b.exit+(b.crossStreet?" ("+b.crossStreet+")":""):b.crossStreet?"at "+b.crossStreet:"",b.county?b.county+" County":""].filter(Boolean).join(" · ");
   var pop=["#"+inc.n+"  "+(routeText(b)||"Incident"),where,

@@ -111,7 +111,26 @@ function graphFromFeatures(raw, source) {
   // or ends. Where the ramp's route continues past the contact (same RouteID, next piece's BeginMp1 equal to this piece's
   // EndMp1, starting within 6 ft) and leaves on the other side of the interstate's line (|sin| >= 0.35, measured 30 ft out),
   // the contact is a crossing: that ramp end gets its own node.
+  // 1.9.7 (2026-12-15, L88): the same test applies where the other road is not an interstate, when NCDOT's records show the
+  // two are at different levels there: a bridge record within BRIDGE_REACH of the contact (over a highway) carries the other
+  // road (within XCARRY, or within BRIDGE_REACH when it names a ramp, collector or connector among those it passes over: a
+  // diamond's ramp terminal can lie 175 ft from the bridge point, as at S Briggs Ave on NC-147), or carries a ramp and names
+  // the other road among those it passes over; or the contact is one Claude reviewed on
+  // aerial imagery (REVIEWED_CROSSINGS, each with its evidence). Found in the Claude review of 15 Dec: scenario #6's ramp
+  // 80006024060 had been joined to US-21 where it passes over it (bridge 590972, "I77 RAMPS" over "US 21") and to
+  // Alexandriana Rd where it passes under it; #10's ramp 80004252041 to SR-1392 where it passes under it (bridge 400798).
+  // A ramp whose route goes on across a road with no such record (a ramp-to-ramp movement through a diamond terminal) still joins it.
   const nodes = [], grid = new Map(), edges = [], SNAP = 6, crossings = [];
+  const BR = (raw.bridges || []).filter(f => f.geometry && /^[1468]$/.test(String(f.attributes.SERVICEUNDER)))
+    .map(f => ({p: [f.geometry.x, f.geometry.y], rid: String(f.attributes.RTE_ID ?? ""), carried: String(f.attributes.F_CARRIED ?? ""), inter: String(f.attributes.FTR_INTRSC ?? "")}));
+  const XCARRY = 120;   // ft: a bridge carrying the other road, whose record names no ramp
+  const xroad = at => ({rn: String(at.RouteName ?? "").trim(), sn: String(at.StreetName ?? "").trim()});
+  const xsame = (r1, r2) => /^\d{11}$/.test(r1) && /^\d{11}$/.test(r2) && (d => (e => d.cls === e.cls && d.num === e.num)(decode(r2)))(decode(r1));
+  const xbridge = (p, ra, oa) => BR.some(b => Math.hypot(b.p[0] - p[0], b.p[1] - p[1]) <= BRIDGE_REACH && (
+    ((/^8[0-2]/.test(b.rid) || /RAMP/i.test(b.carried)) && namesRoad(b.inter, xroad(oa)))
+    || ((xsame(b.rid, String(oa.RouteID)) || (!/^\d{11}$/.test(b.rid) && namesRoad(b.carried, xroad(oa))))
+      && (Math.hypot(b.p[0] - p[0], b.p[1] - p[1]) <= XCARRY || /RAMP|COLL|CONN|C-D/i.test(b.inter)))))
+    || REVIEWED_CROSSINGS.some(c => c.ramp === String(ra.RouteID) && c.road === String(oa.RouteID) && Math.hypot(c.at[0] - p[0], c.at[1] - p[1]) <= 60);
   const XT = 6, XSTEP = 30, XMARGIN = 0.35;
   const xnear = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]) <= XT;
   const xaway = (poly, at, fromEnd) => { const pp = fromEnd ? poly.slice().reverse() : poly; for (let i = 1; i < pp.length; i++) { const q = pp[i]; if (Math.hypot(q[0] - at[0], q[1] - at[1]) >= XSTEP) return [q[0] - at[0], q[1] - at[1]]; }
@@ -128,7 +147,7 @@ function graphFromFeatures(raw, source) {
         return end ? (Math.abs(sa.BeginMp1 - a.EndMp1) < 1e-4 && xnear(sp[0], p)) : (Math.abs(sa.EndMp1 - a.BeginMp1) < 1e-4 && xnear(sp[sp.length - 1], p)); });
       if (!cs.length) return;
       const c = cs[0], cp = xpts(c), arr = xaway(pts, p, !!end), dep = xaway(cp, p, !xnear(cp[0], p));
-      for (const q of xaround(p)) { const o = q.f; if (String(o.attributes.RouteClass) !== "1" || o.attributes.RouteID === a.RouteID) continue;
+      for (const q of xaround(p)) { const o = q.f; const oc = String(o.attributes.RouteClass); if (o.attributes.RouteID === a.RouteID || link(oc) || (oc !== "1" && !xbridge(p, a, o.attributes))) continue;
         const op = xpts(o), t = q.end ? xaway(op, p, true) : xaway(op, p, false), sa_ = xside(t, arr), sd_ = xside(t, dep);
         if (sa_ !== null && sd_ !== null && sa_ !== 0 && sd_ !== 0 && sa_ !== sd_) { xtag.set(i + ":" + end, "#x" + a.RouteID);
           if (!crossings.some(x => x.rid === a.RouteID && x.withRid === o.attributes.RouteID && Math.hypot(x.at[0] - p[0], x.at[1] - p[1]) < 1))

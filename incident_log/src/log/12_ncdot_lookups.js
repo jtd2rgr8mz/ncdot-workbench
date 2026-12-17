@@ -117,7 +117,7 @@ async function locate(o){
   function point(p,method){return {x:p.x,y:p.y,method:method,main:main,all:all,county:cc,routeNote:note,dir:same.length?o.dir:""};}
   if(o.lat!=null){
     var g=await call("Utilities/Geometry/GeometryServer/project",{inSR:4326,outSR:2264,geometries:JSON.stringify({geometryType:"esriGeometryPoint",geometries:[{x:o.lon,y:o.lat}]})});
-    return point(g.geometries[0],"coordinates typed by the operator");
+    var tp=point(g.geometries[0],"coordinates typed by the operator"); tp.typed=true; tp.self=self; return tp;
   }
   if(!all.length)throw new Error("NCDOT shows no "+self+" in that county.");
   var ex=String(o.exit||"").toUpperCase().replace(/[^0-9A-Z]/g,"");
@@ -174,17 +174,47 @@ async function highwayExit(lines,ex){
     return best;
   }catch(e){return null;}
 }
+/* Typed coordinates are checked against the entry's own route and carriageway (15 Dec 2026, ledger L92). A run of NCDOT's
+   Identify Route Milepost tool on 27 live DriveNC pins found pins on the other carriageway (I-77 SB pin 26 ft from NB,
+   92 ft from SB), pins miles off the road named (I-85 pin 3 mi away, on US-29), and a pin nearer an exit ramp than the
+   mainline. The log measures along the entry's route, so a ramp does not capture the point; but a pin on the other
+   carriageway or off the route is said, and the road the pin is actually on is named (NCDOT's tool finds nothing beyond
+   about 100 ft, and answers for whatever route is nearest). */
+async function coordCheck(pt,on){
+  var notes=[], other=pt.main!==pt.all?pt.all.filter(function(l){return pt.main.indexOf(l)<0;}):[];
+  if(other.length&&on.a){var o=nearest(pt,other);
+    if(o.d<on.d)notes.push("they lie nearer the other carriageway ("+Math.round(o.d)+" ft) than the entry's "+pt.dir+"B carriageway ("+Math.round(on.d)+" ft): check the direction or the coordinates");}
+  if(!on.a||on.d>100){
+    var near=paths(await nearby(ROADS+"0",pt,300,"RouteID,RouteName,StreetName")).map(function(l){var n=nearest(pt,[l]);return {d:n.d,a:l.a};})
+      .filter(function(n){return n.d<=300;}).sort(function(a,b){return a.d-b.d;})[0];
+    notes.push("they are "+(on.a?Math.round(on.d)+" ft from "+pt.self:"not near "+pt.self)+"; "+(near?"the nearest NCDOT road is "+near.a.RouteName+(near.a.StreetName?" ("+String(near.a.StreetName).trim()+")":"")+", "+Math.round(near.d)+" ft away":"no NCDOT road lies within 300 ft")+": check the coordinates");
+  }
+  return notes.join("; ");
+}
 async function nearby(path,pt,r,fields){
   return query(path,{where:"1=1",geometry:[pt.x-r,pt.y-r,pt.x+r,pt.y+r].join(","),geometryType:"esriGeometryEnvelope",inSR:2264,outSR:2264,spatialRel:"esriSpatialRelIntersects",outFields:fields,returnGeometry:true,orderByFields:""});
 }
+/* Typed coordinates are placed on the entry's named road (16 Dec 2026, ledger L96; ways-of-working rule 15): the point is
+   projected onto the entry's carriageway of the route's NCDOT road pieces, and within 100 ft that spot is the placement,
+   with the piece's RouteID and the measure there. That measure is what NCDOT's Identify Route Milepost tool answers at the
+   spot: the roads layer gave the same measure as the Return Route tool on 42 of 42 carriageway spots of 25 live DriveNC
+   events (run 16 Dec), and Return Route agreed with Identify on all of them (15 Dec), so no tool job is needed. Beyond
+   100 ft the point is not on the route: it is not placed and no measure is given; the pin itself is never moved. */
+var ON_ROUTE_FT=100;
 async function describe(pt){
   var rec={x:Math.round(pt.x*10)/10,y:Math.round(pt.y*10)/10,method:pt.method,missing:[]};
   if(pt.routeNote)rec.routeNote=pt.routeNote;
   async function part(name,fn){try{await fn();}catch(e){rec.missing.push(name);}}
-  var geo=await call("Utilities/Geometry/GeometryServer/project",{inSR:2264,outSR:4326,geometries:JSON.stringify({geometryType:"esriGeometryPoint",geometries:[{x:pt.x,y:pt.y}]})});
+  var on=nearest(pt,pt.main.length?pt.main:pt.all), place=pt.typed&&on.a&&on.d<=ON_ROUTE_FT;
+  var gs=[{x:pt.x,y:pt.y}].concat(place?[{x:on.x,y:on.y}]:[]);
+  var geo=await call("Utilities/Geometry/GeometryServer/project",{inSR:2264,outSR:4326,geometries:JSON.stringify({geometryType:"esriGeometryPoint",geometries:gs})});
   rec.lon=Math.round(geo.geometries[0].x*1e6)/1e6; rec.lat=Math.round(geo.geometries[0].y*1e6)/1e6;
-  var on=nearest(pt,pt.main.length?pt.main:pt.all);
   if(on.a){rec.offsetFt=Math.round(on.d);rec.lrs=Math.round(on.m*100)/100;rec.carriageway=pt.dir?pt.dir+"B":on.a.Direction;if(on.a._shared)rec.measureRoute=on.a._shared;}
+  if(place){var g1=geo.geometries[1]||{};
+    rec.placed={route:pt.self,routeId:String(on.a.RouteID||""),milepost:Math.round(on.m*1000)/1000,ft:Math.round(on.d),x:Math.round(on.x*10)/10,y:Math.round(on.y*10)/10,
+      lat:g1.y==null?null:Math.round(g1.y*1e6)/1e6,lon:g1.x==null?null:Math.round(g1.x*1e6)/1e6};}
+  else if(pt.typed){rec.notPlaced={route:pt.self,ft:on.a?Math.round(on.d):null};delete rec.lrs;}
+  if(pt.typed)await part("check of the typed coordinates",async function(){rec.coordNote=await coordCheck(pt,on);});
   await part("county",async function(){var j=await call("NCDOT_CountyBdy_Poly/MapServer/0/query",{geometry:pt.x+","+pt.y,geometryType:"esriGeometryPoint",inSR:2264,spatialRel:"esriSpatialRelIntersects",outFields:"CountyName",returnGeometry:false});rec.county=j.features.map(function(f){return f.attributes.CountyName;}).join(" / ");});
   var marks=[];
   await part("structures",async function(){

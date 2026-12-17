@@ -41,6 +41,7 @@ function applyField(inc,key,el){
     /* a count typed in the new line has no row of its own yet: read the line it was typed in (4 Dec: this threw, and each try left a hidden empty entry) */
     var t=$("table[data-row='"+inc.id+"']")||(el.closest&&el.closest("table[data-row]")), g=function(k){var e=t&&t.querySelector("[data-f='"+k+"']");return e?e.value:"";};
     var st=fold(inc), p={lanesClosed:g("lanesClosed"),lanesTotal:g("lanesTotal"),affecting:g("affecting")};
+    if(shownLanes(st).kept)["lanesClosed","lanesTotal","affecting"].forEach(function(k){if(k!==key)p[k]=st[k];});   /* 17 Dec: the other two fields show the kept highest closure; the state now is what is changed */
     if(st.layout&&key!=="affecting"){p.layout=false;p.blocked=[];}   /* counts typed in the line: the diagram no longer matches them */
     rowEvent(inc,"lanes",p); return "events";
   }

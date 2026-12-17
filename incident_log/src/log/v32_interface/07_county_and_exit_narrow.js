@@ -123,7 +123,7 @@ function condHtml(inc){
 }
 function rowHtml(inc){
   var id=inc?inc.id:"__new", b=inc?inc.base:newBase(), st=inc?fold(inc):null, ds=inc?startEvent(inc):null, N=" </div> <div> &nbsp;";
-  var lane=function(k){return st?st[k]:"";};
+  var sl0=st?shownLanes(st):null, lane=function(k){return sl0?sl0[k]:"";};
   var main="<div> &nbsp;"+stepper(id,"start","<input type='text' class='timeField' maxlength='8' placeholder='00:00'"+fld(id,"start")+" value='"+(ds?atTime(ds.at,S.fmt24):"")+"'>","start time")+" ,"+N+
     routeHtml(id,b,"")+N+
     "( <input type='text' class='nameField' placeholder='common name'"+fld(id,"routeName")+" value='"+esc(b.routeName)+"'> )"+N+

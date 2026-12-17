@@ -20,6 +20,7 @@ function load(){
   try{var o=JSON.parse(raw); if(!o||o.v!==1||!Array.isArray(o.incidents))throw new Error("shape"); S=o;}
   catch(e){try{localStorage.setItem(STORE_KEY+".corrupt",raw);}catch(x){} S=freshState();}
   renumber();
+  ui.mergedOnLoad=mergeAllDuplicates(); if(ui.mergedOnLoad)ui.mergeSnap=raw;   /* 16 Dec: pairs logged twice before the fix */
 }
 var saveTimer=null;
 function save(){
