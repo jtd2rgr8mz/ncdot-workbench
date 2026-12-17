@@ -38,7 +38,7 @@ function refreshRows(){
     /* values that follow the chronology (not touched while being typed in) */
     function setv(k,v){var el=t.querySelector("[data-f='"+k+"']"),bad=BAD[inc.id+"|"+k];if(bad!=null)v=bad;if(el&&el!==document.activeElement&&el.value!==v)el.value=v;}
     var ds=startEvent(inc);
-    setv("start",ds?atTime(ds.at,S.fmt24):""); setv("lanesClosed",st.lanesClosed); setv("lanesTotal",st.lanesTotal); setv("affecting",st.affecting);
+    setv("start",ds?atTime(ds.at,S.fmt24):""); var sl=shownLanes(st); setv("lanesClosed",sl.lanesClosed); setv("lanesTotal",sl.lanesTotal); setv("affecting",sl.affecting);
     setv("source",st.source); setv("queue",st.queue); setv("reopened",st.reopenedAt?atTime(st.reopenedAt,S.fmt24):""); setv("cleared",st.clearedAt?atTime(st.clearedAt,S.fmt24):"");
     setv("kind",st.kind); setv("county",inc.base.county||"");
     refreshLaneView(inc,st,t);
@@ -61,6 +61,7 @@ function refreshRows(){
        The field being typed in is left alone, and an entry still being entered shows only what is wrong
        with values already in it. */
     $$("[data-f]",t).forEach(function(el){paint(el,"","");});
+    if(sl.kept)["lanesClosed","lanesTotal"].forEach(function(f){var el=t.querySelector("[data-f='"+f+"']");if(el)el.title=keptTitle(st,sl);});
     t.style.backgroundColor="";
     var fresh=isFresh(inc.id), act=t.contains(document.activeElement)?document.activeElement.getAttribute("data-f"):null, need=[];
     var LANES=["lanesClosed","lanesTotal","affecting"], val=function(f){var el=t.querySelector("[data-f='"+f+"']");return el&&el.type!=="button"?el.value:"";};

@@ -23,6 +23,26 @@ function laneChange(last,patch){
   var p=last.patch, differs=function(k){var a=p[k],b=patch[k];return a!=null&&b!=null&&String(a)!==""&&String(b)!==""&&String(a)!==String(b);};
   return differs("lanesClosed")||differs("affecting");
 }
+/* What the entry line and the map show for the lanes (17 Dec, Austin: "It shouldn't clear the amount of lanes in the
+   output log when the event is cleared. The initial, last, any others must be kept in log and not be downed to 0").
+   Once the incident has cleared, the line keeps the highest closure on record, the one the Shift Update reports,
+   instead of the 0 of the final "all open" state; each earlier state stays in the chronology, the lane view's history
+   rows and the Shift Update's "Updates:". Before it clears the line shows the lanes as they are now, because a count
+   typed there is the next state: lanes reopened (0) and then closed again (1) must each be typed as a change. A lane
+   field clicked into on a cleared entry shows the state now, so a count typed there is still a new state. */
+function shownLanes(st){
+  if(st.peak&&st.clearedAt&&!closesTravel(st.affecting,st.lanesClosed))
+    return {lanesClosed:st.peak.lanesClosed,lanesTotal:st.peak.lanesTotal,affecting:st.peak.affecting,at:st.peak.at,kept:true};
+  return {lanesClosed:st.lanesClosed,lanesTotal:st.lanesTotal,affecting:st.affecting,at:null,kept:false};
+}
+function keptTitle(st,sl){return sl.kept?"Highest closure, "+(sl.affecting==="road"?"road closed":sl.lanesClosed+" of "+sl.lanesTotal+" lanes closed")+" at "+atTime(sl.at,S.fmt24)+", kept after the incident cleared (the Shift Update reports it). The chronology keeps every state. Click the field to see or change the state now.":"";}
+document.addEventListener("focusin",function(e){   /* a kept count gives way to the state now while the field is being typed in */
+  var el=e.target,k=el.getAttribute&&el.getAttribute("data-f"); if(k!=="lanesClosed"&&k!=="lanesTotal")return;
+  var inc=incOf(el); if(!inc)return; var st=fold(inc); if(shownLanes(st).kept)el.value=st[k];
+});
+document.addEventListener("focusout",function(e){
+  var el=e.target,k=el.getAttribute&&el.getAttribute("data-f"); if((k==="lanesClosed"||k==="lanesTotal")&&incOf(el))setTimeout(refreshRows,0);
+});
 function peakNote(inc,st){
   if(!st.peak||st.kind==="dismissed_report")return "";
   var differs=st.peak.lanesClosed!==st.lanesClosed||st.peak.affecting!==st.affecting, out=[];

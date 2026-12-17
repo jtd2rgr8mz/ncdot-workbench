@@ -10,6 +10,52 @@ function prune(inc,ev){   /* conditions and ICM entries keep only what differs f
   });
   if(!Object.keys(p).length&&!ev.text)inc.events=inc.events.filter(function(e){return e!==ev;});
 }
+/* ---- one moment, one record (16 Dec 2026) ----
+   Austin: "the incident log's logic creates duplicate logged events like the initial lane closure and diagram, lane reopened,
+   cleared". The same milestone could be logged twice and was kept twice: a reopened or cleared time typed in the line and
+   then the chronology's "Lanes reopened" or "Cleared" button, and the lane counts typed in the line and then the diagram
+   drawn for that same closure at the start time. The chronology then read "lanes reopened; lanes reopened". Now:
+   - two entries of one kind at the same time are one entry when they say the same thing: two reopenings, two clearings,
+     or two lane entries for the same closure (the line's counts and the diagram that agrees with them; the diagram's
+     detail is kept). Notes of both are kept. Lane entries that differ stay apart (27 Nov: each change is its own entry).
+   - "Lanes reopened" or "Cleared" logged again while the incident already shows that time changes the time on record
+     rather than adding a second one, as typing it in the line does.
+   Saved logs with such pairs are joined when the page opens or a log is imported, and the bar offers Undo. */
+function joinText(a,b){a=String(a||"").trim();b=String(b||"").trim();if(!a)return b;if(!b||a===b)return a;return a+(/[.!?]$/.test(a)?" ":". ")+b;}
+function countsOnly(p){return !p.layout;}
+function sameClosure(a,b){   /* two lane entries' patches describe the same closure */
+  var pa=a||{},pb=b||{},js=function(p){return JSON.stringify({a:p.affecting==null?"":p.affecting,c:p.lanesClosed==null?"":String(p.lanesClosed),t:p.lanesTotal==null?"":String(p.lanesTotal),l:p.layout||null,b:p.layout?cleanBlocked(p.layout,p.blocked):[],s:p.special||"",o:p.specialOther||""});};
+  if(js(pa)===js(pb))return true;
+  if(countsOnly(pa)===countsOnly(pb))return false;   /* both drawn, or both typed, and different: a real change */
+  var c=countsOnly(pa)?pa:pb, d=countsOnly(pa)?pb:pa, dd=deriveLanes(d.layout,d.blocked,d.special);
+  var closed=String(c.lanesClosed==null?"":c.lanesClosed), total=String(c.lanesTotal==null?"":c.lanesTotal);
+  if(closed===""||parseInt(closed,10)!==dd.closed)return false;
+  if(total!==""&&parseInt(total,10)!==dd.total)return false;
+  var travel=function(x){return x==="primary"||x==="road";};
+  var ca=c.affecting||"primary", da=d.affecting||dd.affecting;
+  return ca===da||(travel(ca)&&travel(da))||(ca==="primary"&&da==="shoulder"&&dd.closed===0);
+}
+function mergeDuplicates(inc){
+  var evs=sortedEvents(inc), gone=[];
+  evs.forEach(function(a,i){
+    if(gone.indexOf(a)>=0)return;
+    for(var j=i+1;j<evs.length&&evs[j].at===a.at;j++){
+      var b=evs[j]; if(gone.indexOf(b)>=0||b.type!==a.type)continue;
+      var dup=(a.type==="reopened"||a.type==="cleared")||(a.type==="lanes"&&sameClosure(a.patch,b.patch));
+      if(!dup)continue;
+      if(a.type==="lanes"&&countsOnly(a.patch||{})&&!countsOnly(b.patch||{}))a.patch=JSON.parse(JSON.stringify(b.patch));   /* the diagram's detail is kept */
+      a.text=joinText(a.text,b.text); if(b.logged>a.logged)a.logged=b.logged; if(b.src==="row")a.src="row";
+      gone.push(b);
+    }
+  });
+  if(gone.length)inc.events=inc.events.filter(function(e){return gone.indexOf(e)<0;});
+  return gone.length;
+}
+function situationSig(events){var s=fold({events:events});delete s.lastAt;return JSON.stringify(s);}
+function sameSituation(inc,at,patch){var upto=inc.events.filter(function(e){return e.at<=at;});
+  return situationSig(upto)===situationSig(upto.concat([{id:"candidate",type:"lanes",at:at,logged:"",patch:patch,text:""}]));}
+function mergeAllDuplicates(){var n=0;(S&&S.incidents||[]).forEach(function(i){if(Array.isArray(i.events))n+=mergeDuplicates(i);});return n;}
+function mergedNote(n,snap){if(n)undoable(n+" duplicate chronology "+(n===1?"entry was":"entries were")+" joined with the entry logged at the same time for the same thing (their notes kept).",snap);}
 function rowEvent(inc,type,patch){
   var last=latestLogged(inc), now=Date.now();
   if(last&&last.type===type&&last.src==="row"&&now-Date.parse(last.logged)<COALESCE_MS&&!laneChange(last,patch)){

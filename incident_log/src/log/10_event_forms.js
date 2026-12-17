@@ -104,7 +104,10 @@ function saveEvForm(){
     if((t==="cond"||t==="icm")&&!Object.keys(patch).length&&!text){msg.textContent=" Nothing changed.";return;}
     if(t==="queue"&&patch.queue===""){msg.textContent=" Enter a queue length.";return;}
     if(t==="note"&&!text){msg.textContent=" Enter a note.";return;}
-    if(t==="cleared"){
+    /* 17 Dec, taken from the copy Austin sent (05a421fa): a lane entry without a note that leaves the situation at its time as the
+       chronology already has it records nothing; a second "Cleared" only corrects the one on record, so it asks for no reopened time */
+    if(t==="lanes"&&!text&&sameSituation(inc,at,patch)){msg.textContent=" Nothing changed: the chronology already records this.";return;}
+    if(t==="cleared"&&!st.clearedAt){
       if(!st.reopenedAt){
         var rtxt=formVal("reopenTime")||"", rh=parseHM(rtxt);
         if(!rh||/[ap]/i.test(rtxt)||digits(rtxt).length<3){msg.textContent=" Enter the lanes-reopened time in 24-hour format (for example 1435) before clearing.";return;}
@@ -114,8 +117,16 @@ function saveEvForm(){
       }
       if(formVal("queueZero")&&describeQueue(st.queue)!=="No Queue")addEventTo(inc,"queue",at,{queue:"0"},"");
     }
-    addEventTo(inc,t,at,patch,text);
+    /* 16 Dec: a reopening or clearing already on record is changed, not logged a second time (as the line's time field does) */
+    var onRecord=t==="cleared"?st.clearedAt:t==="reopened"&&!st.autoReopen?st.reopenedAt:null,
+        ex=onRecord&&inc.events.filter(function(e){return e.type===t&&e.at===onRecord;}).pop();
+    if(ex){
+      var was=ex.at; ex.at=at; ex.logged=stamp(); ex.text=joinText(ex.text,text);
+      bar(TYPE_LABEL[t]+" was already logged at "+atTime(was,S.fmt24)+(was===at?"; the note was added to that entry.":"; that entry now reads "+atTime(at,S.fmt24)+" instead of a second one being added."),[],false,8000);
+    }
+    else addEventTo(inc,t,at,patch,text);
   }
+  mergeDuplicates(inc);
   ui.form=null; ui.ld=null; touch(true);
 }
 function collectPatchEdit(ev,stNow){  // editing a conditions/ICM entry: re-read every box and keep only values that differ from "before this entry"

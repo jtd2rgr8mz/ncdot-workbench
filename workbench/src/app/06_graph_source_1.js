@@ -29,7 +29,7 @@ async function graphFromEmbedded() {
   const crossings = applyCrossingRule(nodes, edges);
   const rf1 = edges.filter(e => e.rf === 1), first = rf1.reduce((a, e) => e.beg < a.beg ? e : a), last = rf1.reduce((a, e) => e.end > a.end ? e : a);
   const g = {source: "embedded", scen: SCEN[0], nodes, edges, devsAll, src: first.u, dst: last.v, P: N.P, rid: N.rid, lrs: N.lrs, lrsShown: N.lrs,
-    lrsSource: "measured", close: N.close, up: +(N.lrs - first.beg).toFixed(2), down: +(last.end - N.lrs).toFixed(2), box: N.box, digit: N.digit, taken: N.taken, crossings, cw: null, capF: 2, raw: null};
+    lrsSource: "measured (device anchor; the saved 2 Nov network)", close: N.close, up: +(N.lrs - first.beg).toFixed(2), down: +(last.end - N.lrs).toFixed(2), box: N.box, digit: N.digit, taken: N.taken, crossings, cw: null, capF: 2, raw: null};
   g.countyJoins = []; g.bridgesRead = !!N.bridges; g.bridgesTaken = N.bridgesTaken || null;
   g.bridgeSplits = applyBridgeRecords(g, (N.bridges || []).map(b => ({nbr: b[0], rid: b[1], p: [b[2], b[3]], under: b[4], carried: b[5], inter: b[6]})));
   return finishGraph(g);
