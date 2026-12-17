@@ -61,7 +61,7 @@ function snapLines(inc,s){
   if(s.notPlaced)L.push("Not placed on "+s.notPlaced.route+": the typed point is "+(s.notPlaced.ft==null?"not near it":s.notPlaced.ft+" ft from it")+" (more than 100 ft), so no road measure is given. The pin is not moved; check the coordinates against the entry's route, exit or cross street.");
   if(s.county)L.push("County at that point: "+s.county+(s.county.toUpperCase()!==String(inc.base.county).toUpperCase()?" — NOTE: the entry says "+inc.base.county:""));
   if(s.lrs!=null&&!s.placed)L.push("NCDOT road measure: "+s.lrs+" mi"+(s.carriageway?" on the "+s.carriageway+" carriageway":"")+(s.measureRoute?", measured along "+s.measureRoute+", which NCDOT records for this shared stretch":"")+" (not the signed mile marker)"+(s.offsetFt>100?"; the point is "+s.offsetFt+" ft from the route":""));
-  if(inc.base.exitBy==="page")L.push("Note: the exit was filled in by the page and has not been confirmed.");
+  if(inc.base.exitBy==="page"||inc.base.exitBy==="cross")L.push("Note: the exit was filled in by the page and has not been confirmed.");
   var n=neighbourExits(inc); if(n)L.push(n);
   if(s.structures)L.push("Structures within 2500 ft: "+ft(s.structures,function(a){return a.kind+" "+a.no+" ("+a.ft+" ft)";}));
   if(s.cameras)L.push("Nearest cameras (straight line, within 8000 ft): "+ft(s.cameras,function(a){return a.no+" ("+a.ft+" ft)";}));
