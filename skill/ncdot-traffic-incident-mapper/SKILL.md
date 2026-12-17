@@ -77,9 +77,10 @@ of ArcGIS error bodies (`arcgis_error`), so both modules judge devices and serve
   archive's captured responses), `build_report.py` (ranking and report), `patch_node.js` / `patch_node_grid.js`
   (ramp-crossing fix) and `junction_check.py` (independent check of that fix). Rerun on 2026-11-11 under the reference
   rules; it produced `claude/ncdot_ten_scenario_detours_2026-11-11.md`. It has been a record since 2026-11-14: it can't
-  read bridge records. The current report is `claude/ncdot_ten_scenario_detours_2026-11-14.md` (the workbench's engine,
-  live data); the current live course lists, on workbench 1.9.2, are in
-  `proposed/workbench_1.9.2_2026-11-27/checks/`. See "Where the tools stand" in diversion-method.
+  read bridge records. The report `claude/ncdot_ten_scenario_detours_2026-11-14.md` (the workbench's engine, live
+  data) shows how each rule changes the results, at the old positions; the current course lists, on workbench 1.9.6
+  with the scenarios placed from NCDOT's mile-marker signs (15 Dec), are in
+  `proposed/scenario_positions_from_signs_2026-12-15/`. See "Where the tools stand" in diversion-method.
 
 **All stages**
 - `references/process-history.md`: how the work was built and what broke and why, stage by stage. Stage 13 is
@@ -87,8 +88,13 @@ of ArcGIS error bodies (`arcgis_error`), so both modules judge devices and serve
   the roads layer's passing server error, 18 the held-out test returns checked against live data, 19 the review of
   every version and test round, 20 the 19 Nov build (decisions D1 to D3, the Return Route Tool and the NCRoutes
   field codes, and the method text brought up to the workbench), 21 the 27 Nov build (the method text brought up
-  to workbench 1.9.2, Stage C carried into the record), and 22 the 4 Dec build (the ICM rows, the scope rule, the
-  I-26 numbering jump, and NCDOT's HighwayExit table as a third anchor).
+  to workbench 1.9.2, Stage C carried into the record), 22 the 4 Dec build (the ICM rows, the scope rule, the
+  I-26 numbering jump, and NCDOT's HighwayExit table as a third anchor), 23 NCDOT's signs and exit table read live
+  (14 Dec), 24 comparing routes on both carriageways (14 Dec), 25 the scenarios placed from the signs and the
+  Claude-review rule for gaps in route rules (15 Dec), 26 the Claude review of the scenario questions, which found
+  ramps joined to roads they bridge (workbench 1.9.7, 15 Dec), 27 Identify Route Milepost on live event points, 28
+  Return Route with it, and 29 Return Route's codes read from its job SQL and the geometry map shipped as the
+  test page (16 Dec).
   Skim the stage you are about to repeat.
 
 ## Stage map
@@ -119,6 +125,16 @@ the other tools used (`--xy`); a rounded lat/lon moves the point by tenths of a 
 test is Return Route, read `references/ncdot-services.md` section 9 first: its defaults run silently, its length counts
 both directions of a divided road, and it cannot return ramps, rest areas or non-mainline pieces.
 
+To see the tools work on a map, open `assets/ncdot_geometry_map_offline.html` in a browser that can reach gis11 (the
+user's own browser, or the built-in browser on a page it can load; a page opened from a file cannot be run by the
+built-in browser). Give it a point ("lat, lon" can be pasted), and optionally a county and routes, chosen from the
+Return Route tool's own lists (route numbers offered from the routes NCDOT's roads layer has in that county): it runs GeometryServer project and buffer, the
+roads layer, Identify Route Milepost, Return Route (submitted in 2264, read with `returnM=true`) and the attribute
+and device layers, logs every request with its result, and draws them. Empty county and route boxes are filled from
+the milepost tool's answer (qualified routes too, by the codes in section 9); each Return Route job's SQL is checked
+against the request, and the point is placed on each named route by the method of section 11. "Show saved results"
+draws a stored run with no connection. It is the visual tool-test page, not an operating tool.
+
 ## Stage 2. Get long requests through
 Short requests (≤ ~240 chars; measured 2026-11-02, the skill previously said ~260) go through the cloud fetcher.
 Longer ones need a real browser: the built-in browser if its tools are present, otherwise the user pastes URLs (≤ ~3,000 chars) or fills the HTML form (anything longer). Never
@@ -137,6 +153,15 @@ the same URL again, up to 5 times. Five in a row means the request is wrong (`re
 - match the file's `_ags_` id to the response,
 - compute real coverage (4:3 padding of a square extent; layout scale),
 - cross-check tools: distance = milepost tool's Distance; the snapped point sits between the right milepost ticks,
+- Identify Route Milepost answers for the nearest route of any class (ramps included) within about 100 ft. Send one
+  point per job, and grade each answer against the road and direction the event names: `check milepost <results.json>
+  --expect-route I-77 --expect-dir S` fails a ramp, another road or the other carriageway (ncdot-services §10),
+- to put a pin on the road the event names, use Return Route for that road and county (`env:outSR=2264`, results read
+  with `returnM=true`), project the pin with `ncdot_tim.py snap <results.json> --x --y`, and run the milepost tool at
+  each projected spot it prints; a pin more than 100 ft from the road is reported, never moved (ncdot-services §11),
+- Return Route: `check gpjob <status.json> --expect-request 'Wake|US Route|1|Business Route'` reads the SQL in the
+  job's messages and fails when the county, class, number or qualifier code it searched is not the one asked
+  (ncdot-services §9 lists the codes),
 - Return Route: `check route` shows a feature came back, not that its length is the road's length. Compare the part
   count with the same route's feature count on the roads layer (one per direction on a divided road) before quoting
   miles, and say which figure you used.
@@ -190,8 +215,10 @@ verify camera, upstream signs and gaps that stage 8 builds on. The goal is the b
 real course and nothing that isn't one (`references/diversion-method.md`): remove options with no reality or value (a
 road not connected to the affected carriageway can't be the detour). Count only working cameras at road locations (the
 device read), and rank what remains: a sign upstream of the exit first, then added distance (within 0.05 mi counts as
-equal), then fewer turns, then fewer turns without a camera. Turn what the data can't settle into reviewer questions on
-the leading course. A "no" from the reviewer removes that movement or ramp from every course and the search runs again,
+equal), then fewer turns, then fewer turns without a camera. Turn what the data can't settle into Claude-review
+questions on the leading course: Claude works each one from the sources listed in diversion-method ("Claude review, then
+the reviewer") and passes to the reviewer only what those sources leave unsettled, saying what it tried; a gap is never
+reported as a route failure (Austin, 15 Dec 2026). A "no" from the reviewer removes that movement or ramp from every course and the search runs again,
 so the next course leads. The SOP manual's road class band, toll, and other checks are reviewer flags on a course, not
 measures, and each course is labelled "detour" or "alternate" by the manual's triggers (diversion-method, "Flags from the
 SOP manual"). Then follow `references/incident-playbook.md` for the scenario table per direction and per

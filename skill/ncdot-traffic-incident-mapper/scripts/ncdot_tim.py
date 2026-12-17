@@ -14,7 +14,7 @@ Subcommands
   validate   check a Web_Map_as_JSON file before submitting it
   selftest   run the built-in checks
 """
-import argparse, json, math, re, sys
+import argparse, json, math, os, re, sys
 from urllib.parse import urlencode
 
 BASE = "https://gis11.services.ncdot.gov/arcgis/rest/services/"
@@ -55,6 +55,41 @@ def to_sp(lat, lon):
     th = _N * (l - _L0)
     return (_FE + r * math.sin(th)) / _FT, (_R0 - r * math.cos(th)) / _FT
 
+
+
+# ---- Return Route: the codes it sends for each choice (2026-12-16, ledger L96) ----
+# One job per choice, read from the SQL line of each job's messages (Wake, number 1; Wake, US Route 1). County code =
+# 1-based position in the tool's CountyName list = locate.py's COUNTIES. A RouteID's first digit is the class, its second the
+# qualifier (ramps: 80/81 in the first two). Qualifiers Ramp/Rest Area/Non-Mainline fail the job with a script error
+# ("local variable 'new_route_qualifier' referenced before assignment"); class Ramp with Normal Route finds nothing.
+ROUTE_CLASS_CODE = {"Interstate": "1", "US Route": "2", "NC Route": "3", "Secondary Route": "4", "Non-System": "5",
+                    "Other State Agency": "6", "Federal Route": "7", "Projected Route": "9", "Ramp": "80", "Rest Area": "81", "Non-Mainline": "89"}
+ROUTE_QUAL_CODE = {"Normal Route": "0", "Alternate Route": "1", "Bypass Route": "2", "East Route": "5", "West Route": "6",
+                   "Connector Route": "7", "Truck Route": "8", "Business Route": "9", "Ramp": "80", "Rest Area": "81", "Non-Mainline": "89"}
+_SQL_RE = re.compile(r"MaintCntyCode = '(\d+)' AND \( \( RouteClass = '(\d+)' AND RouteNumber = '(\d+)' AND RouteQualifier = '(\d+)'")
+
+
+def route_sql(status):
+    """The codes in a Return Route job's SQL message: {county, cls, num, qual} or None."""
+    for m in status.get("messages", []) or []:
+        d = re.sub(r"\s+", " ", str(m.get("description", "")))
+        g = _SQL_RE.search(d)
+        if g: return dict(zip(("county", "cls", "num", "qual"), g.groups()))
+    return None
+
+
+def sql_against(sql, request):
+    """request 'County|Route class|Number|Qualifier' (the tool's choice names): (ok, lines)."""
+    county, rclass, rnum, rqual = [x.strip() for x in request.split("|")]
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from locate import COUNTIES  # 001-100 alphabetical, the tool's CountyName order (checked on 20 counties, L95)
+    code = {v.lower(): k for k, v in COUNTIES.items()}.get(county.lower())
+    want = {"county": code, "cls": ROUTE_CLASS_CODE.get(rclass), "num": str(int(rnum)), "qual": ROUTE_QUAL_CODE.get(rqual)}
+    if sql is None: return None, ["no SQL line in the job's messages: nothing to compare"]
+    bad = [k for k in want if want[k] is None or (int(sql[k]) != int(want[k]) if k == "num" else sql[k] != want[k])]
+    line = "the tool searched MaintCntyCode %s, class %s, number %s, qualifier %s" % (sql["county"], sql["cls"], sql["num"], sql["qual"])
+    if bad: return False, [line + "; asked " + ", ".join("%s %s" % (k, want[k]) for k in bad) + " -> MISMATCH"]
+    return True, [line + ", as asked"]
 
 
 # ---- ArcGIS error responses (measured 2026-11-06; references/locating.md section 8) ----
@@ -400,11 +435,17 @@ def test_suite(lat, lon, county, rclass, rnum, rqual, buffer_ft, snapped=None, e
     add("T3", "Identify Route Milepost (async: submitJob)", MILEPOST_TASK + "/submitJob?" + urlencode({"PointLocations": fs, "f": "json"}),
         "jobId, then jobs/<jobId>?f=json until esriJobSucceeded, then jobs/<jobId>/results/IdentifyRouteMPResults?f=json",
         "check gpjob <status.json>; check milepost <results.json>",
-        "Result fields include RouteID, Milepost/MEAS, Distance/NEAR_DIST and the snapped point. Record the snapped x/y: T6 uses it.")
+        "Result fields include RouteID, Milepost/MEAS, Distance/NEAR_DIST and the snapped point. Record the snapped x/y: T6 uses it. "
+        "One point per job; the answer is the nearest route of any class, so check it with --expect-route/--expect-dir (L92).")
     add("T4", "Return Route (async: submitJob)", ROUTE_TASK + "/submitJob?" + urlencode({"CountyName": county, "RouteClass": rclass,
         "RouteNumber": rnum, "RouteQualifier": rqual, "f": "json"}),
-        "jobId, then results/ReturnRouteResult: polyline feature(s) with MaintCntyCode and RouteName", "check gpjob; check route <results.json>",
-        "Choice lists: RouteClass Interstate|US Route|NC Route|Secondary Route|...; RouteQualifier Normal Route|Business Route|Bypass Route|...")
+        "jobId, then results/ReturnRouteResult?f=json&returnM=true: polyline feature(s) with MaintCntyCode and RouteName, "
+        "every vertex [x, y, measure]", "check gpjob; check route <results.json>; snap <results.json> --x X --y Y",
+        "Choice codes (read from the job's SQL, L96): RouteClass Interstate 1, US Route 2, NC Route 3, Secondary Route 4, ...; RouteQualifier "
+        "Normal Route 0, Alternate 1, Bypass 2, East 5, West 6, Connector 7, Truck 8, Business 9. Check the job with "
+        "check gpjob <status.json> --expect-request 'County|Class|Number|Qualifier'. "
+        "To measure against it, add env:outSR=2264 to the submit (the URL then no longer fits the cloud fetcher: send it from a "
+        "browser) and read the results with returnM=true: the measure at a point's projection is the milepost tool's answer there (L94).")
     add("T5", "Get Layout Templates Info", LAYOUTS_TASK + "/execute?f=json", "list of layout templates (expect Letter ANSI A Landscape, MAP_ONLY etc.)",
         "check layouts <resp.json>")
     if snapped:
@@ -454,7 +495,16 @@ def check_response(kind, resp, a):
         st = resp.get("jobStatus"); L.append("jobId %s status %s" % (resp.get("jobId"), st))
         for m in resp.get("messages", [])[-5:]: L.append("  msg: %s" % m.get("description"))
         if st in ("esriJobSubmitted", "esriJobWaiting", "esriJobExecuting"): L.append("still running: poll jobs/<jobId>?f=json again"); return None, L
+        sql = route_sql(resp)
+        if sql:
+            L.append("Return Route SQL: county %s, class %s, number %s, qualifier %s" % (sql["county"], sql["cls"], sql["num"], sql["qual"]))
+            if sql["qual"] in ("80", "81", "89") and st != "esriJobSucceeded": L.append("this tool cannot return ramps, rest areas or non-mainline pieces (section 9): use the roads layer")
+        if getattr(a, "expect_request", None):
+            ok2, l2 = sql_against(sql, a.expect_request); L += l2
+            if ok2 is False: return False, L
         return st == "esriJobSucceeded", L
+    if kind == "milepost" and (getattr(a, "expect_route", None) or getattr(a, "expect_dir", None)):
+        return milepost_against(resp, a.expect_route, a.expect_dir)
     if kind in ("milepost", "route"):
         v = resp.get("value", resp); feats = v.get("features", [])
         L.append("%d feature(s)" % len(feats))
@@ -479,6 +529,99 @@ def check_response(kind, resp, a):
         L.append("Passing this check only proves a file was made. Open the file and look at it before reporting what it shows.")
         return ok, L
     raise SystemExit("unknown check kind " + kind)
+
+
+# Identify Route Milepost answers for the nearest route of any class (ramps included) within about 100 ft, and fills the
+# segment fields for one point per job (run 2026-12-15 on 27 live DriveNC pins, ledger L92; ncdot-services section 10).
+# So an answer is used only after it is checked against the road and direction the event names.
+_CLS = {"1": "I", "2": "US", "3": "NC", "4": "SR", "5": "NS", "8": "RMP"}
+_DIR = {"N": "NB", "S": "SB", "E": "EB", "W": "WB", "INNER": "CW", "OUTER": "CC"}
+
+
+def route_label(rid):
+    """11-digit RouteID -> 'I-77' (class digit, number in digits 4-8); a qualifier other than 0 is added as '/q<n>'."""
+    rid = str(rid or "")
+    if len(rid) != 11 or not rid.isdigit(): return rid
+    return "%s-%d%s" % (_CLS.get(rid[0], rid[0]), int(rid[3:8]), "" if rid[1] == "0" else "/q" + rid[1])
+
+
+def _norm_route(t):
+    m = re.match(r"^\s*(I|US|NC|SR)[\s-]*(\d+)", str(t or ""), re.I)
+    return "%s-%d" % (m.group(1).upper(), int(m.group(2))) if m else str(t or "").strip().upper()
+
+
+def milepost_against(resp, route, direction):
+    """Check each answer of the milepost tool against the road (I-77, US 29, NC-9, SR 1720) and direction (N/S/E/W,
+    Inner/Outer) meant. Returns (passed, lines). A failure names what the point matched instead."""
+    v = resp.get("value", resp); feats = v.get("features", []); L = []; ok = bool(feats)
+    want = _norm_route(route) if route else None; dw = str(direction or "").strip().upper()
+    wdir = _DIR.get(dw) or (_DIR.get(dw[0]) if dw[:1] in "NSEW" and dw else None)
+    if not feats: L.append("no answer: the tool finds no route more than about 100 ft away (its message says 50 ft)")
+    for i, f in enumerate(feats, 1):
+        at = f.get("attributes", {})
+        on = [route_label(at.get("RouteID"))] + [route_label(at.get("Route%d" % k)) for k in range(2, 7) if at.get("Route%d" % k)]
+        seg = at.get("RouteName") is not None or at.get("Direction") is not None
+        head = "  #%d %s LRS %.3f (not the signed milepost), %.1f ft off; routes on the piece: %s" % (
+            i, at.get("RouteID"), float(at.get("Milepost") or 0), float(at.get("Distance") or 0), " ".join(on) if seg else "(segment fields empty)")
+        L.append(head)
+        if not seg:
+            ok = False; L.append("     FAIL segment fields empty: send one point per job (a multi-point job fills them for one point only)"); continue
+        if want and want not in on:
+            ok = False; L.append("     FAIL %s is not on this piece: the point matched %s%s; look for %s near the point by RouteID, else place the event from its text" % (
+                want, on[0], " (a ramp)" if on[0].startswith("RMP") else "", want))
+        d = at.get("Direction")
+        if wdir and d in _DIR.values() and d != wdir:   # BD two-way; OI/OO (ramps) carry no compass direction
+            ok = False; L.append("     FAIL the piece is %s, the event is %s: the point is on the other carriageway" % (d, wdir))
+    return ok, L
+
+
+# Return Route and Identify Route Milepost together (run 2026-12-15 on the same 27 DriveNC pins, ledger L94;
+# ncdot-services section 11). Return Route's result, read with returnM=true in 2264, carries the LRS measure at every
+# vertex, one part per carriageway or piece. The measure where a pin projects onto a part equalled the milepost tool's
+# answer at that spot on all 43 spots on the named road; the tool run there adds the RouteID and direction. So: ask Return
+# Route for the road the event names, project the pin onto it, and ask the milepost tool at the projected spot. A pin more
+# than ~100 ft from the named road (the milepost tool's own radius) is not on it: report it, never move it.
+ON_ROUTE_FT, CARRIAGEWAY_FT = 100.0, 200.0
+
+
+def _near_on_path(path, x, y):
+    best = None
+    for p, q in zip(path, path[1:]):
+        dx, dy = q[0] - p[0], q[1] - p[1]; l2 = dx * dx + dy * dy
+        t = 0.0 if not l2 else max(0.0, min(1.0, ((x - p[0]) * dx + (y - p[1]) * dy) / l2))
+        px, py = p[0] + t * dx, p[1] + t * dy; d = math.hypot(x - px, y - py)
+        if best is None or d < best[0]:
+            m = p[2] + t * (q[2] - p[2]) if len(p) > 2 and len(q) > 2 and p[2] is not None and q[2] is not None else None
+            best = (d, px, py, m)
+    return best
+
+
+def route_snap(resp, x, y):
+    """Project (x, y) in EPSG 2264 onto every part of a Return Route result. Returns parts sorted by distance:
+    {"part", "ft", "x", "y", "m"} (m is None when the result was read without returnM=true)."""
+    v = resp.get("value", resp); out = []
+    for f in v.get("features", []):
+        for i, path in enumerate((f.get("geometry") or {}).get("paths", [])):
+            if len(path) < 2: continue
+            d, px, py, m = _near_on_path(path, x, y)
+            out.append({"part": i, "ft": d, "x": px, "y": py, "m": m})
+    return sorted(out, key=lambda r: r["ft"])
+
+
+def snap_report(resp, x, y):
+    """(placed: bool, lines, spots): spots are the projected points to send to the milepost tool, one job each."""
+    parts = route_snap(resp, x, y); L = []
+    if not parts: return False, ["no parts in the result: the route is not in that county, or the job failed"], []
+    if parts[0]["m"] is None: L.append("note: no measures in the result; read it again with results/ReturnRouteResult?f=json&returnM=true")
+    if parts[0]["ft"] > ON_ROUTE_FT:
+        L.append("NOT PLACED: the point is %s ft from the route: it is not on it (the milepost tool's radius is about 100 ft). "
+                 "Check the event's text (mile marker, exit, cross street) instead of moving the point." % format(round(parts[0]["ft"]), ","))
+        return False, L, []
+    spots = [p for p in parts if p["ft"] <= CARRIAGEWAY_FT]
+    for p in spots:
+        L.append("part %d: %.1f ft away, measure %s at x %.2f y %.2f" % (p["part"], p["ft"], "?" if p["m"] is None else "%.3f" % p["m"], p["x"], p["y"]))
+    if len(spots) > 1: L.append("%d parts within %d ft: both carriageways; ask the milepost tool at each and keep the one in the event's direction" % (len(spots), CARRIAGEWAY_FT))
+    return True, L, spots
 
 
 # ---------------------------------------------------------------- CLI
@@ -508,6 +651,21 @@ def cmd_check(a):
     for l in lines: print(l)
     print("RESULT: " + {True: "PASS", False: "FAIL", None: "PENDING"}[ok])
     sys.exit(0 if ok in (True, None) else 1)
+
+
+def cmd_snap(a):
+    if a.x is not None and a.y is not None: x, y = a.x, a.y
+    elif a.lat is not None and a.lon is not None: x, y = to_sp(a.lat, a.lon); print("(lat/lon converted here, no datum shift: GeometryServer project with outSR 2264 is ~2.7 ft different; prefer --x --y from it)")
+    else: raise SystemExit("give --x --y (EPSG 2264, from GeometryServer project) or --lat --lon")
+    placed, lines, spots = snap_report(json.load(open(a.results)), x, y)
+    for l in lines: print(l)
+    for p in spots:
+        fs = json.dumps({"geometryType": "esriGeometryPoint", "spatialReference": SR,
+                         "features": [{"geometry": {"x": round(p["x"], 2), "y": round(p["y"], 2)}, "attributes": {"OBJECTID": 1}}]}, separators=(",", ":"))
+        print("part %d -> milepost tool: %s/submitJob?%s" % (p["part"], MILEPOST_TASK, urlencode({"PointLocations": fs, "env:outSR": 2264, "f": "json"})))
+    if spots: print("Then: check milepost <results.json> --expect-route <the event's road> --expect-dir <its direction> on each answer.")
+    print("RESULT: " + ("PLACED" if placed else "NOT PLACED"))
+    sys.exit(0 if placed else 1)
 
 
 def cmd_point(a):
@@ -684,6 +842,44 @@ def cmd_selftest(_):
     check("other ArcGIS errors are reported without the resend advice", bool(e2) and "send the same URL again" not in e2)
     check("a normal response is not an error", arcgis_error({"features": []}) is None and arcgis_error([]) is None)
     check("check_response fails an error body", check_response("distance", {"error": {"message": "Failed to execute query."}}, None)[0] is False)
+    # milepost answers checked against the event (2026-12-15, L92): fixtures are the tool's own answers for DriveNC pins
+    F = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures", "milepost_events_2026-12-15.json")))
+    r = lambda k, rt, dr: milepost_against(F[k], rt, dr)
+    check("milepost: I-485 Outer pin on the Outer piece (CC) passes", r("i485_outer", "I-485", "Outer")[0] is True)
+    check("milepost: an exit-ramp answer for US-421 fails and names the ramp",
+          r("us421_ramp", "US-421", "N")[0] is False and any("RMP-7069" in l and "ramp" in l for l in r("us421_ramp", "US-421", "N")[1]))
+    check("milepost: an I-77 SB pin answered on the NB piece fails as the other carriageway",
+          r("i77_sb_on_nb", "I-77", "Southbound")[0] is False and any("other carriageway" in l for l in r("i77_sb_on_nb", "I-77", "Southbound")[1]))
+    check("milepost: NC 96 found as Route2 on US-301 (a concurrency) passes", r("nc96_on_us301", "NC 96", None)[0] is True)
+    check("milepost: an 'I-85' pin answered on US-29 fails", r("i85_on_us29", "I-85", None)[0] is False)
+    check("milepost: a multi-point job with empty segment fields fails (one point per job)", r("multi_point", "I-77", None)[0] is False)
+    check("milepost: route_label reads class and number from the RouteID", route_label("10600040044") == "I-40" and route_label("80007069034") == "RMP-7069")
+    # Return Route with the milepost tool (2026-12-15, L94): fixtures cut from the live run
+    G = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures", "return_route_events_2026-12-15.json")))
+    def snapcase(k):
+        c = G[k]; return c, snap_report(c["return_route"], *c["pin_2264"])
+    c, (placed, lines, spots) = snapcase("i77_yadkin_sb_event")
+    ia = c["identify_at_snap"]
+    check("snap: I-77 SB pin in Yadkin is placed on both carriageways (25.8 ft and 92.4 ft)",
+          placed and [round(p["ft"], 1) for p in spots] == [25.8, 92.4])
+    check("snap: the measure at each projection equals the milepost tool's answer there (NB 13.261, SB 0.496)",
+          all(abs(p["m"] - ia[str(p["part"])]["Milepost"]) < 0.0005 for p in spots) and ia[str(spots[1]["part"])]["Direction"] == "SB")
+    c, (placed, lines, spots) = snapcase("us421_forsyth_exit240")
+    nb = [p for p in spots if c["identify_at_snap"][str(p["part"])]["Direction"] == "NB"]
+    check("snap: US-421 N pin that the milepost tool alone put on a ramp lands on US-421 NB at 18.600 (exit 240 is 18.599)",
+          placed and len(nb) == 1 and abs(nb[0]["m"] - 18.5995) < 0.0005 and c["identify_at_snap"][str(nb[0]["part"])]["RouteID"] == "20000421034")
+    c, (placed, lines, spots) = snapcase("i587_pitt_past_end")
+    check("snap: I-587 pin 2,190 ft past the route's end is not placed", placed is False and not spots and any("2,190 ft" in l for l in lines))
+    noM = {"features": [{"geometry": {"paths": [[[0, 0], [100, 0]]]}}]}
+    check("snap: a result read without returnM is measured but flagged", snap_report(noM, 50, 10)[0] and "returnM=true" in snap_report(noM, 50, 10)[1][0])
+    # Return Route job SQL (2026-12-16, L96): status messages as the live tool wrote them for US-1 Business in Wake
+    sq = {"jobId": "j", "jobStatus": "esriJobSucceeded", "messages": [{"type": "esriJobMessageTypeInformative", "description":
+          "SQL:MaintCntyCode = '092' AND ( ( RouteClass = '2' AND RouteNumber = '1' \n                    AND RouteQualifier = '9') OR ( Route2Class = '2' "}]}
+    A = argparse.Namespace(expect_request="Wake|US Route|1|Business Route")
+    check("gpjob: Return Route SQL for US-1 Business in Wake reads 092/2/1/9 and matches the request", check_response("gpjob", sq, A)[0] is True)
+    A.expect_request = "Wake|US Route|1|Normal Route"
+    check("gpjob: the same SQL against a Normal Route request is a mismatch", check_response("gpjob", sq, A)[0] is False)
+    check("codes: every class and qualifier choice of the tool has a code", len(ROUTE_CLASS_CODE) == 11 and len(ROUTE_QUAL_CODE) == 11)
     print("SELFTEST " + ("PASSED" if ok else "FAILED")); sys.exit(0 if ok else 1)
 
 
@@ -713,7 +909,13 @@ def main():
     s.set_defaults(f=cmd_testplan)
     s = sp.add_parser("check"); s.add_argument("kind", choices=["distance", "project", "buffer", "gpjob", "milepost", "route", "layouts", "export"])
     s.add_argument("file"); s.add_argument("--expect", type=float, nargs="+"); s.add_argument("--tol", type=float, default=0.05)
-    s.add_argument("--radius", type=float, default=500); s.add_argument("--ext"); s.set_defaults(f=cmd_check)
+    s.add_argument("--radius", type=float, default=500); s.add_argument("--ext")
+    s.add_argument("--expect-route", help="milepost: the road the event names (I-77, US 29, NC-9, SR 1720)")
+    s.add_argument("--expect-dir", help="milepost: the event's direction (N/S/E/W, Northbound..., Inner/Outer)")
+    s.add_argument("--expect-request", help="gpjob of Return Route: 'County|Route class|Number|Qualifier' as sent; the job's SQL must match it"); s.set_defaults(f=cmd_check)
+    s = sp.add_parser("snap", help="project a point onto a Return Route result (read with returnM=true) and give the milepost-tool request for each carriageway")
+    s.add_argument("results"); s.add_argument("--x", type=float); s.add_argument("--y", type=float)
+    s.add_argument("--lat", type=float); s.add_argument("--lon", type=float); s.set_defaults(f=cmd_snap)
     s = sp.add_parser("selftest"); s.set_defaults(f=cmd_selftest)
     a = p.parse_args(); a.f(a)
 

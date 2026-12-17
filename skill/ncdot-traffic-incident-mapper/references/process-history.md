@@ -534,3 +534,78 @@ lists: goal, what was done, what went wrong, the fix, and the lesson the skill n
 - **Lesson:** a gap between two features of one pull is a claim to test against the other carriageway before it is
   reported, and a filter or ID range given as an example stands for the method, not only for that range.
 
+## Stage 25. The scenarios placed from NCDOT's signs, and gaps become Claude-review questions (2026-12-15)
+- **What happened:** checking the project's November documents for staleness, scenario #5's APPROXIMATE position
+  (I-26 EB, Henderson, MM 44, LRS 4.009) was tested against NCDOT's mile-marker signs, read live on 15 Dec: MM 44 is at
+  LRS 3.526, and 4.009 lies at about signed mile 44.5. The same test on the other cards that give a mile marker moved
+  #1, 2, 3, 6, 7 and 8 by up to 0.4 mi; the device anchors they had used are only known to within 0.5 mi. Workbench
+  1.9.6 places those seven from the signs (L83); re-derived on the stored network, the lists of #2, #7 and #8 changed.
+  The same day Austin set the rule that gaps in route rules are Claude-review questions, worked from every reachable
+  source before they reach him (L84), and NCDOT's road attribute layers (travel direction, turn lanes, median, truck
+  network, lanes, facility) were found to answer many of them.
+- **Changed in this build (text only):** `references/scenario-check-2026-11-02.md` (positions from signs; #5 no longer
+  APPROXIMATE), `references/diversion-method.md` (the objective, "Claude review, then the reviewer", "Where the tools
+  stand" brought to 15 Dec), `SKILL.md` (stage 7-9 text, the files list, this stage).
+- **Not changed:** every script and fixture of the skill.
+- **Lesson:** a position anchored on a device is a guess within the device's spacing; where the card gives a mile
+  marker, the signs settle it, so read them. And an "unanswered question" is first a list of sources still to read.
+
+## Stage 26. The Claude review of the scenario questions, and ramps kept apart from roads they bridge (2026-12-15)
+- **What happened:** asked to answer the questions, Claude worked the 32 deciding turn questions on the ten leading
+  courses from NCDOT's road attribute layers and aerial imagery with the road pieces drawn over it. Two were not
+  junctions: #6's ramp crossed US-21 on a bridge, and #10's ramp passed under S Holden Rd. Workbench 1.9.7 applies the
+  ramp-crossing test against any road where NCDOT's bridge records (or a reviewed contact) place the two at different
+  levels; tested on all 254 such contacts in the ten networks, with 30 checked on imagery. All 36 deciding questions of
+  the new leading courses were settled yes; #2's rest-area course is open per DriveNC but its use as a detour is a
+  policy question for the reviewer. The pass also corrected this skill's reading of RoadData 16's `OI`/`OO` (Oneway
+  Inventory and Oneway Opposite, the carriageway, read from the service's domain).
+- **Changed in this build (text only):** `references/diversion-method.md` (`OI`/`OO`; "Where the tools stand": 1.9.7 and
+  the course lists), this stage.
+- **Not changed:** every script and fixture of the skill.
+- **Lesson:** a junction in the data is a claim about the ground; where a ramp's route goes on through a road, look for
+  a bridge before trusting the turn. And read a coded field's domain before writing what a code means.
+
+## Stage 27. Identify Route Milepost on live event points, and its answers graded (2026-12-15)
+- **What happened:** Austin asked for a separate test: give live event coordinates an official RouteID and milepost
+  with the Identify Route Milepost Using Point Tool, on a sample. Run on 27 DriveNC events (ledger L92,
+  `proposed/identify_route_milepost_events_2026-12-15/`): 23 came back on the event's road, direction and county. The
+  other four were an exit ramp 1 ft nearer than the mainline, two pins off the named interstate (3 mi; 2,190 ft past
+  I-587's recorded end) and one on the other carriageway. The tool answers for the nearest route of any class within
+  about 100 ft (its message says 50 ft), snaps the point, and fills the segment fields for one point per job. Austin
+  then asked that what is found be applied where it resides, not only stated.
+- **Changed in this build:** `scripts/ncdot_tim.py` (`check milepost --expect-route --expect-dir`, `route_label`, T3's
+  note, seven selftest checks on a new fixture `scripts/fixtures/milepost_events_2026-12-15.json` cut from the run);
+  `references/ncdot-services.md` §1 and new §10; `references/incident-playbook.md` step 2; `SKILL.md` Stage 3; this
+  stage. Applied outside the skill the same day: incident log typed-coordinates check, geometry map popup.
+- **Lesson:** a lookup that returns "the nearest thing" is only an answer once it is checked against what was asked for.
+
+## Stage 28. Return Route and Identify Route Milepost together (2026-12-15)
+- **What happened:** Austin asked for a test of the Return Route Tool like the Identify one, whether the two can work
+  together, and the apps updated to match. Run on the same 27 DriveNC events (ledger L94,
+  `proposed/return_route_events_2026-12-15/`): read with `returnM=true`, Return Route carries the LRS measure at every
+  vertex, and the measure at a pin's projection equalled the milepost tool's answer at that spot on all 43 spots on
+  the named road. Projecting the pin onto the named road first, then asking the milepost tool there, fixed both wrong
+  answers of the milepost tool alone (exit ramp, other carriageway) and refused the two pins that are off the road.
+- **Changed in this build:** `scripts/ncdot_tim.py` (`snap` subcommand, `route_snap`, `snap_report`, T4's note, five
+  selftest checks on a new fixture `scripts/fixtures/return_route_events_2026-12-15.json` cut from the run);
+  `references/ncdot-services.md` §1, §9 and new §11; `references/incident-playbook.md` step 2; `SKILL.md` Stage 3; this
+  stage. Applied outside the skill the same day: the geometry map places its input point on each named route.
+- **Lesson:** a tool's result can hold more than its fields say (here the measures); read the full geometry before
+  deciding what a tool can and cannot do.
+
+## Stage 29. Return Route's codes read from its own job SQL, and the geometry map shipped as the test page (2026-12-16)
+- **What happened:** Austin pointed out that the Return Route jobs' status messages carry the SQL the tool ran
+  (county code, then the class, number and qualifier codes matched in any of Route1-Route6). One job per class and
+  qualifier choice read every code; three more settled the ramp question that had stood unrechecked since 10 Nov
+  (ledger L96). The roads layer was then measured against Return Route: same M at all 42 carriageway spots.
+- **Changed in this build:** `scripts/ncdot_tim.py` (`ROUTE_CLASS_CODE`, `ROUTE_QUAL_CODE`, `route_sql`,
+  `sql_against`, `check gpjob --expect-request`, T4's note, three selftest checks); `references/ncdot-services.md` §9
+  and §11; `SKILL.md` Stages 1 and 3; this stage; new `assets/ncdot_geometry_map_offline.html`, the geometry map, which
+  now checks each Return Route job's SQL and sends qualified routes. Applied outside the skill the same day: the
+  incident log places typed coordinates on the entry's road with RouteID and milepost from the roads layer, and
+  refuses a point more than 100 ft away.
+- **Lesson:** a tool's own messages can state its internals exactly; read them before inferring codes from outputs.
+- **Then (16b, ledger L97):** Austin found the map's form still free text where the other apps use lists. The county
+  and each route's class and qualifier are now chosen from the tool's own lists (ramp types shown but not choosable),
+  and the number field offers the routes the roads layer has in the county for that class, read from all six route
+  slots and paged (Wake has 4,137 secondary route numbers); the form says when a route or qualifier is not in the county.

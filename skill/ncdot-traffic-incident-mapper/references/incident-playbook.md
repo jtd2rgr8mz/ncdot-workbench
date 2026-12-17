@@ -11,7 +11,12 @@ report's place name next to it. Stated counties are often wrong; three of the te
 data doesn't support. If the report named a different county, say so once, in a separate "location corrected" line,
 so the sender can fix their source. If it arrives as a point:
 1. Convert the location to EPSG 2264 (`ncdot_tim.py point`).
-2. Get the LRS route + measure (Identify Route Milepost, or read the hatch numbers on a rendered map).
+2. Get the LRS route + measure (Identify Route Milepost, or read the hatch numbers on a rendered map). The tool returns
+   the nearest route of any class, so check the answer is the reported road and direction (ncdot-services §10). If it
+   is not, get the reported road from Return Route, project the point onto it (`ncdot_tim.py snap`) and ask the tool
+   at the projected spot; a point more than 100 ft from that road is off, so say so (ncdot-services §11).
+   The roads layer's pieces of the reported road give the same measure and the RouteID with no job (§11); the
+   incident log's location snapshot does this for typed coordinates.
 3. Get the signed milepost / nearest exit from ITS device names (`locate.py anchors`); ramp StreetNames are weaker,
    because a ramp can join the mainline well past its crossroad.
 4. Name the direction of travel. Inner and Outer are used only for I-485 and I-277 (the NCDOT Control Room SOP manual,

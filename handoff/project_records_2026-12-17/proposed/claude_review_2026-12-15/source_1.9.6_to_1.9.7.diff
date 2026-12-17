@@ -1,0 +1,82 @@
+diff -ruN -x dist /tmp/claude-0/-home-user/8ae5d765-1f40-5acb-aed5-e4ea2f56543a/scratchpad/src196/build.json /mnt/project-files/knowledge/proposed/modular_restructure_2026-11-28/workbench/build.json
+--- /tmp/claude-0/-home-user/8ae5d765-1f40-5acb-aed5-e4ea2f56543a/scratchpad/src196/build.json	2026-12-15 21:32:23.257036859 +0000
++++ /mnt/project-files/knowledge/proposed/modular_restructure_2026-11-28/workbench/build.json	2026-12-15 21:44:12.725144000 +0000
+@@ -1,7 +1,7 @@
+ {
+   "template": "page.template.html",
+   "output": "dist/ncdot_detour_workbench.html",
+-  "expect_sha256": "2d84a6c6183d31e210161dc75ad2104eb64254bcaf4013393f612eb029ed1f58",
+-  "expect_bytes": 12807849,
++  "expect_sha256": "d3cd320c81641d728e705f007ccf6c19bcd7faad19024b42f7ce53b556854143",
++  "expect_bytes": 12811546,
+   "built_from": "unified/ncdot_detour_workbench.html"
+ }
+diff -ruN -x dist /tmp/claude-0/-home-user/8ae5d765-1f40-5acb-aed5-e4ea2f56543a/scratchpad/src196/src/app/00_header.js /mnt/project-files/knowledge/proposed/modular_restructure_2026-11-28/workbench/src/app/00_header.js
+--- /tmp/claude-0/-home-user/8ae5d765-1f40-5acb-aed5-e4ea2f56543a/scratchpad/src196/src/app/00_header.js	2026-12-15 21:32:24.408047385 +0000
++++ /mnt/project-files/knowledge/proposed/modular_restructure_2026-11-28/workbench/src/app/00_header.js	2026-12-15 21:32:25.688210000 +0000
+@@ -1,6 +1,6 @@
+ "use strict";
+ // NCDOT Detour Workbench
+-const VERSION = "1.9.6";   // 1.9.6 (2026-12-15): scenario positions from NCDOT's mile-marker signs where the card gives a mile marker and the signs settle it (#1, 2, 3, 5, 6, 7, 8); #5 is no longer approximate. 1.9.5: 1.9.5 (2026-12-15): the page carries NCDOT's road network (pulled 15 Dec 2026: roads within 8.5 mi of every interstate and the ICM freeways, the ICM detour routes, every primary road, cameras, message signs, structures) and loads any of the ten scenarios from it, sign plan included, with no connection; a live load is checked against it (L79). 1.9.4 (2026-12-14): on a stretch two interstates share, the affected carriageway follows the route through its Route2-Route6 slot and side, not only its own RouteID (L77). 1.9.3 (2026-12-14): the sign direction check compares route evidence only; ramp names (movement evidence) and words about other roads (interchange notes) no longer make a clash. 1.9.2 (2026-11-27): a one-way ramp named "A To B" whose end lies where a bridge record splits a junction goes with the road its name says it meets there (bridge 910348, ramp RMP-1108). 1.9.1 (2026-11-21): 1.9 with 1.8.4 (distance measure; NCDOT route shields and milepost layers; saved-view caution) and 1.8.5 (feeding-road signs: no U-turn through an interchange, facing unclear with the reason, the 20-mile download saved with the network and its date shown) carried over; 1.9's own exact distances kept in place of 1.8.4's
++const VERSION = "1.9.7";   // 1.9.7 (2026-12-15): a ramp whose route goes on through a road that is not an interstate crosses it, not joins it, where an NCDOT bridge record within 200 ft ties the two (scenarios #6 and #10, L88). 1.9.6 (2026-12-15): scenario positions from NCDOT's mile-marker signs where the card gives a mile marker and the signs settle it (#1, 2, 3, 5, 6, 7, 8); #5 is no longer approximate. 1.9.5: 1.9.5 (2026-12-15): the page carries NCDOT's road network (pulled 15 Dec 2026: roads within 8.5 mi of every interstate and the ICM freeways, the ICM detour routes, every primary road, cameras, message signs, structures) and loads any of the ten scenarios from it, sign plan included, with no connection; a live load is checked against it (L79). 1.9.4 (2026-12-14): on a stretch two interstates share, the affected carriageway follows the route through its Route2-Route6 slot and side, not only its own RouteID (L77). 1.9.3 (2026-12-14): the sign direction check compares route evidence only; ramp names (movement evidence) and words about other roads (interchange notes) no longer make a clash. 1.9.2 (2026-11-27): a one-way ramp named "A To B" whose end lies where a bridge record splits a junction goes with the road its name says it meets there (bridge 910348, ramp RMP-1108). 1.9.1 (2026-11-21): 1.9 with 1.8.4 (distance measure; NCDOT route shields and milepost layers; saved-view caution) and 1.8.5 (feeding-road signs: no U-turn through an interchange, facing unclear with the reason, the 20-mile download saved with the network and its date shown) carried over; 1.9's own exact distances kept in place of 1.8.4's
+ // The two data blocks are stored unpacked (plain JSON), so the page needs no decompression support from the browser.
+ const NET_DATA = {@@include(data/net_data.json)@@
+ const SNAP_DATA = [@@include(data/snap_data.json)@@
+diff -ruN -x dist /tmp/claude-0/-home-user/8ae5d765-1f40-5acb-aed5-e4ea2f56543a/scratchpad/src196/src/app/05_bridge_records.js /mnt/project-files/knowledge/proposed/modular_restructure_2026-11-28/workbench/src/app/05_bridge_records.js
+--- /tmp/claude-0/-home-user/8ae5d765-1f40-5acb-aed5-e4ea2f56543a/scratchpad/src196/src/app/05_bridge_records.js	2026-12-15 21:32:24.410566074 +0000
++++ /mnt/project-files/knowledge/proposed/modular_restructure_2026-11-28/workbench/src/app/05_bridge_records.js	2026-12-15 21:37:09.303545000 +0000
+@@ -7,6 +7,15 @@
+ // it goes with the road it meets, below the bridge (1.9.2;
+ // bridge 910348 had cut the NC-54 loop ramp RMP-1108 off I-40 WB, whose line ends where NC-54 crosses I-40).
+ const BRIDGE_REACH = 200;      // ft from the bridge record's point to the junction
++// Ramp crossings Claude reviewed on aerial imagery where no bridge record lies within BRIDGE_REACH (1.9.7, L88): the ramp's
++// route goes on through the contact and passes under or over the road. Evidence: Esri World Imagery read 15 Dec 2026 with
++// NCDOT RoadData 16 lines drawn over it; NCDOT structure records named.
++const REVIEWED_CROSSINGS = [
++  {ramp: "80006024060", road: "40002116060", at: [1450435, 593858], evidence: "I-485 ramp beside I-77 passes under Alexandriana Rd (bridge 590350, SR2116 over I-77, 322 ft away)"},
++  {ramp: "80006026060", road: "40002116060", at: [1450385, 593823], evidence: "the parallel I-485 ramp passes under the same bridge 590350"},
++  {ramp: "80006021060", road: "40002116060", at: [1450844, 594141], evidence: "the I-485 ramp east of I-77 passes under bridge 590350 (175 ft away)"},
++  {ramp: "80003671060", road: "40002691060", at: [1451924, 559395], evidence: "I-85 exit 39 ramp passes under Statesville Rd (bridge 590167, SR2691, 137 ft away)"},
++  {ramp: "80003671060", road: "40402691060", at: [1451879, 559398], evidence: "the same ramp under the other carriageway of Statesville Rd (bridge 590167)"}];
+ const nrm = s => String(s ?? "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+ const ridName = d => ({"1": "I-", "2": "US-", "3": "NC-", "4": "SR-", "80": "RMP-", "82": "RMP-"}[d.cls] || "?") + d.num;
+ const namesRoad = (text, e) => { const t = nrm(text), rn = nrm(e.rn), sn = nrm(e.sn).replace(/(EB|WB|NB|SB)$/, "");
+diff -ruN -x dist /tmp/claude-0/-home-user/8ae5d765-1f40-5acb-aed5-e4ea2f56543a/scratchpad/src196/src/app/07_graph_source_2.js /mnt/project-files/knowledge/proposed/modular_restructure_2026-11-28/workbench/src/app/07_graph_source_2.js
+--- /tmp/claude-0/-home-user/8ae5d765-1f40-5acb-aed5-e4ea2f56543a/scratchpad/src196/src/app/07_graph_source_2.js	2026-12-15 21:32:24.411648325 +0000
++++ /mnt/project-files/knowledge/proposed/modular_restructure_2026-11-28/workbench/src/app/07_graph_source_2.js	2026-12-15 21:37:09.333696000 +0000
+@@ -111,7 +111,26 @@
+   // or ends. Where the ramp's route continues past the contact (same RouteID, next piece's BeginMp1 equal to this piece's
+   // EndMp1, starting within 6 ft) and leaves on the other side of the interstate's line (|sin| >= 0.35, measured 30 ft out),
+   // the contact is a crossing: that ramp end gets its own node.
++  // 1.9.7 (2026-12-15, L88): the same test applies where the other road is not an interstate, when NCDOT's records show the
++  // two are at different levels there: a bridge record within BRIDGE_REACH of the contact (over a highway) carries the other
++  // road (within XCARRY, or within BRIDGE_REACH when it names a ramp, collector or connector among those it passes over: a
++  // diamond's ramp terminal can lie 175 ft from the bridge point, as at S Briggs Ave on NC-147), or carries a ramp and names
++  // the other road among those it passes over; or the contact is one Claude reviewed on
++  // aerial imagery (REVIEWED_CROSSINGS, each with its evidence). Found in the Claude review of 15 Dec: scenario #6's ramp
++  // 80006024060 had been joined to US-21 where it passes over it (bridge 590972, "I77 RAMPS" over "US 21") and to
++  // Alexandriana Rd where it passes under it; #10's ramp 80004252041 to SR-1392 where it passes under it (bridge 400798).
++  // A ramp whose route goes on across a road with no such record (a ramp-to-ramp movement through a diamond terminal) still joins it.
+   const nodes = [], grid = new Map(), edges = [], SNAP = 6, crossings = [];
++  const BR = (raw.bridges || []).filter(f => f.geometry && /^[1468]$/.test(String(f.attributes.SERVICEUNDER)))
++    .map(f => ({p: [f.geometry.x, f.geometry.y], rid: String(f.attributes.RTE_ID ?? ""), carried: String(f.attributes.F_CARRIED ?? ""), inter: String(f.attributes.FTR_INTRSC ?? "")}));
++  const XCARRY = 120;   // ft: a bridge carrying the other road, whose record names no ramp
++  const xroad = at => ({rn: String(at.RouteName ?? "").trim(), sn: String(at.StreetName ?? "").trim()});
++  const xsame = (r1, r2) => /^\d{11}$/.test(r1) && /^\d{11}$/.test(r2) && (d => (e => d.cls === e.cls && d.num === e.num)(decode(r2)))(decode(r1));
++  const xbridge = (p, ra, oa) => BR.some(b => Math.hypot(b.p[0] - p[0], b.p[1] - p[1]) <= BRIDGE_REACH && (
++    ((/^8[0-2]/.test(b.rid) || /RAMP/i.test(b.carried)) && namesRoad(b.inter, xroad(oa)))
++    || ((xsame(b.rid, String(oa.RouteID)) || (!/^\d{11}$/.test(b.rid) && namesRoad(b.carried, xroad(oa))))
++      && (Math.hypot(b.p[0] - p[0], b.p[1] - p[1]) <= XCARRY || /RAMP|COLL|CONN|C-D/i.test(b.inter)))))
++    || REVIEWED_CROSSINGS.some(c => c.ramp === String(ra.RouteID) && c.road === String(oa.RouteID) && Math.hypot(c.at[0] - p[0], c.at[1] - p[1]) <= 60);
+   const XT = 6, XSTEP = 30, XMARGIN = 0.35;
+   const xnear = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]) <= XT;
+   const xaway = (poly, at, fromEnd) => { const pp = fromEnd ? poly.slice().reverse() : poly; for (let i = 1; i < pp.length; i++) { const q = pp[i]; if (Math.hypot(q[0] - at[0], q[1] - at[1]) >= XSTEP) return [q[0] - at[0], q[1] - at[1]]; }
+@@ -128,7 +147,7 @@
+         return end ? (Math.abs(sa.BeginMp1 - a.EndMp1) < 1e-4 && xnear(sp[0], p)) : (Math.abs(sa.EndMp1 - a.BeginMp1) < 1e-4 && xnear(sp[sp.length - 1], p)); });
+       if (!cs.length) return;
+       const c = cs[0], cp = xpts(c), arr = xaway(pts, p, !!end), dep = xaway(cp, p, !xnear(cp[0], p));
+-      for (const q of xaround(p)) { const o = q.f; if (String(o.attributes.RouteClass) !== "1" || o.attributes.RouteID === a.RouteID) continue;
++      for (const q of xaround(p)) { const o = q.f; const oc = String(o.attributes.RouteClass); if (o.attributes.RouteID === a.RouteID || link(oc) || (oc !== "1" && !xbridge(p, a, o.attributes))) continue;
+         const op = xpts(o), t = q.end ? xaway(op, p, true) : xaway(op, p, false), sa_ = xside(t, arr), sd_ = xside(t, dep);
+         if (sa_ !== null && sd_ !== null && sa_ !== 0 && sd_ !== 0 && sa_ !== sd_) { xtag.set(i + ":" + end, "#x" + a.RouteID);
+           if (!crossings.some(x => x.rid === a.RouteID && x.withRid === o.attributes.RouteID && Math.hypot(x.at[0] - p[0], x.at[1] - p[1]) < 1))

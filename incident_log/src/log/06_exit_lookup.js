@@ -134,7 +134,7 @@ function buildExitGroups(inc){
       var why=isBadRow(r)?"closed or unopened":noteHides(r[5],t,route+"|"+r[0]+"|"+r[2]);
       var val=route+"|"+r[0]+"|"+r[2];
       var isCur=cur&&String(r[0]).toUpperCase()===cur&&(!inc.base.exitKey||inc.base.exitKey===route+"|"+r[2]);
-      return {val:val,route:route,exit:r[0],mile:r[1],county:r[2],loc:r[3]||r[4]||"",hidden:why,isCur:isCur};
+      return {val:val,route:route,exit:r[0],mile:r[1],county:r[2],loc:exitCross(r)||r[3]||"",full:[r[4],r[3]].filter(Boolean).join(" · "),hidden:why,isCur:isCur};
     });
     if(t&&(t==="S"||t==="W"))items.reverse();
     groups.push({label:label,items:items});

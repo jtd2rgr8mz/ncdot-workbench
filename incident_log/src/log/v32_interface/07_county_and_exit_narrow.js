@@ -45,20 +45,68 @@ function countyChoices(inc){
 function narrowedExits(inc){   /* the county the operator chose, applied to the exit list */
   var b=inc.base; return b.county&&!b.countyBy&&!ui.exitAll[inc.id]?b.county:"";
 }
-function autofill(inc){
-  var b=inc.base, changed=false, ch=countyChoices(inc);
+/* ---- cross street and exit fill each other (17 Dec 2026, Austin: "why are the Exits still not autopopulating") ----
+   The exit list names the road each exit serves (row[4], e.g. "Gorman Street", "NC 54 – Cary"). The part before " – "
+   (the destinations) is the cross street. b.crossBy "exit": the cross street was taken from the chosen exit and follows it;
+   b.exitBy "cross": the only listed exit on the route whose road matches the typed cross street. A value the operator typed
+   or chose is never overwritten. */
+function exitCross(row){return String(row&&row[4]||"").split(/\s+[\u2013\u2014]\s+|\s+-\s+/)[0].replace(/^To\s+/i,"").trim();}
+var ROAD_WORDS={street:"st",st:"st",road:"rd",rd:"rd",avenue:"ave",ave:"ave",boulevard:"blvd",blvd:"blvd",parkway:"pkwy",pkwy:"pkwy",drive:"dr",dr:"dr",
+  highway:"hwy",hwy:"hwy",lane:"ln",ln:"ln",expressway:"expy",expy:"expy",freeway:"fwy",fwy:"fwy",north:"n",n:"n",south:"s",s:"s",east:"e",e:"e",west:"w",w:"w",
+  interstate:"i",saint:"st",mount:"mt",mt:"mt"};
+function roadWords(t){
+  return String(t||"").toLowerCase().replace(/\b(i|us|nc|sr)[\s\-]+(\d)/g,"$1$2").replace(/[^a-z0-9]+/g," ").trim().split(" ").filter(Boolean).map(function(w){return ROAD_WORDS[w]||w;});
+}
+/* every word typed is found, in order, among the words of one of the names the exit serves ("Gorman" and "gorman st" match
+   "Gorman Street"; "NC 54" matches "NC 54" and not "NC 540": a word with a number is never shortened); at least one typed word must be a name, not only "st" or "n" */
+function crossMatches(typed,row){
+  var tw=roadWords(typed); if(!tw.length||!tw.some(function(w){return w.length>=3||/\d/.test(w);}))return false;
+  return exitCross(row).split(/\s*\/\s*|,\s*|\(|\)/).concat([exitCross(row)]).some(function(name){
+    var nw=roadWords(name), i=0; if(!nw.length)return false;
+    for(var k=0;k<nw.length&&i<tw.length;k++){if(nw[k]===tw[i]||(i===tw.length-1&&tw[i].length>=3&&!/\d/.test(tw[i])&&nw[k].indexOf(tw[i])===0))i++;}
+    return i===tw.length;
+  });
+}
+function chosenExitRow(inc){   /* the exit list row of the chosen exit, when one row fits */
+  var rows=lookupExit(inc).filter(function(m){return !isBadRow(m.row)&&(!inc.base.county||!m.row[2]||m.row[2]===inc.base.county);});
+  var names=uniq(rows.map(function(m){return exitCross(m.row);}));
+  return names.length===1?rows[0]:null;
+}
+function autofill(inc,typed){   /* typed: called for a value the operator just entered (the cross street is used only then) */
+  var b=inc.base, changed=false, ch;
+  if(typed&&!b.exit&&b.crossStreet&&!b.crossBy&&!ui.exitCleared[inc.id]&&routePairs(inc).length){   /* typed cross street -> exit */
+    var hits=[];
+    buildExitGroups(inc).groups.forEach(function(g){g.items.forEach(function(it){
+      if(it.hidden)return; if(b.county&&it.county&&it.county!==b.county)return;
+      var row=(IDX.routes[it.route]||[]).filter(function(r){return r[0]===it.exit&&r[2]===it.county;})[0];
+      if(row&&crossMatches(b.crossStreet,row))hits.push(it);
+    });});
+    if(uniq(hits.map(function(i){return i.route+"|"+i.exit;})).length===1){var h=hits[0];
+      b.exit=h.exit;b.exitKey=h.route+"|"+h.county;b.exitBy="cross";changed=true;
+      if(!b.county&&COUNTY.items.indexOf(h.county)>0){b.county=h.county;b.countyBy="exit";}}
+  }
+  ch=countyChoices(inc);
   if(!b.county&&ch&&ch.set.length===1&&!ui.countyCleared[inc.id]){b.county=ch.set[0];b.countyBy=ch.from;changed=true;}
   var county=b.county&&!b.countyBy?b.county:"";
   if(county&&!b.exit&&!ui.exitCleared[inc.id]&&routePairs(inc).length){
     var items=[],unknown=false;
     buildExitGroups(inc).groups.forEach(function(g){g.items.forEach(function(it){if(it.hidden)return;if(!it.county)unknown=true;else if(it.county===county)items.push(it);});});
-    if(!unknown&&uniq(items.map(function(i){return i.route+"|"+i.exit;})).length===1){var it=items[0];b.exit=it.exit;b.exitKey=it.route+"|"+it.county;b.exitBy="page";changed=true;}
+    if(!unknown&&uniq(items.map(function(i){return i.route+"|"+i.exit;})).length===1){var it=items[0];b.exit=it.exit;b.exitKey=it.route+"|"+it.county;b.exitBy="page";changed=true;if(typed)fillCross(inc);}
   }
   return changed;
+}
+/* chosen exit -> cross street. Called only when an exit is chosen or filled in now, never on opening a log, so a saved
+   entry is not changed by itself (full_trial.js: the in-force page's Shift Update for the real entries stays the same). */
+function fillCross(inc){
+  var b=inc.base; if(b.crossStreet&&b.crossBy!=="exit")return false;
+  var m=b.exit?chosenExitRow(inc):null, name=m?exitCross(m.row):"";
+  if(name===(b.crossBy==="exit"?b.crossStreet:""))return false;
+  b.crossStreet=name; b.crossBy=name?"exit":""; return true;
 }
 function filledNotes(inc){
   var b=inc.base, out=[];
   if(b.exitBy==="page"&&b.exit)out.push("Exit "+b.exit+" was filled in by the page: it is the only listed exit on this route in "+b.county+" County");
+  if(b.exitBy==="cross"&&b.exit)out.push("Exit "+b.exit+" was filled in by the page: it is the only listed exit on this route"+(b.county?" in "+b.county+" County":"")+" for the cross street “"+b.crossStreet+"”");
   if(b.countyBy==="page"&&b.county)out.push(b.county+" County was filled in by the page: it is the only county for this route");
   return out;
 }
@@ -71,7 +119,8 @@ function exitCellHtml(inc){
   var id=inc?inc.id:"__new", b=inc?inc.base:newBase(), pairs=inc?routePairs(inc):[];
   var txt="<input type='text' class='exitField' maxlength='5' placeholder='optional'"+fld(id,"exit")+" value='"+esc(b.exit)+"'>";
   if(!pairs.length||ui.exitFree[id])return txt+(pairs.length?" <input type='button' class='entryButton' value='list' data-act='exitList' data-r='"+id+"' tabindex='-1'>":"");
-  var g=buildExitGroups(inc), found=false, h="<select data-exit='1'"+fld(id,"exit")+"><option value=''>-(exit)-</option>";
+  /* 17 Dec: the list names each exit's road, longer than the city it named before; it keeps its earlier width (the full name is in each option's title) */
+  var g=buildExitGroups(inc), found=false, h="<select data-exit='1' style='max-width:340px'"+fld(id,"exit")+"><option value=''>-(exit)-</option>";
   var only=narrowedExits(inc), left=0;
   if(only&&!g.groups.some(function(gr){return gr.items.some(function(it){return it.county===only;});}))only="";   /* no listed exit there: show them all */
   g.groups.forEach(function(gr){
@@ -80,7 +129,7 @@ function exitCellHtml(inc){
       if(it.hidden&&!ui.showHidden&&!it.isCur)return;
       if(only&&it.county&&it.county!==only&&!it.isCur){left++;return;}
       var sel=it.isCur&&!found; if(sel)found=true;
-      o+="<option value='"+esc(it.val)+"'"+(String(it.loc).length>42?" title='"+esc(it.loc)+"'":"")+(sel?" selected":"")+">"+esc("Exit "+it.exit+(it.mile?" · MM "+it.mile:"")+" · "+clipWords(it.loc,42)+(it.county?" ("+it.county+")":"")+(it.hidden?" ["+it.hidden+"]":""))+"</option>";
+      o+="<option value='"+esc(it.val)+"'"+(it.full&&it.full!==it.loc?" title='"+esc(it.full)+"'":"")+(sel?" selected":"")+">"+esc("Exit "+it.exit+(it.mile?" · MM "+it.mile:"")+" · "+clipWords(it.loc,32)+(it.county?" ("+it.county+")":"")+(it.hidden?" ["+it.hidden+"]":""))+"</option>";
     });
     if(o)h+="<optgroup label='"+esc(gr.label)+"'>"+o+"</optgroup>";
   });
@@ -123,12 +172,12 @@ function condHtml(inc){
 }
 function rowHtml(inc){
   var id=inc?inc.id:"__new", b=inc?inc.base:newBase(), st=inc?fold(inc):null, ds=inc?startEvent(inc):null, N=" </div> <div> &nbsp;";
-  var lane=function(k){return st?st[k]:"";};
+  var sl0=st?shownLanes(st):null, lane=function(k){return sl0?sl0[k]:"";};
   var main="<div> &nbsp;"+stepper(id,"start","<input type='text' class='timeField' maxlength='8' placeholder='00:00'"+fld(id,"start")+" value='"+(ds?atTime(ds.at,S.fmt24):"")+"'>","start time")+" ,"+N+
     routeHtml(id,b,"")+N+
     "( <input type='text' class='nameField' placeholder='common name'"+fld(id,"routeName")+" value='"+esc(b.routeName)+"'> )"+N+
     "near Exit &nbsp;<span class='exitCell'>"+exitCellHtml(inc)+"</span>"+N+
-    "( <input type='text' class='nameField' placeholder='cross street'"+fld(id,"crossStreet")+" value='"+esc(b.crossStreet)+"'> )"+N+
+    "( <input type='text' class='nameField' placeholder='cross street'"+fld(id,"crossStreet")+" value='"+esc(b.crossStreet)+"'"+(b.crossBy==="exit"?" title='From the exit list for Exit "+esc(b.exit)+"'":"")+"> )"+N+
     "- &nbsp;<span class='countyCell'>"+countyHtml(inc)+"</span> ,"+N+
     ""+stepper(id,"lanesClosed","<input type='number' class='digitField' min='0' max='9' step='1' placeholder='0'"+fld(id,"lanesClosed")+" value='"+esc(lane("lanesClosed"))+"'>","lanes closed")+" of &nbsp;"+
     ""+stepper(id,"lanesTotal","<input type='number' class='digitField' min='0' max='9' step='1' placeholder='0'"+fld(id,"lanesTotal")+" value='"+esc(lane("lanesTotal"))+"'>","total lanes")+"&nbsp; Lane(s) Closed,"+N+

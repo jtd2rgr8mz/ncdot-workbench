@@ -1,0 +1,37 @@
+{
+ "read_utc": "2026-12-16T00:35Z",
+ "source": "gis11 NCDOTApp_PIMSPub/NCDOT_PIMSNetworkSourceUploaded/MapServer/0, where RouteID in ('20000421034','20400421034') AND ToDate IS NULL (28 exits); rows within 1.5 mi of the snapped measures",
+ "rows": [
+  [
+   "20000421034",
+   17.513012,
+   "239",
+   "Jamestown Road"
+  ],
+  [
+   "20000421034",
+   18.598809,
+   "240",
+   "Peace Haven Road"
+  ],
+  [
+   "20400421034",
+   9.44388,
+   "239",
+   "Jamestown Road"
+  ],
+  [
+   "20400421034",
+   10.00788,
+   "238",
+   "I-40 E, Greensboro"
+  ],
+  [
+   "20400421034",
+   8.80010759,
+   "240",
+   "Peace Haven Road"
+  ]
+ ],
+ "compare": "event #3 (US-421 N, exit 240): Return Route snap + Identify gave 20000421034 NB 18.600; exit 240 on that RouteID is 18.599 (0.001 mi)"
+}

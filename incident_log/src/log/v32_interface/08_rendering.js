@@ -38,9 +38,9 @@ function refreshRows(){
     /* values that follow the chronology (not touched while being typed in) */
     function setv(k,v){var el=t.querySelector("[data-f='"+k+"']"),bad=BAD[inc.id+"|"+k];if(bad!=null)v=bad;if(el&&el!==document.activeElement&&el.value!==v)el.value=v;}
     var ds=startEvent(inc);
-    setv("start",ds?atTime(ds.at,S.fmt24):""); setv("lanesClosed",st.lanesClosed); setv("lanesTotal",st.lanesTotal); setv("affecting",st.affecting);
+    setv("start",ds?atTime(ds.at,S.fmt24):""); var sl=shownLanes(st); setv("lanesClosed",sl.lanesClosed); setv("lanesTotal",sl.lanesTotal); setv("affecting",sl.affecting);
     setv("source",st.source); setv("queue",st.queue); setv("reopened",st.reopenedAt?atTime(st.reopenedAt,S.fmt24):""); setv("cleared",st.clearedAt?atTime(st.clearedAt,S.fmt24):"");
-    setv("kind",st.kind); setv("county",inc.base.county||"");
+    setv("kind",st.kind); setv("county",inc.base.county||""); setv("crossStreet",inc.base.crossStreet||"");
     refreshLaneView(inc,st,t);
     var mq=t.querySelector(".maxQ"); if(mq)mq.textContent=(queueNum(st.maxQueue)!==null&&queueNum(st.maxQueue)!==queueNum(st.queue))?" (max "+st.maxQueue+" reported)":"";
     /* structural parts */
@@ -61,6 +61,7 @@ function refreshRows(){
        The field being typed in is left alone, and an entry still being entered shows only what is wrong
        with values already in it. */
     $$("[data-f]",t).forEach(function(el){paint(el,"","");});
+    if(sl.kept)["lanesClosed","lanesTotal"].forEach(function(f){var el=t.querySelector("[data-f='"+f+"']");if(el)el.title=keptTitle(st,sl);});
     t.style.backgroundColor="";
     var fresh=isFresh(inc.id), act=t.contains(document.activeElement)?document.activeElement.getAttribute("data-f"):null, need=[];
     var LANES=["lanesClosed","lanesTotal","affecting"], val=function(f){var el=t.querySelector("[data-f='"+f+"']");return el&&el.type!=="button"?el.value:"";};
@@ -82,7 +83,7 @@ function refreshRows(){
     var span=spanNote(inc); if(span&&act!=="start"){say(span);paint(t.querySelector("[data-f='start']"),V32_YELLOW,span+".");}
     var mis=countyMismatch(inc), filled=filledNotes(inc);
     if(mis&&act!=="county"&&act!=="exit"){say(mis);paint(t.querySelector("[data-f='county']"),V32_YELLOW,mis+".");}
-    if(inc.base.exitBy==="page")paint(t.querySelector("[data-f='exit']"),V32_YELLOW,filled[0]+".");
+    if(inc.base.exitBy==="page"||inc.base.exitBy==="cross")paint(t.querySelector("[data-f='exit']"),V32_YELLOW,filled[0]+".");
     if(!ui.snapOpen[inc.id]&&t.querySelector(".snapBox"))snapShow(inc.id);   /* a changed location is said on the small view */
     var items=extraItems(inc), pk=peakNote(inc,st), er=t.querySelector(".extraRow"), eb=er.querySelector(".extraBox");
     er.style.display=items.length||pk?"":"none";

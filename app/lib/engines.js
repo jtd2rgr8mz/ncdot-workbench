@@ -17,10 +17,11 @@ export const WB_FILES = ["00_header", "01_small_helpers", "02_state", "03_which_
   "06_graph_source_1", "07_graph_source_2", "07b_stored_network", "08_turn_rule", "09_course_search", "10_quick_routes", "11_router", "12_incident_plan"].map(f => `workbench/src/app/${f}.js`);
 // The incident log's files that hold its rules and wording: configuration, time, state, the fold of a chronology, the exit
 // list, composing, event wording, the Mini-Update draft and criteria, lane impact. Left out: forms, NCDOT lookups, the
-// snapshot map and the v32 page interface.
+// snapshot map and the v32 page interface, except v32_interface/07_county_and_exit_narrow, which since the project's L100
+// (17 Dec, D43) holds exitCross, the road an exit serves, that the exit list (06) now calls; its other functions are not used here.
 export const LOG_FILES = ["01_config", "02_small_helpers", "03_time_handling", "04_state", "05_incident_state_from_chronology", "06_exit_lookup", "07_composing",
   "08_event_descriptions_chronology_text", "09_carried_from_the_log", "11_mini_update_draft", "13_lane_impact",
-  "v32_interface/00_interface_opening", "v32_interface/01_maximum_observed_queue", "v32_interface/02_chronology_as_an_account", "v32_interface/09_mini_update_criteria"].map(f => `incident_log/src/log/${f}.js`);
+  "v32_interface/00_interface_opening", "v32_interface/01_maximum_observed_queue", "v32_interface/02_chronology_as_an_account", "v32_interface/07_county_and_exit_narrow", "v32_interface/09_mini_update_criteria"].map(f => `incident_log/src/log/${f}.js`);
 export const EXIT_INDEX = "incident_log/data/exit_index.json";
 
 // Put the sources together as the pages' build does: an @@include(path)@@ marker inside a line becomes that file without

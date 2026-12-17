@@ -859,6 +859,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
   p.note { color:var(--muted); margin:4px 0 8px; font-size:12.5px; }
   label { display:block; font-size:12.5px; margin:6px 0 2px; color:var(--muted); }
   #panel input, #panel textarea, #panel select { width:100%; padding:6px 8px; border:1px solid var(--line); border-radius:6px; font:inherit; background:#fff; }
+  .rrow { display:flex; gap:6px; margin:4px 0; align-items:center; }
+  #panel .rrow > * { box-sizing:border-box; }
+  #panel .rrow select.rcls { width:8.5em; flex:none; } #panel .rrow input.rnum { width:5em; flex:none; } #panel .rrow select.rqual { flex:1 1 0; width:auto; min-width:0; }
+  .rrow button { margin:0; padding:4px 9px; }
   textarea { min-height:70px; font:12px/1.35 ui-monospace,Menlo,Consolas,monospace; }
   .row { display:flex; gap:8px; } .row > div { flex:1; }
   button { padding:7px 12px; border:1px solid var(--ink); background:var(--ink); color:#fff; border-radius:6px; font:inherit; cursor:pointer; margin:8px 6px 0 0; }
@@ -885,17 +889,20 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
   <h2>Inputs</h2>
   <div class="row">
-    <div><label for="lat">Latitude</label><input id="lat" value="35.121944"></div>
-    <div><label for="lon">Longitude</label><input id="lon" value="-80.919724"></div>
+    <div><label for="lat">Latitude (or paste “lat, lon”)</label><input id="lat" value="35.121944" inputmode="decimal"></div>
+    <div><label for="lon">Longitude</label><input id="lon" value="-80.919724" inputmode="decimal"></div>
   </div>
   <div class="row">
     <div><label for="radius">Search radius (ft)</label><input id="radius" value="1500"></div>
     <div><label for="tol">Junction snap tolerance (ft)</label><input id="tol" value="6"></div>
   </div>
   <label for="county">County for whole-route lookups</label>
-  <input id="county" value="Mecklenburg">
-  <label for="routes">Whole routes to draw, one per line: Class | Number | Qualifier</label>
-  <textarea id="routes">US Route | 21 | Normal Route
+  <select id="county"></select>
+  <label>Whole routes to draw; the input point is placed on each one (none: the routes the milepost tool finds)</label>
+  <div id="routeRows"></div>
+  <button id="addRoute" class="secondary" type="button">+ Add a route</button>
+  <p class="note" id="routeNote"></p>
+  <textarea id="routes" hidden>US Route | 21 | Normal Route
 Interstate | 77 | Normal Route
 Interstate | 485 | Normal Route</textarea>
   <label for="jobid">Existing milepost job ID (optional — reuses that job instead of submitting a new one)</label>
@@ -944,7 +951,7 @@ Interstate | 485 | Normal Route</textarea>
 
   <h2>Limits</h2>
   <p class="note">Road segments come from the state-maintained roads layer only, so city streets are missing. The junction graph connects segments only where their end points fall within the snap tolerance; roads that cross at an overpass are correctly left unconnected, but turn restrictions are not known. Loose ends at the edge of the search area usually continue outside it. Each tool job takes several seconds.</p>
-  <p class="note">Speed limits are shown as the server reports them but are marked unverified: on 2026-10-30 both speed layers reported 35 mph for 18.5 miles of I-77 southbound, which is implausible, and no independent source was available to check it. The Return Route tool cannot return ramps or rest-area routes (tested 2026-10-30: the “Ramp” qualifier crashes the tool and “Normal Route” finds nothing), so the page skips those lines. Two milepost systems are in play. The milepost tool, the lane, median and speed layers and the road segments use the LRS measure, which restarts at 0 in every county and runs the other way on the opposite carriageway (here I-77 SB reads 28.82). Device names, exit numbers and signs use the signed mile marker, which runs the whole route (about MM 1.8 here). They are different numbers, and the gap between them drifts, so devices are matched to roads by location only, never by the number in their names.</p>
+  <p class="note">Speed limits are shown as the server reports them but are marked unverified: on 2026-10-30 both speed layers reported 35 mph for 18.5 miles of I-77 southbound, which is implausible, and no independent source was available to check it. The Return Route tool cannot return ramps or rest-area routes (rechecked 16 Dec 2026: the Ramp, Rest Area and Non-Mainline qualifiers make the job fail with a script error, and class Ramp with Normal Route finds nothing), so the page skips those lines. Each Return Route job reports the SQL it ran; the page checks the county, class, number and qualifier codes in it against the request (Interstate 1, US 2, NC 3, Secondary 4; Normal 0, Alternate 1, Bypass 2, East 5, West 6, Connector 7, Truck 8, Business 9). Two milepost systems are in play. The milepost tool, the lane, median and speed layers and the road segments use the LRS measure, which restarts at 0 in every county and runs the other way on the opposite carriageway (here I-77 SB reads 28.82). Device names, exit numbers and signs use the signed mile marker, which runs the whole route (about MM 1.8 here). They are different numbers, and the gap between them drifts, so devices are matched to roads by location only, never by the number in their names.</p>
   <p class="note">Rules this page follows from the transport Project (2026-11-05/06): a “Failed to execute query.” answer from the server is sent again, up to 5 times, because spatial queries on the roads layer fail about one time in three and then succeed; segment ends within 6 ft are one node, except where a ramp's own route continues across an interstate, which is a crossing, not a junction; only cameras and signs count for traffic use, and a device record's position or type is flagged when the inventory contradicts itself. The device inventory says nothing about whether a device works today.</p>
   <p class="note">Capture: the 📸 button at the bottom left of the map saves the map as it is on screen, with every shape and point drawn, as an image; 💾 exports the selected capture as a PNG. Map controls are left out of the image and the attribution stays.</p>
   <p class="note" id="savednote"></p>
@@ -956,6 +963,14 @@ Interstate | 485 | Normal Route</textarea>
 const B = "https://gis11.services.ncdot.gov/arcgis/rest/services";
 const MILEPOST = B + "/NCDOT_Tools/IdentifyRouteMilepostUsingPointTool/GPServer/Identify%20Route%20Milepost%20Using%20Point%20Tool";
 const ROUTE = B + "/NCDOT_Tools/NCDOTReturnRouteTool/GPServer/NCDOT%20Return%20Route%20Tool";
+// The codes the Return Route tool sends to NCDOT's data for each of its choices, read from the SQL line of its own job
+// messages (one job per choice, 16 Dec 2026, ledger L96). A RouteID's first digit is the class code (a ramp is 8 there,
+// 80 in RouteClass) and its second digit the qualifier code. The tool cannot return ramps: the Ramp, Rest Area and
+// Non-Mainline qualifiers (80, 81, 89) make the job fail with a script error, and class Ramp with Normal Route finds nothing.
+const ROUTE_CLASS_CODE = { "Interstate": "1", "US Route": "2", "NC Route": "3", "Secondary Route": "4", "Non-System": "5", "Other State Agency": "6", "Federal Route": "7", "Projected Route": "9", "Ramp": "80", "Rest Area": "81", "Non-Mainline": "89" };
+const ROUTE_QUAL_CODE = { "Normal Route": "0", "Alternate Route": "1", "Bypass Route": "2", "East Route": "5", "West Route": "6", "Connector Route": "7", "Truck Route": "8", "Business Route": "9", "Ramp": "80", "Rest Area": "81", "Non-Mainline": "89" };
+const byDigit = o => Object.fromEntries(Object.entries(o).filter(([, v]) => v.length === 1).map(([k, v]) => [v, k]));
+const CLASS_OF_DIGIT = byDigit(ROUTE_CLASS_CODE), QUAL_OF_DIGIT = byDigit(ROUTE_QUAL_CODE);
 const GEOM = B + "/Utilities/Geometry/GeometryServer";
 const ROADS = B + "/NCDOT_StateMaintainedRoadsQtr/MapServer/0";
 const ITS = B + "/NCDOT_ITSDevices/NCDOT_ITSDevices/MapServer/0";
@@ -1065,6 +1080,28 @@ async function waitForJob(step, taskUrl, jobId, timeoutMs = 120000) {
   }
 }
 
+// The Return Route tool's own description (choice lists), read once per page.
+let routeTaskInfo = null;
+async function routeTask(step) { if (!routeTaskInfo) routeTaskInfo = await getJSON(step, `${ROUTE}?f=json`); return routeTaskInfo; }
+const countyChoices = t => ((t.parameters || []).find(q => q.name === "CountyName") || {}).choiceList || [];
+// The SQL line of a finished Return Route job: the county code, then the class, number and qualifier codes it matched in
+// any of RouteID and Route2-Route6. Checking it against the request shows the job searched for what was asked.
+function jobSQL(st) {
+  const d = (st && st.messages || []).map(x => String(x.description || "")).find(x => /SQL:/.test(x));
+  if (!d) return null;
+  const s = d.replace(/\s+/g, " ").trim();
+  const g = s.match(/MaintCntyCode = '(\d+)' AND \( \( RouteClass = '(\d+)' AND RouteNumber = '(\d+)' AND RouteQualifier = '(\d+)'/);
+  return g ? { text: s, county: g[1], cls: g[2], num: g[3], qual: g[4] } : { text: s };
+}
+function checkSQL(sql, want) {
+  if (!sql || !sql.cls) return { ok: true, note: "the job's messages carry no SQL line to check" };
+  const names = { county: "county code", cls: "class code", num: "route number", qual: "qualifier code" };
+  const bad = Object.keys(names).filter(k => want[k] != null && (k === "num" ? parseInt(sql[k], 10) !== parseInt(want[k], 10) : sql[k] !== want[k]));
+  const said = `MaintCntyCode ${sql.county}, class ${sql.cls}, number ${sql.num}, qualifier ${sql.qual}`;
+  return bad.length ? { ok: false, said, note: `MISMATCH: the tool searched ${said}; asked ${bad.map(k => `${names[k]} ${want[k]}`).join(", ")}` }
+                    : { ok: true, said, note: `the tool searched ${said}, as asked` };
+}
+
 // ---------- geometry helpers ----------
 const spToLL = (x, y) => { const [lon, lat] = proj4("EPSG:2264", "EPSG:4326", [x, y]); return [lat, lon]; };
 const llToSP = ll => proj4("EPSG:4326", "EPSG:2264", [ll[1], ll[0]]).map(v => Math.round(v * 100) / 100);
@@ -1088,6 +1125,18 @@ function toGeoJSONGeometry(g) {
   if (g.kind === "line") return g.parts.length === 1 ? { type: "LineString", coordinates: g.parts[0].map(flip) }
                                                     : { type: "MultiLineString", coordinates: g.parts.map(p => p.map(flip)) };
   return { type: "Polygon", coordinates: g.parts.map((p, i) => { const r = p.map(flip); return i === 0 ? ccw(r) : ccw(r).reverse(); }) };
+}
+// Nearest point of a State Plane path ([x, y] or [x, y, m] vertices) to (x, y), with the measure there when the path
+// carries M (Return Route results read with returnM=true). Planar feet in EPSG 2264.
+function nearOnPath(path, x, y) {
+  let best = null;
+  for (let i = 0; i < path.length - 1; i++) {
+    const a = path[i], b = path[i + 1], dx = b[0] - a[0], dy = b[1] - a[1], l2 = dx * dx + dy * dy;
+    const t = l2 ? Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / l2)) : 0;
+    const px = a[0] + t * dx, py = a[1] + t * dy, d = Math.hypot(x - px, y - py);
+    if (!best || d < best.d) best = { d, x: px, y: py, m: a.length > 2 && b.length > 2 ? a[2] + t * (b[2] - a[2]) : null };
+  }
+  return best;
 }
 function feetBetween(a, b) {
   const lat0 = (a[0] + b[0]) / 2 * Math.PI / 180;
@@ -1217,8 +1266,9 @@ function drawMilepost(feature, sr, inputLL, layerName, color, extra) {
   const g = esriToLatLngs(feature.geometry, sr), a = feature.attributes;
   const props = () => Object.assign({
     RouteName: a.RouteName, StreetName: a.StreetName, RouteID: a.RouteID, "Milepost (LRS: restarts at 0 in each county; not the signed mile marker)": Number(a.Milepost).toFixed(3),
-    "Distance from input (ft; signed, sign's meaning not established)": Number(a.Distance).toFixed(2), Direction: a.Direction, County: a.MaintCntyCode,
-    "Also signed as": a.Route2Number ? `${CLASS_NAMES[a.Route2Class] || a.Route2Class} ${a.Route2Number}` : "",
+    "Distance from input (ft; signed: negative was right of increasing measure on the one road tested 15 Dec)": Number(a.Distance).toFixed(2), Direction: a.Direction, County: a.MaintCntyCode,
+    "Also signed as (Route2-Route6)": [2, 3, 4, 5, 6].filter(k => a[`Route${k}Number`]).map(k => `${CLASS_NAMES[a[`Route${k}Class`]] || a[`Route${k}Class`]} ${a[`Route${k}Number`]}`).join(", "),
+    "Matched route": "the nearest route of any class within about 100 ft (ramps included); check it is the road and direction meant (test of 15 Dec, L92)",
     "Segment from": a.BeginFeatureID, "Segment to": a.EndFeatureID }, extra || {}, matchesAtPoint(a.RouteID, Number(a.Milepost)));
   dot(g.parts[0], color, 7, layerName, props);
   L.polyline([inputLL, g.parts[0]], { color, weight: 2, dashArray: "3 3" }).addTo(group(layerName));
@@ -1357,6 +1407,52 @@ async function runTool(tool, target) {
   refreshExportButtons();
 }
 
+// ---------- the input point on a named route (Return Route + Identify Route Milepost; test of 15 Dec 2026, L94) ----------
+// Run on 27 live DriveNC events: the measure Return Route carries at the point's projection equalled the milepost tool's
+// answer at that spot on every road the point was on (43 of 43), and placing the point this way fixed the two cases the
+// milepost tool alone got wrong (an exit ramp 1 ft nearer than the mainline; the other carriageway). A point more than
+// 100 ft from the named route is not on it (the milepost tool's own search radius is 90-110 ft): it is reported, not moved.
+const ON_ROUTE_FT = 100, CARRIAGEWAY_FT = 200;
+async function placeOnRoute(features, line, county, sp, inputLL) {
+  const [cls, num, qual] = line.split("|").map(s => s.trim());
+  const parts = [];
+  features.forEach(f => (f.geometry.paths || []).forEach((path, i) => { const n = nearOnPath(path, sp.x, sp.y); if (n) parts.push(Object.assign({ i }, n)); }));
+  parts.sort((a, b) => a.d - b.d);
+  const name = `${cls} ${num}`;
+  let step = logStep(`6b. Input point on ${name} in ${county} (nearest point of each returned part, State Plane feet)`);
+  if (!parts.length) { step.done("warn", "no parts to measure"); return 0; }
+  if (parts[0].d > ON_ROUTE_FT) {
+    step.done("warn", `the input point is ${Math.round(parts[0].d).toLocaleString()} ft from ${name} in ${county}: it is not on this route, so it is not placed. Check the event's location text (mile marker, exit, cross street).`);
+    return 0;
+  }
+  const near = parts.filter(p => p.d <= CARRIAGEWAY_FT);
+  step.done("ok", near.map(p => `part ${p.i}: ${p.d.toFixed(1)} ft, measure ${p.m == null ? "?" : p.m.toFixed(3)}`).join("; ") +
+    (near.length > 1 ? ". More than one part nearby: both carriageways are placed, pick the one in the event's direction." : ""));
+  let n = 0;
+  for (const p of near) {
+    step = logStep(`6c. Milepost on ${name} at the input's projection onto part ${p.i} (Identify Route Milepost, one point per job)`);
+    try {
+      const sub = await postForm(step, `${MILEPOST}/submitJob`, { PointLocations: JSON.stringify({ features: [{ geometry: { x: p.x, y: p.y } }] }), "env:outSR": "4326", f: "json" });
+      await waitForJob(step, MILEPOST, sub.jobId);
+      const r = await getJSON(step, `${MILEPOST}/jobs/${sub.jobId}/results/IdentifyRouteMPResults?f=json`);
+      const f = r.value && r.value.features && r.value.features[0];
+      if (!f) { step.done("warn", "the job finished but returned no route at that spot"); continue; }
+      const a0 = f.attributes, on = [a0.RouteID, a0.Route2, a0.Route3, a0.Route4, a0.Route5, a0.Route6].map(v => String(v || ""));
+      const clsDigit = ROUTE_CLASS_CODE[cls], qualDigit = ROUTE_QUAL_CODE[qual];
+      const sameRoad = on.some(v => v.length === 11 && v[0] === clsDigit && parseInt(v.slice(3, 8), 10) === parseInt(num, 10) && v[1] === qualDigit);
+      const agree = p.m != null && Math.abs(Number(a0.Milepost) - p.m) < 0.0005;
+      const a = drawMilepost(f, r.value.spatialReference, inputLL, "Milepost on the named route", "#2e7d32", {
+        "Job ID": sub.jobId, "Placed by": `the input point projected onto ${name} (Return Route, part ${p.i}, ${p.d.toFixed(1)} ft from the input), then the milepost tool at that spot`,
+        "Return Route measure at that spot": p.m == null ? "" : p.m.toFixed(3), "Agrees with the milepost tool": agree ? "yes" : "no",
+        "Matched route": sameRoad ? `${name} (on the segment's route list)` : `NOT ${name}: the tool answered another route at this spot (often where the route ends); do not use this answer` });
+      if (sameRoad) n++;
+      step.done(sameRoad && agree ? "ok" : "warn", `${a.RouteName} ${a.Direction} (${a.RouteID}), milepost ${Number(a.Milepost).toFixed(3)}` +
+        (sameRoad ? "" : `: not ${name}, do not use`) + (agree ? "" : `; Return Route measure there ${p.m == null ? "missing" : p.m.toFixed(3)}`));
+    } catch (e) { step.done("bad", "failed: " + e.message); }
+  }
+  return n;
+}
+
 // ---------- live run ----------
 async function run() {
   const btn = document.getElementById("run"); btn.disabled = true;
@@ -1364,7 +1460,7 @@ async function run() {
   const lat = parseFloat(document.getElementById("lat").value), lon = parseFloat(document.getElementById("lon").value);
   const radius = parseFloat(document.getElementById("radius").value) || 1500;
   const tol = parseFloat(document.getElementById("tol").value) || 3;
-  const county = document.getElementById("county").value.trim();
+  let county = document.getElementById("county").value.trim();
   const routeLines = document.getElementById("routes").value.split("\n").map(s => s.trim()).filter(Boolean);
   const existingJob = document.getElementById("jobid").value.trim();
   const counts = {};
@@ -1410,6 +1506,7 @@ async function run() {
   if (segments.length) drawGraph(segments, tol, counts);
 
   // 5. milepost tool (numbered as in the first version; the junction graph sits between 3 and 5)
+  let step5 = null;
   step = logStep("5. Snap the point to a route and milepost (Identify Route Milepost tool)");
   try {
     let jobId = existingJob;
@@ -1422,42 +1519,78 @@ async function run() {
     const fs = (r.value && r.value.features) || [];
     fs.forEach(f => {
       const a = drawMilepost(f, r.value.spatialReference, [lat, lon], "Snapped milepost point", "#e91e63", { "Job ID": jobId });
+      if (!step5) step5 = a;
       step.done("ok", `worked: ${a.RouteName} ${a.Direction}, milepost ${Number(a.Milepost).toFixed(3)}, ${Number(a.Distance).toFixed(1)} ft from the input (job ${jobId})`);
     });
     if (!fs.length) step.done("warn", "the job finished but returned no route; the point may be too far from any state route");
     counts["Snapped points"] = fs.length;
   } catch (e) { step.done("bad", "failed: " + e.message); }
 
-  // 6. whole routes
-  let routesDrawn = 0;
+  // 6. whole routes, and the input point placed on each (Return Route with Identify Route Milepost, test of 15 Dec, L94)
+  let routesDrawn = 0, placed = 0;
+  // Empty fields are filled from the milepost tool's answer and written back into the form, so the request can be
+  // seen and edited: the county from MaintCntyCode (NCDOT county codes are the alphabetical position of the 100
+  // counties, which is the order of the Return Route tool's own CountyName choice list, read live), the routes from
+  // RouteID and Route2-Route6 (every route on the matched piece, qualified routes included, by the code tables above;
+  // ramps are not sent, since the tool cannot return them).
+  if (step5 && (!county || !routeLines.length)) {
+    const step = logStep("6a. Fill the empty route fields from the milepost tool's answer");
+    try {
+      const filled = [];
+      if (!county) {
+        const names = countyChoices(await routeTask(step));
+        const code = parseInt(step5.MaintCntyCode, 10), name = code >= 1 && code <= 100 ? names[code - 1] : "";
+        if (name) { county = name; setCounty(name); filled.push(`county ${name} (code ${step5.MaintCntyCode})`); }
+      }
+      if (!routeLines.length) {
+        const skipped = [];
+        [step5.RouteID, step5.Route2, step5.Route3, step5.Route4, step5.Route5, step5.Route6].map(v => String(v || "")).filter(v => v.length === 11).forEach(rid => {
+          const c = CLASS_OF_DIGIT[rid[0]], q = QUAL_OF_DIGIT[rid[1]];
+          const line = `${c} | ${parseInt(rid.slice(3, 8), 10)} | ${q}`;
+          if (!c || !q) skipped.push(rid); else if (!routeLines.includes(line)) routeLines.push(line);
+        });
+        setRoutes(routeLines);
+        if (routeLines.length) filled.push(`routes ${routeLines.map(l => { const [c, n, q] = l.split("|").map(x => x.trim()); return `${c} ${n}` + (q === "Normal Route" ? "" : ` ${q}`); }).join(", ")}`);
+        if (skipped.length) filled.push(`not sent: ${skipped.join(", ")} (a ramp, which this tool cannot return, or a code the tool has no choice for)`);
+      }
+      step.done(county && routeLines.length ? "ok" : "warn", filled.length ? "filled " + filled.join("; ") : "nothing to fill from the answer");
+    } catch (e) { step.done("bad", "failed: " + e.message); }
+  }
+  if (!county && routeLines.length) { logStep("6. Whole routes").done("warn", "skipped: no county given and none could be read from the milepost tool's answer"); routeLines.length = 0; }
   for (const line of routeLines) {
     const [cls, num, qual] = line.split("|").map(s => s.trim());
     step = logStep(`6. Whole route: ${cls} ${num} (${qual}) in ${county} (Return Route tool)`);
     if (/^(Ramp|Rest Area|Non-Mainline)$/i.test(cls) || /^(Ramp|Rest Area|Non-Mainline)$/i.test(qual)) {
-      step.done("warn", "skipped: this tool cannot return ramp or rest-area routes (tested 2026-10-30). Their shapes are in the road segments layer.");
+      step.done("warn", "skipped: this tool cannot return ramp or rest-area routes (16 Dec 2026: those qualifiers make the job fail, and class Ramp with Normal Route finds nothing). Their shapes are in the road segments layer.");
       continue;
     }
     try {
-      const sub = await postForm(step, `${ROUTE}/submitJob`, { CountyName: county, RouteClass: cls, RouteNumber: num, RouteQualifier: qual, "env:outSR": "4326", f: "json" });
-      await waitForJob(step, ROUTE, sub.jobId);
-      const r = await getJSON(step, `${ROUTE}/jobs/${sub.jobId}/results/ReturnRouteResult?f=json`);
+      // State Plane feet with the measure at every vertex (returnM=true): the point is measured against the route in
+      // the frame NCDOT's LRS uses; the line is drawn through this page's own conversion (about 2.7 ft from the server's)
+      const sub = await postForm(step, `${ROUTE}/submitJob`, { CountyName: county, RouteClass: cls, RouteNumber: num, RouteQualifier: qual, "env:outSR": "2264", f: "json" });
+      const st = await waitForJob(step, ROUTE, sub.jobId);
+      const code = countyChoices(await routeTask(step)).indexOf(county) + 1;
+      const sq = checkSQL(jobSQL(st), { county: code ? String(code).padStart(3, "0") : null, cls: ROUTE_CLASS_CODE[cls], num, qual: ROUTE_QUAL_CODE[qual] });
+      const r = await getJSON(step, `${ROUTE}/jobs/${sub.jobId}/results/ReturnRouteResult?f=json&returnM=true`);
       const sr = r.value.spatialReference;
       let verts = 0;
       r.value.features.forEach(f => {
         const g = esriToLatLngs(f.geometry, sr); verts += g.parts.reduce((s, p) => s + p.length, 0);
         L.polyline(g.parts, { color: "#ff9800", weight: 10, opacity: .35 })
-          .bindPopup(popupTable(Object.assign({ Layer: `Whole routes: ${cls}`, Request: line, County: county }, f.attributes,
+          .bindPopup(popupTable(Object.assign({ Layer: `Whole routes: ${cls}`, Request: line, County: county, "Searched (the job's SQL)": sq.said || "not reported" }, f.attributes,
             { RouteName: (f.attributes.RouteName || "").trim(),
               "About Shape_Length": "planar feet of every part, so both carriageways of divided stretches are counted: not the route's length",
-              "About this shape": "the route in this county dissolved into one line, including stretches where it shares a road with another route; parts are not in travel order and carry no direction" }))).addTo(group(`Whole routes: ${cls}`));
+              "About this shape": "the route in this county dissolved into one line, including stretches where it shares a road with another route; parts are not in travel order and carry no direction or RouteID, but each vertex carries the LRS measure of the piece it came from" }))).addTo(group(`Whole routes: ${cls}`));
         keep("Whole routes", toGeoJSONGeometry(g), Object.assign({ request: line, county }, f.attributes));
       });
       routesDrawn += r.value.features.length;
-      step.done(r.value.features.length ? "ok" : "warn",
-        r.value.features.length ? `worked: ${r.value.features.length} feature(s), ${verts} vertices` : "the job finished but found no such route in that county");
+      step.done(r.value.features.length && sq.ok ? "ok" : "warn",
+        (r.value.features.length ? `worked: ${r.value.features.length} feature(s), ${verts} vertices` : "the job finished but found no such route in that county") + `; ${sq.note}`);
+      if (r.value.features.length && sp) placed += await placeOnRoute(r.value.features, line, county, sp, [lat, lon]);
     } catch (e) { step.done("bad", "failed: " + e.message); }
   }
   counts["Whole routes"] = routesDrawn;
+  counts["Points placed on a named route"] = placed;
 
   // 7. attribute layers (lanes, median, speed); popups read them when opened, so they can come after the segments
   for (const [key, cfg] of Object.entries(ATTR)) {
@@ -1622,6 +1755,126 @@ document.getElementById("copy").addEventListener("click", async () => {
   try { await navigator.clipboard.writeText(geojsonText()); m.textContent = "Copied."; }
   catch (e) { m.textContent = "Your browser refused clipboard access; use Download instead."; }
 });
+
+// ---------- input form: choice lists instead of free text, as in the incident log (16 Dec 2026, ledger L97) ----------
+// The county and the route class and qualifier are chosen from the Return Route tool's own choice lists (stored here,
+// and refreshed from the tool when it can be reached); the route number offers the routes NCDOT's roads layer has in
+// the chosen county for that class and qualifier, in any of RouteID and Route2-Route6 (the slots Return Route matches).
+// The hidden "routes" box stays the one value the run reads, so a filled form and a typed one run the same way.
+const TOOL_COUNTIES = ("Alamance Alexander Alleghany Anson Ashe Avery Beaufort Bertie Bladen Brunswick Buncombe Burke Cabarrus " +
+  "Caldwell Camden Carteret Caswell Catawba Chatham Cherokee Chowan Clay Cleveland Columbus Craven Cumberland Currituck Dare " +
+  "Davidson Davie Duplin Durham Edgecombe Forsyth Franklin Gaston Gates Graham Granville Greene Guilford Halifax Harnett " +
+  "Haywood Henderson Hertford Hoke Hyde Iredell Jackson Johnston Jones Lee Lenoir Lincoln Macon Madison Martin McDowell " +
+  "Mecklenburg Mitchell Montgomery Moore Nash New_Hanover Northampton Onslow Orange Pamlico Pasquotank Pender Perquimans " +
+  "Person Pitt Polk Randolph Richmond Robeson Rockingham Rowan Rutherford Sampson Scotland Stanly Stokes Surry Swain " +
+  "Transylvania Tyrrell Union Vance Wake Warren Washington Watauga Wayne Wilkes Wilson Yadkin Yancey").split(" ").map(c => c.replace("_", " "))
+  .concat(["Georgia", "South Carolina", "Tennessee", "Virginia"]);
+const NOT_RETURNED = /^(Ramp|Rest Area|Non-Mainline)$/;   // the tool cannot return these (L96)
+const form = { counties: TOOL_COUNTIES, classes: Object.keys(ROUTE_CLASS_CODE), quals: Object.keys(ROUTE_QUAL_CODE), present: {}, done: {} };
+const countyEl = document.getElementById("county"), routesEl = document.getElementById("routes"), rowsEl = document.getElementById("routeRows");
+const formEsc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const option = (v, label, sel, dis) => `<option value="${formEsc(v)}"${sel ? " selected" : ""}${dis ? " disabled" : ""}>${formEsc(label)}</option>`;
+function fillCounties(keep) {
+  const cur = keep != null ? keep : countyEl.value;
+  countyEl.innerHTML = option("", "(the county the milepost tool returns)", !cur) + form.counties.map(c => option(c, c, c === cur)).join("");
+}
+function setCounty(name) { if (name && !form.counties.includes(name)) form.counties = form.counties.concat([name]); fillCounties(name || ""); refreshPresent(); }
+// NCDOT county code = the county's position in the tool's list (001-100; the four states have no NC code here)
+const countyCode = name => { const i = form.counties.indexOf(name); return i >= 0 && i < 100 ? String(i + 1).padStart(3, "0") : null; };
+function readRows() {
+  return [...rowsEl.querySelectorAll(".rrow")].map(r => ({ cls: r.querySelector(".rcls").value, num: r.querySelector(".rnum").value.trim(), qual: r.querySelector(".rqual").value }));
+}
+function syncRoutes() {
+  routesEl.value = readRows().filter(r => /^\d+$/.test(r.num)).map(r => `${r.cls} | ${parseInt(r.num, 10)} | ${r.qual}`).join("\n");
+  showNote();
+}
+function rowHtml(r, i) {
+  return `<div class="rrow" data-i="${i}"><select class="rcls" aria-label="Route class">` +
+    form.classes.map(c => option(c, NOT_RETURNED.test(c) ? c + " (tool cannot return)" : c, c === r.cls, NOT_RETURNED.test(c))).join("") + `</select>` +
+    `<input class="rnum" type="number" min="1" max="99999" placeholder="number" aria-label="Route number" list="rnums${i}" value="${formEsc(r.num)}"><datalist id="rnums${i}"></datalist>` +
+    `<select class="rqual" aria-label="Qualifier">` +
+    form.quals.map(q => option(q, NOT_RETURNED.test(q) ? q + " (tool cannot return)" : q.replace(/ Route$/, ""), q === r.qual, NOT_RETURNED.test(q))).join("") + `</select>` +
+    `<button type="button" class="secondary rdel" title="Remove this route">×</button></div>`;
+}
+function renderRows(rows) {
+  rowsEl.innerHTML = rows.map(rowHtml).join("");
+  syncRoutes(); refreshPresent();
+}
+function setRoutes(lines) {
+  renderRows(lines.map(l => { const [cls, num, qual] = l.split("|").map(x => x.trim()); return { cls, num: num || "", qual: qual || "Normal Route" }; }));
+}
+// which routes of a class the county has, from the roads layer (every slot Return Route matches), kept per county+class
+async function routesIn(code, clsCode) {
+  const key = code + "|" + clsCode;
+  if (!form.present[key]) form.present[key] = (async () => {
+    const out = new Map(); let failed = false;
+    await Promise.all(["Route", "Route2", "Route3", "Route4", "Route5", "Route6"].map(async (p, k) => {
+      const slot = k ? p : "Route";
+      const where = `MaintCntyCode='${code}' AND ${slot}Class='${clsCode}'`;
+      // paged: a county's secondary routes run past the layer's 2,000-record page (Wake: 4,137 numbers in 3 pages, run 17 Dec)
+      try {
+        for (let off = 0, page = 0; ; off += 2000, page++) {
+          const url = `${ROADS}/query?where=${encodeURIComponent(where)}&outFields=${slot}Number,${slot}Qualifier&returnDistinctValues=true&returnGeometry=false` +
+            `&orderByFields=${slot}Number,${slot}Qualifier&resultOffset=${off}&resultRecordCount=2000&f=json`;
+          const d = await (await fetch(url)).json(); if (d.error) throw new Error(d.error.message);
+          (d.features || []).forEach(f => { const n = parseInt(f.attributes[slot + "Number"], 10), q = String(f.attributes[slot + "Qualifier"] ?? "0");
+            if (n) { if (!out.has(n)) out.set(n, new Set()); out.get(n).add(q); } });
+          if (!d.exceededTransferLimit || !(d.features || []).length) break;
+          if (page >= 9) throw new Error("more than 10 pages");
+        }
+      } catch (e) { failed = true; }   // offline or refused: no suggestions, and no claim that a route is missing
+    }));
+    if (failed) delete form.present[key]; else form.done[key] = out;   // a failed read is asked again next time
+    return out;
+  })();
+  return form.present[key];
+}
+async function refreshPresent() {
+  const code = countyCode(countyEl.value);
+  for (const r of rowsEl.querySelectorAll(".rrow")) {
+    const dl = r.querySelector("datalist"), cls = r.querySelector(".rcls").value, cc = ROUTE_CLASS_CODE[cls];
+    if (!code || !cc || NOT_RETURNED.test(cls)) { dl.innerHTML = ""; r.dataset.present = ""; continue; }
+    const have = await routesIn(code, cc), qn = QUAL_OF_DIGIT;
+    dl.innerHTML = [...have.keys()].sort((a, b) => a - b).map(n => option(n, [...have.get(n)].map(q => qn[q] || q).join(", "))).join("");
+    r.dataset.present = have.size ? "1" : "";
+  }
+  showNote();
+}
+function showNote() {
+  const code = countyCode(countyEl.value), rows = readRows(), say = [];
+  rows.forEach(r => {
+    const have = code && form.done[code + "|" + ROUTE_CLASS_CODE[r.cls]], n = parseInt(r.num, 10);
+    if (!/^\d+$/.test(r.num)) { say.push(`${r.cls}: type or pick a number`); return; }
+    if (!have) return;
+    const qs = have.get(n);
+    if (!qs) say.push(`${r.cls} ${n}: NCDOT's roads layer has no such route in ${countyEl.value}`);
+    else if (!qs.has(ROUTE_QUAL_CODE[r.qual])) say.push(`${r.cls} ${n} in ${countyEl.value} has ${[...qs].map(q => QUAL_OF_DIGIT[q] || q).join(", ")}, not ${r.qual}`);
+  });
+  document.getElementById("routeNote").textContent = (code ? `Numbers offered are the routes NCDOT's roads layer has in ${countyEl.value} for the class chosen. ` : "Choose a county to be offered the routes in it. ") + say.join("; ");
+}
+rowsEl.addEventListener("change", e => {
+  if (e.target.classList.contains("rnum") || e.target.classList.contains("rcls")) refreshPresent();
+  syncRoutes();
+});
+rowsEl.addEventListener("input", () => syncRoutes());
+rowsEl.addEventListener("click", e => { if (e.target.classList.contains("rdel")) { const rows = readRows(); rows.splice(+e.target.closest(".rrow").dataset.i, 1); renderRows(rows); } });
+document.getElementById("addRoute").addEventListener("click", () => { const rows = readRows(); rows.push({ cls: "Interstate", num: "", qual: "Normal Route" }); renderRows(rows); rowsEl.querySelector(".rrow:last-child .rnum").focus(); });
+countyEl.addEventListener("change", refreshPresent);
+// "35.12, -80.91" pasted into either box goes to both
+["lat", "lon"].forEach(id => document.getElementById(id).addEventListener("input", e => {
+  const m = e.target.value.match(/^\s*(-?\d+(?:\.\d+)?)\s*[, ]\s*(-?\d+(?:\.\d+)?)\s*$/);
+  if (m) { document.getElementById("lat").value = m[1]; document.getElementById("lon").value = m[2]; }
+}));
+fillCounties("Mecklenburg");
+setRoutes(routesEl.value.split("\n").map(s => s.trim()).filter(Boolean));
+// the tool's own lists, when it can be reached (they are the lists the job accepts)
+fetch(`${ROUTE}?f=json`).then(r => r.json()).then(t => {
+  routeTaskInfo = routeTaskInfo || t;
+  const list = n => ((t.parameters || []).find(q => q.name === n) || {}).choiceList;
+  const cs = list("CountyName"), cl = list("RouteClass"), ql = list("RouteQualifier");
+  if (cs && cs.length) form.counties = cs; if (cl && cl.length) form.classes = cl; if (ql && ql.length) form.quals = ql;
+  fillCounties(); renderRows(readRows());
+}).catch(() => {});
 const savedBtn = document.getElementById("saved");
 if (SAVED) {
   savedBtn.textContent = `Show saved results (${SAVED.date})`;

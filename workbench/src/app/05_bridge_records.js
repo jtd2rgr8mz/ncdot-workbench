@@ -7,6 +7,15 @@
 // it goes with the road it meets, below the bridge (1.9.2;
 // bridge 910348 had cut the NC-54 loop ramp RMP-1108 off I-40 WB, whose line ends where NC-54 crosses I-40).
 const BRIDGE_REACH = 200;      // ft from the bridge record's point to the junction
+// Ramp crossings Claude reviewed on aerial imagery where no bridge record lies within BRIDGE_REACH (1.9.7, L88): the ramp's
+// route goes on through the contact and passes under or over the road. Evidence: Esri World Imagery read 15 Dec 2026 with
+// NCDOT RoadData 16 lines drawn over it; NCDOT structure records named.
+const REVIEWED_CROSSINGS = [
+  {ramp: "80006024060", road: "40002116060", at: [1450435, 593858], evidence: "I-485 ramp beside I-77 passes under Alexandriana Rd (bridge 590350, SR2116 over I-77, 322 ft away)"},
+  {ramp: "80006026060", road: "40002116060", at: [1450385, 593823], evidence: "the parallel I-485 ramp passes under the same bridge 590350"},
+  {ramp: "80006021060", road: "40002116060", at: [1450844, 594141], evidence: "the I-485 ramp east of I-77 passes under bridge 590350 (175 ft away)"},
+  {ramp: "80003671060", road: "40002691060", at: [1451924, 559395], evidence: "I-85 exit 39 ramp passes under Statesville Rd (bridge 590167, SR2691, 137 ft away)"},
+  {ramp: "80003671060", road: "40402691060", at: [1451879, 559398], evidence: "the same ramp under the other carriageway of Statesville Rd (bridge 590167)"}];
 const nrm = s => String(s ?? "").toUpperCase().replace(/[^A-Z0-9]/g, "");
 const ridName = d => ({"1": "I-", "2": "US-", "3": "NC-", "4": "SR-", "80": "RMP-", "82": "RMP-"}[d.cls] || "?") + d.num;
 const namesRoad = (text, e) => { const t = nrm(text), rn = nrm(e.rn), sn = nrm(e.sn).replace(/(EB|WB|NB|SB)$/, "");

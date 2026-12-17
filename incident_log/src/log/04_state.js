@@ -1,7 +1,7 @@
 /* ======================= state ======================= */
 var S=null, ui={sel:null,filter:"all",out:"update",form:null,saveOk:true,exitFree:{},showHidden:false,exitSig:""};
 function freshState(){var t=nowAt().slice(0,10);return {v:1,shift:{date:t,crossesMidnight:false},fmt24:true,autoIcm:true,nextN:1,publishedAt:null,incidents:[]};}
-function newBase(){return {prefix:"",number:"",suffix:"",direction:"",conc:[],routeName:"",exit:"",exitKey:"",crossStreet:"",county:"",atms:"",tims:"",icmZone:0};}
+function newBase(){return {prefix:"",number:"",suffix:"",direction:"",conc:[],routeName:"",exit:"",exitKey:"",crossStreet:"",crossBy:"",county:"",atms:"",tims:"",icmZone:0};}
 function newConc(){return {prefix:"",number:"",suffix:"",direction:"",tims:""};}
 function addEventTo(inc,type,at,patch,text){var e={id:uid(),type:type,at:at,logged:stamp(),patch:patch||{},text:text||""};inc.events.push(e);return e;}
 /* Entries are numbered by their place in the log, 1, 2, 3 ..., as v32 numbers its entry lines: an empty log (first
@@ -20,6 +20,7 @@ function load(){
   try{var o=JSON.parse(raw); if(!o||o.v!==1||!Array.isArray(o.incidents))throw new Error("shape"); S=o;}
   catch(e){try{localStorage.setItem(STORE_KEY+".corrupt",raw);}catch(x){} S=freshState();}
   renumber();
+  ui.mergedOnLoad=mergeAllDuplicates(); if(ui.mergedOnLoad)ui.mergeSnap=raw;   /* 16 Dec: pairs logged twice before the fix */
 }
 var saveTimer=null;
 function save(){

@@ -9,7 +9,7 @@ Each page is self-contained: one HTML file with its styles, scripts, libraries a
 
 ## Where things stand
 
-- **`handoff/`: start here if you are new.** On 10 Dec 2026 the claude.ai project's work was handed off to this repository: what every tool is, which copy is current, how they connect, the user's standing rules, every open item, and how the two records were joined (`handoff/README.md`). It also brought in the ICM engine (`icm_engine/`), the skill (`skill/`) and the geometry map (`geometry_map/`).
+- **`handoff/`: start here if you are new.** On 10 Dec 2026 the claude.ai project's work was handed off to this repository, and brought up to date on 15 and 17 Dec: what every tool is, which copy is current, how they connect, the user's standing rules, every open item, and how the two records were joined (`handoff/README.md`). It also brought in the ICM engine (`icm_engine/`), the skill (`skill/`) and the geometry map (`geometry_map/`).
 - **`AGENDA.md`**: the work decided as next: the workbench answering the Courses tab's questions from road data, and the operator app prototype for supervisors.
 - **`DECISIONS.md`**: every decision about this repository, with who made it and the way back, plus the questions still open.
 - **`CONTRIBUTING.md`**: how changes reach `main`.
@@ -50,9 +50,11 @@ The test run builds both pages into the output folder and compares each one with
 |---|---|
 | workbench module tests (`workbench.test.js`, `workbench_probe.js`) | Offline, with the clock fixed: the embedded network and graph (nodes, edges, feet per road, bridge splits), course search (scenario 1: 8.70 mi then 9.22 mi), quick routes (7.46 / 8.70 / 10.41 mi), the router (ramp RMP-1108 to I-40 WB, 974 ft), the incident plan, text, JSON and KML output, and the ten saved views. Every recorded output must also equal the reference page's. |
 | incident log regression tests (`incident_log/*.test.js`, inputs in `fixtures/incident_log/`) | Nine test files (ten steps) brought from the project with the 10 Dec incident log, each from a fault found or a change made between 4 and 10 Dec (`handoff/TOOLS.md`, A2): the lane view on the user's lane test entry, a shoulder entry moved to a lane, a snapshot on a Business route, two tabs sharing one log, typing in the new line of an empty log, two fixed-seed runs of random actions, the shift buttons (Export, Import, New shift, Clear All, Undo), the 10 Dec clean-up (numbering, blank entries, the snapshot map) and the Esri map scale. NCDOT is stubbed (`incident_log/ncdot_stub.js`) or refused. |
-| workbench on the stored network (`stored_network.test.js`, inputs in `fixtures/stored_network/`) | Since 1.9.5 (D42): the page opens on the network stored in it, and for all ten scenarios and both search areas (20 runs) the stored network gives the same input as live NCDOT gave on 15 Dec, apart from changes NCDOT made between pulls, and the same courses, routes and search window. |
+| workbench on the stored network (`stored_network.test.js`, inputs in `fixtures/stored_network/`) | Since 1.9.5 (D42), and against 1.9.7's own results since D43 (`stored_network_expect_1.9.7.json`): the page opens on the network stored in it, and for all ten scenarios and both search areas (20 runs) the stored network gives the same input as live NCDOT gave on 15 Dec, apart from changes NCDOT made between pulls, and the same courses, routes and search window. |
 | workbench carriageway on a shared stretch (`concurrency_carriageway.test.js`) | 1.9.4 (L77): the affected carriageway is followed through a stretch NCDOT records under another interstate, and stops there for files without `Route2` fields. |
 | incident log checks of 14 Dec (`incident_log/exit_notes`, `exit_mileposts`, `county_divisions`, `concurrency_side`) | Brought by the second handoff (D42): exit-list notes keep movement evidence apart from context (L68); exit mile markers agree with NCDOT's mile-marker signs within 0.15 mi (L75, `fixtures/incident_log/ncdot_sign_mileposts_2026-12-14.txt`); all 100 counties have NCDOT's code and division (L71); a snapshot on a stretch two interstates share takes its side from the route's own inventory digit (L77). |
+| incident log checks of 15 to 17 Dec (`incident_log/typed_coordinates`, `one_record`, `kept_lanes`, `exit_cross`) | Brought by the third handoff (D43): typed coordinates are placed on the entry's carriageway within 100 ft, else not placed (L93, L96); one thing logged at one time makes one entry, and a saved log holding pairs is joined (L98); once cleared, the entry line and snapshot keep the highest lane closure, not 0 (L99, `fixtures/incident_log/austin_screenshot_2026-12-17_cleared_lanes.json`); the cross street and the exit fill each other (L100). |
+| geometry map (`handoff/project_records_2026-12-17/proposed/return_route_events_2026-12-15/tests/geometry_map_place.test.js`) | Since D43: the geometry map with every NCDOT request answered from the stored live runs of 15 and 16 Dec beside the test: the pin placed on the named road, the form filled from the milepost tool, the choice lists, each Return Route job's SQL checked. |
 | ICM engine (`icm_engine/test_*.py`) | 72 tests in Python: the engine, the four schema files in SQLite, and the six real backend tables (checksums, no phone numbers, counts, the I-26 numbering jump, engine against the schemas' own view). |
 | skill self-tests (`skill/ncdot-traffic-incident-mapper/scripts/`) | `ncdot_tim.py selftest` and `locate.py selftest`, offline on the skill's stored fixtures. |
 | workbench look (`look.test.js`) | Screenshots at 1920×1080, 1366×768 and 1024×768, as loaded and on each tab. They must be pixel-identical to the reference page's. |
@@ -146,13 +148,13 @@ workbench/                and incident_log/ have the same shape:
   page.template.html      the page's HTML shell, with @@include(path)@@ markers
   css/                    styles
   vendor/                 Leaflet 1.9.4 and html2canvas 1.4.1, exactly as embedded (workbench only)
-  data/                   embedded data: the scenario network and snap data and (workbench 1.9.5) network_store.b64, or the exit index
+  data/                   embedded data: the scenario network and snap data and (workbench 1.9.5 and later) network_store.b64, or the exit index
   src/                    the scripts, one file per section, numbered in page order
 icm_engine/               the ICM engine (Python), its schemas and tests, and data/ the six ICM backend tables (handoff/TOOLS.md A4)
-skill/                    the claude.ai skill ncdot-traffic-incident-mapper (4 Dec build) and its evals (handoff/TOOLS.md A5)
+skill/                    the claude.ai skill ncdot-traffic-incident-mapper (16b build of 16 Dec) and its evals (handoff/TOOLS.md A5)
 geometry_map/             the offline geometry map page (handoff/TOOLS.md A6)
-handoff/                  start here: the 10 Dec and 15 Dec handoffs from the claude.ai project, and its records in handoff/project_records/ (10 Dec) and handoff/project_records_2026-12-15/
-scripts/                  make_network_embed.py: makes workbench/data/network_store.b64 from the project's network store (D42)
+handoff/                  start here: the 10, 15 and 17 Dec handoffs from the claude.ai project, and its records in handoff/project_records/ (10 Dec), handoff/project_records_2026-12-15/ and handoff/project_records_2026-12-17/
+scripts/                  make_network_embed.py: makes workbench/data/network_store.b64 from the project's network store (D42); skill_tree_hash.py: the skill folder's tree checksum (D43)
 tests/
   run_all.sh              every test
   live/live_check.js      the live check against NCDOT (npm run test:live), not part of run_all.sh

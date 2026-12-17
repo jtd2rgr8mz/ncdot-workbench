@@ -5,15 +5,19 @@ function applyField(inc,key,el){
     if(key==="atms"||/tims$/.test(key)){v=digits(v);}
     var changed=String(b[key]===undefined?"":b[key])!==String(v);
     setPath(b,key,v);
+    if(changed&&key==="crossStreet"){   /* typed by the operator: no longer follows the exit; an exit found from the old text is dropped */
+      b.crossBy="";
+      if(b.exitBy==="cross"){b.exit="";b.exitKey="";b.exitBy="";if(b.countyBy==="exit"){b.county="";b.countyBy="";}}
+    }
     if(changed&&/^(prefix|number|suffix)$/.test(key)){   /* another route: drop what was derived for the old one */
-      if(b.exitBy==="page"){b.exit="";b.exitKey="";b.exitBy="";}
+      if(b.exitBy==="page"||b.exitBy==="cross"){b.exit="";b.exitKey="";b.exitBy="";}
       if(b.countyBy){b.county="";b.countyBy="";}
       delete ui.countyCleared[inc.id];delete ui.exitCleared[inc.id];delete ui.countyAll[inc.id];delete ui.exitAll[inc.id];
     }
     if(changed&&key==="county"){
       b.countyBy=""; delete ui.countyAll[inc.id]; delete ui.exitAll[inc.id];
       ui.countyCleared[inc.id]=!v; delete ui.exitCleared[inc.id];
-      if(b.exitBy==="page"){b.exit="";b.exitKey="";b.exitBy="";}
+      if(b.exitBy==="page"||b.exitBy==="cross"){b.exit="";b.exitKey="";b.exitBy="";}
     }
     return "base";
   }
@@ -29,7 +33,7 @@ function applyField(inc,key,el){
       if(b.exit!==v&&b.countyBy==="exit"){b.county="";b.countyBy="";}
       b.exit=v;b.exitKey="";if(!v)ui.exitCleared[inc.id]=true;
     }
-    b.exitBy=""; delete ui.countyAll[inc.id];
+    b.exitBy=""; delete ui.countyAll[inc.id]; fillCross(inc);
     return "base";
   }
   if(key==="icmZone"){b.icmZone=parseInt(v,10)||0;return "base";}
@@ -41,6 +45,7 @@ function applyField(inc,key,el){
     /* a count typed in the new line has no row of its own yet: read the line it was typed in (4 Dec: this threw, and each try left a hidden empty entry) */
     var t=$("table[data-row='"+inc.id+"']")||(el.closest&&el.closest("table[data-row]")), g=function(k){var e=t&&t.querySelector("[data-f='"+k+"']");return e?e.value:"";};
     var st=fold(inc), p={lanesClosed:g("lanesClosed"),lanesTotal:g("lanesTotal"),affecting:g("affecting")};
+    if(shownLanes(st).kept)["lanesClosed","lanesTotal","affecting"].forEach(function(k){if(k!==key)p[k]=st[k];});   /* 17 Dec: the other two fields show the kept highest closure; the state now is what is changed */
     if(st.layout&&key!=="affecting"){p.layout=false;p.blocked=[];}   /* counts typed in the line: the diagram no longer matches them */
     rowEvent(inc,"lanes",p); return "events";
   }
@@ -76,7 +81,7 @@ function onField(e,isChange){
   if(r==="bad"){BAD[inc.id+"|"+key]=el.value;refreshRows();paint(el,V32_RED,BAD_TIME);return;}
   delete BAD[inc.id+"|"+key];
   if(isNew)showNew(inc);
-  if(isChange&&/^(prefix|number|suffix|direction|exit|county)$/.test(key))autofill(inc);
+  if(isChange&&/^(prefix|number|suffix|direction|exit|county|crossStreet)$/.test(key))autofill(inc,true);
   if((key==="start"||key==="reopened"||key==="cleared")&&r==="events"){var hm2=parseHM(el.value);if(hm2)el.value=fmtHM(hm2.h,hm2.m,S.fmt24);}
   touch(isNew||r==="exitFree");
   if(r==="exitFree"){var ti=$("table[data-row='"+inc.id+"'] .exitCell input[type=text]");if(ti)ti.focus();}

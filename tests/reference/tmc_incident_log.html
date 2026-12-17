@@ -567,7 +567,7 @@ function durationText(min){   // same wording as the template's toDuration
 /* ======================= state ======================= */
 var S=null, ui={sel:null,filter:"all",out:"update",form:null,saveOk:true,exitFree:{},showHidden:false,exitSig:""};
 function freshState(){var t=nowAt().slice(0,10);return {v:1,shift:{date:t,crossesMidnight:false},fmt24:true,autoIcm:true,nextN:1,publishedAt:null,incidents:[]};}
-function newBase(){return {prefix:"",number:"",suffix:"",direction:"",conc:[],routeName:"",exit:"",exitKey:"",crossStreet:"",county:"",atms:"",tims:"",icmZone:0};}
+function newBase(){return {prefix:"",number:"",suffix:"",direction:"",conc:[],routeName:"",exit:"",exitKey:"",crossStreet:"",crossBy:"",county:"",atms:"",tims:"",icmZone:0};}
 function newConc(){return {prefix:"",number:"",suffix:"",direction:"",tims:""};}
 function addEventTo(inc,type,at,patch,text){var e={id:uid(),type:type,at:at,logged:stamp(),patch:patch||{},text:text||""};inc.events.push(e);return e;}
 /* Entries are numbered by their place in the log, 1, 2, 3 ..., as v32 numbers its entry lines: an empty log (first
@@ -586,6 +586,7 @@ function load(){
   try{var o=JSON.parse(raw); if(!o||o.v!==1||!Array.isArray(o.incidents))throw new Error("shape"); S=o;}
   catch(e){try{localStorage.setItem(STORE_KEY+".corrupt",raw);}catch(x){} S=freshState();}
   renumber();
+  ui.mergedOnLoad=mergeAllDuplicates(); if(ui.mergedOnLoad)ui.mergeSnap=raw;   /* 16 Dec: pairs logged twice before the fix */
 }
 var saveTimer=null;
 function save(){
@@ -797,7 +798,7 @@ function buildExitGroups(inc){
       var why=isBadRow(r)?"closed or unopened":noteHides(r[5],t,route+"|"+r[0]+"|"+r[2]);
       var val=route+"|"+r[0]+"|"+r[2];
       var isCur=cur&&String(r[0]).toUpperCase()===cur&&(!inc.base.exitKey||inc.base.exitKey===route+"|"+r[2]);
-      return {val:val,route:route,exit:r[0],mile:r[1],county:r[2],loc:r[3]||r[4]||"",hidden:why,isCur:isCur};
+      return {val:val,route:route,exit:r[0],mile:r[1],county:r[2],loc:exitCross(r)||r[3]||"",full:[r[4],r[3]].filter(Boolean).join(" · "),hidden:why,isCur:isCur};
     });
     if(t&&(t==="S"||t==="W"))items.reverse();
     groups.push({label:label,items:items});
@@ -1332,7 +1333,10 @@ function saveEvForm(){
     if((t==="cond"||t==="icm")&&!Object.keys(patch).length&&!text){msg.textContent=" Nothing changed.";return;}
     if(t==="queue"&&patch.queue===""){msg.textContent=" Enter a queue length.";return;}
     if(t==="note"&&!text){msg.textContent=" Enter a note.";return;}
-    if(t==="cleared"){
+    /* 17 Dec, taken from the copy Austin sent (05a421fa): a lane entry without a note that leaves the situation at its time as the
+       chronology already has it records nothing; a second "Cleared" only corrects the one on record, so it asks for no reopened time */
+    if(t==="lanes"&&!text&&sameSituation(inc,at,patch)){msg.textContent=" Nothing changed: the chronology already records this.";return;}
+    if(t==="cleared"&&!st.clearedAt){
       if(!st.reopenedAt){
         var rtxt=formVal("reopenTime")||"", rh=parseHM(rtxt);
         if(!rh||/[ap]/i.test(rtxt)||digits(rtxt).length<3){msg.textContent=" Enter the lanes-reopened time in 24-hour format (for example 1435) before clearing.";return;}
@@ -1342,8 +1346,16 @@ function saveEvForm(){
       }
       if(formVal("queueZero")&&describeQueue(st.queue)!=="No Queue")addEventTo(inc,"queue",at,{queue:"0"},"");
     }
-    addEventTo(inc,t,at,patch,text);
+    /* 16 Dec: a reopening or clearing already on record is changed, not logged a second time (as the line's time field does) */
+    var onRecord=t==="cleared"?st.clearedAt:t==="reopened"&&!st.autoReopen?st.reopenedAt:null,
+        ex=onRecord&&inc.events.filter(function(e){return e.type===t&&e.at===onRecord;}).pop();
+    if(ex){
+      var was=ex.at; ex.at=at; ex.logged=stamp(); ex.text=joinText(ex.text,text);
+      bar(TYPE_LABEL[t]+" was already logged at "+atTime(was,S.fmt24)+(was===at?"; the note was added to that entry.":"; that entry now reads "+atTime(at,S.fmt24)+" instead of a second one being added."),[],false,8000);
+    }
+    else addEventTo(inc,t,at,patch,text);
   }
+  mergeDuplicates(inc);
   ui.form=null; ui.ld=null; touch(true);
 }
 function collectPatchEdit(ev,stNow){  // editing a conditions/ICM entry: re-read every box and keep only values that differ from "before this entry"
@@ -1522,7 +1534,7 @@ async function locate(o){
   function point(p,method){return {x:p.x,y:p.y,method:method,main:main,all:all,county:cc,routeNote:note,dir:same.length?o.dir:""};}
   if(o.lat!=null){
     var g=await call("Utilities/Geometry/GeometryServer/project",{inSR:4326,outSR:2264,geometries:JSON.stringify({geometryType:"esriGeometryPoint",geometries:[{x:o.lon,y:o.lat}]})});
-    return point(g.geometries[0],"coordinates typed by the operator");
+    var tp=point(g.geometries[0],"coordinates typed by the operator"); tp.typed=true; tp.self=self; return tp;
   }
   if(!all.length)throw new Error("NCDOT shows no "+self+" in that county.");
   var ex=String(o.exit||"").toUpperCase().replace(/[^0-9A-Z]/g,"");
@@ -1579,17 +1591,47 @@ async function highwayExit(lines,ex){
     return best;
   }catch(e){return null;}
 }
+/* Typed coordinates are checked against the entry's own route and carriageway (15 Dec 2026, ledger L92). A run of NCDOT's
+   Identify Route Milepost tool on 27 live DriveNC pins found pins on the other carriageway (I-77 SB pin 26 ft from NB,
+   92 ft from SB), pins miles off the road named (I-85 pin 3 mi away, on US-29), and a pin nearer an exit ramp than the
+   mainline. The log measures along the entry's route, so a ramp does not capture the point; but a pin on the other
+   carriageway or off the route is said, and the road the pin is actually on is named (NCDOT's tool finds nothing beyond
+   about 100 ft, and answers for whatever route is nearest). */
+async function coordCheck(pt,on){
+  var notes=[], other=pt.main!==pt.all?pt.all.filter(function(l){return pt.main.indexOf(l)<0;}):[];
+  if(other.length&&on.a){var o=nearest(pt,other);
+    if(o.d<on.d)notes.push("they lie nearer the other carriageway ("+Math.round(o.d)+" ft) than the entry's "+pt.dir+"B carriageway ("+Math.round(on.d)+" ft): check the direction or the coordinates");}
+  if(!on.a||on.d>100){
+    var near=paths(await nearby(ROADS+"0",pt,300,"RouteID,RouteName,StreetName")).map(function(l){var n=nearest(pt,[l]);return {d:n.d,a:l.a};})
+      .filter(function(n){return n.d<=300;}).sort(function(a,b){return a.d-b.d;})[0];
+    notes.push("they are "+(on.a?Math.round(on.d)+" ft from "+pt.self:"not near "+pt.self)+"; "+(near?"the nearest NCDOT road is "+near.a.RouteName+(near.a.StreetName?" ("+String(near.a.StreetName).trim()+")":"")+", "+Math.round(near.d)+" ft away":"no NCDOT road lies within 300 ft")+": check the coordinates");
+  }
+  return notes.join("; ");
+}
 async function nearby(path,pt,r,fields){
   return query(path,{where:"1=1",geometry:[pt.x-r,pt.y-r,pt.x+r,pt.y+r].join(","),geometryType:"esriGeometryEnvelope",inSR:2264,outSR:2264,spatialRel:"esriSpatialRelIntersects",outFields:fields,returnGeometry:true,orderByFields:""});
 }
+/* Typed coordinates are placed on the entry's named road (16 Dec 2026, ledger L96; ways-of-working rule 15): the point is
+   projected onto the entry's carriageway of the route's NCDOT road pieces, and within 100 ft that spot is the placement,
+   with the piece's RouteID and the measure there. That measure is what NCDOT's Identify Route Milepost tool answers at the
+   spot: the roads layer gave the same measure as the Return Route tool on 42 of 42 carriageway spots of 25 live DriveNC
+   events (run 16 Dec), and Return Route agreed with Identify on all of them (15 Dec), so no tool job is needed. Beyond
+   100 ft the point is not on the route: it is not placed and no measure is given; the pin itself is never moved. */
+var ON_ROUTE_FT=100;
 async function describe(pt){
   var rec={x:Math.round(pt.x*10)/10,y:Math.round(pt.y*10)/10,method:pt.method,missing:[]};
   if(pt.routeNote)rec.routeNote=pt.routeNote;
   async function part(name,fn){try{await fn();}catch(e){rec.missing.push(name);}}
-  var geo=await call("Utilities/Geometry/GeometryServer/project",{inSR:2264,outSR:4326,geometries:JSON.stringify({geometryType:"esriGeometryPoint",geometries:[{x:pt.x,y:pt.y}]})});
+  var on=nearest(pt,pt.main.length?pt.main:pt.all), place=pt.typed&&on.a&&on.d<=ON_ROUTE_FT;
+  var gs=[{x:pt.x,y:pt.y}].concat(place?[{x:on.x,y:on.y}]:[]);
+  var geo=await call("Utilities/Geometry/GeometryServer/project",{inSR:2264,outSR:4326,geometries:JSON.stringify({geometryType:"esriGeometryPoint",geometries:gs})});
   rec.lon=Math.round(geo.geometries[0].x*1e6)/1e6; rec.lat=Math.round(geo.geometries[0].y*1e6)/1e6;
-  var on=nearest(pt,pt.main.length?pt.main:pt.all);
   if(on.a){rec.offsetFt=Math.round(on.d);rec.lrs=Math.round(on.m*100)/100;rec.carriageway=pt.dir?pt.dir+"B":on.a.Direction;if(on.a._shared)rec.measureRoute=on.a._shared;}
+  if(place){var g1=geo.geometries[1]||{};
+    rec.placed={route:pt.self,routeId:String(on.a.RouteID||""),milepost:Math.round(on.m*1000)/1000,ft:Math.round(on.d),x:Math.round(on.x*10)/10,y:Math.round(on.y*10)/10,
+      lat:g1.y==null?null:Math.round(g1.y*1e6)/1e6,lon:g1.x==null?null:Math.round(g1.x*1e6)/1e6};}
+  else if(pt.typed){rec.notPlaced={route:pt.self,ft:on.a?Math.round(on.d):null};delete rec.lrs;}
+  if(pt.typed)await part("check of the typed coordinates",async function(){rec.coordNote=await coordCheck(pt,on);});
   await part("county",async function(){var j=await call("NCDOT_CountyBdy_Poly/MapServer/0/query",{geometry:pt.x+","+pt.y,geometryType:"esriGeometryPoint",inSR:2264,spatialRel:"esriSpatialRelIntersects",outFields:"CountyName",returnGeometry:false});rec.county=j.features.map(function(f){return f.attributes.CountyName;}).join(" / ");});
   var marks=[];
   await part("structures",async function(){
@@ -2014,6 +2056,26 @@ function laneChange(last,patch){
   var p=last.patch, differs=function(k){var a=p[k],b=patch[k];return a!=null&&b!=null&&String(a)!==""&&String(b)!==""&&String(a)!==String(b);};
   return differs("lanesClosed")||differs("affecting");
 }
+/* What the entry line and the map show for the lanes (17 Dec, Austin: "It shouldn't clear the amount of lanes in the
+   output log when the event is cleared. The initial, last, any others must be kept in log and not be downed to 0").
+   Once the incident has cleared, the line keeps the highest closure on record, the one the Shift Update reports,
+   instead of the 0 of the final "all open" state; each earlier state stays in the chronology, the lane view's history
+   rows and the Shift Update's "Updates:". Before it clears the line shows the lanes as they are now, because a count
+   typed there is the next state: lanes reopened (0) and then closed again (1) must each be typed as a change. A lane
+   field clicked into on a cleared entry shows the state now, so a count typed there is still a new state. */
+function shownLanes(st){
+  if(st.peak&&st.clearedAt&&!closesTravel(st.affecting,st.lanesClosed))
+    return {lanesClosed:st.peak.lanesClosed,lanesTotal:st.peak.lanesTotal,affecting:st.peak.affecting,at:st.peak.at,kept:true};
+  return {lanesClosed:st.lanesClosed,lanesTotal:st.lanesTotal,affecting:st.affecting,at:null,kept:false};
+}
+function keptTitle(st,sl){return sl.kept?"Highest closure, "+(sl.affecting==="road"?"road closed":sl.lanesClosed+" of "+sl.lanesTotal+" lanes closed")+" at "+atTime(sl.at,S.fmt24)+", kept after the incident cleared (the Shift Update reports it). The chronology keeps every state. Click the field to see or change the state now.":"";}
+document.addEventListener("focusin",function(e){   /* a kept count gives way to the state now while the field is being typed in */
+  var el=e.target,k=el.getAttribute&&el.getAttribute("data-f"); if(k!=="lanesClosed"&&k!=="lanesTotal")return;
+  var inc=incOf(el); if(!inc)return; var st=fold(inc); if(shownLanes(st).kept)el.value=st[k];
+});
+document.addEventListener("focusout",function(e){
+  var el=e.target,k=el.getAttribute&&el.getAttribute("data-f"); if((k==="lanesClosed"||k==="lanesTotal")&&incOf(el))setTimeout(refreshRows,0);
+});
 function peakNote(inc,st){
   if(!st.peak||st.kind==="dismissed_report")return "";
   var differs=st.peak.lanesClosed!==st.lanesClosed||st.peak.affecting!==st.affecting, out=[];
@@ -2272,6 +2334,52 @@ function prune(inc,ev){   /* conditions and ICM entries keep only what differs f
   });
   if(!Object.keys(p).length&&!ev.text)inc.events=inc.events.filter(function(e){return e!==ev;});
 }
+/* ---- one moment, one record (16 Dec 2026) ----
+   Austin: "the incident log's logic creates duplicate logged events like the initial lane closure and diagram, lane reopened,
+   cleared". The same milestone could be logged twice and was kept twice: a reopened or cleared time typed in the line and
+   then the chronology's "Lanes reopened" or "Cleared" button, and the lane counts typed in the line and then the diagram
+   drawn for that same closure at the start time. The chronology then read "lanes reopened; lanes reopened". Now:
+   - two entries of one kind at the same time are one entry when they say the same thing: two reopenings, two clearings,
+     or two lane entries for the same closure (the line's counts and the diagram that agrees with them; the diagram's
+     detail is kept). Notes of both are kept. Lane entries that differ stay apart (27 Nov: each change is its own entry).
+   - "Lanes reopened" or "Cleared" logged again while the incident already shows that time changes the time on record
+     rather than adding a second one, as typing it in the line does.
+   Saved logs with such pairs are joined when the page opens or a log is imported, and the bar offers Undo. */
+function joinText(a,b){a=String(a||"").trim();b=String(b||"").trim();if(!a)return b;if(!b||a===b)return a;return a+(/[.!?]$/.test(a)?" ":". ")+b;}
+function countsOnly(p){return !p.layout;}
+function sameClosure(a,b){   /* two lane entries' patches describe the same closure */
+  var pa=a||{},pb=b||{},js=function(p){return JSON.stringify({a:p.affecting==null?"":p.affecting,c:p.lanesClosed==null?"":String(p.lanesClosed),t:p.lanesTotal==null?"":String(p.lanesTotal),l:p.layout||null,b:p.layout?cleanBlocked(p.layout,p.blocked):[],s:p.special||"",o:p.specialOther||""});};
+  if(js(pa)===js(pb))return true;
+  if(countsOnly(pa)===countsOnly(pb))return false;   /* both drawn, or both typed, and different: a real change */
+  var c=countsOnly(pa)?pa:pb, d=countsOnly(pa)?pb:pa, dd=deriveLanes(d.layout,d.blocked,d.special);
+  var closed=String(c.lanesClosed==null?"":c.lanesClosed), total=String(c.lanesTotal==null?"":c.lanesTotal);
+  if(closed===""||parseInt(closed,10)!==dd.closed)return false;
+  if(total!==""&&parseInt(total,10)!==dd.total)return false;
+  var travel=function(x){return x==="primary"||x==="road";};
+  var ca=c.affecting||"primary", da=d.affecting||dd.affecting;
+  return ca===da||(travel(ca)&&travel(da))||(ca==="primary"&&da==="shoulder"&&dd.closed===0);
+}
+function mergeDuplicates(inc){
+  var evs=sortedEvents(inc), gone=[];
+  evs.forEach(function(a,i){
+    if(gone.indexOf(a)>=0)return;
+    for(var j=i+1;j<evs.length&&evs[j].at===a.at;j++){
+      var b=evs[j]; if(gone.indexOf(b)>=0||b.type!==a.type)continue;
+      var dup=(a.type==="reopened"||a.type==="cleared")||(a.type==="lanes"&&sameClosure(a.patch,b.patch));
+      if(!dup)continue;
+      if(a.type==="lanes"&&countsOnly(a.patch||{})&&!countsOnly(b.patch||{}))a.patch=JSON.parse(JSON.stringify(b.patch));   /* the diagram's detail is kept */
+      a.text=joinText(a.text,b.text); if(b.logged>a.logged)a.logged=b.logged; if(b.src==="row")a.src="row";
+      gone.push(b);
+    }
+  });
+  if(gone.length)inc.events=inc.events.filter(function(e){return gone.indexOf(e)<0;});
+  return gone.length;
+}
+function situationSig(events){var s=fold({events:events});delete s.lastAt;return JSON.stringify(s);}
+function sameSituation(inc,at,patch){var upto=inc.events.filter(function(e){return e.at<=at;});
+  return situationSig(upto)===situationSig(upto.concat([{id:"candidate",type:"lanes",at:at,logged:"",patch:patch,text:""}]));}
+function mergeAllDuplicates(){var n=0;(S&&S.incidents||[]).forEach(function(i){if(Array.isArray(i.events))n+=mergeDuplicates(i);});return n;}
+function mergedNote(n,snap){if(n)undoable(n+" duplicate chronology "+(n===1?"entry was":"entries were")+" joined with the entry logged at the same time for the same thing (their notes kept).",snap);}
 function rowEvent(inc,type,patch){
   var last=latestLogged(inc), now=Date.now();
   if(last&&last.type===type&&last.src==="row"&&now-Date.parse(last.logged)<COALESCE_MS&&!laneChange(last,patch)){
@@ -2425,20 +2533,68 @@ function countyChoices(inc){
 function narrowedExits(inc){   /* the county the operator chose, applied to the exit list */
   var b=inc.base; return b.county&&!b.countyBy&&!ui.exitAll[inc.id]?b.county:"";
 }
-function autofill(inc){
-  var b=inc.base, changed=false, ch=countyChoices(inc);
+/* ---- cross street and exit fill each other (17 Dec 2026, Austin: "why are the Exits still not autopopulating") ----
+   The exit list names the road each exit serves (row[4], e.g. "Gorman Street", "NC 54 – Cary"). The part before " – "
+   (the destinations) is the cross street. b.crossBy "exit": the cross street was taken from the chosen exit and follows it;
+   b.exitBy "cross": the only listed exit on the route whose road matches the typed cross street. A value the operator typed
+   or chose is never overwritten. */
+function exitCross(row){return String(row&&row[4]||"").split(/\s+[\u2013\u2014]\s+|\s+-\s+/)[0].replace(/^To\s+/i,"").trim();}
+var ROAD_WORDS={street:"st",st:"st",road:"rd",rd:"rd",avenue:"ave",ave:"ave",boulevard:"blvd",blvd:"blvd",parkway:"pkwy",pkwy:"pkwy",drive:"dr",dr:"dr",
+  highway:"hwy",hwy:"hwy",lane:"ln",ln:"ln",expressway:"expy",expy:"expy",freeway:"fwy",fwy:"fwy",north:"n",n:"n",south:"s",s:"s",east:"e",e:"e",west:"w",w:"w",
+  interstate:"i",saint:"st",mount:"mt",mt:"mt"};
+function roadWords(t){
+  return String(t||"").toLowerCase().replace(/\b(i|us|nc|sr)[\s\-]+(\d)/g,"$1$2").replace(/[^a-z0-9]+/g," ").trim().split(" ").filter(Boolean).map(function(w){return ROAD_WORDS[w]||w;});
+}
+/* every word typed is found, in order, among the words of one of the names the exit serves ("Gorman" and "gorman st" match
+   "Gorman Street"; "NC 54" matches "NC 54" and not "NC 540": a word with a number is never shortened); at least one typed word must be a name, not only "st" or "n" */
+function crossMatches(typed,row){
+  var tw=roadWords(typed); if(!tw.length||!tw.some(function(w){return w.length>=3||/\d/.test(w);}))return false;
+  return exitCross(row).split(/\s*\/\s*|,\s*|\(|\)/).concat([exitCross(row)]).some(function(name){
+    var nw=roadWords(name), i=0; if(!nw.length)return false;
+    for(var k=0;k<nw.length&&i<tw.length;k++){if(nw[k]===tw[i]||(i===tw.length-1&&tw[i].length>=3&&!/\d/.test(tw[i])&&nw[k].indexOf(tw[i])===0))i++;}
+    return i===tw.length;
+  });
+}
+function chosenExitRow(inc){   /* the exit list row of the chosen exit, when one row fits */
+  var rows=lookupExit(inc).filter(function(m){return !isBadRow(m.row)&&(!inc.base.county||!m.row[2]||m.row[2]===inc.base.county);});
+  var names=uniq(rows.map(function(m){return exitCross(m.row);}));
+  return names.length===1?rows[0]:null;
+}
+function autofill(inc,typed){   /* typed: called for a value the operator just entered (the cross street is used only then) */
+  var b=inc.base, changed=false, ch;
+  if(typed&&!b.exit&&b.crossStreet&&!b.crossBy&&!ui.exitCleared[inc.id]&&routePairs(inc).length){   /* typed cross street -> exit */
+    var hits=[];
+    buildExitGroups(inc).groups.forEach(function(g){g.items.forEach(function(it){
+      if(it.hidden)return; if(b.county&&it.county&&it.county!==b.county)return;
+      var row=(IDX.routes[it.route]||[]).filter(function(r){return r[0]===it.exit&&r[2]===it.county;})[0];
+      if(row&&crossMatches(b.crossStreet,row))hits.push(it);
+    });});
+    if(uniq(hits.map(function(i){return i.route+"|"+i.exit;})).length===1){var h=hits[0];
+      b.exit=h.exit;b.exitKey=h.route+"|"+h.county;b.exitBy="cross";changed=true;
+      if(!b.county&&COUNTY.items.indexOf(h.county)>0){b.county=h.county;b.countyBy="exit";}}
+  }
+  ch=countyChoices(inc);
   if(!b.county&&ch&&ch.set.length===1&&!ui.countyCleared[inc.id]){b.county=ch.set[0];b.countyBy=ch.from;changed=true;}
   var county=b.county&&!b.countyBy?b.county:"";
   if(county&&!b.exit&&!ui.exitCleared[inc.id]&&routePairs(inc).length){
     var items=[],unknown=false;
     buildExitGroups(inc).groups.forEach(function(g){g.items.forEach(function(it){if(it.hidden)return;if(!it.county)unknown=true;else if(it.county===county)items.push(it);});});
-    if(!unknown&&uniq(items.map(function(i){return i.route+"|"+i.exit;})).length===1){var it=items[0];b.exit=it.exit;b.exitKey=it.route+"|"+it.county;b.exitBy="page";changed=true;}
+    if(!unknown&&uniq(items.map(function(i){return i.route+"|"+i.exit;})).length===1){var it=items[0];b.exit=it.exit;b.exitKey=it.route+"|"+it.county;b.exitBy="page";changed=true;if(typed)fillCross(inc);}
   }
   return changed;
+}
+/* chosen exit -> cross street. Called only when an exit is chosen or filled in now, never on opening a log, so a saved
+   entry is not changed by itself (full_trial.js: the in-force page's Shift Update for the real entries stays the same). */
+function fillCross(inc){
+  var b=inc.base; if(b.crossStreet&&b.crossBy!=="exit")return false;
+  var m=b.exit?chosenExitRow(inc):null, name=m?exitCross(m.row):"";
+  if(name===(b.crossBy==="exit"?b.crossStreet:""))return false;
+  b.crossStreet=name; b.crossBy=name?"exit":""; return true;
 }
 function filledNotes(inc){
   var b=inc.base, out=[];
   if(b.exitBy==="page"&&b.exit)out.push("Exit "+b.exit+" was filled in by the page: it is the only listed exit on this route in "+b.county+" County");
+  if(b.exitBy==="cross"&&b.exit)out.push("Exit "+b.exit+" was filled in by the page: it is the only listed exit on this route"+(b.county?" in "+b.county+" County":"")+" for the cross street “"+b.crossStreet+"”");
   if(b.countyBy==="page"&&b.county)out.push(b.county+" County was filled in by the page: it is the only county for this route");
   return out;
 }
@@ -2451,7 +2607,8 @@ function exitCellHtml(inc){
   var id=inc?inc.id:"__new", b=inc?inc.base:newBase(), pairs=inc?routePairs(inc):[];
   var txt="<input type='text' class='exitField' maxlength='5' placeholder='optional'"+fld(id,"exit")+" value='"+esc(b.exit)+"'>";
   if(!pairs.length||ui.exitFree[id])return txt+(pairs.length?" <input type='button' class='entryButton' value='list' data-act='exitList' data-r='"+id+"' tabindex='-1'>":"");
-  var g=buildExitGroups(inc), found=false, h="<select data-exit='1'"+fld(id,"exit")+"><option value=''>-(exit)-</option>";
+  /* 17 Dec: the list names each exit's road, longer than the city it named before; it keeps its earlier width (the full name is in each option's title) */
+  var g=buildExitGroups(inc), found=false, h="<select data-exit='1' style='max-width:340px'"+fld(id,"exit")+"><option value=''>-(exit)-</option>";
   var only=narrowedExits(inc), left=0;
   if(only&&!g.groups.some(function(gr){return gr.items.some(function(it){return it.county===only;});}))only="";   /* no listed exit there: show them all */
   g.groups.forEach(function(gr){
@@ -2460,7 +2617,7 @@ function exitCellHtml(inc){
       if(it.hidden&&!ui.showHidden&&!it.isCur)return;
       if(only&&it.county&&it.county!==only&&!it.isCur){left++;return;}
       var sel=it.isCur&&!found; if(sel)found=true;
-      o+="<option value='"+esc(it.val)+"'"+(String(it.loc).length>42?" title='"+esc(it.loc)+"'":"")+(sel?" selected":"")+">"+esc("Exit "+it.exit+(it.mile?" · MM "+it.mile:"")+" · "+clipWords(it.loc,42)+(it.county?" ("+it.county+")":"")+(it.hidden?" ["+it.hidden+"]":""))+"</option>";
+      o+="<option value='"+esc(it.val)+"'"+(it.full&&it.full!==it.loc?" title='"+esc(it.full)+"'":"")+(sel?" selected":"")+">"+esc("Exit "+it.exit+(it.mile?" · MM "+it.mile:"")+" · "+clipWords(it.loc,32)+(it.county?" ("+it.county+")":"")+(it.hidden?" ["+it.hidden+"]":""))+"</option>";
     });
     if(o)h+="<optgroup label='"+esc(gr.label)+"'>"+o+"</optgroup>";
   });
@@ -2503,12 +2660,12 @@ function condHtml(inc){
 }
 function rowHtml(inc){
   var id=inc?inc.id:"__new", b=inc?inc.base:newBase(), st=inc?fold(inc):null, ds=inc?startEvent(inc):null, N=" </div> <div> &nbsp;";
-  var lane=function(k){return st?st[k]:"";};
+  var sl0=st?shownLanes(st):null, lane=function(k){return sl0?sl0[k]:"";};
   var main="<div> &nbsp;"+stepper(id,"start","<input type='text' class='timeField' maxlength='8' placeholder='00:00'"+fld(id,"start")+" value='"+(ds?atTime(ds.at,S.fmt24):"")+"'>","start time")+" ,"+N+
     routeHtml(id,b,"")+N+
     "( <input type='text' class='nameField' placeholder='common name'"+fld(id,"routeName")+" value='"+esc(b.routeName)+"'> )"+N+
     "near Exit &nbsp;<span class='exitCell'>"+exitCellHtml(inc)+"</span>"+N+
-    "( <input type='text' class='nameField' placeholder='cross street'"+fld(id,"crossStreet")+" value='"+esc(b.crossStreet)+"'> )"+N+
+    "( <input type='text' class='nameField' placeholder='cross street'"+fld(id,"crossStreet")+" value='"+esc(b.crossStreet)+"'"+(b.crossBy==="exit"?" title='From the exit list for Exit "+esc(b.exit)+"'":"")+"> )"+N+
     "- &nbsp;<span class='countyCell'>"+countyHtml(inc)+"</span> ,"+N+
     ""+stepper(id,"lanesClosed","<input type='number' class='digitField' min='0' max='9' step='1' placeholder='0'"+fld(id,"lanesClosed")+" value='"+esc(lane("lanesClosed"))+"'>","lanes closed")+" of &nbsp;"+
     ""+stepper(id,"lanesTotal","<input type='number' class='digitField' min='0' max='9' step='1' placeholder='0'"+fld(id,"lanesTotal")+" value='"+esc(lane("lanesTotal"))+"'>","total lanes")+"&nbsp; Lane(s) Closed,"+N+
@@ -2601,9 +2758,9 @@ function refreshRows(){
     /* values that follow the chronology (not touched while being typed in) */
     function setv(k,v){var el=t.querySelector("[data-f='"+k+"']"),bad=BAD[inc.id+"|"+k];if(bad!=null)v=bad;if(el&&el!==document.activeElement&&el.value!==v)el.value=v;}
     var ds=startEvent(inc);
-    setv("start",ds?atTime(ds.at,S.fmt24):""); setv("lanesClosed",st.lanesClosed); setv("lanesTotal",st.lanesTotal); setv("affecting",st.affecting);
+    setv("start",ds?atTime(ds.at,S.fmt24):""); var sl=shownLanes(st); setv("lanesClosed",sl.lanesClosed); setv("lanesTotal",sl.lanesTotal); setv("affecting",sl.affecting);
     setv("source",st.source); setv("queue",st.queue); setv("reopened",st.reopenedAt?atTime(st.reopenedAt,S.fmt24):""); setv("cleared",st.clearedAt?atTime(st.clearedAt,S.fmt24):"");
-    setv("kind",st.kind); setv("county",inc.base.county||"");
+    setv("kind",st.kind); setv("county",inc.base.county||""); setv("crossStreet",inc.base.crossStreet||"");
     refreshLaneView(inc,st,t);
     var mq=t.querySelector(".maxQ"); if(mq)mq.textContent=(queueNum(st.maxQueue)!==null&&queueNum(st.maxQueue)!==queueNum(st.queue))?" (max "+st.maxQueue+" reported)":"";
     /* structural parts */
@@ -2624,6 +2781,7 @@ function refreshRows(){
        The field being typed in is left alone, and an entry still being entered shows only what is wrong
        with values already in it. */
     $$("[data-f]",t).forEach(function(el){paint(el,"","");});
+    if(sl.kept)["lanesClosed","lanesTotal"].forEach(function(f){var el=t.querySelector("[data-f='"+f+"']");if(el)el.title=keptTitle(st,sl);});
     t.style.backgroundColor="";
     var fresh=isFresh(inc.id), act=t.contains(document.activeElement)?document.activeElement.getAttribute("data-f"):null, need=[];
     var LANES=["lanesClosed","lanesTotal","affecting"], val=function(f){var el=t.querySelector("[data-f='"+f+"']");return el&&el.type!=="button"?el.value:"";};
@@ -2645,7 +2803,7 @@ function refreshRows(){
     var span=spanNote(inc); if(span&&act!=="start"){say(span);paint(t.querySelector("[data-f='start']"),V32_YELLOW,span+".");}
     var mis=countyMismatch(inc), filled=filledNotes(inc);
     if(mis&&act!=="county"&&act!=="exit"){say(mis);paint(t.querySelector("[data-f='county']"),V32_YELLOW,mis+".");}
-    if(inc.base.exitBy==="page")paint(t.querySelector("[data-f='exit']"),V32_YELLOW,filled[0]+".");
+    if(inc.base.exitBy==="page"||inc.base.exitBy==="cross")paint(t.querySelector("[data-f='exit']"),V32_YELLOW,filled[0]+".");
     if(!ui.snapOpen[inc.id]&&t.querySelector(".snapBox"))snapShow(inc.id);   /* a changed location is said on the small view */
     var items=extraItems(inc), pk=peakNote(inc,st), er=t.querySelector(".extraRow"), eb=er.querySelector(".extraBox");
     er.style.display=items.length||pk?"":"none";
@@ -2745,15 +2903,19 @@ function applyField(inc,key,el){
     if(key==="atms"||/tims$/.test(key)){v=digits(v);}
     var changed=String(b[key]===undefined?"":b[key])!==String(v);
     setPath(b,key,v);
+    if(changed&&key==="crossStreet"){   /* typed by the operator: no longer follows the exit; an exit found from the old text is dropped */
+      b.crossBy="";
+      if(b.exitBy==="cross"){b.exit="";b.exitKey="";b.exitBy="";if(b.countyBy==="exit"){b.county="";b.countyBy="";}}
+    }
     if(changed&&/^(prefix|number|suffix)$/.test(key)){   /* another route: drop what was derived for the old one */
-      if(b.exitBy==="page"){b.exit="";b.exitKey="";b.exitBy="";}
+      if(b.exitBy==="page"||b.exitBy==="cross"){b.exit="";b.exitKey="";b.exitBy="";}
       if(b.countyBy){b.county="";b.countyBy="";}
       delete ui.countyCleared[inc.id];delete ui.exitCleared[inc.id];delete ui.countyAll[inc.id];delete ui.exitAll[inc.id];
     }
     if(changed&&key==="county"){
       b.countyBy=""; delete ui.countyAll[inc.id]; delete ui.exitAll[inc.id];
       ui.countyCleared[inc.id]=!v; delete ui.exitCleared[inc.id];
-      if(b.exitBy==="page"){b.exit="";b.exitKey="";b.exitBy="";}
+      if(b.exitBy==="page"||b.exitBy==="cross"){b.exit="";b.exitKey="";b.exitBy="";}
     }
     return "base";
   }
@@ -2769,7 +2931,7 @@ function applyField(inc,key,el){
       if(b.exit!==v&&b.countyBy==="exit"){b.county="";b.countyBy="";}
       b.exit=v;b.exitKey="";if(!v)ui.exitCleared[inc.id]=true;
     }
-    b.exitBy=""; delete ui.countyAll[inc.id];
+    b.exitBy=""; delete ui.countyAll[inc.id]; fillCross(inc);
     return "base";
   }
   if(key==="icmZone"){b.icmZone=parseInt(v,10)||0;return "base";}
@@ -2781,6 +2943,7 @@ function applyField(inc,key,el){
     /* a count typed in the new line has no row of its own yet: read the line it was typed in (4 Dec: this threw, and each try left a hidden empty entry) */
     var t=$("table[data-row='"+inc.id+"']")||(el.closest&&el.closest("table[data-row]")), g=function(k){var e=t&&t.querySelector("[data-f='"+k+"']");return e?e.value:"";};
     var st=fold(inc), p={lanesClosed:g("lanesClosed"),lanesTotal:g("lanesTotal"),affecting:g("affecting")};
+    if(shownLanes(st).kept)["lanesClosed","lanesTotal","affecting"].forEach(function(k){if(k!==key)p[k]=st[k];});   /* 17 Dec: the other two fields show the kept highest closure; the state now is what is changed */
     if(st.layout&&key!=="affecting"){p.layout=false;p.blocked=[];}   /* counts typed in the line: the diagram no longer matches them */
     rowEvent(inc,"lanes",p); return "events";
   }
@@ -2816,7 +2979,7 @@ function onField(e,isChange){
   if(r==="bad"){BAD[inc.id+"|"+key]=el.value;refreshRows();paint(el,V32_RED,BAD_TIME);return;}
   delete BAD[inc.id+"|"+key];
   if(isNew)showNew(inc);
-  if(isChange&&/^(prefix|number|suffix|direction|exit|county)$/.test(key))autofill(inc);
+  if(isChange&&/^(prefix|number|suffix|direction|exit|county|crossStreet)$/.test(key))autofill(inc,true);
   if((key==="start"||key==="reopened"||key==="cleared")&&r==="events"){var hm2=parseHM(el.value);if(hm2)el.value=fmtHM(hm2.h,hm2.m,S.fmt24);}
   touch(isNew||r==="exitFree");
   if(r==="exitFree"){var ti=$("table[data-row='"+inc.id+"'] .exitCell input[type=text]");if(ti)ti.focus();}
@@ -2905,9 +3068,12 @@ function snapLines(inc,s){
   L.push("Reference point: "+s.lat+", "+s.lon+" (NC State Plane "+s.x+", "+s.y+" ft)");
   L.push("Fixed by: "+s.method+". It marks the interchange or crossing, not the verified incident position.");
   if(s.routeNote)L.push("Route: "+s.routeNote);
+  if(s.coordNote)L.push("Typed coordinates: "+s.coordNote+".");
+  if(s.placed)L.push("Placed on "+s.placed.route+(s.carriageway?" "+s.carriageway:"")+": RouteID "+s.placed.routeId+", NCDOT milepost "+s.placed.milepost.toFixed(3)+(s.measureRoute?" (measured along "+s.measureRoute+", which NCDOT records for this shared stretch)":"")+", "+s.placed.ft+" ft from the typed point"+(s.placed.lat!=null?", at "+s.placed.lat+", "+s.placed.lon:"")+". This is the milepost NCDOT's Identify Route Milepost tool gives at that spot (not the signed mile marker).");
+  if(s.notPlaced)L.push("Not placed on "+s.notPlaced.route+": the typed point is "+(s.notPlaced.ft==null?"not near it":s.notPlaced.ft+" ft from it")+" (more than 100 ft), so no road measure is given. The pin is not moved; check the coordinates against the entry's route, exit or cross street.");
   if(s.county)L.push("County at that point: "+s.county+(s.county.toUpperCase()!==String(inc.base.county).toUpperCase()?" — NOTE: the entry says "+inc.base.county:""));
-  if(s.lrs!=null)L.push("NCDOT road measure: "+s.lrs+" mi"+(s.carriageway?" on the "+s.carriageway+" carriageway":"")+(s.measureRoute?", measured along "+s.measureRoute+", which NCDOT records for this shared stretch":"")+" (not the signed mile marker)"+(s.offsetFt>100?"; the point is "+s.offsetFt+" ft from the route":""));
-  if(inc.base.exitBy==="page")L.push("Note: the exit was filled in by the page and has not been confirmed.");
+  if(s.lrs!=null&&!s.placed)L.push("NCDOT road measure: "+s.lrs+" mi"+(s.carriageway?" on the "+s.carriageway+" carriageway":"")+(s.measureRoute?", measured along "+s.measureRoute+", which NCDOT records for this shared stretch":"")+" (not the signed mile marker)"+(s.offsetFt>100?"; the point is "+s.offsetFt+" ft from the route":""));
+  if(inc.base.exitBy==="page"||inc.base.exitBy==="cross")L.push("Note: the exit was filled in by the page and has not been confirmed.");
   var n=neighbourExits(inc); if(n)L.push(n);
   if(s.structures)L.push("Structures within 2500 ft: "+ft(s.structures,function(a){return a.kind+" "+a.no+" ("+a.ft+" ft)";}));
   if(s.cameras)L.push("Nearest cameras (straight line, within 8000 ft): "+ft(s.cameras,function(a){return a.no+" ("+a.ft+" ft)";}));
@@ -2971,10 +3137,11 @@ function snapShow(id){
    image would then show another entry's number (11 Dec, review of PR #14). The route key carries the route's NCDOT
    qualifier, so a Business route and its mainline are not marked as the same road. */
 function mapInfo(inc,s,title){
-  var b=inc.base, st=fold(inc), lanes="";
-  if(st.affecting==="road")lanes="road closed";
-  else if(st.lanesTotal!==""&&st.lanesClosed!=="")lanes=st.lanesClosed+" of "+st.lanesTotal+" lanes closed"+(st.affecting&&st.affecting!=="primary"&&AFFECT_LABEL[st.affecting]?" ("+AFFECT_LABEL[st.affecting]+")":"");
-  else if(st.affecting==="shoulder")lanes="shoulder";
+  var b=inc.base, st=fold(inc), lanes="", sl=shownLanes(st);   /* 17 Dec: the highest closure is kept after the lanes reopen */
+  if(sl.affecting==="road")lanes="road closed";
+  else if(sl.lanesTotal!==""&&sl.lanesClosed!=="")lanes=sl.lanesClosed+" of "+sl.lanesTotal+" lanes closed"+(sl.affecting&&sl.affecting!=="primary"&&AFFECT_LABEL[sl.affecting]?" ("+AFFECT_LABEL[sl.affecting]+")":"");
+  else if(sl.affecting==="shoulder")lanes="shoulder";
+  if(sl.kept)lanes+=" (highest, "+atTime(sl.at,S.fmt24)+")";
   if(st.clearedAt)lanes=(lanes?lanes+", ":"")+"cleared "+atTime(st.clearedAt,S.fmt24);else if(st.reopenedAt)lanes=(lanes?lanes+", ":"")+"lanes reopened "+atTime(st.reopenedAt,S.fmt24);
   var where=[b.exit?"Exit "+b.exit+(b.crossStreet?" ("+b.crossStreet+")":""):b.crossStreet?"at "+b.crossStreet:"",b.county?b.county+" County":""].filter(Boolean).join(" · ");
   var pop=[routeText(b)||"Incident",where,
@@ -3208,9 +3375,9 @@ $("#file").addEventListener("change",function(e){
   rd.onload=function(){
     try{
       var o=JSON.parse(rd.result); if(!o||o.v!==1||!Array.isArray(o.incidents))throw new Error("Not an incident log export");
-      if(importMode==="replace"){askConfirm("Replace the current log ("+S.incidents.length+" incidents) with the imported one ("+o.incidents.length+")?","Replace",function(){S=o;CHECKED={};ui.sel=null;ui.form=null;ui.outInc=null;initControls();save();renderRows();renderOutput();});e.target.value="";return;}
+      if(importMode==="replace"){askConfirm("Replace the current log ("+S.incidents.length+" incidents) with the imported one ("+o.incidents.length+")?","Replace",function(){var snap=JSON.stringify(o);S=o;CHECKED={};var m=mergeAllDuplicates();if(m)mergedNote(m,snap);ui.sel=null;ui.form=null;ui.outInc=null;initControls();save();renderRows();renderOutput();});e.target.value="";return;}
       else{var have={};S.incidents.forEach(function(i){have[i.id]=1;});var add=o.incidents.filter(function(i){return !have[i.id];});
-        add.forEach(function(i){i.n=S.nextN++;S.incidents.push(i);});CHECKED={};bar("Merged "+add.length+" incident(s); "+(o.incidents.length-add.length)+" already present were skipped.",[],false,8000);}
+        add.forEach(function(i){i.n=S.nextN++;if(Array.isArray(i.events))mergeDuplicates(i);S.incidents.push(i);});CHECKED={};bar("Merged "+add.length+" incident(s); "+(o.incidents.length-add.length)+" already present were skipped.",[],false,8000);}
       ui.sel=null;ui.form=null;initControls();save();renderRows();renderOutput();
     }catch(x){bar("Import failed: "+x.message,[],true);}
     e.target.value="";
@@ -3239,11 +3406,12 @@ window.IncidentLog={
   setState:function(o){S=o;ui.sel=null;ui.outInc=null;initControls();renderRows();renderOutput();}, parseHM:parseHM, zoneIndex:zoneIndex,
   allowedDirections:allowedDirections, exitGroups:buildExitGroups, miniUpdateText:miniUpdateText, noteHides:noteHides,
   describeEvent:describeEvent, describeEventFields:describeEventFields, chronologyTextFields:chronologyTextFields,
-  narrativeText:narrativeText, rowEvent:rowEvent, compose:composeShiftUpdate
+  narrativeText:narrativeText, rowEvent:rowEvent, mergeDuplicates:mergeDuplicates, compose:composeShiftUpdate
 };
 
 load(); initControls();
 renderRows(); renderOutput();
+if(ui.mergedOnLoad){save();mergedNote(ui.mergedOnLoad,ui.mergeSnap);}
 if(!ui.saveOk){$("#savemsg").className="bad";$("#savemsg").textContent="NOT SAVED: browser storage unavailable. Use Export.";}
 })();
 </script>

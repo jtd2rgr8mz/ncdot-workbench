@@ -4,3 +4,6 @@
 # The ICM backend tables are kept byte for byte as extracted (data/SHA256SUMS checks them, and some fields hold
 # carriage returns from the Access database), so git must not change their line endings.
 icm_engine/data/** -text
+# The project's records copied on 17 Dec are kept byte for byte (their SHA256SUMS checks them); two results.csv files
+# there have CRLF line endings, as the project holds them.
+handoff/project_records_2026-12-17/** -text

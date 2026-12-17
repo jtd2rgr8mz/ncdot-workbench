@@ -1,0 +1,99 @@
+571a572,636
+> 
+> /* ---- one fact, one chronology entry ----
+>    An entry-line field and a chronology form can both state the same thing: the counts typed in the line and the diagram
+>    drawn for them, a lanes entry showing none closed and a Lanes reopened time, a second submit of the same form. Every one of
+>    those paths used to append an entry without asking what the chronology already records. They now come through
+>    logLanes, logReopened and logCleared, which add a new entry only when something about the incident changes, add detail
+>    to the entry that already states the situation, or move the time of the entry that already records the event.
+>    Each returns {how, ev}: "added", "merged" (detail added to the entry before it), "moved" (the existing entry's time or
+>    text changed) or "unchanged" (already recorded, nothing written). */
+> var LANE_KEYS=["affecting","lanesClosed","lanesTotal","layout","blocked","special","specialOther"];
+> function laneVal(k,v){if(k==="layout")return v?JSON.stringify(v):"";if(k==="blocked")return JSON.stringify((v||[]).slice().sort());return v==null?"":String(v);}
+> function laneStated(k,v){if(k==="layout")return !!v;if(k==="blocked"||k==="special"||k==="specialOther")return v!=null;return v!=null&&v!=="";}
+> function laneBlank(k,v){if(k==="layout")return !v;if(k==="blocked")return !v||!v.length;return v==null||v==="";}
+> function foldSig(events){var s=fold({events:events});delete s.lastAt;delete s.reopenEv;return JSON.stringify(s);}
+> function stateEvents(inc,at){return inc.events.filter(function(e){return e.at<=at;});}
+> function logLanes(inc,at,patch,text){
+>   var upto=stateEvents(inc,at), cand={id:"candidate",type:"lanes",at:at,logged:"",patch:patch,text:text||""};
+>   if(!text&&foldSig(upto)===foldSig(upto.concat([cand])))return {how:"unchanged",ev:null};   /* the situation at that time is already what the chronology says */
+>   var prior=sortedEvents(inc).filter(function(e){return e.at<=at&&(e.type==="lanes"||e.type==="reopened"||e.type==="cleared");}).pop();
+>   if(prior&&prior.type==="lanes"&&(!text||!prior.text)){
+>     var before=fold({events:upto}), pp=prior.patch||{};
+>     var delta=LANE_KEYS.filter(function(k){return laneStated(k,patch[k])&&laneVal(k,patch[k])!==laneVal(k,before[k]);});
+>     /* what is new only fills in what that entry left unsaid: a count still empty, or the diagram of the same moment.
+>        A diagram saved at a later time stays its own entry, since it is what puts lane names into the Shift Update. */
+>     var detail=delta.some(function(k){return k==="layout"||k==="blocked"||k==="special"||k==="specialOther";});
+>     if(delta.length&&(!detail||prior.at===at)&&delta.every(function(k){return laneBlank(k,pp[k]);})){
+>       var keys=delta.indexOf("layout")>=0?delta.concat(["layout","blocked","special","specialOther"].filter(function(k){return delta.indexOf(k)<0&&patch[k]!=null;})):delta;
+>       keys.forEach(function(k){pp[k]=JSON.parse(JSON.stringify(patch[k]));});
+>       prior.patch=pp; prior.logged=stamp(); if(text)prior.text=text;
+>       return {how:"merged",ev:prior};
+>     }
+>   }
+>   return {how:"added",ev:addEventTo(inc,"lanes",at,patch,text)};
+> }
+> function logReopened(inc,at,text){
+>   var st=fold(inc), byAt=function(a,b){return a.at<b.at?1:-1;};
+>   if(st.reopenedAt&&!st.autoReopen){   /* a Lanes reopened entry is already in effect: this corrects it */
+>     var old=inc.events.filter(function(e){return e.type==="reopened";}).sort(byAt)[0];
+>     if(old){
+>       if(old.at===at&&(!text||old.text===text))return {how:"unchanged",ev:old};
+>       old.at=at; old.logged=stamp(); if(text)old.text=text; return {how:"moved",ev:old};
+>     }
+>   }
+>   var zl=st.autoReopen?st.reopenEv:null;   /* a lanes entry showing none closed is itself the reopening */
+>   if(zl){
+>     var lo=zl.at<at?zl.at:at, hi=zl.at<at?at:zl.at;
+>     var blocked=inc.events.some(function(e){return e!==zl&&(e.type==="lanes"||e.type==="reopened"||e.type==="cleared")&&e.at>=lo&&e.at<=hi;});
+>     if(!blocked&&(!st.peak||at>=st.peak.at)){
+>       if(zl.at===at&&(!text||zl.text===text))return {how:"unchanged",ev:zl};
+>       zl.at=at; zl.logged=stamp(); if(text&&!zl.text)zl.text=text; return {how:"moved",ev:zl};
+>     }
+>   }
+>   return {how:"added",ev:addEventTo(inc,"reopened",at,{},text)};
+> }
+> function logCleared(inc,at,text){
+>   var st=fold(inc);
+>   if(st.clearedAt){
+>     var old=inc.events.filter(function(e){return e.type==="cleared";}).sort(function(a,b){return a.at<b.at?1:-1;})[0];
+>     if(old){
+>       if(old.at===at&&(!text||old.text===text))return {how:"unchanged",ev:old};
+>       old.at=at; old.logged=stamp(); if(text)old.text=text; return {how:"moved",ev:old};
+>     }
+>   }
+>   return {how:"added",ev:addEventTo(inc,"cleared",at,{},text)};
+> }
+621c686
+<     cond:{},icm:{inZone:"",part:"",queried:false,sign:"",signDeact:false,signReason:"",signal:"",signalDeact:false,signalReason:""},lastAt:null,reclosed:false};
+---
+>     cond:{},icm:{inZone:"",part:"",queried:false,sign:"",signDeact:false,signReason:"",signal:"",signalDeact:false,signalReason:""},lastAt:null,reclosed:false,reopenEv:null};
+629c694
+<       if(closes&&(s.reopenedAt||s.clearedAt)){s.reopenedAt=null;s.clearedAt=null;s.status="active";s.reclosed=true;}
+---
+>       if(closes&&(s.reopenedAt||s.clearedAt)){s.reopenedAt=null;s.clearedAt=null;s.status="active";s.reclosed=true;s.reopenEv=null;}
+633c698
+<     else if(ev.type==="reopened"){ s.reopenedAt=ev.at; s.autoReopen=false; if(s.status!=="cleared")s.status="reopened"; }
+---
+>     else if(ev.type==="reopened"){ s.reopenedAt=ev.at; s.autoReopen=false; s.reopenEv=null; if(s.status!=="cleared")s.status="reopened"; }
+1312c1377
+<     if(t==="cleared"){
+---
+>     if(t==="cleared"&&!st.clearedAt){   /* an entry already cleared is only corrected below, so it needs no reopened time or queue entry */
+1322c1387,1388
+<     addEventTo(inc,t,at,patch,text);
+---
+>     var res=t==="lanes"?logLanes(inc,at,patch,text):t==="reopened"?logReopened(inc,at,text):t==="cleared"?logCleared(inc,at,text):{how:"added",ev:addEventTo(inc,t,at,patch,text)};
+>     if(res.how==="unchanged"){msg.textContent=" Nothing changed: the chronology already records this.";return;}
+2006c2072
+<     s.autoReopen=false;
+---
+>     s.autoReopen=false; s.reopenEv=null;
+2009c2075
+<     s.reopenedAt=ev.at; s.autoReopen=true; s.status="reopened";
+---
+>     s.reopenedAt=ev.at; s.autoReopen=true; s.reopenEv=ev; s.status="reopened";
+2284a2351
+>   if(type==="lanes"){var r=logLanes(inc,at,patch,""); if(r.how==="added")r.ev.src="row"; return r.ev;}
+2291a2359
+>   if(type==="reopened"&&fold(inc).autoReopen){var rr=logReopened(inc,at,""); if(rr.how==="added")rr.ev.src="row"; return true;}
