@@ -9,7 +9,7 @@ Why this exists. Incident reports, TMC logs and ITS device names use the SIGNED 
 restarts at 0 in every county, and whose non-inventory direction (SB/WB/...) counts the other
 way inside each county. The two differ by tens or hundreds of miles. This module bridges them.
 
-Method, in order of preference (each was tested on 2026-11-02; see references/locating.md):
+Method, in order of preference (each was tested on 2026-11-02; see the Project's locating.md):
   1. Device anchors. ITS device names carry the signed MM and the record carries lat/lon
      (CCTV05-I40-289M_WADE = I-40 MM 289; CCTV-0I0077N0018.47 = I-77 NB MM 18.47). The nearest
      roadway device gives the place; a roads-layer envelope query there gives county, RouteID
@@ -240,7 +240,28 @@ def chain(records, route_hint=None):
 
 
 # ---------------------------------------------------------------- locate
-def locate(its_records, route, mm, direction, roads_records=None, chain_records=None, max_gap=3.0):
+def on_route(s, route):
+    """How a roads segment carries interstate `route`: (is_inventory side for that route, how) or None.
+    own: its RouteID is I-route. shared: I-route is in one of Route2-6, and that slot's inventory digit gives the side
+    (ways-of-working rule 3; live run 19 Dec 2026: I-85 NB MM 158 lies on I-40's RouteIDs 10000040068/10600040068).
+    number: a road of the same number coded in another class (I-74 in Forsyth is coded NC-74; live run 19 Dec)."""
+    d = decode(str(s.get("RouteID", "")))
+    if d.get("class") == "1" and d.get("number") == route: return d["is_inventory"], "own"
+    for k in (2, 3, 4, 5, 6):
+        try:
+            if str(s.get("Route%dClass" % k)) == "1" and int(s.get("Route%dNumber" % k) or -1) == route:
+                return str(s.get("Route%dInventory" % k)) in ("0", "8"), "shared"
+        except (TypeError, ValueError): pass
+    if d.get("number") == route and d.get("class") in ("2", "3"): return d["is_inventory"], "number"
+    return None
+
+
+def roads_where(route):
+    """Interstates, plus any road of the same number (a shared or differently coded stretch); URL-encoded for a GET."""
+    return "RouteClass='1'%%20OR%%20RouteID%%20LIKE%%20'___%05d___'" % route
+
+
+def locate(its_records, route, mm, direction, roads_records=None, chain_records=None, max_gap=3.0, box_ft=400):
     direction = norm_dir(direction)
     allp = anchors_for(its_records, route)
     A = [p for p in allp if p["kind"] != "OTHER" and p["position_ok"] and not any("misplaced" in f for f in p["flags"])]
@@ -261,29 +282,38 @@ def locate(its_records, route, mm, direction, roads_records=None, chain_records=
            "point": [round(pt[0], 6), round(pt[1], 6)], "point_method": how, "warnings": []}
     if res["anchor_gap_mi"] > max_gap:
         res["warnings"].append("nearest anchor is %.1f mi of signed miles away: position is approximate" % res["anchor_gap_mi"])
-    x, y = to_sp(best["lat"], best["lon"]); r = 400
+    x, y = to_sp(best["lat"], best["lon"]); r = box_ft; near_ft = max(NEAR_FT, round(box_ft * 1.45))  # the box's corner, plus margin
     # returnM=true: the segments come back with their measure at every vertex, so the anchor's own LRS can be read
     # off the line instead of guessed from segment midpoints (215 chars, still under the fetcher limit).
-    res["roads_url"] = ROADS_Q + "geometry=%d,%d,%d,%d&where=RouteClass='1'&outFields=RouteID,BeginMp1,EndMp1&returnM=true&f=json" % (x - r, y - r, x + r, y + r)
+    res["roads_url"] = ROADS_Q + "geometry=%d,%d,%d,%d&where=%s&outFields=*&returnM=true&f=json" % (x - r, y - r, x + r, y + r, roads_where(route))
     if roads_records is not None:
         # Use only segments near the anchor. A segment that crosses the printed box lies within ~570 ft of its centre;
         # anything past NEAR_FT came from a box larger than the one printed, or from a query whose location the server
         # ignored (unreadable geometry is answered statewide with no error; locating.md section 8). Say how many.
         near, far, far_on = [], 0, 0
         for s in roads_records:
-            if "_mpaths" in s and project_m(x, y, s["_mpaths"])[0] > NEAR_FT:
-                far += 1; far_on += decode(s["RouteID"]).get("number") == route
+            if "_mpaths" in s and project_m(x, y, s["_mpaths"])[0] > near_ft:
+                far += 1; far_on += on_route(s, route) is not None
             else: near.append(s)
         if far:
             res["warnings"].append("%d of %d roads segments lie more than %d ft from the anchor, outside the %d-ft box "
                                    "this tool prints: the box sent was larger or a different one, or the server ignored the location. "
-                                   "Only the %d near the anchor were used." % (far, len(roads_records), NEAR_FT, 2 * r, len(near)))
+                                   "Only the %d near the anchor were used." % (far, len(roads_records), near_ft, 2 * r, len(near)))
         roads_records = near
-        on = [s for s in roads_records if decode(s["RouteID"]).get("number") == route]
+        how_on = {id(s): on_route(s, route) for s in roads_records}
+        on = [s for s in roads_records if how_on[id(s)] and how_on[id(s)][1] != "number"]
+        if not on:
+            on = [s for s in roads_records if how_on[id(s)]]
+            if on: res["warnings"].append("no road coded I-%d near the anchor; a road numbered %d in another class is (%s): taken as I-%d, its RouteID and measure are that road's"
+                                          % (route, route, ", ".join(sorted({str(s["RouteID"]) for s in on})), route))
+        shared = sorted({str(s["RouteID"]) for s in on if how_on[id(s)][1] == "shared"})
+        if shared:
+            res["warnings"].append("I-%d runs on another route's RouteID here (shared pavement: %s); the RouteID and LRS are that route's, the side comes from I-%d's own slot"
+                                   % (route, ", ".join(shared), route))
         if not on and far_on:
             # Every I-n segment in the reply was far from this anchor: the reply was made for another box, not this one.
             res["warnings"].append("the roads reply is not for this anchor's box (none of its segments lies within %d ft of "
-                                   "%s): fetch this anchor's own box, roads_url above, and rerun" % (NEAR_FT, best["name"]))
+                                   "%s): fetch this anchor's own box, roads_url above, and rerun" % (near_ft, best["name"]))
         elif not on:
             res["warnings"].append("envelope at the anchor holds no I-%d segment: the anchor record may sit off the mainline; use a different anchor or a wider box" % route)
         else:
@@ -293,7 +323,7 @@ def locate(its_records, route, mm, direction, roads_records=None, chain_records=
             for tag, want_inv, sign in (("inventory", True, 1), ("opposite", False, -1)):
                 groups = {}
                 for s in on:
-                    if decode(s["RouteID"])["is_inventory"] == want_inv: groups.setdefault(s["RouteID"], []).append(s)
+                    if how_on[id(s)][0] == want_inv: groups.setdefault(s["RouteID"], []).append(s)
                 if not groups: continue
                 rng = {rid: (min(s["BeginMp1"] for s in ss), max(s["EndMp1"] for s in ss)) for rid, ss in groups.items()}
                 if all("_mpaths" in s for ss in groups.values() for s in ss):
@@ -416,7 +446,7 @@ def cmd_urls(a):
            "chain_last_segments": ROADS_Q + "where=RouteName='I-%d'+AND+EndMp1=MaxMp1&outFields=RouteID,MaxMp1,EndFeatureID&returnGeometry=false&f=json" % r}
     if a.lat is not None:
         x, y = to_sp(a.lat, a.lon); d = a.half_ft
-        out["roads_envelope"] = ROADS_Q + "geometry=%d,%d,%d,%d&where=RouteClass='1'&outFields=RouteID,BeginMp1,EndMp1&returnM=true&f=json" % (x - d, y - d, x + d, y + d)
+        out["roads_envelope"] = ROADS_Q + "geometry=%d,%d,%d,%d&where=%s&outFields=*&returnM=true&f=json" % (x - d, y - d, x + d, y + d, roads_where(r))
     # Near a block edge the nearest anchor is often in the next block (MM 39.9 -> the Exit 40 camera is I26-40E, not
     # I26-3*), so ask for the neighbouring block too when the target is within 1 mile of the edge.
     if a.mm is not None and a.mm >= 10:
@@ -691,6 +721,21 @@ def cmd_selftest(_):
     check("MM 39.9 also queries the next name block (I26-4*), where the Exit 40 camera is", "I26-4%25'" in buf.getvalue())
     check("envelope query asks for measures (returnM=true)", "returnM=true" in u and "returnGeometry=false" not in u)
     check("envelope query fits the fetcher (%d <= %d)" % (len(u), FETCHER_MAX), len(u) <= FETCHER_MAX)
+    # shared and differently coded stretches (live run 19 Dec 2026: I-85 on I-40's RouteIDs in Alamance; I-74 coded NC-74 in Forsyth)
+    sh_inv = {"RouteID": "10000040001", "Route2Class": "1", "Route2Number": "85", "Route2Inventory": "0"}
+    sh_opp = {"RouteID": "10600040001", "Route2Class": "1", "Route2Number": "85", "Route2Inventory": "6"}
+    check("on_route: I-85 in I-40's Route2 slot counts as I-85, the side from the slot's own inventory digit",
+          on_route(sh_inv, 85) == (True, "shared") and on_route(sh_opp, 85) == (False, "shared") and on_route(sh_inv, 40) == (True, "own"))
+    check("on_route: NC-74 counts for I-74 only as 'number', and US-1 never for I-40",
+          on_route({"RouteID": "30000074067"}, 74) == (True, "number") and on_route({"RouteID": "20000001092"}, 40) is None)
+    check("the roads box asks for interstates and any road of the route's number, with every field (Route2-6)",
+          "where=RouteClass='1'%20OR%20RouteID%20LIKE%20'___00040___'" in u and "outFields=*" in u)
+    # a box that holds only I-40 pieces carrying I-85 still locates I-85 (the anchor and measure from the saved I-40 reply)
+    rM = [dict(s_, Route2Class="1", Route2Number="85", Route2Inventory=("0" if s_["RouteID"][2] == "0" else "6")) for s_ in f("measured_2026-11-05/roadsM_S1_I40_289M_WADE.json")]
+    its85 = [dict(d_, Name=str(d_.get("Name", "")).replace("I40", "I85")) for d_ in f("its_I40.json")]
+    r85 = locate(its85, 85, 289, "EB", rM)
+    check("locate: an I-85 point on I-40's pavement gives I-40's RouteID and measure, with a shared-pavement warning",
+          bool(rM) and (r85.get("lrs") or {}).get("inventory", {}).get("RouteID", "").startswith("100000400") and any("shared pavement" in w for w in r85["warnings"]))
     print("SELFTEST " + ("PASSED" if ok else "FAILED")); sys.exit(0 if ok else 1)
 
 

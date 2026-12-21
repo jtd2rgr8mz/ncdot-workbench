@@ -375,12 +375,13 @@ dialog {
   <p>Each numbered entry is one incident, laid out as in the Shift Update Template. Entries are numbered by their place in the log, as in v32: an empty log starts at #1, and removing an entry closes the gap. Every value you enter is kept in the incident’s <strong>chronology</strong>, so later changes add to the record instead of replacing it. The start time and “Detected via” are the incident’s detection. Lanes, queue, special conditions and ICM fields are logged when you enter them; the first lanes and queue values count as the situation at the start time. A correction made within two minutes, with nothing else entered in between, changes that value instead of adding another. Lanes closing or reopening are always kept as a new step, however soon they follow; to correct one, edit or delete it in the chronology. Reopened and cleared times are logged at the times you type.</p>
   <p><strong>Compose</strong> shows the Shift Update, with the template’s wording, sections and error markers. The queue reported is the maximum observed (SOP 14.2.8). If a value you entered later is lower, the line shows the maximum next to the Queue field. An entry with nothing filled in yet stays blank and quiet: it is left out of the Shift Update, the chronologies and the Mini-Update until something is entered. An entry may stay unfilled until you are ready: missing values are not marked until you press Compose, Copy or Mark update published, and until then the live Shift Update shows ___ for what is missing. A wrong value you have moved on from (an ATMS number of the wrong length, say) is marked at once. After Compose, red marks what the Shift Update needs; yellow marks what is optional or not entered yet; a line under the entry lists what needs attention. After a reload, missing values are quiet again until the next Compose. The field you are in is never marked.</p>
   <p><strong>Chronology</strong> (on each entry) lists every entry with its time. Edit or delete one there, or log an update at another time, including the lanes and shoulders diagram and notes. The output buttons show the chronology as an account of each incident (one entry, or all), what was logged since the update was last marked published, and a Mini-Update draft.</p>
-  <p><strong>Lanes over the whole incident.</strong> The Shift Update reports the highest travel-lane closure on record, even after the vehicles are on the shoulder. When a later lanes entry shows no travel lane closed, that time is taken as the lanes reopened time; a time you type there replaces it. An incident that only ever affected a shoulder or ramp is treated as before. If a closure was entered by mistake, edit or delete it in the chronology.</p>
+  <p><strong>Lanes over the whole incident.</strong> The Shift Update reports the highest travel-lane closure on record, even after the vehicles are on the shoulder. When a later lanes entry shows no travel lane closed, that time is taken as the lanes reopened time; a time you type there replaces it. An incident that only ever affected a shoulder or ramp is treated as before. If a closure was entered by mistake, edit or delete it in the chronology. <strong>Lanes reopened</strong> opens the travel lanes; a shoulder marked closed on the diagram stays closed until the incident is <strong>Cleared</strong>, which opens everything, shoulders included. Lane counts typed in the line and the diagram drawn afterwards for the same closure are one entry: the diagram fills in which lanes, at the time the counts were logged.</p>
   <p><strong>Later updates.</strong> When the lanes, shoulders or queue change after the first report, the incident’s line ends with “Updates:” and each change with its time, so a closure that opens and closes again shows. Untick “Later updates” on the entry to leave it out.</p>
   <p><strong>Include in Shift Update.</strong> Details on record that the template’s wording leaves out (lane positions, shoulders, weather, road condition, current queue, notes, the snapshot’s reference point) appear as checkboxes on the entry. Apart from “Later updates”, only the ticked ones are added to that incident’s line.</p>
   <p>Times: type digits (1435, 2:35 PM, 9p), or use − and + (or the up and down arrow keys) to move a minute at a time; on an empty time either button enters the time now. Lanes step by one and the queue by a quarter mile. A typed time is placed on the date nearest the incident’s latest entry. Everything is saved in this browser automatically; use Export to keep a copy or hand the shift over. Every tab or window with this page open shares that one saved log, and a change in one shows in the others. <strong>New shift</strong> removes the cleared entries, keeps the open ones with their history, and sets the shift date to today; <strong>Clear All</strong> removes every entry and also sets today’s date. Those two, and removing or clearing an entry, can be undone for 15 seconds.</p>
-  <p><strong>County and exit.</strong> Once a route is entered, the county list shows that route’s counties (the exit list, plus NCDOT’s road data when it can be reached); “All counties…” shows the rest. A chosen exit narrows the counties to its own and fills the county. A county you choose first narrows the exit list. Where only one value is possible the page fills it, says so under the entry, and you should check it. A county you choose is kept, unless you then pick an exit listed in another county, which sets that exit’s county. A county that disagrees with the exit is flagged.</p>
-  <p><strong>Location snapshot</strong> (on each entry) asks NCDOT’s public map services for a reference point at the exit or cross street, then lists coordinates, the road measure, nearby structures, cameras and message signs, and draws a map you can download: a transportation map with shaded relief, NCDOT's roads by class (Interstate, US, NC, State road, ramp) with route shields and road names, the entry's route highlighted with its direction of travel, county lines, the cameras, message signs and bridges in view, a pop-up box with the entry's route, place, lanes and detection time, a locator inset about 8 miles across, a scale bar and a legend. The point is the interchange or crossing, not the verified incident position. It is taken from NCDOT’s ramp names where they give the exit number, otherwise from where the cross road crosses the route; where there are several places you pick one, and where there is none you can type coordinates. The map is framed to the ramps around the point and labels one bridge, camera and message sign as references; set Special location to Bridge before taking it to label the bridges at the point. Once taken, a small view stays on the entry; click it, or Open, to see it in full. The map image is kept in this browser, not in an Export. It needs a connection to gis11.services.ncdot.gov; the shaded relief comes from USGS (elevation.nationalmap.gov) or Esri (services.arcgisonline.com), and local streets and water from Esri, and the map says when they could not be reached. The log itself works without any of them.</p>
+  <p><strong>County and exit.</strong> Once a route is entered, the county list shows that route’s counties (the exit list, plus NCDOT’s road data when it can be reached); “All counties…” shows the rest. A chosen exit narrows the counties to its own and fills the county. A county you choose first narrows the exit list. Where only one value is possible the page fills it, says so under the entry, and you should check it. A county you choose is kept, unless you then pick an exit listed in another county, which sets that exit’s county. A county that disagrees with the exit is flagged. Interstates have a stored exit list. For a US or NC route (US 1, US 64, NC 540 …) the page reads the signed exits from NCDOT’s exit table (2022 data) the first time the route is entered and keeps them in this browser; until NCDOT answers, or where it lists no numbered exit, the exit is typed. That list never narrows the counties and never fills an exit from the county alone, because a US or NC route also runs where it has no exits.</p>
+  <p><strong>Location in words.</strong> Type a location the way you would say it in the box above the log, such as “US-1 S at Tryon Road”, “I-40 E approaching Gorman St”, “I40 WB before Lake Wheeler Rd, Wake Co” or “from Ten Ten Rd towards Tryon Rd on US-1”, and press Enter or Fill new entry. A new entry gets the route (a second route after “/” is the dual route), direction, county, exit and cross street the words name; the exit is then found from the cross street exactly as when you type it, so only where one listed exit fits. The page reads a fixed set of words, not free speech: routes (I-40, US 1, NC-54, US 70 BUS, US 19E), directions (N, NB, northbound, Inner Loop, both directions), at, near, approaching, towards, past, between, from … to, Exit 98A, MM 293, and “… County”. What the words leave open stays open: “heading towards Tryon Road” names no direction, so you choose it. On an interstate, “from X towards Y” gives the direction from the order of the two exits. Under the entry the page says how it read the words and what it filled; check it, then press OK.</p>
+  <p><strong>Location snapshot</strong> (on each entry) asks NCDOT’s public map services for a reference point at the exit or cross street, then lists coordinates, the road measure, nearby structures, cameras and message signs, the truck restrictions NCDOT records within 3 miles (truck ordinances, light-traffic roads, posted bridges, pipes and culverts: check them before sending trucks on a detour), and draws a map you can download: a transportation map with shaded relief, NCDOT's roads by class (Interstate, US, NC, State road, ramp) with route shields and road names, the entry's route highlighted with its direction of travel, county lines, the cameras, message signs and bridges in view, a pop-up box with the entry's route, place, lanes and detection time, a locator inset about 8 miles across, a scale bar and a legend. The point is the interchange or crossing, not the verified incident position. It is taken from NCDOT’s ramp names where they give the exit number, otherwise from where the cross road crosses the route; where there are several places you pick one, and where there is none you can type coordinates. Where NCDOT codes part of an interstate under an NC or US route of the same number (I-74 in Forsyth is coded NC 74), those pieces are used only when the interstate’s own give no point, and the snapshot says so. The map is framed to the ramps around the point and labels one bridge, camera and message sign as references; set Special location to Bridge before taking it to label the bridges at the point. Once taken, a small view stays on the entry; click it, or Open, to see it in full. The map image is kept in this browser, not in an Export. It needs a connection to gis11.services.ncdot.gov; the shaded relief comes from USGS (elevation.nationalmap.gov) or Esri (services.arcgisonline.com), and local streets and water from Esri, and the map says when they could not be reached. The log itself works without any of them.</p>
   <p>Exit hints and the exit list come from the NC interstate exit lists snapshot built into this file (Wikipedia, retrieved 2026-11-04; mile markers of I-73 exit 70 and I-795 exits 20 and 22 corrected from NCDOT road data on 2026-12-07, and of I-85 from Orange to Warren and I-295 in Cumberland corrected to NCDOT's mile-marker signs on 2026-12-14). They are a cross-check, not a live closure feed.</p>
   <p><strong>Exit list.</strong> With an interstate route chosen, “near Exit” is a list in travel order for the direction you pick. Closed or unopened exits, and exits whose notes say there is no exit for that direction of travel, are hidden with a count (tick “show” to see them). Choosing an exit fills the county. Pick “Other exit…” to type one. For I-40 the shared I-85 exits (I-85 numbering, 131 to 163) are listed in their own group.</p>
   <p><strong>Directions.</strong> One- and two-digit interstates offer only their own axis (even numbers east/west, odd north/south; I-26 is east/west), plus Both Directions. Inner/Outer Loop is offered only for I-277 and I-485 (SOP 14.3.8). Other routes offer the four compass directions, Both Directions, Inbound and Outbound. A value already stored that the route does not allow stays visible and is flagged.</p>
@@ -654,8 +655,10 @@ function fold(inc){
       noteLanes(s,ev);
     }
     else if(ev.type==="queue"){ if(p.queue!=null){s.queue=p.queue; var qn=parseFloat(p.queue); if(p.queue!==""&&!isNaN(qn)&&(s.maxQueue===""||qn>parseFloat(s.maxQueue)))s.maxQueue=p.queue;} }
-    else if(ev.type==="reopened"){ s.reopenedAt=ev.at; s.autoReopen=false; if(s.status!=="cleared")s.status="reopened"; }
-    else if(ev.type==="cleared"){ s.clearedAt=ev.at; s.status="cleared"; }
+    else if(ev.type==="reopened"){ s.reopenedAt=ev.at; s.autoReopen=false; if(s.status!=="cleared")s.status="reopened";
+      /* 19 Dec, Austin: reopening the lanes opens the travel lanes; a shoulder marked closed stays closed until it is cleared */
+      if(s.layout)s.blocked=cleanBlocked(s.layout,s.blocked).filter(function(k){return k==="LS"||k==="RS";}); }
+    else if(ev.type==="cleared"){ s.clearedAt=ev.at; s.status="cleared"; s.blocked=[]; }   /* clearing resolves everything, shoulders too */
     else if(ev.type==="cond"){ Object.keys(p).forEach(function(k){if(k==="weather"||k==="road")s.wx[k]=p[k];else s.cond[k]=!!p[k];}); }
     else if(ev.type==="icm"){ Object.keys(p).forEach(function(k){s.icm[k]=p[k];}); }
   });
@@ -664,7 +667,26 @@ function fold(inc){
 
 /* ======================= exit lookup (from the exit-list snapshot) ======================= */
 var IDX=JSON.parse($("#exit-index").textContent);
-function routeKey(r){if(r.prefix!==INTERSTATE_PREFIX||!r.number)return null;var k="I-"+parseInt(r.number,10);if(r.suffix==="BUS")k+=" BUS";return k;}
+function routeKey(r){
+  if(!r.number)return null;
+  if(r.prefix===INTERSTATE_PREFIX){var k="I-"+parseInt(r.number,10);if(r.suffix==="BUS")k+=" BUS";return k;}
+  return liveExitKey(r);
+}
+/* ---- exits of US and NC routes (18 Dec 2026, Austin: "Exits are still not populating for like US-1 N or S") ----
+   The stored exit list (data/exit_index.json) holds interstates only, so a US or NC freeway (US 1, US 64, NC 540 ...) had
+   no exit list at all. Their exits are read from NCDOT's exit table (NCDOT_HighwayExitsER on ArcGIS Online, Q3 2022 data)
+   the first time a route is entered, and kept in this browser, so the list is there offline afterwards. A route's key names
+   NCDOT's qualifier the way the interstate keys do ("US-1", "US-70 BUS", "NC-540": a toll road or expressway is the
+   numbered route itself). IDX.live marks the keys that came this way: such a list is NCDOT's signed exits, not a complete
+   account of the route (a US route also has counties and crossings with no exit), so it never narrows the county list
+   and never fills an exit in from the county alone. */
+var QUAL_KEY={"1":" ALT","2":" BYP","5":"E","6":"W","7":" CONN","8":" TRK","9":" BUS"};
+function liveExitKey(r){
+  var q=routeQualifier(r.suffix);
+  if(!/^(US|NC)$/.test(r.prefix||"")||!r.number||q==null)return null;
+  return r.prefix+"-"+parseInt(r.number,10)+(QUAL_KEY[q]||"");
+}
+IDX.live={};
 function isBadRow(row){var f=row[6]||"";return f.indexOf("c")>=0||f.indexOf("u")>=0;}
 /* Rows that match the typed exit on the route itself AND in a shared stretch (I-40 exit 131 vs I-85 exit 131) are both returned;
    a stored exitKey (route|county) picks one. (Fix for the 2026-11-05 finding: closed I-40 rows 131 and 153 hid the real I-85 exits.) */
@@ -687,7 +709,8 @@ function lookupExit(inc){
 }
 /* ---- exit list in travel order, narrowed by direction of travel ---- */
 function routePairs(inc){
-  var out=[];[inc.base].concat(inc.base.conc).forEach(function(r){var k=routeKey(r);if(k)out.push({key:k,r:r});});return out;
+  /* an interstate always has an exit list; a US or NC route has one only where NCDOT's exit table lists exits on it */
+  var out=[];[inc.base].concat(inc.base.conc).forEach(function(r){var k=routeKey(r);if(k&&(r.prefix===INTERSTATE_PREFIX||(IDX.routes[k]||[]).length))out.push({key:k,r:r});});return out;
 }
 function travelOf(r){var m=/^(North|South|East|West)/.exec(r.direction||"");return m?m[1].charAt(0):"";}
 function axisOf(d){return (d==="N"||d==="S")?"NS":"EW";}
@@ -1356,6 +1379,8 @@ function saveEvForm(){
     else addEventTo(inc,t,at,patch,text);
   }
   mergeDuplicates(inc);
+  var jn=lastJoins.filter(function(x){return x.from!==x.to;})[0];
+  if(jn)bar("The diagram fills in the lanes entry of "+atTime(jn.to,S.fmt24)+" (same closure, now with which lanes) instead of a second entry at "+atTime(jn.from,S.fmt24)+".",[],false,8000);
   ui.form=null; ui.ld=null; touch(true);
 }
 function collectPatchEdit(ev,stNow){  // editing a conditions/ICM entry: re-read every box and keep only values that differ from "before this entry"
@@ -1431,13 +1456,45 @@ function roads(where,fields,geom){return query(ROADS+"0",{where:where,outFields:
 /* q: NCDOT's RouteQualifier ("0" the route itself, "9" its Business route, ...); a Business or other qualified route is a
    road of its own, so the route and its qualified routes are never mixed (before 4 Dec any qualifier matched) */
 function onRoute(cls,num,q){
-  var f=["Route"]; if(cls!=="4")f=f.concat(["Route2","Route3","Route4"]); q=q||"0";
+  var f=["Route"]; if(cls!=="4")f=f.concat(["Route2","Route3","Route4","Route5","Route6"]); q=q||"0";   /* Route5-6 since 19 Dec (L113); read live 19 Dec they hold ramps only */
   return f.map(function(p){return "("+p+"Class='"+cls+"' AND "+p+"Number='"+num+"' AND "+p+"Qualifier='"+q+"')";}).join(" OR ");
 }
 var QUAL_WORDS={BUS:"9",BUSINESS:"9",ALT:"1",ALTERNATE:"1",BYP:"2",BYPASS:"2",CONN:"7",CONNECTOR:"7",CTR:"7",TRK:"8",TRUCK:"8"};
 function qualLabel(q){for(var k in ROUTE_QUALIFIER)if(k&&ROUTE_QUALIFIER[k]===q&&q!=="0")return suffixText(k);return "";}
 /* why NCDOT has no such route where operators and camera names still use it (read 4 Dec 2026) */
 var RETIRED={"2|70|9|092":"NCDOT changed US 70 Business between I-40 and I-42 to US 70 on 10 Feb 2025; camera names there still say US70BUS"};
+/* the signed exits NCDOT's exit table lists on a route, as exit-list rows [exit, "", county code, destinations, road – destinations, "", ""]
+   (18 Dec 2026). The table has a row per carriageway (RouteID inventory digit) and per county; one row per exit and county
+   is kept. An exit with no number (651 of the table's 2,544 rows, read 18 Dec) cannot be chosen by number and is left out.
+   ExitName is the sign text ("Tryon Road", "NC-55, Apex, Holly Springs, Fuquay-Varina", "New Hill, Jordan Lake"): its
+   leading parts that name a road (a route number, or a name ending in a street word) are the road the exit serves; the
+   rest are destinations. A part beginning "To" is a destination. */
+var STREET_WORD=/\b(Road|Rd|Street|St|Avenue|Ave|Boulevard|Blvd|Parkway|Pkwy|Drive|Dr|Highway|Hwy|Lane|Ln|Way|Freeway|Fwy|Expressway|Expy|Pike|Trail|Circle|Court|Extension|Ext|Bypass|Loop|Connector|Beltline)\.?$/i;
+function signParts(name){
+  var parts=String(name||"").split(/\s*,\s*/).filter(Boolean), roads=[];
+  while(parts.length&&!/^To\b/i.test(parts[0])&&(/^(I|US|NC|SR)-\d/.test(parts[0])||STREET_WORD.test(parts[0])))roads.push(parts.shift().replace(/^(US|NC|SR)-(?=\d)/,"$1 "));
+  return {roads:roads,rest:parts.map(function(p){return p.replace(/\b(US|NC|SR)-(?=\d)/g,"$1 ");})};
+}
+function exitOrder(a,b){var x=parseInt(a[0],10),y=parseInt(b[0],10);return x-y||(a[0]<b[0]?-1:a[0]>b[0]?1:0)||a[2]-b[2];}
+async function exits(prefix,num,suffix){
+  var q=routeQualifier(suffix), n=parseInt(num,10); if(!CLS[prefix]||!n||q==null)return [];
+  var where="RouteID LIKE '"+CLS[prefix]+q+"_"+("0000"+n).slice(-5)+"___'", feats=[];
+  for(var off=0;;off+=1000){
+    var ctl=new AbortController(),timer=setTimeout(function(){ctl.abort();},20000),j;
+    try{j=await (await fetch(EXITS,{method:"POST",body:new URLSearchParams({f:"json",where:where,outFields:"OBJECTID,RouteID,ExitNumber,ExitName",returnGeometry:"false",orderByFields:"OBJECTID",resultOffset:String(off),resultRecordCount:"1000"}),signal:ctl.signal})).json();}finally{clearTimeout(timer);}
+    if(j.error)throw new Error(j.error.message||"NCDOT exit table error");
+    feats=feats.concat(j.features||[]); if(!j.exceededTransferLimit||!(j.features||[]).length)break;
+  }
+  var seen={},rows=[];
+  feats.forEach(function(f){
+    var a=f.attributes, ex=String(a.ExitNumber||"").trim().toUpperCase(), cc=parseInt(String(a.RouteID||"").slice(8),10);
+    if(!/^\d/.test(ex)||!cc)return;
+    var k=ex+"|"+cc, s=signParts(a.ExitName), row=seen[k];
+    if(!row){row=seen[k]=[ex,"",cc,"","","",""];rows.push(row);}
+    if(!row[3]&&!row[4]){if(s.roads.length)row[4]=s.roads.join(" / ")+(s.rest.length?" \u2013 "+s.rest.join(", "):"");else row[3]=s.rest.join(", ");}
+  });
+  return rows.sort(exitOrder);
+}
 async function counties(prefix,num,suffix){
   var j=await call(ROADS+"0/query",{where:onRoute(CLS[prefix],parseInt(num,10),routeQualifier(suffix)),outFields:"LocCntyCode",returnGeometry:false,returnDistinctValues:true});
   return j.features.map(function(f){return parseInt(f.attributes.LocCntyCode,10);}).filter(Boolean);
@@ -1498,12 +1555,12 @@ function crossNames(text,skip,bare){
    on I-40 in Guilford it even reads NB on the westbound side). So the side is read from the inventory digit of the slot
    that holds the operator's route: 0 or 8 = north/east side, 4, 6 or 9 = south/west side; a two-way piece carries both.
    Direction is used only when no slot names the route. */
-var SIDE_FIELDS="RouteID,Direction,TravelDirection,LocCntyCode,RouteClass,RouteName,Route2Class,Route2Number,Route2Qualifier,Route2Inventory,Route3Class,Route3Number,Route3Qualifier,Route3Inventory,Route4Class,Route4Number,Route4Qualifier,Route4Inventory";
+var SIDE_FIELDS="RouteID,Direction,TravelDirection,LocCntyCode,RouteClass,RouteName,Route2Class,Route2Number,Route2Qualifier,Route2Inventory,Route3Class,Route3Number,Route3Qualifier,Route3Inventory,Route4Class,Route4Number,Route4Qualifier,Route4Inventory,Route5Class,Route5Number,Route5Qualifier,Route5Inventory,Route6Class,Route6Number,Route6Qualifier,Route6Inventory";
 var CLASS_LABEL={"1":"I-","2":"US ","3":"NC ","4":"SR "};
 function routeSide(a,cls,num,q){
   var r=String(a.RouteID||""); a._inv=null; a._shared="";
   if(/^\d{11}$/.test(r)&&r[0]===cls&&r[1]===q&&parseInt(r.slice(3,8),10)===num){a._inv=r[2];return;}
-  for(var k=2;k<=4;k++){var p="Route"+k;
+  for(var k=2;k<=6;k++){var p="Route"+k;
     if(String(a[p+"Class"])===cls&&parseInt(a[p+"Number"],10)===num&&String(a[p+"Qualifier"]==null?"0":a[p+"Qualifier"])===q&&a[p+"Inventory"]!=null){
       a._inv=String(a[p+"Inventory"]);
       if(/^\d{11}$/.test(r))a._shared=(CLASS_LABEL[r[0]]||"")+parseInt(r.slice(3,8),10)+(r[1]!=="0"?qualLabel(r[1]):"");
@@ -1517,7 +1574,24 @@ function onSide(a,dir){
 }
 /* o: {prefix,num,suffix,dir:"N|E|S|W|",county:code 1-100,exit,cross:[text,...],lat,lon}
    returns a point, or {choices:[points]} when a cross road meets the route in several places */
+/* An interstate NCDOT codes, in part, under a US or NC route of the same number (19 Dec 2026, ledger L113; found by the
+   skill's live runs and read live 19 Dec: in Forsyth I-74 has 66 pieces of its own, 10000074034/10600074034, and 13 more
+   miles coded NC 74, 30000074034/30600074034, LRS 0-12.96, with no I-74 in any Route2-6 slot). Those pieces are not the
+   interstate's in the roads layer, so a cross street or typed point on them found nothing. They are used only when the
+   interstate's own pieces give no answer, and the entry then says so: the same number can also be a road of its own
+   (NC 540 beyond I-540 in Wake), so they are never mixed in first. */
 async function locate(o){
+  var first,err=null;
+  try{first=await locateOn(o,false);}catch(e){err=e;}
+  if(CLS[o.prefix]!=="1"){if(err)throw err;return first;}
+  if(!err&&!(first.typed&&nearest(first,first.main.length?first.main:first.all).d>ON_ROUTE_FT))return first;
+  var second;
+  try{second=await locateOn(o,true);}catch(e){second=null;}
+  if(second&&second.numbered&&(!second.typed||nearest(second,second.main.length?second.main:second.all).d<=ON_ROUTE_FT))return second;
+  if(err)throw err;
+  return first;
+}
+async function locateOn(o,numbered){
   var cc=("00"+o.county).slice(-3), cls=CLS[o.prefix], q=routeQualifier(o.suffix), qq=q, num=parseInt(o.num,10);
   var self=(o.prefix==="I-"?"I-":o.prefix+" ")+num+qualLabel(q);
   var all=paths(await roads("("+onRoute(cls,num,q)+") AND LocCntyCode='"+cc+"'",SIDE_FIELDS,true)), note="";
@@ -1530,8 +1604,15 @@ async function locate(o){
       note="NCDOT's roads layer has no "+self+" in this county"+(why?" ("+why+")":"")+", so the point was found on "+plain+".";self=plain;}
   }
   all.forEach(function(l){routeSide(l.a,cls,num,qq);});
+  if(numbered){
+    var n5=("0000"+num).slice(-5), extra=paths(await roads("(RouteID LIKE '2"+qq+"_"+n5+"___' OR RouteID LIKE '3"+qq+"_"+n5+"___') AND LocCntyCode='"+cc+"'",SIDE_FIELDS,true));
+    if(!extra.length)throw new Error("no same-number pieces");
+    var ids=[]; extra.forEach(function(l){var r=String(l.a.RouteID||"");l.a._inv=r[2];l.a._shared=ridName(r);if(ids.indexOf(r)<0)ids.push(r);});
+    all=all.concat(extra);
+    note=(note?note+" ":"")+"Found on NCDOT pieces coded "+ridName(ids[0])+" ("+ids.join(", ")+"): NCDOT codes part of "+self+" in this county under that number, and "+self+"'s own pieces gave no answer here. Check that the road is "+self+".";
+  }
   var same=all.filter(function(l){return o.dir&&onSide(l.a,o.dir);}), main=same.length?same:all;
-  function point(p,method){return {x:p.x,y:p.y,method:method,main:main,all:all,county:cc,routeNote:note,dir:same.length?o.dir:""};}
+  function point(p,method){return {x:p.x,y:p.y,method:method,main:main,all:all,county:cc,routeNote:note,dir:same.length?o.dir:"",numbered:!!numbered};}
   if(o.lat!=null){
     var g=await call("Utilities/Geometry/GeometryServer/project",{inSR:4326,outSR:2264,geometries:JSON.stringify({geometryType:"esriGeometryPoint",geometries:[{x:o.lon,y:o.lat}]})});
     var tp=point(g.geometries[0],"coordinates typed by the operator"); tp.typed=true; tp.self=self; return tp;
@@ -1618,6 +1699,16 @@ async function nearby(path,pt,r,fields){
    events (run 16 Dec), and Return Route agreed with Identify on all of them (15 Dec), so no tool job is needed. Beyond
    100 ft the point is not on the route: it is not placed and no measure is given; the pin itself is never moved. */
 var ON_ROUTE_FT=100;
+/* The carriageway named when the entry gives no direction (19 Dec 2026, L113; the skill's live run 8 printed I-440 WB as NB):
+   on shared pavement the piece's Direction field is the recorded route's (I-87's NB on the I-440 westbound side), so the
+   side comes from the slot's inventory digit, named with the letter the route's own pieces on that side carry. */
+function sideWord(all,a){
+  if(a._inv==null||!a._shared)return a.Direction;
+  var inv="08".indexOf(a._inv)>=0, n={};
+  (all||[]).forEach(function(l){var b=l.a;if(b._shared||b._inv==null||("08".indexOf(b._inv)>=0)!==inv||!/^[NSEW]B$/.test(b.Direction||""))return;n[b.Direction]=(n[b.Direction]||0)+1;});
+  var best=Object.keys(n).sort(function(x,y){return n[y]-n[x];})[0];
+  return best||(inv?"inventory-side":"opposite-side");
+}
 async function describe(pt){
   var rec={x:Math.round(pt.x*10)/10,y:Math.round(pt.y*10)/10,method:pt.method,missing:[]};
   if(pt.routeNote)rec.routeNote=pt.routeNote;
@@ -1626,7 +1717,7 @@ async function describe(pt){
   var gs=[{x:pt.x,y:pt.y}].concat(place?[{x:on.x,y:on.y}]:[]);
   var geo=await call("Utilities/Geometry/GeometryServer/project",{inSR:2264,outSR:4326,geometries:JSON.stringify({geometryType:"esriGeometryPoint",geometries:gs})});
   rec.lon=Math.round(geo.geometries[0].x*1e6)/1e6; rec.lat=Math.round(geo.geometries[0].y*1e6)/1e6;
-  if(on.a){rec.offsetFt=Math.round(on.d);rec.lrs=Math.round(on.m*100)/100;rec.carriageway=pt.dir?pt.dir+"B":on.a.Direction;if(on.a._shared)rec.measureRoute=on.a._shared;}
+  if(on.a){rec.offsetFt=Math.round(on.d);rec.lrs=Math.round(on.m*100)/100;rec.carriageway=pt.dir?pt.dir+"B":sideWord(pt.all,on.a);if(on.a._shared)rec.measureRoute=on.a._shared;}
   if(place){var g1=geo.geometries[1]||{};
     rec.placed={route:pt.self,routeId:String(on.a.RouteID||""),milepost:Math.round(on.m*1000)/1000,ft:Math.round(on.d),x:Math.round(on.x*10)/10,y:Math.round(on.y*10)/10,
       lat:g1.y==null?null:Math.round(g1.y*1e6)/1e6,lon:g1.x==null?null:Math.round(g1.x*1e6)/1e6};}
@@ -1641,6 +1732,7 @@ async function describe(pt){
     rec.structures=list.slice(0,6);
     marks=marks.concat(list);
   });
+  await part("truck restrictions",async function(){rec.trucks=await trucksNear(pt);});
   await part("cameras and message signs",async function(){
     var j=await nearby("NCDOT_ITSDevices/NCDOT_ITSDevices/MapServer/0",pt,8000,"Name,LocationDescr,DeviceType");
     var list=j.filter(function(f){return f.geometry;}).map(function(f){var a=f.attributes;return {no:a.Name,type:a.DeviceType,where:a.LocationDescr,ft:Math.round(Math.hypot(f.geometry.x-pt.x,f.geometry.y-pt.y)),x:f.geometry.x,y:f.geometry.y};}).sort(function(a,b){return a.ft-b.ft;});
@@ -1649,6 +1741,81 @@ async function describe(pt){
     marks=marks.concat(rec.cameras,rec.signs);
   });
   return {rec:rec,marks:marks};
+}
+/* ---- truck restrictions near the incident (18 Dec 2026, ledger L106; ways-of-working rules 18 and 19) ----
+   For the operator who sets up a detour or alternate route: NCDOT's records of where trucks may not go, read live within
+   TRUCK_MI of the reference point. This is the log's own lookup (the workbench and the skill keep their own; none needs
+   another). Sources, read 18 Dec 2026: NCDOT's truck restriction ordinances (ArcGIS Online "NCTN Truck Restricted Routes":
+   weight limits, trailer length limits, no through trucks; one restricted to certain lanes is named as such);
+   light-traffic roads (gis11 RoadData 9 Posted Routes: axle weights over 13,000 lb prohibited, G.S. 20-118(b)(4));
+   RoadData 13 truck network codes 2, 3, 4 (prohibited; 3 at certain times; none occur statewide on 17 Dec, read);
+   bridges, pipes, culverts, tunnels and other structures posted under 40 tons for a tractor-trailer or closed
+   (NCDOT_Structures 0, 1, 2, 4, 7). TRUCK_MI = 3 mi, the first detour search window (diversion method, SOP ch. 6-7).
+   A record within TRUCK_AT_FT of the point is "at the incident". Turn radii are in no NCDOT layer.
+   Low clearances (20 Dec 2026, ledger L115): a bridge, railroad or other structure over a road with less than 13 ft 6 in
+   under it (G.S. 20-116(c)), from NCDOT's statewide routing source of 2 Mar 2021 (gis11 NCDOTApp_PIMSPub/
+   NCDOT_PIMSNetworkSourceUploaded layer 3, MIN_VERT_UND_CLR, with the road beneath in UNDERRTE_I; rows over water, with no
+   road beneath, are left out). It is the only clearance NCDOT's servers hold (every service's fields read 20 Dec). */
+var TRUCK_MI=3, TRUCK_AT_FT=300, TRUCK_LIST=5, POST_TTST=40;
+var NCTN="https://services.arcgis.com/NuWFvHYDMVmmxMeM/ArcGIS/rest/services/NCTN_Truck_Restricted_Routes_View/FeatureServer/0/query";
+var STRUCT_KINDS=[[0,"bridge"],[1,"pipe"],[2,"culvert"],[4,"tunnel"],[7,"structure"]];
+var LOW_CLR="NCDOTApp_PIMSPub/NCDOT_PIMSNetworkSourceUploaded/MapServer/3", LEGAL_FT=13.5, LOW_CLR_DATE="2 Mar 2021";
+function feetInches(v){var f=Math.floor(v),i=Math.round((v-f)*12);return i===12?(f+1)+" ft":f+" ft "+i+" in";}
+var TRUCK_NET={2:"Parkway, trucks prohibited",3:"trucks prohibited during specific periods",4:"trucks prohibited"};
+async function nctnNear(pt,r){
+  var out=[];
+  for(var off=0;;off+=1000){
+    var ctl=new AbortController(),timer=setTimeout(function(){ctl.abort();},20000),j;
+    var body=new URLSearchParams({f:"json",where:"1=1",geometry:[pt.x-r,pt.y-r,pt.x+r,pt.y+r].join(","),geometryType:"esriGeometryEnvelope",inSR:"2264",outSR:"2264",
+      spatialRel:"esriSpatialRelIntersects",outFields:"ORDINANCE,ROUTE,GIS_Rte_Cd,HO_MP_BGN,HO_MP_END,Effective_,DESCRIPTIO",returnGeometry:"true",resultOffset:String(off),resultRecordCount:"1000",orderByFields:"FID"});   /* the view's object id is FID (read 18 Dec) */
+    try{j=await (await fetch(NCTN,{method:"POST",body:body,signal:ctl.signal})).json();}finally{clearTimeout(timer);}
+    if(j.error)throw new Error(j.error.message||"NCTN error");
+    out=out.concat(j.features||[]); if(!j.exceededTransferLimit||!(j.features||[]).length)return out;
+  }
+}
+/* NCDOT RouteID: class, qualifier, inventory, five-digit number, then (in an 11-digit RouteID) the county */
+function ridName(rid){rid=String(rid||"");if(rid.length<8)return rid;var c={"1":"I-","2":"US ","3":"NC ","4":"SR ","5":"SR "}[rid[0]]||"Route ";
+  return c+(+rid.slice(3,8))+qualLabel(rid[1]);}
+function lineFt(pt,f){var d=nearest(pt,paths([f])).d;return d<1e17?Math.round(d):null;}
+function firstSentence(t){t=String(t||"").replace(/\s+/g," ").trim();var m=/^(.*?[.)])\s/.exec(t+" ");var s=m?m[1]:t;return s.length>200?s.slice(0,197)+"…":s;}
+async function trucksNear(pt){
+  var r=TRUCK_MI*5280, out={mi:TRUCK_MI,items:[],missing:[]};
+  async function src(name,fn){try{await fn();}catch(e){out.missing.push(name);}}
+  await src("NCDOT truck restriction ordinances",async function(){
+    var seen={};(await nctnNear(pt,r)).forEach(function(f){var a=f.attributes,d=f.geometry&&f.geometry.paths?lineFt(pt,f):null;if(d==null||d>r)return;
+      var k="o"+a.ORDINANCE+":"+a.GIS_Rte_Cd+":"+a.HO_MP_BGN;if(seen[k])return;seen[k]=1;
+      var lane=/\blanes?\b/i.test(a.DESCRIPTIO||"");
+      out.items.push({kind:lane?"lane restriction":"ordinance",road:ridName(a.ROUTE||a.GIS_Rte_Cd),ft:d,no:String(a.ORDINANCE),since:a.Effective_||"",text:firstSentence(a.DESCRIPTIO)});});
+  });
+  await src("light-traffic roads",async function(){
+    (await nearby("NCDOT_RoadNC/RoadNC_RoadData/MapServer/9",pt,r,"RouteID,FromMeasure,ToMeasure,PostedRoute")).forEach(function(f){var a=f.attributes,d=f.geometry&&f.geometry.paths?lineFt(pt,f):null;if(d==null||d>r)return;
+      out.items.push({kind:"light-traffic road",road:ridName(a.RouteID),ft:d,no:String(a.PostedRoute||""),text:"axle weights over 13,000 lb prohibited (G.S. 20-118(b)(4))"});});
+  });
+  await src("truck network",async function(){
+    (await query("NCDOT_RoadNC/RoadNC_RoadData/MapServer/13",{where:"TruckRoute IN (2,3,4)",geometry:[pt.x-r,pt.y-r,pt.x+r,pt.y+r].join(","),geometryType:"esriGeometryEnvelope",inSR:2264,outSR:2264,spatialRel:"esriSpatialRelIntersects",outFields:"RouteID,TruckRoute",returnGeometry:true})).forEach(function(f){
+      var a=f.attributes,d=f.geometry&&f.geometry.paths?lineFt(pt,f):null;if(d==null||d>r)return;
+      out.items.push({kind:"truck network",road:ridName(a.RouteID),ft:d,no:"",text:TRUCK_NET[a.TruckRoute]||"truck network code "+a.TruckRoute});});
+  });
+  for(var s of STRUCT_KINDS)await src("posted "+s[1]+"s",async function(){var kind=s[1];
+    (await query("NCDOT_Structures/MapServer/"+s[0],{where:"POSTED_TTST<"+POST_TTST+" OR POSTED_SV=0",geometry:[pt.x-r,pt.y-r,pt.x+r,pt.y+r].join(","),geometryType:"esriGeometryEnvelope",inSR:2264,outSR:2264,spatialRel:"esriSpatialRelIntersects",outFields:"BRDG_NBR,POSTED_SV,POSTED_TTST,F_CARRIED,FTR_INTRSC",returnGeometry:true})).forEach(function(f){
+      var a=f.attributes;if(!f.geometry||f.geometry.x==null)return;var d=Math.round(Math.hypot(f.geometry.x-pt.x,f.geometry.y-pt.y));if(d>r)return;
+      var closed=+a.POSTED_SV===0||+a.POSTED_TTST===0;
+      out.items.push({kind:"posted "+kind,road:String(a.F_CARRIED||"").replace(/^(SR|NC|US|I)-?\s*(\d)/,"$1 $2"),ft:d,no:String(a.BRDG_NBR||""),
+        text:(a.FTR_INTRSC?"over "+a.FTR_INTRSC+", ":"")+(closed?"closed (posted 0 tons)":"posted "+a.POSTED_SV+" tons for a single vehicle, "+a.POSTED_TTST+" tons for a tractor-trailer")});});
+  });
+  await src("low clearances",async function(){
+    (await query(LOW_CLR,{where:"MIN_VERT_UND_CLR>0 AND MIN_VERT_UND_CLR<"+LEGAL_FT+" AND UNDERRTE_I<>'NA'",geometry:[pt.x-r,pt.y-r,pt.x+r,pt.y+r].join(","),geometryType:"esriGeometryEnvelope",inSR:2264,outSR:2264,spatialRel:"esriSpatialRelIntersects",outFields:"BRDG_NBR,F_CARRIED,UNDERRTE_I,MIN_VERT_UND_CLR",returnGeometry:true})).forEach(function(f){
+      var a=f.attributes;if(!f.geometry||f.geometry.x==null)return;var d=Math.round(Math.hypot(f.geometry.x-pt.x,f.geometry.y-pt.y));if(d>r)return;
+      out.items.push({kind:"low clearance",road:ridName(a.UNDERRTE_I),ft:d,no:String(a.BRDG_NBR||""),
+        text:"under "+String(a.F_CARRIED||"a structure").trim()+", "+feetInches(+a.MIN_VERT_UND_CLR)+" (below 13 ft 6 in; NCDOT routing source of "+LOW_CLR_DATE+")"});});
+  });
+  if(out.missing.length===STRUCT_KINDS.length+4)throw new Error("none reached");
+  out.items.sort(function(a,b){return a.ft-b.ft;});
+  var once={};out.items=out.items.filter(function(i){var k=i.kind+"|"+i.road+"|"+i.no;if(once[k])return false;once[k]=1;return true;});   /* one road's pieces under one ordinance: the nearest */
+  out.counts={};out.items.forEach(function(i){out.counts[i.kind]=(out.counts[i.kind]||0)+1;});
+  out.items=out.items.filter(function(i,n){return n<TRUCK_LIST||i.ft<=TRUCK_AT_FT;});   /* what the entry keeps: the nearest, and all at the incident */
+  out.atFt=TRUCK_AT_FT;
+  return out;
 }
 /* ---- the map picture: framed to the place, with only the labels needed to find it ---- */
 var VIEW={W:1200,H:800,minHalf:2000,maxHalf:3200,rampReach:1200,bridgeReach:1600,deviceReach:2300,onBridge:250};
@@ -1773,7 +1940,7 @@ async function picture(pt,marks,info){
 }
 function cap1(t){return String(t||"").toLowerCase().replace(/(^|[\s-])\w/g,function(m){return m.toUpperCase();});}
 function insideRing(p,r){var inside=false;for(var i=0,j=r.length-1;i<r.length;j=i++){var a=r[i],b=r[j];if(((a[1]>p.y)!==(b[1]>p.y))&&(p.x<(b[0]-a[0])*(p.y-a[1])/(b[1]-a[1])+a[0]))inside=!inside;}return inside;}
-return {counties:counties,locate:locate,describe:describe,picture:picture,crossNames:crossNames,references:references,frame:frame};
+return {counties:counties,exits:exits,signParts:signParts,locate:locate,describe:describe,picture:picture,crossNames:crossNames,references:references,frame:frame,trucks:trucksNear};
 })();
 /* ---- the snapshot map: drawn like a transportation map (10 Dec, Austin: "a GIS transportation map of suburban area with
    shaded relief, road overlays, route shields, markers, and even possibly pop-up box"). NcSnap.picture gathers the data
@@ -2359,8 +2526,30 @@ function sameClosure(a,b){   /* two lane entries' patches describe the same clos
   var ca=c.affecting||"primary", da=d.affecting||dd.affecting;
   return ca===da||(travel(ca)&&travel(da))||(ca==="primary"&&da==="shoulder"&&dd.closed===0);
 }
+/* 19 Dec, Austin: "the redundant first entry of road lane selection still persists". Lane counts typed in the line and
+   the diagram drawn a minute or two later for that same closure are one closure, not two states: the diagram only says
+   which lanes. So a counts-only lanes entry is joined with the next lanes entry when that one is a diagram of the same
+   closure and nothing reopened or cleared between them. Only counts that close a travel lane are joined. The joined entry keeps the earlier time (when the closure was
+   first logged) and takes the diagram's detail; a diagram that shows a different count is a real change and stays apart. */
+var lastJoins=[];   /* the joins of the last call, for the bar; kept off the record */
+function joinCountsWithDiagram(inc,evs,gone){
+  var joined=[];
+  evs.forEach(function(a,i){
+    if(a.type!=="lanes"||gone.indexOf(a)>=0||!countsOnly(a.patch||{})||!closesTravel(a.patch.affecting,a.patch.lanesClosed))return;   /* "0 closed" is no closure: a shoulder drawn after it is a change */
+    for(var j=i+1;j<evs.length;j++){
+      var b=evs[j]; if(gone.indexOf(b)>=0)continue;
+      if(b.type==="reopened"||b.type==="cleared")return;
+      if(b.type!=="lanes")continue;
+      if(countsOnly(b.patch||{})||!sameClosure(a.patch,b.patch))return;
+      a.patch=JSON.parse(JSON.stringify(b.patch)); a.text=joinText(a.text,b.text); if(b.logged>a.logged)a.logged=b.logged;
+      gone.push(b); joined.push({from:b.at,to:a.at}); return;
+    }
+  });
+  lastJoins=joined;
+}
 function mergeDuplicates(inc){
   var evs=sortedEvents(inc), gone=[];
+  joinCountsWithDiagram(inc,evs,gone);
   evs.forEach(function(a,i){
     if(gone.indexOf(a)>=0)return;
     for(var j=i+1;j<evs.length&&evs[j].at===a.at;j++){
@@ -2507,8 +2696,31 @@ function wantCounties(r){
     touch(false); return changed;
   }).catch(function(){delete livePending[k];liveFailed[k]=Date.now();});
 }
+/* ---- exits of US and NC routes, from NCDOT's exit table (18 Dec 2026) ----
+   Asked once per route, kept in this browser (also "no exits listed", so a route without exits is not asked again) and
+   asked again after 30 days. Until NCDOT answers, and where it lists no exit, the exit is typed, as before. */
+var EXITS_KEY="tmcNcdotExits", EXITS_DAYS=30, EXITS_GOT={}, exitsPending={}, exitsFailed={};
+try{EXITS_GOT=JSON.parse(localStorage.getItem(EXITS_KEY))||{};}catch(e){EXITS_GOT={};}
+function useExits(k,rows){
+  rows=(rows||[]).map(function(x){var y=x.slice();y[2]=COUNTY.items[y[2]]||"";return y;});
+  if(rows.length){IDX.routes[k]=rows;IDX.live[k]=true;}else if(IDX.live[k]){delete IDX.routes[k];delete IDX.live[k];}
+}
+Object.keys(EXITS_GOT).forEach(function(k){var g=EXITS_GOT[k];if(g&&Array.isArray(g.rows)&&!(IDX.routes[k]&&!IDX.live[k]))useExits(k,g.rows);});
+function wantExits(r){
+  var k=liveExitKey(r), g=k&&EXITS_GOT[k];
+  if(!k||(IDX.routes[k]&&!IDX.live[k])||exitsPending[k]||(exitsFailed[k]&&Date.now()-exitsFailed[k]<60000))return;
+  if(g&&Date.now()-g.at<EXITS_DAYS*864e5)return;
+  exitsPending[k]=true;
+  NcSnap.exits(r.prefix,r.number,r.suffix).then(function(rows){
+    delete exitsPending[k];
+    EXITS_GOT[k]={at:Date.now(),rows:rows}; try{localStorage.setItem(EXITS_KEY,JSON.stringify(EXITS_GOT));}catch(e){}
+    useExits(k,rows);
+    S.incidents.forEach(function(i){if(keysFor(i).indexOf(k)>=0){ui.rowSig[i.id]="";autofill(i);wordsAfterExits(i);}});
+    touch(false);
+  }).catch(function(){delete exitsPending[k];exitsFailed[k]=Date.now();});
+}
 function routeCounties(r){
-  var k=routeKey(r), lk=liveKeyOf(r), rows=(k&&IDX.routes[k])||[];
+  var k=routeKey(r), lk=liveKeyOf(r), rows=(k&&!IDX.live[k]&&IDX.routes[k])||[];
   var listed=rows.filter(function(x){return !isBadRow(x);}).map(function(x){return x[2];}).filter(function(c){return COUNTY.items.indexOf(c)>0;});
   var live=((lk&&LIVE[lk])||[]).map(function(n){return COUNTY.items[n];});
   var all=uniq(listed.concat(live));
@@ -2578,7 +2790,7 @@ function autofill(inc,typed){   /* typed: called for a value the operator just e
   var county=b.county&&!b.countyBy?b.county:"";
   if(county&&!b.exit&&!ui.exitCleared[inc.id]&&routePairs(inc).length){
     var items=[],unknown=false;
-    buildExitGroups(inc).groups.forEach(function(g){g.items.forEach(function(it){if(it.hidden)return;if(!it.county)unknown=true;else if(it.county===county)items.push(it);});});
+    buildExitGroups(inc).groups.forEach(function(g){g.items.forEach(function(it){if(it.hidden)return;if(!it.county||IDX.live[it.route])unknown=true;else if(it.county===county)items.push(it);});});
     if(!unknown&&uniq(items.map(function(i){return i.route+"|"+i.exit;})).length===1){var it=items[0];b.exit=it.exit;b.exitKey=it.route+"|"+it.county;b.exitBy="page";changed=true;if(typed)fillCross(inc);}
   }
   return changed;
@@ -2596,7 +2808,7 @@ function filledNotes(inc){
   if(b.exitBy==="page"&&b.exit)out.push("Exit "+b.exit+" was filled in by the page: it is the only listed exit on this route in "+b.county+" County");
   if(b.exitBy==="cross"&&b.exit)out.push("Exit "+b.exit+" was filled in by the page: it is the only listed exit on this route"+(b.county?" in "+b.county+" County":"")+" for the cross street “"+b.crossStreet+"”");
   if(b.countyBy==="page"&&b.county)out.push(b.county+" County was filled in by the page: it is the only county for this route");
-  return out;
+  return out.concat(wordsNotes(inc));   /* 20 Dec: what the location-in-words box read and filled */
 }
 function countyMismatch(inc){
   var b=inc.base, e=exitCounties(inc);
@@ -2767,7 +2979,7 @@ function refreshRows(){
     [inc.base].concat(inc.base.conc).forEach(function(r,i){var tag=i===0?"":"c"+(i-1)+".",cell=t.querySelector(".dirCell[data-dtag='"+tag+"']");
       if(cell&&!cell.contains(document.activeElement)&&cell.firstChild.getAttribute("data-sig")!==allowedDirections(r).join("|"))cell.innerHTML=dirSel(inc.id,r,tag);});
     var act0=document.activeElement&&document.activeElement.getAttribute&&document.activeElement.getAttribute("data-r")===inc.id?document.activeElement.getAttribute("data-f"):"";
-    if(act0!=="number")wantCounties(inc.base);
+    if(act0!=="number"){wantCounties(inc.base);[inc.base].concat(inc.base.conc).forEach(wantExits);}
     var csig=countySigRow(inc), cc=t.querySelector(".countyCell"); if(cc&&ui.countySig[inc.id]!==csig&&!cc.contains(document.activeElement)){cc.innerHTML=countyHtml(inc);ui.countySig[inc.id]=csig;}
     var sig=exitSigRow(inc), ec=t.querySelector(".exitCell"); if(ec&&ui.rowSig[inc.id]!==sig&&!ec.contains(document.activeElement)){ec.innerHTML=exitCellHtml(inc);ui.rowSig[inc.id]=sig;}
     var z=zoneIndex(inc), zs=t.querySelector("[data-f='icmZone']"); if(zs){zs.disabled=!!S.autoIcm;zs.value=String(z);}
@@ -3058,7 +3270,7 @@ function neighbourExits(inc){
   var rows=((IDX.routes[k])||[]).filter(function(r){return !isBadRow(r);}), i=-1;
   rows.forEach(function(r,n){if(i<0&&r[0].toUpperCase()===ex&&(!r[2]||r[2]===inc.base.county))i=n;});
   if(i<0)return "";
-  var back=/^(South|West)/.test(inc.base.direction||""), say=function(r){return r?"Exit "+r[0]+(r[4]?" ("+r[4]+")":""):"none listed";};
+  var back=/^(South|West)/.test(inc.base.direction||""), say=function(r){return r?"Exit "+r[0]+(r[4]||r[3]?" ("+(r[4]||r[3])+")":""):"none listed";};
   var lower=rows[i-1], higher=rows[i+1];
   if(!/^(North|South|East|West)/.test(inc.base.direction||""))return "Listed exits on either side: "+say(lower)+" · "+say(higher);
   return "Previous listed exit: "+say(back?higher:lower)+" · Next: "+say(back?lower:higher);
@@ -3078,8 +3290,20 @@ function snapLines(inc,s){
   if(s.structures)L.push("Structures within 2500 ft: "+ft(s.structures,function(a){return a.kind+" "+a.no+" ("+a.ft+" ft)";}));
   if(s.cameras)L.push("Nearest cameras (straight line, within 8000 ft): "+ft(s.cameras,function(a){return a.no+" ("+a.ft+" ft)";}));
   if(s.signs)L.push("Nearest message signs (straight line, either direction): "+ft(s.signs,function(a){return a.no+" ("+a.ft+" ft)";}));
+  if(s.trucks)truckLines(s.trucks).forEach(function(l){L.push(l);});
   if(s.missing&&s.missing.length)L.push("Not retrieved: "+s.missing.join(", ")+". Take the snapshot again to retry.");
   L.push("From NCDOT services, taken "+s.taken+". Cameras and signs are not checked for being in service.");
+  return L;
+}
+/* truck restrictions near the point (18 Dec 2026, L106): for setting up a detour or alternate route */
+function truckLines(t){
+  var L=[], say=function(i){return i.road+": "+i.kind+(i.no?" "+i.no:"")+(i.since?" (effective "+i.since+")":"")+" — "+i.text+" ("+(i.ft<=t.atFt?"at the incident":(i.ft/5280).toFixed(1)+" mi")+")";};
+  var total=0,kinds=Object.keys(t.counts||{}).map(function(k){total+=t.counts[k];return t.counts[k]+" "+k+(t.counts[k]>1?(/s$/.test(k)?"":"s"):"");});
+  if(!total)L.push("Truck restrictions within "+t.mi+" mi: none found in NCDOT's records"+(t.missing&&t.missing.length?" that answered":"")+" (truck ordinances, light-traffic roads, truck network, posted bridges, pipes and culverts, low clearances).");
+  else{L.push("Truck restrictions within "+t.mi+" mi (NCDOT; check before routing trucks on a detour): "+kinds.join(", ")+(total>t.items.length?"; nearest "+t.items.length+":":":"));
+    t.items.forEach(function(i){L.push("  "+say(i));});}
+  if(t.missing&&t.missing.length)L.push("  Not checked for trucks (NCDOT did not answer): "+t.missing.join(", ")+".");
+  L.push("  Turn radii are not in NCDOT's data; clearances are from NCDOT's 2021 routing source. Temporary work zone limits are not read: they are in DriveNC's WZDx feed, which needs a developer key.");
   return L;
 }
 /* the operator has put the incident on a bridge (Special location) */
@@ -3222,7 +3446,7 @@ document.addEventListener("click",function(e){
   else if(act==="nowTime"){var n=nowAt(),p=dtParts(n);$("#evform [name=time]").value=fmtHM(p.h,p.mi,S.fmt24);$("#evform [name=date]").value=n.slice(0,10);}
   else if(act==="toggleHidden"){ui.showHidden=!!t.checked;ui.rowSig={};S.incidents.forEach(function(i){ui.rowSig[i.id]="";});touch(false);}
   else if(act==="exitList"&&inc){ui.exitFree[inc.id]=false;touch(true);}
-  else if(act==="okFilled"&&inc){inc.base.exitBy="";if(inc.base.countyBy==="page")inc.base.countyBy="";touch(false);}
+  else if(act==="okFilled"&&inc){inc.base.exitBy="";delete WORDS[inc.id];if(inc.base.countyBy==="page")inc.base.countyBy="";touch(false);}
   if(!inc)return;
   if(act==="addConc"){inc.base.conc.push(newConc());touch(true);}
   else if(act==="rmConc"){inc.base.conc.splice(+t.getAttribute("data-i"),1);touch(true);}
@@ -3256,7 +3480,9 @@ function composeShiftUpdate(){
    - lane positions come from the Lanes / shoulders diagram (a marked layout); with the two counts alone, which lanes
      are closed is not recorded, so when some but not all lanes are closed every lane is drawn as "?" and the caption
      gives the count and offers the diagram;
-   - with counts alone the shoulders are "not marked", except that "Shoulder Closed" says one is closed without its side.
+   - with counts alone the shoulders are "not marked", except that "Shoulder Closed" says one is closed without its side;
+   - after "Lanes reopened" the travel lanes are open and a shoulder marked closed stays closed; "Cleared" opens everything
+     (19 Dec, Austin: "If any shoulders are selected they should be kept. Clear is what resolves the incident entirely").
    Above it, smaller, each earlier lane / shoulder state of the chronology in time order, so that lanes moved during the
    incident still show after it reopens or clears (4 Dec, Austin: "It doesn't [show] it when I move the lanes").
    It is a view only: nothing is recorded from it, and it is not part of the Shift Update or any copied text. */
@@ -3273,7 +3499,7 @@ function laneViewModel(st){
     sh("Left Shoulder","open"); for(var i=0;i<lt;i++)lane("","open"); sh("Right Shoulder","open");
     cap="Incident cleared at "+t(st.clearedAt)+": all lanes and shoulders open."; short="incident cleared";
   }else if(lay&&(!st.reopenedAt||!lanesMarked)){   /* the diagram is the latest word (a diagram showing no lane closed is itself what reopened the lanes) */
-    var road=st.affecting==="road"; fromDiagram=true;
+    var road=st.affecting==="road"&&!st.reopenedAt; fromDiagram=true;
     laneKeys(lay).forEach(function(k){var s=k==="LS"||k==="RS";cells.push({sh:s,name:laneName(lay,k),state:(bl.indexOf(k)>=0||(road&&!s))?"closed":"open"});});
     short=lanesProse({layout:lay,blocked:bl,affecting:st.affecting,special:st.special,specialOther:st.specialOther})+(st.reopenedAt?"; lanes reopened":"");
     cap="From the diagram: "+lanesProse({layout:lay,blocked:bl,affecting:st.affecting,special:st.special,specialOther:st.specialOther})+".";
@@ -3339,8 +3565,186 @@ function refreshLaneView(inc,st,t){
   if(box.getAttribute("data-sig")!==sig){box.setAttribute("data-sig",sig);box.innerHTML=m?laneViewHtml(inc,m,hist):"";}
   row.style.display=m?"":"none";
 }
+/* ---- location in words (20 Dec 2026, Austin: "allowing users (operators) to search by natural language to a degree. Like
+   'US-1 S at Tryon Road' or 'on US-1 heading towards Tryon Road'") ----
+   One box above the log reads a location as an operator would say it and fills a new entry's own fields: route (and a dual
+   route after "/"), direction, county, exit, cross street. Nothing else is derived here: the exit comes from the cross street
+   through the same match the cross street field uses (autofill), so it is filled only where one listed exit fits. A fixed
+   grammar, not a language model: the same words always give the same fields, offline, and every field it fills is said
+   under the entry. What the words leave open stays open: "heading towards Tryon Road" names no direction, so none is set
+   (route evidence, not a guess; ways-of-working rule on incomplete data).
+   Words read:
+     route      I-40, I 40, I40, Interstate 40, US-1, US 1, U.S. 1, NC-54, SR 1010; suffix BUS/Business, BYP/Bypass, ALT, CONN,
+                TRK/Truck, TOLL, EXP; US 19E / 19W. A second route after "/" or "&" is the dual route.
+     direction  North, NB, northbound, N (only right after the route) ... Inner/Outer Loop, both directions, inbound, outbound;
+                "heading south" too.
+     position   at, @, near, by; approaching, before, prior to, heading/going towards, towards, to; past, after, beyond;
+                between X and Y; from X to/towards Y.
+     exit, MM   "exit 98A", "MM 293", "mile marker 293", "milepost 293.4".
+     county     "in Wake County", "Wake Co".
+   "From X towards Y" on an interstate also gives the direction, from the order of the two exits in the exit list (exit
+   numbers rise northbound or eastbound, the same rule the exit list's travel order uses; I-26 too, whose numbers rise from
+   Madison County, exit 3, to Polk County, exit 67, eastbound); not on the loops or a US or NC route, where the order is said
+   and the direction left to the operator. */
+var WORDS={}, WORDS_WAIT={};
+var W_PREFIX={interstate:"I-",i:"I-",us:"US",nc:"NC",sr:"SR"};
+var W_SUFFIX={bus:"BUS",business:"BUS",byp:"BYP",bypass:"BYP",alt:"ALT",alternate:"ALT",conn:"CONN",connector:"CONN",trk:"TRK",truck:"TRK",toll:"TOLL",exp:"EXP",expressway:"EXP"};
+var W_DIR={n:"North",nb:"North",north:"North",northbound:"North",s:"South",sb:"South",south:"South",southbound:"South",
+  e:"East",eb:"East",east:"East",eastbound:"East",w:"West",wb:"West",west:"West",westbound:"West"};
+var W_TOK=[
+  ["route",/^(interstate|i|u\.?\s?s\.?|us|nc|sr)\s*-?\s*(\d{1,4})([ew](?![a-z0-9]))?(?![a-z0-9]|\.\d)(?:[\s-]+(bus(?:iness)?|byp(?:ass)?|alt(?:ernate)?|conn(?:ector)?|trk|truck|toll|exp(?:ressway)?)(?![a-z]))?/i],
+  ["exit",/^exit\s*#?\s*(\d{1,3}[a-d]?)(?![a-z0-9])/i],
+  ["mm",/^(?:mm|mile\s*marker|mile\s*post|milepost|mp)\s*#?\s*(\d{1,3}(?:\.\d+)?)(?![0-9])/i],
+  ["dir",/^(?:(?:heading|going|traveling|travelling|headed)\s+)?(north|south|east|west)\s*bound(?![a-z])/i],
+  ["dir",/^(nb|sb|eb|wb)(?![a-z0-9])/i],
+  ["dir",/^(?:(?:heading|going|traveling|travelling|headed)\s+)(north|south|east|west)(?![a-z])/i],
+  ["loop",/^(inner|outer)(?:\s+loop)?(?![a-z])/i],
+  ["loop",/^(?:in\s+)?(both)\s+(?:directions|ways)(?![a-z])/i],
+  ["loop",/^(inbound|outbound)(?![a-z])/i],
+  ["rel",/^(?:just\s+)?(?:(at|@|near|by)|(approaching|before|prior\s+to|(?:heading|going|traveling|travelling|headed)\s+(?:towards?|to)|towards?)|(past|after|beyond)|(between)|(from)|(and|to))(?![a-z])/i],
+  ["on",/^(?:on|along)(?![a-z])/i]
+];
+function wordsCounty(text){   /* "in Wake County", "Wake Co.", "New Hanover county": the county named, and the text without it */
+  var names=COUNTY.items.slice(1), m, out={county:"",text:text};
+  var re=/(?:\bin\s+)?\b([A-Za-z][A-Za-z .']*?)\s+(?:county|co\.?)(?![a-z])/ig;
+  while((m=re.exec(text))){
+    var w=m[1].trim().split(/\s+/), hit="";
+    for(var k=Math.max(0,w.length-2);k<w.length&&!hit;k++){var cand=w.slice(k).join(" ").toLowerCase();names.forEach(function(n){if(n.toLowerCase()===cand)hit=n;});}
+    if(hit){
+      var drop=m[0].slice(m[0].toLowerCase().lastIndexOf(hit.toLowerCase())), at=m.index+m[0].length-drop.length, pre=text.slice(0,at).replace(/\bin\s*$/i,"");
+      out={county:hit,text:(pre+" "+text.slice(m.index+m[0].length)).replace(/\s+/g," ").trim()};break;
+    }
+  }
+  return out;
+}
+function readLocationWords(text){
+  var r={text:String(text||"").trim(),routes:[],direction:"",county:"",exit:"",mm:"",places:[],from:"",unread:[]};
+  var c=wordsCounty(r.text); r.county=c.county;
+  var s=c.text, i=0, ctx="subject", lastRoute=false, joinNext=false, place=null, rel="";
+  function close(){if(place){place.text=place.text.replace(/^[\s,;.\-–()]+|[\s,;.\-–()]+$/g,"").replace(/^the\s+/i,"");if(place.text)r.places.push(place);}place=null;}
+  function open(kind){close();place={rel:kind,text:""};}
+  while(i<s.length){
+    var rest=s.slice(i), ws=/^[\s,;]+/.exec(rest); if(ws){i+=ws[0].length;if(/[,;]/.test(ws[0])&&place&&place.text){close();ctx="after";}continue;}
+    if(/^[\/&]/.test(rest)&&lastRoute&&ctx==="subject"){joinNext=true;i++;continue;}
+    var hit=null;
+    for(var k=0;k<W_TOK.length&&!hit;k++){var m=W_TOK[k][1].exec(rest);if(m)hit={kind:W_TOK[k][0],m:m};}
+    /* a single letter after the route is its direction ("US-1 S"); anywhere else it is a word of a name ("S Saunders St") */
+    if(!hit&&lastRoute&&ctx==="subject"){var d1=/^([nsew])(?![a-z0-9'])\.?/i.exec(rest);if(d1)hit={kind:"dir",m:d1};}
+    if(!hit&&ctx==="subject"&&!place){var d2=/^(north|south|east|west)(?![a-z])/i.exec(rest);if(d2&&r.routes.length)hit={kind:"dir",m:d2};}
+    if(hit&&place&&place.text&&(hit.kind==="dir"&&!/bound|^[ns]b|^[ew]b|heading|going|travel|headed/i.test(hit.m[0])||hit.kind==="loop"&&!/loop|both|bound/i.test(hit.m[0])))hit=null;   /* inside a name: "West Street", "Inner Banks Rd" */
+    if(hit&&hit.kind==="rel"&&hit.m[6]&&!(place&&(place.rel==="between"||place.rel==="from")))hit=hit.m[6].toLowerCase()==="to"?{kind:"rel",m:hit.m,as:"before"}:null;   /* "and", "to" join only after between / from */
+    if(!hit){   /* a word of a name */
+      var w=/^[^\s,;]+/.exec(rest)[0];
+      if(!place)open(rel||"at");
+      if(place)place.text+=(place.text?" ":"")+w; else r.unread.push(w);
+      lastRoute=false; i+=w.length; continue;
+    }
+    var m=hit.m; i+=m[0].length;
+    if(hit.kind==="route"){
+      var pre=W_PREFIX[m[1].toLowerCase().replace(/[.\s]/g,"")], ro={prefix:pre,number:String(parseInt(m[2],10)),suffix:"",direction:""};
+      if(m[3]){if(ro.number==="19"&&pre==="US")ro.suffix=m[3].toUpperCase();else ro.direction=W_DIR[m[3].toLowerCase()];}
+      if(m[4])ro.suffix=W_SUFFIX[m[4].toLowerCase()]||ro.suffix;
+      if(place||ctx!=="subject"){if(!place)open(rel||"at");place.text+=(place.text?" ":"")+m[0].replace(/\s+/g," ");lastRoute=false;continue;}
+      if(r.routes.length&&!joinNext){open("at");place.text=m[0];continue;}   /* "I-40 US 70": a second route without "/" is a place */
+      r.routes.push(ro); if(ro.direction&&!r.direction)r.direction=ro.direction; joinNext=false; lastRoute=true; continue;
+    }
+    lastRoute=false;
+    if(hit.kind==="on"){close();ctx="subject";rel="";continue;}   /* "Tryon Road on US-1": back to the route */
+    if(hit.kind==="exit"){r.exit=m[1].toUpperCase();if(place&&!place.text)place=null;continue;}
+    if(hit.kind==="mm"){r.mm=m[1];if(place&&!place.text)place=null;continue;}
+    if(hit.kind==="dir"){r.direction=W_DIR[m[1].toLowerCase()];continue;}
+    if(hit.kind==="loop"){var lw=m[1].toLowerCase();r.direction=lw==="inner"?"Inner Loop":lw==="outer"?"Outer Loop":lw==="both"?"in Both Directions":lw==="inbound"?"Inbound":"Outbound";continue;}
+    /* a position word */
+    var kind=hit.as||(m[1]?"at":m[2]?"before":m[3]?"past":m[4]?"between":m[5]?"from":"before");
+    if(kind==="before"&&place&&place.rel==="from"&&place.text){r.from=place.text;open("before");ctx="place";continue;}
+    if(m[6]&&place&&place.rel==="between"&&place.text){place.text+=" and";continue;}
+    open(kind); rel=kind; ctx="place";
+  }
+  close();
+  r.places=r.places.filter(function(p){return p.rel!=="from"||(r.from=r.from||p.text,false);});
+  return r;
+}
+function wordsSummary(r){   /* how the words were read, in the order an operator says them */
+  var a=[];
+  r.routes.forEach(function(ro,k){a.push((k?"dual route ":"")+ro.prefix+(/-$/.test(ro.prefix)?"":" ")+ro.number+suffixText(ro.suffix));});
+  a.push(r.direction?r.direction:"no direction stated");
+  if(r.exit)a.push("Exit "+r.exit);
+  if(r.mm)a.push("MM "+r.mm);
+  if(r.from)a.push("from "+r.from);
+  r.places.forEach(function(p){a.push({at:"at",before:"approaching",past:"past",between:"between",from:"from"}[p.rel]+" "+p.text);});
+  if(r.county)a.push(r.county+" County");
+  return a.join(" · ");
+}
+/* the exits of the entry's own route whose road matches a name, as list positions (exit numbers rise in the list) */
+function wordsExitAt(inc,name){   /* any county: "from" may name a place in the next county; a county the operator chose breaks a tie */
+  var k=routeKey(inc.base), rows=(k&&IDX.routes[k])||[];
+  function find(county){
+    var out=[]; rows.forEach(function(row,ix){if(isBadRow(row))return;if(county&&row[2]&&row[2]!==county)return;if(crossMatches(name,row))out.push({ix:ix,exit:row[0]});});
+    return uniq(out.map(function(o){return o.exit;})).length===1?out[0]:null;
+  }
+  return find("")||(inc.base.county&&!inc.base.countyBy?find(inc.base.county):null);
+}
+function wordsDirection(inc){   /* "from X towards Y": the order of the two exits on the route */
+  var w=WORDS[inc.id]; if(!w||!w.read.from||!w.read.places.length||w.dirDone)return false;
+  var b=inc.base, k=routeKey(b); if(!k||!(IDX.routes[k]||[]).length)return false;
+  var a=wordsExitAt(inc,w.read.from), z=wordsExitAt(inc,w.read.places[0].text); w.dirDone=true;
+  if(!a||!z||a.ix===z.ix){w.notes.push("The order of “"+w.read.from+"” and “"+w.read.places[0].text+"” is not found in the exit list, so the direction is left to you");return true;}
+  var rising=z.ix>a.ix, info=dirInfo(b);
+  var say="Exit "+a.exit+" to Exit "+z.exit+" is "+(rising?"rising":"falling")+" exit numbers";
+  if(info.narrowed){
+    var d=info.axis==="EW"?(rising?"East":"West"):(rising?"North":"South");
+    if(b.direction&&b.direction!==d){w.notes.push(say+", which is "+d+", but the words say "+b.direction+": check the direction");return true;}
+    if(!b.direction){b.direction=d;w.dirBy=true;w.notes.push("Direction "+d+" was filled in by the page: "+say);}
+    return true;
+  }
+  w.notes.push(say+(rising?" (usually northbound or eastbound)":" (usually southbound or westbound)")+"; choose the direction");
+  return true;
+}
+function wordsNotes(inc){var w=WORDS[inc.id];return w?["Read from “"+w.read.text+"”: "+wordsSummary(w.read)].concat(w.notes):[];}
+function applyWords(inc,r){
+  var b=inc.base, w=WORDS[inc.id]={read:r,notes:[]};
+  if(r.routes[0]){var p=r.routes[0];b.prefix=p.prefix;b.number=p.number;b.suffix=p.suffix;}
+  r.routes.slice(1).forEach(function(p){var c=newConc();c.prefix=p.prefix;c.number=p.number;c.suffix=p.suffix;c.direction=p.direction||"";b.conc.push(c);});
+  if(r.direction)b.direction=r.direction;
+  if(r.county){b.county=r.county;b.countyBy="";}
+  var pl=r.places[0];
+  if(r.exit){b.exit=r.exit;b.exitBy="";fillCross(inc);}
+  if(pl){
+    if(pl.rel==="between")b.crossStreet="between "+pl.text;
+    else {b.crossStreet=pl.text;if(!r.exit)b.crossBy="";}
+    if(pl.rel==="before"||pl.rel==="past")w.notes.push((pl.rel==="before"?"Approaching ":"Past ")+pl.text+": the Shift Update says “near” the exit or cross street");
+    if(pl.rel==="between")w.notes.push("Between two places: choose the exit nearer the incident");
+    if(r.places.length>1)w.notes.push("Only the first place was used; also named: "+r.places.slice(1).map(function(q){return q.text;}).join(", "));
+  } else if(r.mm&&!b.crossStreet){b.crossStreet="MM "+r.mm;w.notes.push("Mile marker "+r.mm+" is kept as the cross street; choose the exit");}
+  if(r.routes.length&&!r.direction&&!r.from)w.notes.push("The words name no direction; choose it");
+  if(r.unread.length)w.notes.push("Not read: "+r.unread.join(" "));
+  autofill(inc,true); wordsDirection(inc);
+  var k=liveExitKey(b); if(k&&!(IDX.routes[k]||[]).length&&b.crossStreet&&!b.exit){   /* a US or NC route's exits arrive from NCDOT later */
+    WORDS_WAIT[inc.id]=true; w.notes.push("The exits of "+routeText({prefix:b.prefix,number:b.number,suffix:b.suffix})+" are read from NCDOT's exit table; the exit is filled when they arrive, if one fits");}
+}
+function wordsAfterExits(inc){   /* NCDOT's exit list for the route has arrived: the cross street can now find its exit */
+  if(!WORDS_WAIT[inc.id])return; delete WORDS_WAIT[inc.id];
+  var w=WORDS[inc.id]; if(w)w.notes=w.notes.filter(function(n){return !/^The exits of /.test(n);});   /* they have arrived: the note is no longer true */
+  autofill(inc,true); wordsDirection(inc);
+}
+function fillFromWords(){
+  var el=$("#locWords"), text=el.value.trim(), note=$("#locWordsNote"); if(!text){note.textContent="Type a location, such as “US-1 S at Tryon Road”.";return;}
+  var r=readLocationWords(text);
+  if(!r.routes.length){note.textContent="No route was found in “"+text+"”. Name the route and a place: “I-40 E at Gorman Street”.";return;}
+  var inc=makeIncident(); S.incidents.push(inc); applyWords(inc,r); ui.focusTo=null; showNew(inc); touch(true);
+  note.textContent="Entry #"+inc.n+": "+wordsSummary(r)+". The page says under the entry what it filled; check it.";
+  el.value="";
+}
+function wordsBoxHtml(){
+  return "<div class='pageControls'> <div> <label for='locWords'>Location in words</label> <input type='text' id='locWords' size='48' autocomplete='off' spellcheck='false' "+
+    "placeholder='US-1 S at Tryon Road · I-40 E approaching Gorman St · from Ten Ten Rd towards Tryon Rd'> "+
+    "<input type='button' class='controlButton small' id='locWordsGo' value='Fill new entry'> <span id='locWordsNote' aria-live='polite'></span> </div> </div> ";
+}
+document.addEventListener("click",function(e){if(e.target&&e.target.id==="locWordsGo")fillFromWords();});
+document.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target&&e.target.id==="locWords"){e.preventDefault();fillFromWords();}});
 /* ======================= page wiring ======================= */
 $("#pageControls").insertAdjacentHTML("afterbegin"," "+controlsHtml());
+$("#entries").insertAdjacentHTML("beforebegin",wordsBoxHtml());   /* 20 Dec: location in words, above the log */
 $("#composeButton").addEventListener("click",composeShiftUpdate);
 $("#newInc").addEventListener("click",newIncident);
 /* Clear All is confirmed on the button itself, where the operator is looking; Undo follows in the bar */

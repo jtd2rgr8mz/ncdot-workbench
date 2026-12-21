@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ncdot_tim.py - offline helper for NCDOT ArcGIS incident / ITS / detour mapping.
+"""ncdot_tim.py - offline helper for NCDOT ArcGIS incident / ITS mapping and tool tests.
 
 It never makes network requests. It builds the requests, parses responses that
 were fetched elsewhere (a browser, WebFetch), and checks its own output, so
@@ -92,7 +92,7 @@ def sql_against(sql, request):
     return True, [line + ", as asked"]
 
 
-# ---- ArcGIS error responses (measured 2026-11-06; references/locating.md section 8) ----
+# ---- ArcGIS error responses (measured 2026-11-06; the Project's locating.md section 8) ----
 # The server answers errors with HTTP 200 and a JSON body {"error": {...}}, so a saved file can look like a response.
 # "Failed to execute query." has two causes that look identical in one response:
 #   - passing: spatial queries on the roads layer fail about 1 in 3 times (138 of 426 on 2026-11-06, at every
@@ -116,9 +116,9 @@ def arcgis_error(resp):
                 "passing server fault (138 of 426 failed on 2026-11-06): send the same URL again, up to %d times, and save "
                 "the response that has features. If it fails all %d, the request itself is wrong: the server gives "
                 "this same message for a field name that does not exist (check where and outFields). "
-                "See references/locating.md section 8." % (body, RESEND_LIMIT, RESEND_LIMIT))
+                "See the Project's locating.md section 8." % (body, RESEND_LIMIT, RESEND_LIMIT))
     return ("ArcGIS error %s. Not one seen to clear on a resend: read the message and fix the request "
-            "(references/locating.md section 8 lists the errors seen)." % body)
+            "(the Project's locating.md section 8 lists the errors seen)." % body)
 
 
 def to_ll(x, y):
@@ -156,7 +156,7 @@ COMMS_TYPES = {"switch", "terminal server", "hub", "router"}
 
 def classify(dtype, name):
     """DeviceType says what the equipment is and is taken as given. The name is used only when DeviceType is empty:
-    a record named "CCTV-…" but typed Radio is a radio, not a camera (decided 2026-11-03, diversion-method.md)."""
+    a record named "CCTV-…" but typed Radio is a radio, not a camera (decided 2026-11-03, references/devices.md)."""
     d, n = (dtype or "").strip().lower(), (name or "").upper()
     if d in SIGN_TYPES: return "DMS"
     if d in CAMERA_TYPES: return "CCTV"
@@ -167,7 +167,7 @@ def classify(dtype, name):
     return "OTHER"
 
 
-# The device read (diversion-method.md, "Which devices count"). One copy, used by this tool and by locate.py.
+# The device read (references/devices.md). One copy, used by this tool and by locate.py.
 CONTROL_CENTRES = ("STOC", "MRTMC")          # LocationDescr values seen on control-room equipment (2026-11-03)
 _DIV_CAMERA_ID = re.compile(r"^D\d{2}-\d")   # Division camera ID, e.g. "D05-1041.5 I-40 EB MM 311"
 _ROUTE_IN_TEXT = re.compile(r"(?<![A-Z0-9])I-?0*(\d{1,3})(?![\d.])", re.I)
@@ -550,6 +550,32 @@ def _norm_route(t):
     return "%s-%d" % (m.group(1).upper(), int(m.group(2))) if m else str(t or "").strip().upper()
 
 
+INCREASING_DIRS = {"NB", "EB"}
+
+
+def piece_side(at, want, wdir):
+    """How a milepost-tool answer `at` carries route `want` ('I-85'), and whether it is the event's carriageway.
+    Returns (carries: own|shared|number|None, side_ok: True/False/None, note). Ways-of-working rule 3 and live run 7
+    (19 Dec 2026): on shared pavement the answer's Direction follows the recorded route (I-85 NB on I-40 reads EB), so
+    the side comes from the inventory digit of the slot that holds the event's route; I-74 in Forsyth is coded NC-74."""
+    own = route_label(at.get("RouteID")); d = at.get("Direction")
+    def compass(): return None if not (wdir and d in _DIR.values()) else d == wdir
+    if own == want: return "own", compass(), ""
+    for k in range(2, 7):
+        lab = route_label(at.get("Route%d" % k)) if at.get("Route%d" % k) else (
+            "%s-%s" % (_CLS.get(str(at.get("Route%dClass" % k)), "?"), int(at.get("Route%dNumber" % k))) if str(at.get("Route%dNumber" % k) or "").isdigit() else None)
+        if lab == want:
+            inv = str(at.get("Route%dInventory" % k) or "")
+            if not inv or wdir not in ("NB", "SB", "EB", "WB"):
+                return "shared", None, "%s runs on %s's pavement here (Route%d); its side is not checked (no inventory digit or no compass direction)" % (want, own, k)
+            ok = (inv in ("0", "8")) == (wdir in INCREASING_DIRS)
+            return "shared", ok, "%s runs on %s's pavement here (Route%d, inventory digit %s): side from that digit, not from Direction %s (which follows %s)" % (want, own, k, inv, d, own)
+    w, o = re.match(r"^(\w+)-(\d+)", want or ""), re.match(r"^(\w+)-(\d+)", own or "")
+    if w and o and w.group(2) == o.group(2) and w.group(1) != o.group(1) and o.group(1) in ("US", "NC"):
+        return "number", compass(), "no %s on this piece, but %s is (the same number in another class): taken as %s, coded %s in the roads layer" % (want, own, want, own)
+    return None, None, ""
+
+
 def milepost_against(resp, route, direction):
     """Check each answer of the milepost tool against the road (I-77, US 29, NC-9, SR 1720) and direction (N/S/E/W,
     Inner/Outer) meant. Returns (passed, lines). A failure names what the point matched instead."""
@@ -566,12 +592,18 @@ def milepost_against(resp, route, direction):
         L.append(head)
         if not seg:
             ok = False; L.append("     FAIL segment fields empty: send one point per job (a multi-point job fills them for one point only)"); continue
-        if want and want not in on:
+        if not want:
+            d = at.get("Direction")
+            if wdir and d in _DIR.values() and d != wdir:
+                ok = False; L.append("     FAIL the piece is %s, the event is %s: the point is on the other carriageway" % (d, wdir))
+            continue
+        how, side_ok, note = piece_side(at, want, wdir)
+        if not how:
             ok = False; L.append("     FAIL %s is not on this piece: the point matched %s%s; look for %s near the point by RouteID, else place the event from its text" % (
-                want, on[0], " (a ramp)" if on[0].startswith("RMP") else "", want))
-        d = at.get("Direction")
-        if wdir and d in _DIR.values() and d != wdir:   # BD two-way; OI/OO (ramps) carry no compass direction
-            ok = False; L.append("     FAIL the piece is %s, the event is %s: the point is on the other carriageway" % (d, wdir))
+                want, on[0], " (a ramp)" if on[0].startswith("RMP") else "", want)); continue
+        if note: L.append("     NOTE " + note)
+        if side_ok is False:
+            ok = False; L.append("     FAIL the point is on the other carriageway of %s (the event is %s)" % (want, wdir) + ("" if how == "shared" else ": the piece is %s" % at.get("Direction")))
     return ok, L
 
 
@@ -833,7 +865,7 @@ def cmd_selftest(_):
     check("Return Route submitJob fits the cloud fetcher (it ran from the cloud on 2026-11-01)", t4["channel"] == "cloud fetcher OK")
     check("T6 expected distance with exact input point = 24.53 ft (matches milepost tool)", "24.53 ft" in t6["expect"])
     check("distance test is routed to a browser (cloud fetcher refused it)", t6["channel"] != "cloud fetcher OK")
-    # ArcGIS error bodies (2026-11-06, references/locating.md section 8): same message for a passing fault and a wrong
+    # ArcGIS error bodies (2026-11-06, the Project's locating.md section 8): same message for a passing fault and a wrong
     # field name, so the advice must cover both; other errors don't get the resend advice.
     e1 = arcgis_error({"error": {"code": 400, "message": "Failed to execute query.", "details": []}})
     e2 = arcgis_error({"error": {"code": 400, "message": "", "details": []}})   # seen for spatialRel=Nope
@@ -853,6 +885,16 @@ def cmd_selftest(_):
     check("milepost: NC 96 found as Route2 on US-301 (a concurrency) passes", r("nc96_on_us301", "NC 96", None)[0] is True)
     check("milepost: an 'I-85' pin answered on US-29 fails", r("i85_on_us29", "I-85", None)[0] is False)
     check("milepost: a multi-point job with empty segment fields fails (one point per job)", r("multi_point", "I-77", None)[0] is False)
+    # live run 7 (19 Dec 2026): I-85 NB on I-40's pavement (Direction EB, follows I-40) and I-74 EB coded NC-74 were refused
+    sh = lambda inv, d="EB": {"value": {"features": [{"attributes": {"RouteID": "10000040068", "Milepost": 2.997, "Distance": 2.4, "RouteName": "I-40", "Direction": d,
+                                  "Route2": "10000085068", "Route2Class": "1", "Route2Number": "85", "Route2Inventory": inv}}]}}
+    check("milepost: I-85 NB on I-40 EB pavement passes when I-85's own slot says inventory side, and says why",
+          milepost_against(sh("0"), "I-85", "N")[0] is True and any("pavement" in l for l in milepost_against(sh("0"), "I-85", "N")[1]))
+    check("milepost: I-85 NB on a piece whose I-85 slot is the non-inventory side fails as the other carriageway", milepost_against(sh("6"), "I-85", "N")[0] is False)
+    nc = lambda d: {"value": {"features": [{"attributes": {"RouteID": "30000074034", "Milepost": 8.544, "Distance": 1.7, "RouteName": "NC-74", "Direction": d}}]}}
+    check("milepost: I-74 EB on a piece coded NC-74 EB passes as the same number in another class; WB fails",
+          milepost_against(nc("EB"), "I-74", "E")[0] is True and milepost_against(nc("WB"), "I-74", "E")[0] is False)
+    check("milepost: US-29 still never counts for I-85", r("i85_on_us29", "I-85", None)[0] is False)
     check("milepost: route_label reads class and number from the RouteID", route_label("10600040044") == "I-40" and route_label("80007069034") == "RMP-7069")
     # Return Route with the milepost tool (2026-12-15, L94): fixtures cut from the live run
     G = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures", "return_route_events_2026-12-15.json")))

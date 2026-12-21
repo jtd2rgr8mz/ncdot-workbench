@@ -1295,7 +1295,7 @@ function drawGraph(segments, tol, counts) {
   window.ncdotGraph = gph;   // available in the browser console for further work
   step.done("ok", `${gph.nodes.length} nodes (${tally.junction} junctions, ${tally.through} pass-through, ${tally.loose} loose ends, ${tally.crossing} ramp-crossing nodes), ${gph.edges.length} edges (${oneway} one-way, ${unknownDir} direction unknown)`);
 }
-// Ramp-crossing rule (transport Project, detour_engine/patch_node_grid.js and the skill's diversion-method, decided
+// Ramp-crossing rule (transport Project, detour_engine/patch_node_grid.js and the detour skill's diversion-method, decided
 // 2026-11-05): a ramp touches an interstate only where the ramp's own route begins or ends. If the ramp's route
 // continues past the contact (same RouteID, next piece's BeginMp1 equal to this piece's EndMp1, starting within 6 ft)
 // and the continuation leaves on the other side of the interstate's line (|sin angle| >= 0.35, measured 30 ft out),

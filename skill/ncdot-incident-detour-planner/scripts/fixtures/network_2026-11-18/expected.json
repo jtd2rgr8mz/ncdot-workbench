@@ -1,0 +1,373 @@
+{
+ "s01.json.gz": {
+  "cap": null,
+  "result": {
+   "quick": {
+    "normal": 7.07,
+    "around_the_closure": 8.3,
+    "second_way": 11.86
+   },
+   "bridges": 35,
+   "labels": 3476,
+   "courses": [
+    [
+     8.3,
+     4,
+     2,
+     "sign",
+     "ramp (I 40 Exit 287 Ramp EB) 0.16 > ramp 0.07 > N Harrison Ave [SR-1652] 2.31 > NE Maynard Rd [NC-54] 1.38 > Chapel Hill Rd [NC-54] 1 > ramp (Chapel Hill Rd To I 40 Ramp EB) 0.23"
+    ],
+    [
+     8.82,
+     3,
+     1,
+     "sign",
+     "ramp (I 40 Exit 287 Ramp EB) 0.16 > ramp 0.07 > N Harrison Ave [SR-1652] 3.06 > Chapel Hill Rd [SR-3081] 1.15 > Chapel Hill Rd [NC-54] 1 > ramp (Chapel Hill Rd To I 40 Ramp EB) 0.23"
+    ]
+   ]
+  }
+ },
+ "s02.json.gz": {
+  "cap": null,
+  "result": {
+   "quick": {
+    "normal": 7.92,
+    "around_the_closure": 8.51,
+    "second_way": 11.03
+   },
+   "bridges": 22,
+   "labels": 1623,
+   "courses": [
+    [
+     8.51,
+     5,
+     4,
+     "nosign",
+     "ramp (I95 N Nc43 Ramp) 0.3 > Dortches Blvd [NC-43] 0.27 > N Halifax Rd [SR-1544] 4.55 > ramp 0.01 > N Halifax Rd [SR-1544] 0.01 > ramp 0.12 > ramp (NC 4 I95 N Ramp) 0.08"
+    ],
+    [
+     13.51,
+     4,
+     3,
+     "nosign",
+     "ramp (I95 N Nc43 Ramp) 0.3 > Dortches Blvd [NC-43] 1.76 > Benvenue Rd [NC-43] 1.97 > Goldrock Rd [NC-48] 3.01 > NC 48 [NC-48] 2.99 > NC 48 [NC-4] 0.01 > N Halifax Rd [SR-1544] 0.12 > ramp 0.12 > ramp (NC 4 I95 N Ramp) 0.08"
+    ]
+   ]
+  }
+ },
+ "s03.json.gz": {
+  "cap": null,
+  "result": {
+   "quick": {
+    "normal": 10.57,
+    "around_the_closure": 10.57,
+    "second_way": 11.03
+   },
+   "bridges": 46,
+   "labels": 3109,
+   "courses": [
+    [
+     10.57,
+     0,
+     0,
+     "nosign",
+     "ramp 0.69"
+    ],
+    [
+     11.03,
+     3,
+     2,
+     "nosign",
+     "ramp (Exit Us-311 & Nc-62) 0.39 > ramp (Exit Us-311 S & Nc-62) 0.29 > ramp (Exit Nc-62) 0.25 > ramp (Exit 75 I-85 S & Nc-62) 0.29 > ramp (Exit Nc-62) 0.24 > Liberty Rd [NC-62] 2.08 > Trindale Rd [NC-62] 1.19 > NC Hwy 62 [NC-62] 1.99 > Hopewell Church Rd [SR-3252] 0.14 > ramp 0.17"
+    ],
+    [
+     11.21,
+     4,
+     1,
+     "nosign",
+     "ramp (Exit Us-311 & Nc-62) 0.39 > ramp (Exit Us-311 S & Nc-62) 0.29 > ramp (Exit Nc-62) 0.25 > ramp (Exit 75 I-85 S & Nc-62) 0.29 > ramp (Exit Nc-62) 0.24 > Liberty Rd [NC-62] 1.18 > Ashland St [SR-1174] 0.16 > Ashland St [SR-1911] 0.87 > N Main St [SR-1009] 0.08 > ramp 0.41"
+    ],
+    [
+     12.24,
+     3,
+     1,
+     "nosign",
+     "ramp (Exit Us-311 & Nc-62) 0.39 > ramp (Exit Us-311 S & Nc-62) 0.29 > ramp (Exit Nc-62) 0.25 > ramp (Exit 75 I-85 S & Nc-62) 0.29 > ramp (Exit Nc-62) 0.24 > Liberty Rd [NC-62] 2.08 > N Main St [SR-1009] 1.24 > ramp 0.41"
+    ]
+   ]
+  }
+ },
+ "s04.json.gz": {
+  "cap": 1.4,
+  "result": {
+   "quick": {
+    "normal": 8.29,
+    "around_the_closure": 9.95,
+    "second_way": 12.99
+   },
+   "bridges": 50,
+   "labels": 3852,
+   "courses": [
+    [
+     9.95,
+     6,
+     1,
+     "nosign",
+     "ramp (I 440 Exit 1c Ramp EB) 0.19 > Jones Franklin Rd [SR-1319] 1.09 > Western Blvd [SR-5808] 0.19 > Hillsborough St [SR-5808] 0.05 > SR-5808 [SR-5808] 0.1 > Hillsborough St [SR-5808] 0.18 > Hillsborough St [NC-54] 0.65 > Blue Ridge Rd [SR-1664] 1.85 > Duraleigh Rd [SR-1664] 0.24 > Edwards Mill Rd [SR-3009] 1.32 > Creedmoor Rd [SR-3009] 0.67 > Glenwood Ave [US-70] 0.87 > ramp (Glenwood Ave To I 440 Ramp EB) 0.22"
+    ],
+    [
+     10.51,
+     5,
+     1,
+     "nosign",
+     "ramp (I 440 Exit 2 Ramp EB) 0.22 > Western Blvd [SR-1012] 0.25 > Blue Ridge Rd [SR-1664] 2.54 > Duraleigh Rd [SR-1664] 0.24 > Edwards Mill Rd [SR-3009] 1.32 > Creedmoor Rd [SR-3009] 0.67 > Glenwood Ave [US-70] 0.87 > ramp (Glenwood Ave To I 440 Ramp EB) 0.22"
+    ],
+    [
+     11.07,
+     5,
+     0,
+     "nosign",
+     "ramp (I 440 Exit 3 Ramp EB) 0.11 > ramp 0.06 > Hillsborough St [SR-3007] 0.01 > Hillsborough St [NC-54] 0.66 > Blue Ridge Rd [SR-1664] 1.85 > Duraleigh Rd [SR-1664] 0.24 > Edwards Mill Rd [SR-3009] 1.32 > Creedmoor Rd [SR-3009] 0.67 > Glenwood Ave [US-70] 0.87 > ramp (Glenwood Ave To I 440 Ramp EB) 0.22"
+    ]
+   ]
+  }
+ },
+ "s05.json.gz": {
+  "cap": null,
+  "result": {
+   "quick": {
+    "normal": 15.4,
+    "around_the_closure": 16.56,
+    "second_way": 17.75
+   },
+   "bridges": 28,
+   "labels": 19776,
+   "courses": [
+    [
+     16.56,
+     6,
+     5,
+     "nosign",
+     "ramp (Ramp) 0.22 > Asheville Hwy [US-25 BUS] 4.56 > Berkeley Rd [SR-1511] 0.12 > Berkeley Rd [SR-1508] 1.07 > Signal Hill Rd [SR-1508] 0.66 > Thompson St [SR-1519] 0.14 > Four Seasons Blvd [US-64] 0.22 > ramp (Ramp) 0.31"
+    ],
+    [
+     16.98,
+     5,
+     3,
+     "nosign",
+     "ramp (Ramp) 0.22 > Asheville Hwy [US-25 BUS] 0.28 > Naples Rd [SR-1534] 1.32 > Howard Gap Rd [SR-1006] 4.65 > Chimney Rock Rd [US-64] 0.75 > Four Seasons Blvd [US-64] 0.05 > ramp (Ramp) 0.2"
+    ],
+    [
+     18.39,
+     3,
+     2,
+     "nosign",
+     "ramp (Ramp) 0.22 > Asheville Hwy [US-25 BUS] 6.32 > N Church St [US-25 BUS] 0.33 > 6th Ave W [US-64] 0.07 > 6th Ave E [US-64] 0.13 > Martin Luther King Jr Blvd [US-64] 1.03 > Four Seasons Blvd [US-64] 0.71 > ramp (Ramp) 0.31"
+    ],
+    [
+     20.87,
+     3,
+     1,
+     "nosign",
+     "ramp (Ramp) 0.22 > Asheville Hwy [US-25 BUS] 6.32 > N Church St [US-25 BUS] 0.33 > 6th Ave W [US-64] 0.07 > 6th Ave E [US-64] 0.13 > Martin Luther King Jr Blvd [US-64] 1.03 > Four Seasons Blvd [US-64] 0.94 > Chimney Rock Rd [US-64] 2.06 > Four Seasons Blvd [US-64] 0.05 > ramp (Ramp) 0.2"
+    ]
+   ]
+  }
+ },
+ "s06.json.gz": {
+  "cap": null,
+  "result": {
+   "quick": {
+    "normal": 7.73,
+    "around_the_closure": 8.54,
+    "second_way": 9.61
+   },
+   "bridges": 29,
+   "labels": 1735,
+   "courses": [
+    [
+     8.54,
+     5,
+     3,
+     "nosign",
+     "ramp (I-77 To W W T Harris Bv Ra SB) 0.28 > W W T Harris Bv [NC-24] 0.45 > Statesville Rd [US-21] 0.75 > Lakeview Rd [SR-2112] 0.62 > Reames Rd [SR-2110] 1.83 > ramp (S I-77 Exit 16 Ra SB) 0.29"
+    ],
+    [
+     8.6,
+     3,
+     1,
+     "nosign",
+     "ramp (I-77 To W W T Harris Bv Ra SB) 0.28 > W W T Harris Bv [NC-24] 0.45 > Statesville Rd [US-21] 2.27 > US-21 [US-21] 0.02 > Statesville Rd [US-21] 0.29 > Sunset Rd [US-21] 0.55 > Sunset Rd [SR-2108] 0.13 > ramp (S I-77 Exit 16 Ra SB) 0.29"
+    ]
+   ]
+  }
+ },
+ "s07.json.gz": {
+  "cap": null,
+  "result": {
+   "quick": {
+    "normal": 10.35,
+    "around_the_closure": 10.38,
+    "second_way": 11.45
+   },
+   "bridges": 25,
+   "labels": 1040,
+   "courses": [
+    [
+     10.38,
+     0,
+     0,
+     "nosign",
+     "ramp (Rd) 0.62"
+    ],
+    [
+     11.45,
+     4,
+     2,
+     "nosign",
+     "ramp (Rd) 0.34 > S Chicken Rd [US-301] 0.35 > Us301  S [US-301] 2.46 > Raynham Rd [SR-2455] 1.41 > ramp 0.31"
+    ],
+    [
+     13.58,
+     4,
+     1,
+     "nosign",
+     "ramp (Rd) 0.34 > S Chicken Rd [US-301] 0.1 > S Chicken Rd [SR-1003] 1.58 > E Mcdonald Rd [SR-2422] 4.41 > E Raynham Rd [SR-2455] 0.19 > Raynham Rd [SR-2455] 0.09 > ramp 0.31"
+    ]
+   ]
+  }
+ },
+ "s08.json.gz": {
+  "cap": null,
+  "result": {
+   "quick": {
+    "normal": 8.52,
+    "around_the_closure": 8.56,
+    "second_way": 9.72
+   },
+   "bridges": 25,
+   "labels": 5910,
+   "courses": [
+    [
+     8.56,
+     0,
+     0,
+     "sign",
+     "ramp (I 40 Exit 303 Ramp WB) 0.46 > ramp (Jones Sausage Rd To I 40 Ramp WB) 0.3"
+    ],
+    [
+     11.89,
+     5,
+     3,
+     "sign",
+     "ramp (I 40 Exit 303 Ramp WB) 0.46 > Jones Sausage Rd [SR-5220] 1.56 > E Garner Rd [SR-1004] 0.97 > Creech Rd [SR-2564] 2.2 > Sanderford Rd [SR-2564] 1.21 > Rock Quarry Rd [SR-2542] 0.6 > ramp (Rock Quarry Rd To I 40 Ramp WB) 0.34"
+    ],
+    [
+     11.88,
+     6,
+     4,
+     "sign",
+     "ramp (I 40 Exit 303 Ramp WB) 0.46 > Jones Sausage Rd [SR-5220] 1.56 > E Garner Rd [SR-1004] 0.97 > Creech Rd [SR-2564] 2.2 > Creech Rd [SR-2537] 0.87 > Rock Quarry Rd [SR-2542] 0.94 > ramp (Rock Quarry Rd To I 40 Ramp WB) 0.34"
+    ],
+    [
+     9.5,
+     3,
+     0,
+     "nosign",
+     "ramp (I 40 Exit 306 Ramp WB) 0.34 > US 70 Hwy W [US-70] 0.02 > US-70 [US-70] 0.02 > US 70 Hwy E [US-70] 0.53 > Jones Sausage Rd [SR-5220] 2.14 > ramp (Jones Sausage Rd To I 40 Ramp WB) 0.3"
+    ]
+   ]
+  }
+ },
+ "s09.json.gz": {
+  "cap": null,
+  "result": {
+   "quick": {
+    "normal": 6.52,
+    "around_the_closure": 6.62,
+    "second_way": 7.46
+   },
+   "bridges": 58,
+   "labels": 6696,
+   "courses": [
+    [
+     6.62,
+     0,
+     0,
+     "sign",
+     "ramp (I 540 Exit 2 Ramp WB) 0.55 > ramp (Aviation Pkwy To I 540 Ramp WB) 0.5"
+    ],
+    [
+     7.67,
+     3,
+     3,
+     "sign",
+     "ramp (I 540 Exit 2 Ramp WB) 0.64 > Aviation Pkwy [SR-3097] 0.35 > Globe Rd [SR-1644] 0.01 > Aviation Pkwy [SR-3097] 0.51 > ramp (Aviation Pkwy) 0.01 > ramp (Aviation Pkwy To I 540 Ramp WB) 0.59"
+    ],
+    [
+     7.45,
+     4,
+     4,
+     "nosign",
+     "ramp (I 540 Exit 4 Ramp WB) 0.48 > Glenwood Ave [US-70] 0.46 > Brier Creek Pkwy [SR-3100] 0.01 > Brier Creek Pkwy [SR-3109] 1.9 > Globe Rd [SR-1644] 0.18 > Aviation Pkwy [SR-3097] 0.51 > ramp (Aviation Pkwy) 0.01 > ramp (Aviation Pkwy To I 540 Ramp WB) 0.59"
+    ]
+   ]
+  }
+ },
+ "s10.json.gz": {
+  "cap": null,
+  "result": {
+   "quick": {
+    "normal": 9.42,
+    "around_the_closure": 10.12,
+    "second_way": 13.45
+   },
+   "bridges": 58,
+   "labels": 6073,
+   "courses": [
+    [
+     10.12,
+     6,
+     4,
+     "nosign",
+     "ramp (Exit 94 Old Randleman Rd) 0.31 > ramp (On Ramp I-73 N/US 220 N) 0 > Old Randleman Rd [SR-1104] 0.25 > Harris Dr [SR-1392] 0.2 > S Holden Rd [SR-1392] 1.34 > S Holden Rd [SR-1117] 0.62 > ramp (US 29 On Ramp) 0.15 > US-29 [US-29] 0.32 > ramp (Off Ramp I-85 S) 0.07 > ramp (I-73n On Ramp) 0.57"
+    ],
+    [
+     10.31,
+     6,
+     3,
+     "nosign",
+     "ramp (Exit 94 Old Randleman Rd) 0.31 > ramp (On Ramp I-73 N/US 220 N) 0 > Old Randleman Rd [SR-1104] 0.25 > Harris Dr [SR-1392] 0.2 > S Holden Rd [SR-1392] 1.34 > S Holden Rd [SR-1117] 0.62 > ramp (US 29 On Ramp) 0.15 > US-29 [US-29] 0.71 > ramp (Exit 122a I-73n) 0.01 > ramp (Exit 122a Grandover\\groometown) 0.02 > ramp (I-73n On Ramp) 0.17"
+    ],
+    [
+     11.72,
+     5,
+     3,
+     "nosign",
+     "ramp (Exit 94 Old Randleman Rd) 0.31 > Old Randleman Rd [SR-1104] 0.36 > Rehobeth Church Rd [SR-1115] 2.18 > ramp (Off Ramp) 0.18 > US-29 [US-29] 1.76 > ramp (Off Ramp I-85 S) 0.07 > ramp (I-73n On Ramp) 0.57"
+    ],
+    [
+     11.91,
+     5,
+     2,
+     "nosign",
+     "ramp (Exit 94 Old Randleman Rd) 0.31 > Old Randleman Rd [SR-1104] 0.36 > Rehobeth Church Rd [SR-1115] 2.18 > ramp (Off Ramp) 0.18 > US-29 [US-29] 2.15 > ramp (Exit 122a I-73n) 0.01 > ramp (Exit 122a Grandover\\groometown) 0.02 > ramp (I-73n On Ramp) 0.17"
+    ],
+    [
+     14.21,
+     4,
+     4,
+     "nosign",
+     "ramp (Exit 94 Old Randleman Rd) 0.31 > ramp (On Ramp I-73 N/US 220 N) 0 > Old Randleman Rd [SR-1104] 0.62 > Kivett Dr [SR-1113] 2.89 > Groometown Rd [SR-1129] 2.2 > ramp (On Ramp US 220 S) 0.64 > ramp (I-73n On Ramp) 1.28"
+    ],
+    [
+     17.55,
+     5,
+     1,
+     "nosign",
+     "ramp (I-85n On Ramp) 1 > I-85 N [I-85] 0.99 > ramp (S Elm Eugene On Ramp) 0.27 > S Elm-Eugene St [SR-3300] 1.33 > SR-3300 [SR-3300] 0.05 > Randleman Rd [SR-1007] 3.67 > ramp (On Ramp) 0.34 > I-40 W [I-40] 1.64 > ramp (Off Ramp I-40w) 0.49 > High Point Rd [SR-4121] 2.81 > ramp 0.33"
+    ]
+   ]
+  }
+ }
+}

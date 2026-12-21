@@ -1,0 +1,238 @@
+{
+"features": [
+{
+"attributes": {
+"Name": "CCTV05-I40-280E_DAVIS",
+"LocationDescr": "I-40 @ Davis Dr",
+"Lat": 35.89428684,
+"Long": -78.86027098,
+"DeviceType": "Encoder"
+}
+},
+{
+"attributes": {
+"Name": "CCTV05-I40-281W_MIAMI",
+"LocationDescr": "I-40 @ S Miami Blvd",
+"Lat": 35.8911709,
+"Long": -78.84863153,
+"DeviceType": "Encoder"
+}
+},
+{
+"attributes": {
+"Name": "CCTV05-I40-282E_PAGE",
+"LocationDescr": "I-40 @ Page Rd",
+"Lat": 35.88155504,
+"Long": -78.83945704,
+"DeviceType": "Encoder"
+}
+},
+{
+"attributes": {
+"Name": "CCTV05-I40-283E_I540",
+"LocationDescr": "I-40 @ I-540",
+"Lat": 35.87284652,
+"Long": -78.83148953,
+"DeviceType": "Encoder"
+}
+},
+{
+"attributes": {
+"Name": "CCTV05-I40-284E_AIRPORT",
+"LocationDescr": "I-40 @ Airport Blvd",
+"Lat": 35.86068733,
+"Long": -78.81442666,
+"DeviceType": "Encoder"
+}
+},
+{
+"attributes": {
+"Name": "CCTV05-I40-285E_AVIATION",
+"LocationDescr": "I-40 @ Aviation Pkwy",
+"Lat": 35.8491372,
+"Long": -78.79746437,
+"DeviceType": "Encoder"
+}
+},
+{
+"attributes": {
+"Name": "CCTV05-I40-286E_OLDREEDYCREEK",
+"LocationDescr": "I-40 @ Old Reedy Creek Rd",
+"Lat": 35.84025987,
+"Long": -78.78223613,
+"DeviceType": "Encoder"
+}
+},
+{
+"attributes": {
+"Name": "CCTV05-I40-287W_HARRISON",
+"LocationDescr": "I-40 @ Harrison Ave",
+"Lat": 35.83192192,
+"Long": -78.76355588,
+"DeviceType": "Encoder"
+}
+},
+{
+"attributes": {
+"Name": "CCTV05-I40-289.5M_TRINITY",
+"LocationDescr": "I-40 @ Trinity Rd",
+"Lat": 35.80629376,
+"Long": -78.73968154,
+"DeviceType": "Encoder"
+}
+},
+{
+"attributes": {
+"Name": "CCTV05-I40-289M_WADE",
+"LocationDescr": "I-40 @ Wade Ave",
+"Lat": 35.82013815,
+"Long": -78.74284387,
+"DeviceType": "Encoder"
+}
+},
+{
+"attributes": {
+"Name": "DMS05-I40-281E",
+"LocationDescr": "I-40 @ Miami Blvd",
+"Lat": 35.89211395,
+"Long": -78.85209024,
+"DeviceType": "DMS"
+}
+},
+{
+"attributes": {
+"Name": "DMS05-I40-285W",
+"LocationDescr": "I-40 @ E of Aviation Pkwy",
+"Lat": 35.84614776,
+"Long": -78.79198998,
+"DeviceType": "DMS"
+}
+},
+{
+"attributes": {
+"Name": "DMS05-I40-286E",
+"LocationDescr": "I-40 @ Old Reedy Creek Rd",
+"Lat": 35.84029792,
+"Long": -78.78226697,
+"DeviceType": "DMS"
+}
+},
+{
+"attributes": {
+"Name": "D05 CMS-18 U-2719 I-40 EB MM 291",
+"LocationDescr": "I-40 EB MM 291",
+"Lat": 35.77502,
+"Long": -78.74515,
+"DeviceType": "DMS"
+}
+},
+{
+"attributes": {
+"Name": "CCTV05-I40-290W_NC54",
+"LocationDescr": "I-40 @ NC 54",
+"Lat": 35.79186388,
+"Long": -78.74497622,
+"DeviceType": "Encoder"
+}
+},
+{
+"attributes": {
+"Name": "CCTV05-I40-300.5W_I440",
+"LocationDescr": "I-40 @ I-440",
+"Lat": 35.75400917,
+"Long": -78.59670639,
+"DeviceType": "Encoder"
+}
+},
+{
+"attributes": {
+"Name": "CCTV05-I40-300W_ROCKQUARRY",
+"LocationDescr": "I-40 @ Rock Quarry Rd",
+"Lat": 35.75821445,
+"Long": -78.61254215,
+"DeviceType": "Encoder"
+}
+},
+{
+"attributes": {
+"Name": "CCTV05-I40-303W_JONESSAUSAGE",
+"LocationDescr": "I-40 @ Jones Sausage",
+"Lat": 35.72316369,
+"Long": -78.58395383,
+"DeviceType": "Encoder"
+}
+},
+{
+"attributes": {
+"Name": "CCTV05-I40-305.5E_GARNER",
+"LocationDescr": "I-40 @ E Garner Rd",
+"Lat": 35.70281412,
+"Long": -78.58264625,
+"DeviceType": "Encoder"
+}
+},
+{
+"attributes": {
+"Name": "CCTV05-I40-306W_US70BUS",
+"LocationDescr": "I-40 @ US 70 Bus",
+"Lat": 35.69483751,
+"Long": -78.57462645,
+"DeviceType": "Encoder"
+}
+},
+{
+"attributes": {
+"Name": "CCTV05-I40-307.5E_WHITEOAK",
+"LocationDescr": "I-40 @ White Oak Rd",
+"Lat": 35.66544658,
+"Long": -78.56401026,
+"DeviceType": "Encoder"
+}
+},
+{
+"attributes": {
+"Name": "CCTV05-I40-307W",
+"LocationDescr": "I-40 @ E of US 70 Bus",
+"Lat": 35.67720425,
+"Long": -78.56403708,
+"DeviceType": "Encoder"
+}
+},
+{
+"attributes": {
+"Name": "DMS05-I40-302E",
+"LocationDescr": "I-40 EB @ E of 440",
+"Lat": 35.74442023,
+"Long": -78.59280378,
+"DeviceType": "DMS"
+}
+},
+{
+"attributes": {
+"Name": "DMS05-I40-305W",
+"LocationDescr": "I-40 WB @ W of E Garner Rd",
+"Lat": 35.70806752,
+"Long": -78.58335972,
+"DeviceType": "DMS"
+}
+},
+{
+"attributes": {
+"Name": "DMS05-I40-307.5W",
+"LocationDescr": "I-40 WB @ W of White Oak Rd",
+"Lat": 35.67585338,
+"Long": -78.56351137,
+"DeviceType": "DMS"
+}
+},
+{
+"attributes": {
+"Name": "DMS05-I40-308.5E",
+"LocationDescr": "I-40 EB  @ W of US 70",
+"Lat": 35.65492727,
+"Long": -78.56484443,
+"DeviceType": "DMS"
+}
+}
+]
+}
