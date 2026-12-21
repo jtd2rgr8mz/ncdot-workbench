@@ -49,7 +49,7 @@ function planSigns(g) {
   const side = x => { const r = String(x.rid || ""); if (!x.one || !/^[123]\d{10}$/.test(r)) return null; const k = r[0] + r[1] + r.slice(3, 8), i = "08".includes(r[2]);
     return {me: "<" + k + (i ? "i" : "o") + ">", opp: "<" + k + (i ? "o" : "i") + ">"}; };
   const LIM = SIGN_ADJ_MI * 5280, dist = new Map(), reach = new Map(), h = Heap(), K = (n, c, u) => n.k + "|" + c + "|" + u;
-  joinM.forEach((m, n) => { dist.set(K(n, "1", ""), 0); h.push(0, {n, c: "1", join: n, used: ""}); });
+  const c0 = g.cwC || "1"; joinM.forEach((m, n) => { dist.set(K(n, c0, ""), 0); h.push(0, {n, c: c0, join: n, used: ""}); });
   while (h.size) { const [d, s] = h.pop(); if (d > (dist.get(K(s.n, s.c, s.used)) ?? Infinity)) continue;
     for (const {x, from} of into.get(s.n) || []) { if (!allowed(x.c, s.c)) continue;
       const sd = side(x); if (sd && s.used.includes(sd.opp)) continue;
@@ -85,18 +85,21 @@ const planTurns = () => { const c = RESULT && RESULT.courses[SEL]; return c ? c.
 // SIGN_ROUTE_MI miles back; then primary roads, ramps and message signs within SIGN_ADJ_MI miles of that stretch.
 async function fetchWide(g, src) {
   src = src || LIVE;     // LIVE asks NCDOT; STORED (1.9.5) asks the network stored in this page the same questions
-  const s = {rid: g.rid, lrs: g.lrsShown}, P = g.P, R = (SIGN_ROUTE_MI + 1) * 5280, fields = "RouteID,RouteName,StreetName,RouteClass,TravelDirection,BeginMp1,EndMp1";
-  const ist = await src.roads([P[0] - R, P[1] - R, P[0] + R, P[1] + R].map(Math.round), ["1"], 60, fields);
+  const s = {rid: g.rid, lrs: g.lrsShown, against: g.scen && g.scen.against}, P = g.P, R = (SIGN_ROUTE_MI + 1) * 5280, fields = "RouteID,RouteName,StreetName,RouteClass,TravelDirection,BeginMp1,EndMp1";
+  // an interstate is traced on the interstates at 60 ft, as before; another route (1.9.17) on its own class's roads at 15 ft,
+  // with the Route2-Route6 slots, so its shared stretches are followed too
+  const anyR = g.rid[0] !== "1", cls = g.rid[0];
+  const ist = await src.roads([P[0] - R, P[1] - R, P[0] + R, P[1] + R].map(Math.round), anyR ? [...new Set([cls, "1", "2", "3"])] : ["1"], anyR ? 15 : 60, anyR ? fields + "," + ALT_FIELDS : fields);
   const grid = new Map(), node = p => { const gx = Math.floor(p[0] / 6), gy = Math.floor(p[1] / 6);
     for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) for (const n of grid.get((gx + dx) + "," + (gy + dy)) || []) if (Math.hypot(n.p[0] - p[0], n.p[1] - p[1]) <= 6) return n;
     const n = {p}, k = gx + "," + gy; (grid.get(k) || grid.set(k, []).get(k)).push(n); return n; };
   const loose = []; ist.forEach(f => { const pts = f.geometry && f.geometry.paths && f.geometry.paths[0], a = f.attributes; if (!pts || pts.length < 2) return;
-    loose.push({u: node(pts[0]), v: node(pts[pts.length - 1]), L: plen(pts), c: "1", one: a.TravelDirection === "One-way", rid: String(a.RouteID), mp0: a.BeginMp1, mp1: a.EndMp1, pts}); });
+    loose.push({u: node(pts[0]), v: node(pts[pts.length - 1]), L: plen(pts), c: anyR ? String(a.RouteClass) : "1", one: a.TravelDirection === "One-way", rid: String(a.RouteID), alt: anyR ? altRoutes(a) : undefined, mp0: a.BeginMp1, mp1: a.EndMp1, pts}); });
   loose.forEach((e, i) => { e.i = i; }); joinCountyLines(loose);
-  const cw = carriageway(loose, s, SIGN_ROUTE_MI, 0.5, 0); if (!cw) throw new Error("the segment holding the incident is not among the interstates downloaded");
+  const cw = carriageway(loose, s, SIGN_ROUTE_MI, 0.5, 0); if (!cw) throw new Error("the segment holding the incident is not among the " + (anyR ? "roads" : "interstates") + " downloaded");
   const sp = [P]; cw.pos.forEach((x, e) => { if (x + e.L >= -(SIGN_ROUTE_MI + 0.3) * 5280 && x <= 2640) sp.push(...e.pts); });
   const pad = (SIGN_ADJ_MI + 0.3) * 5280, xs = sp.map(q => q[0]), ys = sp.map(q => q[1]), box = [Math.min(...xs) - pad, Math.min(...ys) - pad, Math.max(...xs) + pad, Math.max(...ys) + pad].map(Math.round);
-  const segs = await src.roads(box, ["1", "2", "3", "80", "81", "82"], 15, fields);
+  const segs = await src.roads(box, ["1", "2", "3", "80", "81", "82"].concat(cls === "4" ? ["4"] : []), 15, anyR ? fields + "," + ALT_FIELDS : fields);
   const devs = (await src.devs(box, true)).filter(f => f.attributes.DeviceType === "DMS");
   return graphFromFeatures({scenId: g.scen.id, lrs: s.lrs, lrsSource: g.lrsSource, box: 0, up: SIGN_ROUTE_MI, down: 0.5, taken: src.taken(),
     main: segs.filter(f => f.attributes.RouteID === s.rid), segs, devs}, "wide"); }
@@ -104,8 +107,8 @@ async function loadWide(src) { const g = G; if (!g || g.wide || g.wideState === 
   log("--- signs to " + SIGN_ROUTE_MI + " mi on the route / " + SIGN_ADJ_MI + " mi on feeding roads" + (src === STORED ? ", from the stored network" : ""));
   try { let w; try { w = await fetchWide(g, src); }
     catch (e) { if (src === STORED) throw e; log("ERROR (signs, live) " + e.message + "; the sign area is taken from the network stored in the page instead"); w = await fetchWide(g, STORED); }
-    g.wide = w; g._plan = null; g.wideState = "done";
+    g.wide = w; g._plan = null; g.wideState = "done"; if (G === g && autoSync()) { rerunFromAuto(g); return; }
     log("sign area: " + w.edges.length + " segments, " + w.dms.length + " message signs; carriageway traced " + w.cw.upMi + " mi upstream (" + w.cw.rids.join(" → ") + ")" + (w.cw.short ? "; it ends inside the window" : ""));
   } catch (e) { g.wideState = "failed"; log("ERROR (signs) " + e.message); }
-  if (G === g && TAB === "plan") { vb = null; render(); } }
+  if (G === g && (TAB === "courses" || TAB === "data")) render(); }
 

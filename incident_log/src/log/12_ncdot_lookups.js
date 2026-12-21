@@ -18,13 +18,45 @@ function roads(where,fields,geom){return query(ROADS+"0",{where:where,outFields:
 /* q: NCDOT's RouteQualifier ("0" the route itself, "9" its Business route, ...); a Business or other qualified route is a
    road of its own, so the route and its qualified routes are never mixed (before 4 Dec any qualifier matched) */
 function onRoute(cls,num,q){
-  var f=["Route"]; if(cls!=="4")f=f.concat(["Route2","Route3","Route4"]); q=q||"0";
+  var f=["Route"]; if(cls!=="4")f=f.concat(["Route2","Route3","Route4","Route5","Route6"]); q=q||"0";   /* Route5-6 since 19 Dec (L113); read live 19 Dec they hold ramps only */
   return f.map(function(p){return "("+p+"Class='"+cls+"' AND "+p+"Number='"+num+"' AND "+p+"Qualifier='"+q+"')";}).join(" OR ");
 }
 var QUAL_WORDS={BUS:"9",BUSINESS:"9",ALT:"1",ALTERNATE:"1",BYP:"2",BYPASS:"2",CONN:"7",CONNECTOR:"7",CTR:"7",TRK:"8",TRUCK:"8"};
 function qualLabel(q){for(var k in ROUTE_QUALIFIER)if(k&&ROUTE_QUALIFIER[k]===q&&q!=="0")return suffixText(k);return "";}
 /* why NCDOT has no such route where operators and camera names still use it (read 4 Dec 2026) */
 var RETIRED={"2|70|9|092":"NCDOT changed US 70 Business between I-40 and I-42 to US 70 on 10 Feb 2025; camera names there still say US70BUS"};
+/* the signed exits NCDOT's exit table lists on a route, as exit-list rows [exit, "", county code, destinations, road – destinations, "", ""]
+   (18 Dec 2026). The table has a row per carriageway (RouteID inventory digit) and per county; one row per exit and county
+   is kept. An exit with no number (651 of the table's 2,544 rows, read 18 Dec) cannot be chosen by number and is left out.
+   ExitName is the sign text ("Tryon Road", "NC-55, Apex, Holly Springs, Fuquay-Varina", "New Hill, Jordan Lake"): its
+   leading parts that name a road (a route number, or a name ending in a street word) are the road the exit serves; the
+   rest are destinations. A part beginning "To" is a destination. */
+var STREET_WORD=/\b(Road|Rd|Street|St|Avenue|Ave|Boulevard|Blvd|Parkway|Pkwy|Drive|Dr|Highway|Hwy|Lane|Ln|Way|Freeway|Fwy|Expressway|Expy|Pike|Trail|Circle|Court|Extension|Ext|Bypass|Loop|Connector|Beltline)\.?$/i;
+function signParts(name){
+  var parts=String(name||"").split(/\s*,\s*/).filter(Boolean), roads=[];
+  while(parts.length&&!/^To\b/i.test(parts[0])&&(/^(I|US|NC|SR)-\d/.test(parts[0])||STREET_WORD.test(parts[0])))roads.push(parts.shift().replace(/^(US|NC|SR)-(?=\d)/,"$1 "));
+  return {roads:roads,rest:parts.map(function(p){return p.replace(/\b(US|NC|SR)-(?=\d)/g,"$1 ");})};
+}
+function exitOrder(a,b){var x=parseInt(a[0],10),y=parseInt(b[0],10);return x-y||(a[0]<b[0]?-1:a[0]>b[0]?1:0)||a[2]-b[2];}
+async function exits(prefix,num,suffix){
+  var q=routeQualifier(suffix), n=parseInt(num,10); if(!CLS[prefix]||!n||q==null)return [];
+  var where="RouteID LIKE '"+CLS[prefix]+q+"_"+("0000"+n).slice(-5)+"___'", feats=[];
+  for(var off=0;;off+=1000){
+    var ctl=new AbortController(),timer=setTimeout(function(){ctl.abort();},20000),j;
+    try{j=await (await fetch(EXITS,{method:"POST",body:new URLSearchParams({f:"json",where:where,outFields:"OBJECTID,RouteID,ExitNumber,ExitName",returnGeometry:"false",orderByFields:"OBJECTID",resultOffset:String(off),resultRecordCount:"1000"}),signal:ctl.signal})).json();}finally{clearTimeout(timer);}
+    if(j.error)throw new Error(j.error.message||"NCDOT exit table error");
+    feats=feats.concat(j.features||[]); if(!j.exceededTransferLimit||!(j.features||[]).length)break;
+  }
+  var seen={},rows=[];
+  feats.forEach(function(f){
+    var a=f.attributes, ex=String(a.ExitNumber||"").trim().toUpperCase(), cc=parseInt(String(a.RouteID||"").slice(8),10);
+    if(!/^\d/.test(ex)||!cc)return;
+    var k=ex+"|"+cc, s=signParts(a.ExitName), row=seen[k];
+    if(!row){row=seen[k]=[ex,"",cc,"","","",""];rows.push(row);}
+    if(!row[3]&&!row[4]){if(s.roads.length)row[4]=s.roads.join(" / ")+(s.rest.length?" \u2013 "+s.rest.join(", "):"");else row[3]=s.rest.join(", ");}
+  });
+  return rows.sort(exitOrder);
+}
 async function counties(prefix,num,suffix){
   var j=await call(ROADS+"0/query",{where:onRoute(CLS[prefix],parseInt(num,10),routeQualifier(suffix)),outFields:"LocCntyCode",returnGeometry:false,returnDistinctValues:true});
   return j.features.map(function(f){return parseInt(f.attributes.LocCntyCode,10);}).filter(Boolean);
@@ -85,12 +117,12 @@ function crossNames(text,skip,bare){
    on I-40 in Guilford it even reads NB on the westbound side). So the side is read from the inventory digit of the slot
    that holds the operator's route: 0 or 8 = north/east side, 4, 6 or 9 = south/west side; a two-way piece carries both.
    Direction is used only when no slot names the route. */
-var SIDE_FIELDS="RouteID,Direction,TravelDirection,LocCntyCode,RouteClass,RouteName,Route2Class,Route2Number,Route2Qualifier,Route2Inventory,Route3Class,Route3Number,Route3Qualifier,Route3Inventory,Route4Class,Route4Number,Route4Qualifier,Route4Inventory";
+var SIDE_FIELDS="RouteID,Direction,TravelDirection,LocCntyCode,RouteClass,RouteName,Route2Class,Route2Number,Route2Qualifier,Route2Inventory,Route3Class,Route3Number,Route3Qualifier,Route3Inventory,Route4Class,Route4Number,Route4Qualifier,Route4Inventory,Route5Class,Route5Number,Route5Qualifier,Route5Inventory,Route6Class,Route6Number,Route6Qualifier,Route6Inventory";
 var CLASS_LABEL={"1":"I-","2":"US ","3":"NC ","4":"SR "};
 function routeSide(a,cls,num,q){
   var r=String(a.RouteID||""); a._inv=null; a._shared="";
   if(/^\d{11}$/.test(r)&&r[0]===cls&&r[1]===q&&parseInt(r.slice(3,8),10)===num){a._inv=r[2];return;}
-  for(var k=2;k<=4;k++){var p="Route"+k;
+  for(var k=2;k<=6;k++){var p="Route"+k;
     if(String(a[p+"Class"])===cls&&parseInt(a[p+"Number"],10)===num&&String(a[p+"Qualifier"]==null?"0":a[p+"Qualifier"])===q&&a[p+"Inventory"]!=null){
       a._inv=String(a[p+"Inventory"]);
       if(/^\d{11}$/.test(r))a._shared=(CLASS_LABEL[r[0]]||"")+parseInt(r.slice(3,8),10)+(r[1]!=="0"?qualLabel(r[1]):"");
@@ -104,7 +136,24 @@ function onSide(a,dir){
 }
 /* o: {prefix,num,suffix,dir:"N|E|S|W|",county:code 1-100,exit,cross:[text,...],lat,lon}
    returns a point, or {choices:[points]} when a cross road meets the route in several places */
+/* An interstate NCDOT codes, in part, under a US or NC route of the same number (19 Dec 2026, ledger L113; found by the
+   skill's live runs and read live 19 Dec: in Forsyth I-74 has 66 pieces of its own, 10000074034/10600074034, and 13 more
+   miles coded NC 74, 30000074034/30600074034, LRS 0-12.96, with no I-74 in any Route2-6 slot). Those pieces are not the
+   interstate's in the roads layer, so a cross street or typed point on them found nothing. They are used only when the
+   interstate's own pieces give no answer, and the entry then says so: the same number can also be a road of its own
+   (NC 540 beyond I-540 in Wake), so they are never mixed in first. */
 async function locate(o){
+  var first,err=null;
+  try{first=await locateOn(o,false);}catch(e){err=e;}
+  if(CLS[o.prefix]!=="1"){if(err)throw err;return first;}
+  if(!err&&!(first.typed&&nearest(first,first.main.length?first.main:first.all).d>ON_ROUTE_FT))return first;
+  var second;
+  try{second=await locateOn(o,true);}catch(e){second=null;}
+  if(second&&second.numbered&&(!second.typed||nearest(second,second.main.length?second.main:second.all).d<=ON_ROUTE_FT))return second;
+  if(err)throw err;
+  return first;
+}
+async function locateOn(o,numbered){
   var cc=("00"+o.county).slice(-3), cls=CLS[o.prefix], q=routeQualifier(o.suffix), qq=q, num=parseInt(o.num,10);
   var self=(o.prefix==="I-"?"I-":o.prefix+" ")+num+qualLabel(q);
   var all=paths(await roads("("+onRoute(cls,num,q)+") AND LocCntyCode='"+cc+"'",SIDE_FIELDS,true)), note="";
@@ -117,8 +166,15 @@ async function locate(o){
       note="NCDOT's roads layer has no "+self+" in this county"+(why?" ("+why+")":"")+", so the point was found on "+plain+".";self=plain;}
   }
   all.forEach(function(l){routeSide(l.a,cls,num,qq);});
+  if(numbered){
+    var n5=("0000"+num).slice(-5), extra=paths(await roads("(RouteID LIKE '2"+qq+"_"+n5+"___' OR RouteID LIKE '3"+qq+"_"+n5+"___') AND LocCntyCode='"+cc+"'",SIDE_FIELDS,true));
+    if(!extra.length)throw new Error("no same-number pieces");
+    var ids=[]; extra.forEach(function(l){var r=String(l.a.RouteID||"");l.a._inv=r[2];l.a._shared=ridName(r);if(ids.indexOf(r)<0)ids.push(r);});
+    all=all.concat(extra);
+    note=(note?note+" ":"")+"Found on NCDOT pieces coded "+ridName(ids[0])+" ("+ids.join(", ")+"): NCDOT codes part of "+self+" in this county under that number, and "+self+"'s own pieces gave no answer here. Check that the road is "+self+".";
+  }
   var same=all.filter(function(l){return o.dir&&onSide(l.a,o.dir);}), main=same.length?same:all;
-  function point(p,method){return {x:p.x,y:p.y,method:method,main:main,all:all,county:cc,routeNote:note,dir:same.length?o.dir:""};}
+  function point(p,method){return {x:p.x,y:p.y,method:method,main:main,all:all,county:cc,routeNote:note,dir:same.length?o.dir:"",numbered:!!numbered};}
   if(o.lat!=null){
     var g=await call("Utilities/Geometry/GeometryServer/project",{inSR:4326,outSR:2264,geometries:JSON.stringify({geometryType:"esriGeometryPoint",geometries:[{x:o.lon,y:o.lat}]})});
     var tp=point(g.geometries[0],"coordinates typed by the operator"); tp.typed=true; tp.self=self; return tp;
@@ -205,6 +261,16 @@ async function nearby(path,pt,r,fields){
    events (run 16 Dec), and Return Route agreed with Identify on all of them (15 Dec), so no tool job is needed. Beyond
    100 ft the point is not on the route: it is not placed and no measure is given; the pin itself is never moved. */
 var ON_ROUTE_FT=100;
+/* The carriageway named when the entry gives no direction (19 Dec 2026, L113; the skill's live run 8 printed I-440 WB as NB):
+   on shared pavement the piece's Direction field is the recorded route's (I-87's NB on the I-440 westbound side), so the
+   side comes from the slot's inventory digit, named with the letter the route's own pieces on that side carry. */
+function sideWord(all,a){
+  if(a._inv==null||!a._shared)return a.Direction;
+  var inv="08".indexOf(a._inv)>=0, n={};
+  (all||[]).forEach(function(l){var b=l.a;if(b._shared||b._inv==null||("08".indexOf(b._inv)>=0)!==inv||!/^[NSEW]B$/.test(b.Direction||""))return;n[b.Direction]=(n[b.Direction]||0)+1;});
+  var best=Object.keys(n).sort(function(x,y){return n[y]-n[x];})[0];
+  return best||(inv?"inventory-side":"opposite-side");
+}
 async function describe(pt){
   var rec={x:Math.round(pt.x*10)/10,y:Math.round(pt.y*10)/10,method:pt.method,missing:[]};
   if(pt.routeNote)rec.routeNote=pt.routeNote;
@@ -213,7 +279,7 @@ async function describe(pt){
   var gs=[{x:pt.x,y:pt.y}].concat(place?[{x:on.x,y:on.y}]:[]);
   var geo=await call("Utilities/Geometry/GeometryServer/project",{inSR:2264,outSR:4326,geometries:JSON.stringify({geometryType:"esriGeometryPoint",geometries:gs})});
   rec.lon=Math.round(geo.geometries[0].x*1e6)/1e6; rec.lat=Math.round(geo.geometries[0].y*1e6)/1e6;
-  if(on.a){rec.offsetFt=Math.round(on.d);rec.lrs=Math.round(on.m*100)/100;rec.carriageway=pt.dir?pt.dir+"B":on.a.Direction;if(on.a._shared)rec.measureRoute=on.a._shared;}
+  if(on.a){rec.offsetFt=Math.round(on.d);rec.lrs=Math.round(on.m*100)/100;rec.carriageway=pt.dir?pt.dir+"B":sideWord(pt.all,on.a);if(on.a._shared)rec.measureRoute=on.a._shared;}
   if(place){var g1=geo.geometries[1]||{};
     rec.placed={route:pt.self,routeId:String(on.a.RouteID||""),milepost:Math.round(on.m*1000)/1000,ft:Math.round(on.d),x:Math.round(on.x*10)/10,y:Math.round(on.y*10)/10,
       lat:g1.y==null?null:Math.round(g1.y*1e6)/1e6,lon:g1.x==null?null:Math.round(g1.x*1e6)/1e6};}
@@ -228,6 +294,7 @@ async function describe(pt){
     rec.structures=list.slice(0,6);
     marks=marks.concat(list);
   });
+  await part("truck restrictions",async function(){rec.trucks=await trucksNear(pt);});
   await part("cameras and message signs",async function(){
     var j=await nearby("NCDOT_ITSDevices/NCDOT_ITSDevices/MapServer/0",pt,8000,"Name,LocationDescr,DeviceType");
     var list=j.filter(function(f){return f.geometry;}).map(function(f){var a=f.attributes;return {no:a.Name,type:a.DeviceType,where:a.LocationDescr,ft:Math.round(Math.hypot(f.geometry.x-pt.x,f.geometry.y-pt.y)),x:f.geometry.x,y:f.geometry.y};}).sort(function(a,b){return a.ft-b.ft;});
@@ -236,6 +303,81 @@ async function describe(pt){
     marks=marks.concat(rec.cameras,rec.signs);
   });
   return {rec:rec,marks:marks};
+}
+/* ---- truck restrictions near the incident (18 Dec 2026, ledger L106; ways-of-working rules 18 and 19) ----
+   For the operator who sets up a detour or alternate route: NCDOT's records of where trucks may not go, read live within
+   TRUCK_MI of the reference point. This is the log's own lookup (the workbench and the skill keep their own; none needs
+   another). Sources, read 18 Dec 2026: NCDOT's truck restriction ordinances (ArcGIS Online "NCTN Truck Restricted Routes":
+   weight limits, trailer length limits, no through trucks; one restricted to certain lanes is named as such);
+   light-traffic roads (gis11 RoadData 9 Posted Routes: axle weights over 13,000 lb prohibited, G.S. 20-118(b)(4));
+   RoadData 13 truck network codes 2, 3, 4 (prohibited; 3 at certain times; none occur statewide on 17 Dec, read);
+   bridges, pipes, culverts, tunnels and other structures posted under 40 tons for a tractor-trailer or closed
+   (NCDOT_Structures 0, 1, 2, 4, 7). TRUCK_MI = 3 mi, the first detour search window (diversion method, SOP ch. 6-7).
+   A record within TRUCK_AT_FT of the point is "at the incident". Turn radii are in no NCDOT layer.
+   Low clearances (20 Dec 2026, ledger L115): a bridge, railroad or other structure over a road with less than 13 ft 6 in
+   under it (G.S. 20-116(c)), from NCDOT's statewide routing source of 2 Mar 2021 (gis11 NCDOTApp_PIMSPub/
+   NCDOT_PIMSNetworkSourceUploaded layer 3, MIN_VERT_UND_CLR, with the road beneath in UNDERRTE_I; rows over water, with no
+   road beneath, are left out). It is the only clearance NCDOT's servers hold (every service's fields read 20 Dec). */
+var TRUCK_MI=3, TRUCK_AT_FT=300, TRUCK_LIST=5, POST_TTST=40;
+var NCTN="https://services.arcgis.com/NuWFvHYDMVmmxMeM/ArcGIS/rest/services/NCTN_Truck_Restricted_Routes_View/FeatureServer/0/query";
+var STRUCT_KINDS=[[0,"bridge"],[1,"pipe"],[2,"culvert"],[4,"tunnel"],[7,"structure"]];
+var LOW_CLR="NCDOTApp_PIMSPub/NCDOT_PIMSNetworkSourceUploaded/MapServer/3", LEGAL_FT=13.5, LOW_CLR_DATE="2 Mar 2021";
+function feetInches(v){var f=Math.floor(v),i=Math.round((v-f)*12);return i===12?(f+1)+" ft":f+" ft "+i+" in";}
+var TRUCK_NET={2:"Parkway, trucks prohibited",3:"trucks prohibited during specific periods",4:"trucks prohibited"};
+async function nctnNear(pt,r){
+  var out=[];
+  for(var off=0;;off+=1000){
+    var ctl=new AbortController(),timer=setTimeout(function(){ctl.abort();},20000),j;
+    var body=new URLSearchParams({f:"json",where:"1=1",geometry:[pt.x-r,pt.y-r,pt.x+r,pt.y+r].join(","),geometryType:"esriGeometryEnvelope",inSR:"2264",outSR:"2264",
+      spatialRel:"esriSpatialRelIntersects",outFields:"ORDINANCE,ROUTE,GIS_Rte_Cd,HO_MP_BGN,HO_MP_END,Effective_,DESCRIPTIO",returnGeometry:"true",resultOffset:String(off),resultRecordCount:"1000",orderByFields:"FID"});   /* the view's object id is FID (read 18 Dec) */
+    try{j=await (await fetch(NCTN,{method:"POST",body:body,signal:ctl.signal})).json();}finally{clearTimeout(timer);}
+    if(j.error)throw new Error(j.error.message||"NCTN error");
+    out=out.concat(j.features||[]); if(!j.exceededTransferLimit||!(j.features||[]).length)return out;
+  }
+}
+/* NCDOT RouteID: class, qualifier, inventory, five-digit number, then (in an 11-digit RouteID) the county */
+function ridName(rid){rid=String(rid||"");if(rid.length<8)return rid;var c={"1":"I-","2":"US ","3":"NC ","4":"SR ","5":"SR "}[rid[0]]||"Route ";
+  return c+(+rid.slice(3,8))+qualLabel(rid[1]);}
+function lineFt(pt,f){var d=nearest(pt,paths([f])).d;return d<1e17?Math.round(d):null;}
+function firstSentence(t){t=String(t||"").replace(/\s+/g," ").trim();var m=/^(.*?[.)])\s/.exec(t+" ");var s=m?m[1]:t;return s.length>200?s.slice(0,197)+"…":s;}
+async function trucksNear(pt){
+  var r=TRUCK_MI*5280, out={mi:TRUCK_MI,items:[],missing:[]};
+  async function src(name,fn){try{await fn();}catch(e){out.missing.push(name);}}
+  await src("NCDOT truck restriction ordinances",async function(){
+    var seen={};(await nctnNear(pt,r)).forEach(function(f){var a=f.attributes,d=f.geometry&&f.geometry.paths?lineFt(pt,f):null;if(d==null||d>r)return;
+      var k="o"+a.ORDINANCE+":"+a.GIS_Rte_Cd+":"+a.HO_MP_BGN;if(seen[k])return;seen[k]=1;
+      var lane=/\blanes?\b/i.test(a.DESCRIPTIO||"");
+      out.items.push({kind:lane?"lane restriction":"ordinance",road:ridName(a.ROUTE||a.GIS_Rte_Cd),ft:d,no:String(a.ORDINANCE),since:a.Effective_||"",text:firstSentence(a.DESCRIPTIO)});});
+  });
+  await src("light-traffic roads",async function(){
+    (await nearby("NCDOT_RoadNC/RoadNC_RoadData/MapServer/9",pt,r,"RouteID,FromMeasure,ToMeasure,PostedRoute")).forEach(function(f){var a=f.attributes,d=f.geometry&&f.geometry.paths?lineFt(pt,f):null;if(d==null||d>r)return;
+      out.items.push({kind:"light-traffic road",road:ridName(a.RouteID),ft:d,no:String(a.PostedRoute||""),text:"axle weights over 13,000 lb prohibited (G.S. 20-118(b)(4))"});});
+  });
+  await src("truck network",async function(){
+    (await query("NCDOT_RoadNC/RoadNC_RoadData/MapServer/13",{where:"TruckRoute IN (2,3,4)",geometry:[pt.x-r,pt.y-r,pt.x+r,pt.y+r].join(","),geometryType:"esriGeometryEnvelope",inSR:2264,outSR:2264,spatialRel:"esriSpatialRelIntersects",outFields:"RouteID,TruckRoute",returnGeometry:true})).forEach(function(f){
+      var a=f.attributes,d=f.geometry&&f.geometry.paths?lineFt(pt,f):null;if(d==null||d>r)return;
+      out.items.push({kind:"truck network",road:ridName(a.RouteID),ft:d,no:"",text:TRUCK_NET[a.TruckRoute]||"truck network code "+a.TruckRoute});});
+  });
+  for(var s of STRUCT_KINDS)await src("posted "+s[1]+"s",async function(){var kind=s[1];
+    (await query("NCDOT_Structures/MapServer/"+s[0],{where:"POSTED_TTST<"+POST_TTST+" OR POSTED_SV=0",geometry:[pt.x-r,pt.y-r,pt.x+r,pt.y+r].join(","),geometryType:"esriGeometryEnvelope",inSR:2264,outSR:2264,spatialRel:"esriSpatialRelIntersects",outFields:"BRDG_NBR,POSTED_SV,POSTED_TTST,F_CARRIED,FTR_INTRSC",returnGeometry:true})).forEach(function(f){
+      var a=f.attributes;if(!f.geometry||f.geometry.x==null)return;var d=Math.round(Math.hypot(f.geometry.x-pt.x,f.geometry.y-pt.y));if(d>r)return;
+      var closed=+a.POSTED_SV===0||+a.POSTED_TTST===0;
+      out.items.push({kind:"posted "+kind,road:String(a.F_CARRIED||"").replace(/^(SR|NC|US|I)-?\s*(\d)/,"$1 $2"),ft:d,no:String(a.BRDG_NBR||""),
+        text:(a.FTR_INTRSC?"over "+a.FTR_INTRSC+", ":"")+(closed?"closed (posted 0 tons)":"posted "+a.POSTED_SV+" tons for a single vehicle, "+a.POSTED_TTST+" tons for a tractor-trailer")});});
+  });
+  await src("low clearances",async function(){
+    (await query(LOW_CLR,{where:"MIN_VERT_UND_CLR>0 AND MIN_VERT_UND_CLR<"+LEGAL_FT+" AND UNDERRTE_I<>'NA'",geometry:[pt.x-r,pt.y-r,pt.x+r,pt.y+r].join(","),geometryType:"esriGeometryEnvelope",inSR:2264,outSR:2264,spatialRel:"esriSpatialRelIntersects",outFields:"BRDG_NBR,F_CARRIED,UNDERRTE_I,MIN_VERT_UND_CLR",returnGeometry:true})).forEach(function(f){
+      var a=f.attributes;if(!f.geometry||f.geometry.x==null)return;var d=Math.round(Math.hypot(f.geometry.x-pt.x,f.geometry.y-pt.y));if(d>r)return;
+      out.items.push({kind:"low clearance",road:ridName(a.UNDERRTE_I),ft:d,no:String(a.BRDG_NBR||""),
+        text:"under "+String(a.F_CARRIED||"a structure").trim()+", "+feetInches(+a.MIN_VERT_UND_CLR)+" (below 13 ft 6 in; NCDOT routing source of "+LOW_CLR_DATE+")"});});
+  });
+  if(out.missing.length===STRUCT_KINDS.length+4)throw new Error("none reached");
+  out.items.sort(function(a,b){return a.ft-b.ft;});
+  var once={};out.items=out.items.filter(function(i){var k=i.kind+"|"+i.road+"|"+i.no;if(once[k])return false;once[k]=1;return true;});   /* one road's pieces under one ordinance: the nearest */
+  out.counts={};out.items.forEach(function(i){out.counts[i.kind]=(out.counts[i.kind]||0)+1;});
+  out.items=out.items.filter(function(i,n){return n<TRUCK_LIST||i.ft<=TRUCK_AT_FT;});   /* what the entry keeps: the nearest, and all at the incident */
+  out.atFt=TRUCK_AT_FT;
+  return out;
 }
 /* ---- the map picture: framed to the place, with only the labels needed to find it ---- */
 var VIEW={W:1200,H:800,minHalf:2000,maxHalf:3200,rampReach:1200,bridgeReach:1600,deviceReach:2300,onBridge:250};
@@ -360,5 +502,5 @@ async function picture(pt,marks,info){
 }
 function cap1(t){return String(t||"").toLowerCase().replace(/(^|[\s-])\w/g,function(m){return m.toUpperCase();});}
 function insideRing(p,r){var inside=false;for(var i=0,j=r.length-1;i<r.length;j=i++){var a=r[i],b=r[j];if(((a[1]>p.y)!==(b[1]>p.y))&&(p.x<(b[0]-a[0])*(p.y-a[1])/(b[1]-a[1])+a[0]))inside=!inside;}return inside;}
-return {counties:counties,locate:locate,describe:describe,picture:picture,crossNames:crossNames,references:references,frame:frame};
+return {counties:counties,exits:exits,signParts:signParts,locate:locate,describe:describe,picture:picture,crossNames:crossNames,references:references,frame:frame,trucks:trucksNear};
 })();

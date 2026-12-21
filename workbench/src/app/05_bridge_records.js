@@ -24,16 +24,20 @@ const rampMeets = (e, n) => { if (!link(e.c) || !e.one || !e.sn || e.u === e.v) 
   const m = String(e.sn).match(/^(.+?)\s+TO\s+(.+?)(?:\s+RAMP\b.*)?$/i); return m ? (e.v === n ? m[2] : e.u === n ? m[1] : null) : null; };
 function applyBridgeRecords(g, recs) {
   const at = new Map(), out = []; g.edges.forEach(e => [e.u, e.v].forEach(n => { const L = at.get(n) || at.set(n, []).get(n); if (!L.includes(e)) L.push(e); }));
+  // nodes by grid cell, in the order of g.nodes (1.9.13: a bridge looks only at the cells around it, the same nodes in the same order)
+  const C = BRIDGE_REACH, cells = new Map(), idx = new Map(), put = n => { idx.set(n, idx.size); const k = Math.floor(n.p[0] / C) + "," + Math.floor(n.p[1] / C); (cells.get(k) || cells.set(k, []).get(k)).push(n); };
+  g.nodes.forEach(put);
+  const around = p => { const gx = Math.floor(p[0] / C), gy = Math.floor(p[1] / C), L = []; for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) L.push(...(cells.get((gx + dx) + "," + (gy + dy)) || [])); return L.sort((a, b) => idx.get(a) - idx.get(b)); };
   (recs || []).forEach(b => { if (!/^[1468]$/.test(String(b.under))) return;       // only a bridge over a highway
     const bd = /^\d{11}$/.test(b.rid || "") ? decode(b.rid) : null, bn = bd ? ridName(bd) : null;
     const carries = e => bd ? (e.rid ? (d => d.cls === bd.cls && d.num === bd.num)(decode(e.rid)) : e.rn === bn) : namesRoad(b.carried, e);
-    g.nodes.slice().forEach(n => { if (Math.hypot(n.p[0] - b.p[0], n.p[1] - b.p[1]) > BRIDGE_REACH) return;
+    around(b.p).forEach(n => { if (Math.hypot(n.p[0] - b.p[0], n.p[1] - b.p[1]) > BRIDGE_REACH) return;
       const E = at.get(n) || [], mine = E.filter(carries), named = E.filter(e => !carries(e) && namesRoad(b.inter, e));
       if (!mine.length || !named.length) return;
       const goesOn = e => E.some(o => o !== e && link(o.c) && ((o.rn && o.rn === e.rn) || (o.sn && o.sn === e.sn)));   // the ramp itself continues here: not its end
       const ramps = E.filter(e => !mine.includes(e) && !named.includes(e) && !goesOn(e) && (t => !!t && named.some(o => namesRoad(t, o)) && !mine.some(o => namesRoad(t, o)))(rampMeets(e, n)));
       named.push(...ramps);
-      const m = {k: n.k + "/b" + b.nbr, p: n.p, tag: "#bridge" + b.nbr, out: []}; g.nodes.push(m);
+      const m = {k: n.k + "/b" + b.nbr, p: n.p, tag: "#bridge" + b.nbr, out: []}; g.nodes.push(m); put(m);
       named.forEach(e => { if (e.u === n) e.u = m; if (e.v === n) e.v = m; });
       at.set(m, named); at.set(n, E.filter(e => !named.includes(e)));
       if (named.some(e => e.rf === 1)) { if (g.src === n) g.src = m; if (g.dst === n) g.dst = m; }

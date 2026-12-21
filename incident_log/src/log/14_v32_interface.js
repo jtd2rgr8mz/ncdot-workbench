@@ -13,3 +13,4 @@
 @@include(src/log/v32_interface/12_location_snapshot.js)@@
 @@include(src/log/v32_interface/13_buttons.js)@@
 @@include(src/log/v32_interface/14_lane_view.js)@@
+@@include(src/log/v32_interface/15_location_in_words.js)@@

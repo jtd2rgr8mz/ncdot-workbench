@@ -32,10 +32,13 @@ function segHits(p, q, x0, y0, x1, y1) { const dx = q[0] - p[0], dy = q[1] - p[1
   for (const [pp, qq] of [[-dx, p[0] - x0], [dx, x1 - p[0]], [-dy, p[1] - y0], [dy, y1 - p[1]]]) {
     if (pp === 0) { if (qq < 0) return false; } else { const r = qq / pp; if (pp < 0) t0 = Math.max(t0, r); else t1 = Math.min(t1, r); if (t0 > t1) return false; } }
   return true; }
+// ROWOF: the stored row of each road piece a stored box gives (1.9.14), so the prebuilt graph can find its junctions;
+// kept beside the feature, not in it, so the pieces and a saved network file are as before
+const ROWOF = new WeakMap();
 function cutLines(E, t, b, keep, keys) { const [x0, y0, x1, y1] = b, out = [];
   for (let i = 0; i < t.n; i++) { if (t.bb[4 * i] > x1 || t.bb[4 * i + 2] < x0 || t.bb[4 * i + 1] > y1 || t.bb[4 * i + 3] < y0 || (keep && !keep(i))) continue;
     const p = E.pts(t, i); let hit = false; for (let j = 1; j < p.length && !hit; j++) hit = segHits(p[j - 1], p[j], x0, y0, x1, y1);
-    if (hit) out.push(E.feat(t, i, keys)); }
+    if (hit) { const f = E.feat(t, i, keys); if (t === E.segs) ROWOF.set(f, i); out.push(f); } }
   return out; }
 // The two ways the workbench reads NCDOT's network: LIVE (gis11, as before 1.9.5) and STORED (this page's copy). Each
 // answers the same four questions; fetchNetwork and fetchWide take either.
@@ -48,8 +51,11 @@ const LIVE = {
   bridges: b => qAll(BRIDGES, {where: "1=1", geometry: b.join(","), geometryType: "esriGeometryEnvelope", inSR: 2264, outSR: 2264, outFields: "BRDG_NBR,F_CARRIED,FTR_INTRSC,RTE_ID,SERVICEUNDER", returnGeometry: true})};
 const STORED = {
   name: "store", taken: () => STORE.taken,
-  async main(rid, lo, hi) { const E = await openStore(), t = E.main5, out = []; lo = +lo; hi = +hi;
-    for (let i = 0; i < t.n; i++) if (E.val(t, "RouteID", i) === rid && E.val(t, "EndMp1", i) >= lo && E.val(t, "BeginMp1", i) <= hi) out.push(E.feat(t, i)); return out; },
+  async main(rid, lo, hi) { const E = await openStore(), out = []; lo = +lo; hi = +hi;
+    // main5 holds the interstates' carriageways; any other route's (1.9.17) are read from the road pieces, by RouteID, as
+    // Load live asks NCDOT's roads layer
+    for (const t of rid[0] === "1" ? [E.main5, E.segs] : [E.segs]) { for (let i = 0; i < t.n; i++) if (E.val(t, "RouteID", i) === rid && E.val(t, "EndMp1", i) >= lo && E.val(t, "BeginMp1", i) <= hi) out.push(E.feat(t, i, t === E.segs ? ["RouteID", "BeginMp1", "EndMp1", "StreetName", "RouteName"] : undefined)); if (out.length) break; }
+    return out; },
   async roads(b, classes, off, fields) { const E = await openStore(), set = new Set(classes), t = off === 60 ? E.ist60 : E.segs;
     if (off !== 60 && off !== 15) throw new Error("the stored network holds roads at 15 ft and interstates at 60 ft, not " + off);
     return cutLines(E, t, b, i => set.has(E.val(t, "RouteClass", i)), fields.split(",")); },

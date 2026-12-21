@@ -1,7 +1,7 @@
 {
   "template": "page.template.html",
   "output": "dist/ncdot_detour_workbench.html",
-  "expect_sha256": "d3cd320c81641d728e705f007ccf6c19bcd7faad19024b42f7ce53b556854143",
-  "expect_bytes": 12811546,
+  "expect_sha256": "cba5471b9fa13dc465cd3ded72c5d945925bfa87bcfd6c33dcdfb620592ac39d",
+  "expect_bytes": 15522718,
   "built_from": "tests/reference/ncdot_detour_workbench.html"
 }

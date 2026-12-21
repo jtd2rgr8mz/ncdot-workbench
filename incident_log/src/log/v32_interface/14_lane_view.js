@@ -5,7 +5,9 @@
    - lane positions come from the Lanes / shoulders diagram (a marked layout); with the two counts alone, which lanes
      are closed is not recorded, so when some but not all lanes are closed every lane is drawn as "?" and the caption
      gives the count and offers the diagram;
-   - with counts alone the shoulders are "not marked", except that "Shoulder Closed" says one is closed without its side.
+   - with counts alone the shoulders are "not marked", except that "Shoulder Closed" says one is closed without its side;
+   - after "Lanes reopened" the travel lanes are open and a shoulder marked closed stays closed; "Cleared" opens everything
+     (19 Dec, Austin: "If any shoulders are selected they should be kept. Clear is what resolves the incident entirely").
    Above it, smaller, each earlier lane / shoulder state of the chronology in time order, so that lanes moved during the
    incident still show after it reopens or clears (4 Dec, Austin: "It doesn't [show] it when I move the lanes").
    It is a view only: nothing is recorded from it, and it is not part of the Shift Update or any copied text. */
@@ -22,7 +24,7 @@ function laneViewModel(st){
     sh("Left Shoulder","open"); for(var i=0;i<lt;i++)lane("","open"); sh("Right Shoulder","open");
     cap="Incident cleared at "+t(st.clearedAt)+": all lanes and shoulders open."; short="incident cleared";
   }else if(lay&&(!st.reopenedAt||!lanesMarked)){   /* the diagram is the latest word (a diagram showing no lane closed is itself what reopened the lanes) */
-    var road=st.affecting==="road"; fromDiagram=true;
+    var road=st.affecting==="road"&&!st.reopenedAt; fromDiagram=true;
     laneKeys(lay).forEach(function(k){var s=k==="LS"||k==="RS";cells.push({sh:s,name:laneName(lay,k),state:(bl.indexOf(k)>=0||(road&&!s))?"closed":"open"});});
     short=lanesProse({layout:lay,blocked:bl,affecting:st.affecting,special:st.special,specialOther:st.specialOther})+(st.reopenedAt?"; lanes reopened":"");
     cap="From the diagram: "+lanesProse({layout:lay,blocked:bl,affecting:st.affecting,special:st.special,specialOther:st.specialOther})+".";

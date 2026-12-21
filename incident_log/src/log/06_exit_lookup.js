@@ -1,6 +1,25 @@
 /* ======================= exit lookup (from the exit-list snapshot) ======================= */
 var IDX=JSON.parse($("#exit-index").textContent);
-function routeKey(r){if(r.prefix!==INTERSTATE_PREFIX||!r.number)return null;var k="I-"+parseInt(r.number,10);if(r.suffix==="BUS")k+=" BUS";return k;}
+function routeKey(r){
+  if(!r.number)return null;
+  if(r.prefix===INTERSTATE_PREFIX){var k="I-"+parseInt(r.number,10);if(r.suffix==="BUS")k+=" BUS";return k;}
+  return liveExitKey(r);
+}
+/* ---- exits of US and NC routes (18 Dec 2026, Austin: "Exits are still not populating for like US-1 N or S") ----
+   The stored exit list (data/exit_index.json) holds interstates only, so a US or NC freeway (US 1, US 64, NC 540 ...) had
+   no exit list at all. Their exits are read from NCDOT's exit table (NCDOT_HighwayExitsER on ArcGIS Online, Q3 2022 data)
+   the first time a route is entered, and kept in this browser, so the list is there offline afterwards. A route's key names
+   NCDOT's qualifier the way the interstate keys do ("US-1", "US-70 BUS", "NC-540": a toll road or expressway is the
+   numbered route itself). IDX.live marks the keys that came this way: such a list is NCDOT's signed exits, not a complete
+   account of the route (a US route also has counties and crossings with no exit), so it never narrows the county list
+   and never fills an exit in from the county alone. */
+var QUAL_KEY={"1":" ALT","2":" BYP","5":"E","6":"W","7":" CONN","8":" TRK","9":" BUS"};
+function liveExitKey(r){
+  var q=routeQualifier(r.suffix);
+  if(!/^(US|NC)$/.test(r.prefix||"")||!r.number||q==null)return null;
+  return r.prefix+"-"+parseInt(r.number,10)+(QUAL_KEY[q]||"");
+}
+IDX.live={};
 function isBadRow(row){var f=row[6]||"";return f.indexOf("c")>=0||f.indexOf("u")>=0;}
 /* Rows that match the typed exit on the route itself AND in a shared stretch (I-40 exit 131 vs I-85 exit 131) are both returned;
    a stored exitKey (route|county) picks one. (Fix for the 2026-11-05 finding: closed I-40 rows 131 and 153 hid the real I-85 exits.) */
@@ -23,7 +42,8 @@ function lookupExit(inc){
 }
 /* ---- exit list in travel order, narrowed by direction of travel ---- */
 function routePairs(inc){
-  var out=[];[inc.base].concat(inc.base.conc).forEach(function(r){var k=routeKey(r);if(k)out.push({key:k,r:r});});return out;
+  /* an interstate always has an exit list; a US or NC route has one only where NCDOT's exit table lists exits on it */
+  var out=[];[inc.base].concat(inc.base.conc).forEach(function(r){var k=routeKey(r);if(k&&(r.prefix===INTERSTATE_PREFIX||(IDX.routes[k]||[]).length))out.push({key:k,r:r});});return out;
 }
 function travelOf(r){var m=/^(North|South|East|West)/.exec(r.direction||"");return m?m[1].charAt(0):"";}
 function axisOf(d){return (d==="N"||d==="S")?"NS":"EW";}

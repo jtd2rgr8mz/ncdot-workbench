@@ -1,0 +1,3 @@
+source prebuilt_graph.json.gz sha256 dcc4457ec7d2515a0b1fceb56a52a2ff75148f80de1dedcf1f5a1274526b1b7c
+pieces 322,124; junctions 275,119 (4,446 placed by position: tagged or moved by a bridge record); junction points rebuilt = prebuilt: True
+gzip 1,695,046 bytes, sha256 bb4b0a12d8352035db4a604c5d6c69fd835f9ce00ca86f41df84ffed5011a221; base64 2,260,064 characters -> prebuilt_graph.b64
