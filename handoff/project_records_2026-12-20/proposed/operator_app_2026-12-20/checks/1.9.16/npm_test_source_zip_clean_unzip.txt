@@ -1,0 +1,29 @@
+
+ok   workbench module tests
+ok   workbench look
+ok   graph cross-check (workbench)
+ok   workbench on the network stored in the page: same input as live NCDOT, junctions from the prebuilt graph (20 Dec), routes as 1.9.7, 10 scenarios x 2 areas (15 Dec)
+ok   workbench starts from any interstate place: route, direction and mile marker by NCDOT's signs, or a click on the map; the scenarios typed in give the same results (Austin, 20 Dec)
+ok   workbench is one incident flow with tools on demand: no tabs, turn-by-turn detour, only unanswered questions shown, location in words (Austin, 20 Dec)
+ok   workbench looks its questions up before asking: 15 Dec review, incident plan, NCDOT road data (17 Dec)
+ok   workbench carriageway across a stretch recorded under another interstate (14 Dec)
+ok   workbench truck question checks the clearance under structures over the course (20 Dec)
+ok   workbench sign named for an interstate sharing the pavement counts (19 Dec)
+ok   incident log exit-list notes: movements apart from context (14 Dec)
+ok   incident log exit mileposts against NCDOT's mile-marker signs (14 Dec)
+ok   incident log county list against NCDOT's county layer (14 Dec)
+ok   incident log trial and variants
+ok   incident log look
+ok   incident log snapshot on a stretch two interstates share (14 Dec)
+ok   incident log: interstate coded under an NC number, shared-pavement side, Route5-6 (19 Dec)
+ok   incident log snapshot at typed coordinates: other carriageway said, the road a pin is on named (15 Dec)
+ok   incident log snapshot lists truck restrictions within 3 mi: ordinances, light-traffic roads, posted structures (Austin, 18 Dec)
+ok   incident log one record per moment: no reopened, cleared or initial closure logged twice (16 Dec)
+ok   incident log lane counts kept after the incident clears (17 Dec)
+ok   incident log lanes reopened keep a closed shoulder, Cleared resolves all, line counts and diagram one entry (19 Dec)
+ok   incident log cross street and exit fill each other (17 Dec)
+ok   incident log exits of US and NC routes from NCDOT's exit table: US 1 (18 Dec)
+ok   incident log location in words: "US-1 S at Tryon Road", "on US-1 heading towards Tryon Road" fill a new entry (20 Dec)
+ok   workbench on the ten stored networks
+IDENTICAL to unified/ncdot_detour_workbench.html (69eed98a183ec52f…, 15248894 bytes)
+IDENTICAL to incident_log/tmc_incident_log.html (15b4a37b97473815…, 400947 bytes)

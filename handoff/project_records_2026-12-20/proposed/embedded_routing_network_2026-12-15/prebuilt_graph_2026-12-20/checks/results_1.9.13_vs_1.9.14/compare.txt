@@ -1,0 +1,22 @@
+1.9.13 (per-box join) vs 1.9.14 (prebuilt graph) on the 20 stored runs, computed by res_store.js
+1_15840	courses/quick/window same	nodes 1087->1087	edges 1308->1308	labels 3613->3613	bridgeSplits 35->36	crossings 4->4
+1_31680	courses/quick/window same	nodes 4659->4659	edges 5499->5499	labels 57095->57095	bridgeSplits 138->141	crossings 54->54
+2_15840	courses/quick/window same	nodes 682->682	edges 807->807	labels 1623->1623	bridgeSplits 22->23	crossings 10->10
+2_31680	courses/quick/window same	nodes 2090->2090	edges 2507->2507	labels 8789->8789	bridgeSplits 71->75	crossings 11->11
+3_15840	courses/quick/window same	nodes 1027->1027	edges 1168->1168	labels 3109->3109	bridgeSplits 46->46	crossings 16->16
+3_31680	courses/quick/window same	nodes 2924->2924	edges 3504->3504	labels 11862->11862	bridgeSplits 82->85	crossings 20->20
+4_15840	courses/quick/window same	nodes 1292->1294	edges 1525->1525	labels 4347->4347	bridgeSplits 50->54	crossings 19->19
+4_31680	courses/quick/window same	nodes 4083->4083	edges 4825->4825	labels 23836->23836	bridgeSplits 122->123	crossings 27->27
+5_15840	courses/quick/window same	nodes 1273->1273	edges 1495->1495	labels 0->0	bridgeSplits 14->14	crossings 0->0
+5_31680	courses/quick/window same	nodes 4709->4709	edges 5708->5708	labels 19776->19776	bridgeSplits 28->28	crossings 0->0
+6_15840	courses/quick/window same	nodes 886->886	edges 1009->1009	labels 1735->1735	bridgeSplits 29->32	crossings 22->22
+6_31680	courses/quick/window same	nodes 2934->2934	edges 3463->3463	labels 13960->13960	bridgeSplits 92->94	crossings 37->37
+7_15840	courses/quick/window same	nodes 462->462	edges 534->534	labels 1040->1040	bridgeSplits 25->25	crossings 7->7
+7_31680	courses/quick/window same	nodes 1521->1521	edges 1788->1788	labels 12257->12257	bridgeSplits 39->40	crossings 7->7
+8_15840	courses/quick/window same	nodes 1080->1080	edges 1270->1270	labels 5910->5910	bridgeSplits 25->25	crossings 10->10
+8_31680	courses/quick/window same	nodes 4075->4076	edges 4744->4744	labels 17099->17099	bridgeSplits 77->83	crossings 20->21
+9_15840	courses/quick/window same	nodes 1160->1160	edges 1417->1417	labels 6696->6696	bridgeSplits 58->58	crossings 44->45
+9_31680	courses/quick/window same	nodes 4074->4073	edges 5001->5001	labels 29237->29226	bridgeSplits 114->115	crossings 57->57
+10_15840	courses/quick/window same	nodes 1263->1263	edges 1525->1525	labels 6073->6073	bridgeSplits 58->66	crossings 29->29
+10_31680	courses/quick/window same	nodes 3777->3779	edges 4483->4483	labels 26450->26248	bridgeSplits 152->160	crossings 60->61
+same courses, quick routes and search window: 20 of 20
