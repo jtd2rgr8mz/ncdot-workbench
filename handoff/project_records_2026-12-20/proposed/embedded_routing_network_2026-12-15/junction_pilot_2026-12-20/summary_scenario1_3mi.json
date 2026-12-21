@@ -1,0 +1,72 @@
+{
+ "version": "1.9.12",
+ "ncdot_rows": 4497,
+ "ncdot_taken": "2026-12-20T03:08:46.991Z",
+ "junction_groups": 2107,
+ "pair_points_in_input": 867,
+ "matched_same_node": 597,
+ "unmatched_unique": 249,
+ "unmatched_same_road_two_carriageways": 119,
+ "unmatched_different_roads_by_kind": {
+  "grade separated (bridge record or ramp-crossing rule)": 60,
+  "Claude-review: table measure places the junction off the other road": 1,
+  "ramp junction placed away from the ramp (table measure vs roads layer)": 23,
+  "Claude-review: NCDOT junction with no direct join in the graph": 3,
+  "joined in the graph, at the other carriageway's node (gap = graph way)": 8,
+  "joined in the graph under the other carriageway's RouteID": 35
+ },
+ "graph_joins_not_in_table": [
+  {
+   "node": "n184",
+   "at": [
+    2086948,
+    747959
+   ],
+   "tag": "",
+   "a": "40001664092",
+   "a_name": "SR-1664 / Blue Ridge Rd",
+   "b": "80001101092",
+   "b_name": "RMP-1101 / Wade Ave To Blue Ridge Rd Ramp",
+   "ncdot_has_pair_elsewhere": false
+  },
+  {
+   "node": "n215",
+   "at": [
+    2084296,
+    742888
+   ],
+   "tag": "",
+   "a": "30000054092",
+   "a_name": "NC-54 / Chapel Hill Rd",
+   "b": "30600054092",
+   "b_name": "NC-54 / Chapel Hill Rd",
+   "ncdot_has_pair_elsewhere": true
+  },
+  {
+   "node": "n379",
+   "at": [
+    2075290,
+    745286
+   ],
+   "tag": "",
+   "a": "40001737092",
+   "a_name": "SR-1737 / Azalea Dr",
+   "b": "40001761092",
+   "b_name": "SR-1761 / Mullens Dr",
+   "ncdot_has_pair_elsewhere": false
+  },
+  {
+   "node": "n890",
+   "at": [
+    2071912,
+    748407
+   ],
+   "tag": "",
+   "a": "40003002092",
+   "a_name": "SR-3002 / Electra Dr",
+   "b": "40003004092",
+   "b_name": "SR-3004 / Su John Rd",
+   "ncdot_has_pair_elsewhere": false
+  }
+ ]
+}

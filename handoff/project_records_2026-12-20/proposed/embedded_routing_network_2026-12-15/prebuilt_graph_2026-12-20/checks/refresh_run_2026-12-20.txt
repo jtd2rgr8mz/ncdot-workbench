@@ -1,0 +1,49 @@
+---- 1. store
+taken 2026-12-15T03:37:49.995Z, increments 2026-12-15T03:42:53.893Z, 2026-12-15T04:47:01.204Z
+extent roads within 8.5 statute mi of any of the 170 RoadNC Interstates features (maxAllowableOffset 200; 8.5 mi covers every corner of a 6-mile search box), roads within 8.5 mi of the ICM freeway corridors US-52 and US-421 (Forsyth, Yadkin, Stokes), plus 42 ICM-named US/NC routes whole, plus every primary-class piece (1,2,3,80,81,82) statewide; all devices; all structures
+road pieces 324,311, devices 7,666, bridges 14,372, dictionary strings 247,769
+round trip identical: True
+network_store_2026-12-15.json.gz: 11,916,763 bytes gzip (36.7 B a road piece), 15,889,020 as base64
+sha256 9e9340f996765fd83576000e63334f756063df8f448aa5f132812c592182bccb
+taken 2026-12-15T03:37:49.995Z, increments 2026-12-15T03:42:53.893Z, 2026-12-15T04:47:01.204Z
+extent roads within 8.5 statute mi of any of the 170 RoadNC Interstates features (maxAllowableOffset 200; 8.5 mi covers every corner of a 6-mile search box), roads within 8.5 mi of the ICM freeway corridors US-52 and US-421 (Forsyth, Yadkin, Stokes), plus 42 ICM-named US/NC routes whole, plus every primary-class piece (1,2,3,80,81,82) statewide; all devices; all structures
+road pieces 324,311, devices 7,666, bridges 14,372, dictionary strings 247,769
+round trip identical: True
+network_store_2026-12-15.json.gz: 11,916,763 bytes gzip (36.7 B a road piece), 15,889,020 as base64
+sha256 9e9340f996765fd83576000e63334f756063df8f448aa5f132812c592182bccb
+record: 9e9340f996765fd83576000e63334f756063df8f448aa5f132812c592182bccb
+---- 2. page
+source store network_store_2026-12-15.json.gz sha256 9e9340f996765fd83576000e63334f756063df8f448aa5f132812c592182bccb
+road pieces 324,311; devices kept 1,734 of 7,666 (Encoder or DMS); structures 14,372; main5 9,224; ist60 9,224; dictionary strings 139,550
+round trip identical: segs True, devs True, bridges True, main5 True, ist60 True
+gzip 8,972,146 bytes, sha256 2db9349596e3fbbb4527ce652f82276e3ccf49f5e451bc952ac8f39a0c436928
+base64 11,962,864 characters -> network_store.b64
+embed e2e9f0ffd1abec79d52b258d7d7f531b90642933d8ac290531892c8335d6b1e8 record e2e9f0ffd1abec79d52b258d7d7f531b90642933d8ac290531892c8335d6b1e8
+<scratch>/refresh_run/tree/workbench/dist/ncdot_detour_workbench.html
+12846097 bytes, sha256 fdb20cc6b2ed29dcc43fbd4da6dbefbecb7f9a27361576b65321f1d7141ef374
+IDENTICAL to unified/ncdot_detour_workbench.html (fdb20cc6b2ed29dc…, 12846097 bytes)
+---- 3. prebuilt graph
+1.9.13 pieces 322124 junctions in use 275119 of 275119 | ramp crossings 714 | county joins 0 | bridge splits 3692 | devices anchored 1697 of 1734 | 19 s | page errors 0
+junctions and pieces same as the record: True
+---- 4. checks
+1_15840 pieces 1308 unmatched 0 | junctions 1087 agree 1087 differ 0 
+1_31680 pieces 5499 unmatched 0 | junctions 4659 agree 4659 differ 0 
+2_15840 pieces 807 unmatched 0 | junctions 682 agree 682 differ 0 
+2_31680 pieces 2507 unmatched 0 | junctions 2090 agree 2090 differ 0 
+3_15840 pieces 1168 unmatched 0 | junctions 1027 agree 1027 differ 0 
+3_31680 pieces 3504 unmatched 0 | junctions 2924 agree 2924 differ 0 
+4_15840 pieces 1525 unmatched 0 | junctions 1292 agree 1290 differ 2 (near box edge <500 ft: 2)
+4_31680 pieces 4825 unmatched 0 | junctions 4083 agree 4083 differ 0 
+5_15840 pieces 1495 unmatched 0 | junctions 1273 agree 1273 differ 0 
+5_31680 pieces 5708 unmatched 0 | junctions 4709 agree 4709 differ 0 
+6_15840 pieces 1009 unmatched 0 | junctions 886 agree 886 differ 0 
+6_31680 pieces 3463 unmatched 0 | junctions 2934 agree 2934 differ 0 
+7_15840 pieces 534 unmatched 0 | junctions 462 agree 462 differ 0 
+7_31680 pieces 1788 unmatched 0 | junctions 1521 agree 1521 differ 0 
+8_15840 pieces 1270 unmatched 0 | junctions 1080 agree 1080 differ 0 
+8_31680 pieces 4744 unmatched 0 | junctions 4075 agree 4074 differ 1 (near box edge <500 ft: 1)
+9_15840 pieces 1417 unmatched 0 | junctions 1160 agree 1160 differ 0 
+9_31680 pieces 5001 unmatched 0 | junctions 4074 agree 4072 differ 2 (near box edge <500 ft: 0)
+10_15840 pieces 1525 unmatched 0 | junctions 1263 agree 1263 differ 0 
+10_31680 pieces 4483 unmatched 0 | junctions 3777 agree 3775 differ 2 (near box edge <500 ft: 2)
+page errors 0

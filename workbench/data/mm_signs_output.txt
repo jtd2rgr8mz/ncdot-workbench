@@ -1,0 +1,1 @@
+county routes 170 with direction words 170 anchors 3923 left out {'single: near (0.3-5 mi)': 9, 'single: far (> 5 mi)': 13, 'single: stacked': 59, 'I-87 Eastbound/Westbound renumbered stretch': 8, 'single: measure outside county': 2, 'not on one of the 170 county routes': 7, 'no RouteMP or SignMP': 12} bytes 102240

@@ -1,0 +1,580 @@
+
+> transport-apps@0.1.0 test
+> sh tests/run_all.sh
+
+---- build
+/tmp/tmp.AdAQJ6TlkE/ncdot_detour_workbench.html
+15522718 bytes, sha256 cba5471b9fa13dc465cd3ded72c5d945925bfa87bcfd6c33dcdfb620592ac39d
+DIFFERS from unified/ncdot_detour_workbench.html (69eed98a183ec52f…, 15248894 bytes)
+(a candidate that differs from the working copy is expected for an intended change)
+/tmp/tmp.AdAQJ6TlkE/tmc_incident_log.html
+400947 bytes, sha256 15b4a37b97473815150cec00e982d0eb12271e5d1106f25029c423845fe6e416
+IDENTICAL to incident_log/tmc_incident_log.html (15b4a37b97473815…, 400947 bytes)
+---- workbench module tests
+/tmp/claude-0/-home-user/28fa2a0d-902d-5934-9f4c-51ea4cdd70f5/scratchpad/K/unified/ncdot_detour_workbench.html: 2 courses, 10 saved views, 0 page errors, 338 outside requests blocked
+/tmp/tmp.AdAQJ6TlkE/ncdot_detour_workbench.html: 2 courses, 10 saved views, 0 page errors, 338 outside requests blocked
+ok   no page errors
+ok   works offline: every outside request was blocked and nothing failed
+ok   graph source 1: the saved scenario 1 network, 863 segments plus bridge splits
+ok   course search: scenario 1 gives 8.70 mi (4 turns, 2 without camera) then 9.22 mi (3, 1)
+ok   quick routes: normal 7.46, primary 8.70, alternate 10.41 mi
+ok   bridge records + router: RMP-1108 reaches I-40 WB, 974 ft (1.9.2)
+ok   incident plan: verify camera CCTV05-I40-289M_WADE
+ok   results out: summary names the scenario; JSON carries the version
+ok   KMZ: KML text built
+ok   loading: all ten saved views give a summary
+DIFF candidate differs from reference at: json.version, version
+FAILED 1
+---- workbench look
+workbench: 15 of 15 screenshots identical; page errors: none
+---- list kit cross-check (workbench)
+ok   A edges equal the GeoJSON segments {"workbenchEdges":863,"geojsonSegments":863,"mismatched":[]}
+ok   B nodes map onto the GeoJSON's, extra nodes only from the junction and bridge rules {"workbenchNodes":739,"mappedBaseNodes":703,"geojsonNodesUsed":700,"conflicts":0,"crossingRuleNodes":3,"unexplained":[],"bridgeSplitNodes":36}
+ok   C connected pieces equal {"workbench":4,"geojson":4,"workbenchNodes":739,"geojsonNodes":700}
+ok   D shortest routes agree {"normalWorkbenchFt":39396,"normalKitFt":39396,"routerWorkbenchFt":974,"routerKitFt":974,"note":"the kit has no road-class rule, so it may only be shorter; equal means the class rule did not change these routes"}
+ok   E walks stay connected in the workbench graph {"walkedRuns":184,"broken":[],"brokenCount":0}
+ALL PASS 5
+---- workbench on the network stored in the page: same input as live NCDOT, junctions from the prebuilt graph (20 Dec), routes as 1.9.7, 10 scenarios x 2 areas (15 Dec)
+ok   opens on the stored network for scenario 1, sign area from the store (Stored network · NCDOT data of 15 Dec 2026)
+ok   1_15840: stored input = check 4's cut from the full store (main 17, segs 1308, devs 52, bridges 40)
+ok   1_15840: against live 15 Dec 05:00 UTC, differs only where check 4 found NCDOT changes (none)
+ok   1_15840: courses, quick routes and window = 1.9.7 on the stored input
+ok   1_15840: courses, routes and window = 1.9.14 on the stored input (2 courses; quick 7.07/8.3/11.86)
+ok   1_31680: stored input = check 4's cut from the full store (main 46, segs 5499, devs 90, bridges 159)
+ok   1_31680: against live 15 Dec 05:00 UTC, differs only where check 4 found NCDOT changes (none)
+ok   1_31680: courses, quick routes and window = 1.9.7 on the stored input
+ok   1_31680: courses, routes and window = 1.9.14 on the stored input (6 courses; quick 17.41/18.55/19.19)
+ok   2_15840: stored input = check 4's cut from the full store (main 14, segs 807, devs 6, bridges 18)
+ok   2_15840: against live 15 Dec 05:00 UTC, differs only where check 4 found NCDOT changes (none)
+ok   2_15840: courses, quick routes and window = 1.9.7 on the stored input
+ok   2_15840: courses, routes and window = 1.9.14 on the stored input (2 courses; quick 7.92/8.51/11.03)
+ok   2_31680: stored input = check 4's cut from the full store (main 38, segs 2507, devs 6, bridges 99)
+ok   2_31680: against live 15 Dec 05:00 UTC, differs only where check 4 found NCDOT changes (none)
+ok   2_31680: courses, quick routes and window = 1.9.7 on the stored input
+ok   2_31680: courses, routes and window = 1.9.14 on the stored input (2 courses; quick 14/14.59/16.46)
+ok   3_15840: stored input = check 4's cut from the full store (main 9, segs 1168, devs 11, bridges 45)
+ok   3_15840: against live 15 Dec 05:00 UTC, differs only where check 4 found NCDOT changes (none)
+ok   3_15840: courses, quick routes and window = 1.9.7 on the stored input
+ok   3_15840: courses, routes and window = 1.9.14 on the stored input (4 courses; quick 10.57/10.57/11.03)
+ok   3_31680: stored input = check 4's cut from the full store (main 14, segs 3504, devs 38, bridges 114)
+ok   3_31680: against live 15 Dec 05:00 UTC, differs only where check 4 found NCDOT changes (none)
+ok   3_31680: courses, quick routes and window = 1.9.7 on the stored input
+ok   3_31680: courses, routes and window = 1.9.14 on the stored input (6 courses; quick 15.6/15.6/15.88)
+ok   4_15840: stored input = check 4's cut from the full store (main 35, segs 1525, devs 59, bridges 79)
+ok   4_15840: against live 15 Dec 05:00 UTC, differs only where check 4 found NCDOT changes (none)
+ok   4_15840: courses, quick routes and window = 1.9.7 on the stored input
+ok   4_15840: courses, routes and window = 1.9.14 on the stored input (3 courses; quick 8.29/9.95/12.99)
+ok   4_31680: stored input = check 4's cut from the full store (main 60, segs 4825, devs 86, bridges 171)
+ok   4_31680: against live 15 Dec 05:00 UTC, differs only where check 4 found NCDOT changes (none)
+ok   4_31680: courses, quick routes and window = 1.9.7 on the stored input
+ok   4_31680: courses, routes and window = 1.9.14 on the stored input (7 courses; quick 11.3/11.3/14)
+ok   5_15840: stored input = check 4's cut from the full store (main 14, segs 1495, devs 10, bridges 32)
+ok   5_15840: against live 15 Dec 05:00 UTC, differs only where check 4 found NCDOT changes (segs, devs)
+ok   5_15840: courses, quick routes and window = 1.9.7 on the stored input
+ok   5_15840: courses, routes and window = 1.9.14 on the stored input (0 courses; quick 7.9/null/null); junctions/edges 1273/1495 vs live 1273/1495
+ok   5_31680: stored input = check 4's cut from the full store (main 35, segs 5708, devs 22, bridges 105)
+ok   5_31680: against live 15 Dec 05:00 UTC, differs only where check 4 found NCDOT changes (devs)
+ok   5_31680: courses, quick routes and window = 1.9.7 on the stored input
+ok   5_31680: courses, routes and window = 1.9.14 on the stored input (4 courses; quick 15.4/16.56/17.75)
+ok   6_15840: stored input = check 4's cut from the full store (main 18, segs 1009, devs 21, bridges 42)
+ok   6_15840: against live 15 Dec 05:00 UTC, differs only where check 4 found NCDOT changes (none)
+ok   6_15840: courses, quick routes and window = 1.9.7 on the stored input
+ok   6_15840: courses, routes and window = 1.9.14 on the stored input (2 courses; quick 7.73/8.54/9.61)
+ok   6_31680: stored input = check 4's cut from the full store (main 40, segs 3463, devs 118, bridges 130)
+ok   6_31680: against live 15 Dec 05:00 UTC, differs only where check 4 found NCDOT changes (devs)
+ok   6_31680: courses, quick routes and window = 1.9.7 on the stored input
+ok   6_31680: courses, routes and window = 1.9.14 on the stored input (3 courses; quick 13.39/14.09/14.84)
+ok   7_15840: stored input = check 4's cut from the full store (main 8, segs 534, devs 10, bridges 18)
+ok   7_15840: against live 15 Dec 05:00 UTC, differs only where check 4 found NCDOT changes (none)
+ok   7_15840: courses, quick routes and window = 1.9.7 on the stored input
+ok   7_15840: courses, routes and window = 1.9.14 on the stored input (3 courses; quick 10.35/10.38/11.45)
+ok   7_31680: stored input = check 4's cut from the full store (main 28, segs 1788, devs 15, bridges 62)
+ok   7_31680: against live 15 Dec 05:00 UTC, differs only where check 4 found NCDOT changes (none)
+ok   7_31680: courses, quick routes and window = 1.9.7 on the stored input
+ok   7_31680: courses, routes and window = 1.9.14 on the stored input (5 courses; quick 15.13/15.15/16.44)
+ok   8_15840: stored input = check 4's cut from the full store (main 13, segs 1270, devs 18, bridges 41)
+ok   8_15840: against live 15 Dec 05:00 UTC, differs only where check 4 found NCDOT changes (none)
+ok   8_15840: courses, quick routes and window = 1.9.7 on the stored input
+ok   8_15840: courses, routes and window = 1.9.14 on the stored input (4 courses; quick 8.52/8.56/9.72)
+ok   8_31680: stored input = check 4's cut from the full store (main 36, segs 4744, devs 66, bridges 138)
+ok   8_31680: against live 15 Dec 05:00 UTC, differs only where check 4 found NCDOT changes (none)
+ok   8_31680: courses, quick routes and window = 1.9.7 on the stored input
+ok   8_31680: courses, routes and window = 1.9.14 on the stored input (2 courses; quick 13.97/13.97/14.41)
+ok   9_15840: stored input = check 4's cut from the full store (main 13, segs 1417, devs 25, bridges 47)
+ok   9_15840: against live 15 Dec 05:00 UTC, differs only where check 4 found NCDOT changes (none)
+ok   9_15840: courses, quick routes and window = 1.9.7 on the stored input
+ok   9_15840: courses, routes and window = 1.9.14 on the stored input (3 courses; quick 6.52/6.62/7.46)
+ok   9_31680: stored input = check 4's cut from the full store (main 22, segs 5001, devs 79, bridges 140)
+ok   9_31680: against live 15 Dec 05:00 UTC, differs only where check 4 found NCDOT changes (none)
+ok   9_31680: courses, quick routes and window = 1.9.7 on the stored input
+ok   9_31680: courses, routes and window = 1.9.14 on the stored input (3 courses; quick 9.09/9.19/10.03)
+ok   10_15840: stored input = check 4's cut from the full store (main 25, segs 1525, devs 26, bridges 67)
+ok   10_15840: against live 15 Dec 05:00 UTC, differs only where check 4 found NCDOT changes (none)
+ok   10_15840: courses, quick routes and window = 1.9.7 on the stored input
+ok   10_15840: courses, routes and window = 1.9.14 on the stored input (6 courses; quick 9.42/10.12/13.45)
+ok   10_31680: stored input = check 4's cut from the full store (main 38, segs 4483, devs 64, bridges 230)
+ok   10_31680: against live 15 Dec 05:00 UTC, differs only where check 4 found NCDOT changes (none)
+ok   10_31680: courses, quick routes and window = 1.9.7 on the stored input
+ok   10_31680: courses, routes and window = 1.9.14 on the stored input (6 courses; quick 16.32/17.01/17.83)
+ok   no page errors
+ALL PASS
+---- workbench starts from any interstate place: route, direction and mile marker by NCDOT's signs, or a click on the map; the scenarios typed in give the same results (Austin, 20 Dec)
+ok   #1 I-40 Eastbound 289: [["10000040092",6.292]] (scenario 10000040092 6.292)
+ok   #2 I-95 Northbound 142: [["10000095064",17.334]] (scenario 10000095064 17.334)
+ok   #3 I-85 Southbound 111: [["10400085076",1.1]] (scenario 10400085076 1.1)
+ok   #5 I-26 Eastbound 44: [["10000026045",3.526]] (scenario 10000026045 3.526)
+ok   #6 I-77 Southbound 18: [["10400077060",11.932]] (scenario 10400077060 11.932)
+ok   #7 I-95 Southbound 10: [["10400095078",28.631]] (scenario 10400095078 28.631)
+ok   #8 I-40 Westbound 303: [["10600040092",7.244]] (scenario 10600040092 7.244)
+ok   #1 typed in as "11 test 1, I-40 EB MM 289 (Wake)": window, 2 courses, quick routes and 54 sign-area signs as the scenario's
+ok   #8 typed in as "12 test 8, I-40 WB MM 303 (Wake)": window, 6 courses, quick routes and 47 sign-area signs as the scenario's
+ok   #1 clicked on the map:  I-40 EB MM 289, Wake County · RouteID 10000040092 LRS 6.292clicked on the map, 0 ft from 
+ok   #2 clicked on the map:  I-95 NB MM 142, Nash County · RouteID 10000095064 LRS 17.334clicked on the map, 0 ft from
+ok   #3 clicked on the map:  I-85 SB MM 111, Randolph County · RouteID 10400085076 LRS 1.1clicked on the map, 0 ft fro
+ok   #4 clicked on the map:  I-440 EB, Wake County · RouteID 10000440092 LRS 3.882clicked on the map, 0 ft from the ca
+ok   #5 clicked on the map:  I-26 EB MM 44, Henderson County · RouteID 10000026045 LRS 3.526clicked on the map, 0 ft f
+ok   #6 clicked on the map:  I-77 SB MM 18, Mecklenburg County · RouteID 10400077060 LRS 11.932clicked on the map, 0 f
+ok   #7 clicked on the map:  I-95 SB MM 10, Robeson County · RouteID 10400095078 LRS 28.631clicked on the map, 0 ft fr
+ok   #8 clicked on the map:  I-40 WB MM 303, Wake County · RouteID 10600040092 LRS 7.244clicked on the map, 0 ft from 
+ok   #9 clicked on the map:  I-540 WB MM 1.62, Wake County · RouteID 10600540092 LRS 23.675clicked on the map, 0 ft fr
+ok   #10 clicked on the map:  I-73 NB, Guilford County · RouteID 10000073041 LRS 7.509clicked on the map, 0 ft from the
+ok   a click away from any road is refused
+ok   a mile marker no sign places (I-74 EB MM 300) is refused, pointing to the map
+ok   entered incidents kept after a reload: 11 test 1, I-40 EB MM 289 (Wake); 12 test 8, I-40 WB MM 303 (Wake)
+ok   a network file saved for an incident opens it in a fresh browser: 11 test 1, I-40 EB MM 289 (Wake)
+ok   no page errors
+ALL PASS
+---- workbench is one incident flow with tools on demand: no tabs, turn-by-turn detour, only unanswered questions shown, location in words (Austin, 20 Dec)
+ok   no tabs on the page
+ok   the Tools menu offers shortest routes, the router and network details
+ok   quick: opens from Tools, shows "Back to the incident", and goes back to the flow
+ok   router: opens from Tools, shows "Back to the incident", and goes back to the flow
+ok   data: opens from Tools, shows "Back to the incident", and goes back to the flow
+ok   all ten scenarios open straight on the detour: turn-by-turn from leaving the interstate to rejoining it (6, 2, 2, 9, 9, 7, 6, 8, 2, 9 steps)
+ok   scenario 1's steps: Leave I-40 eastbound by the exit ramp (I 40 Exit 287 Ramp EB) / Continue onto N Harrison Ave (SR-1652) / Turn left onto NE Maynard Rd (NC-54) / Turn left onto Chapel Hill Rd (NC-54) / Continue straight onto the ramp (Chapel Hill Rd To I 40 Ramp EB) back onto I-40 eastbound / Rejoin I-40 eastbound past the closure
+ok   no question answered from data, the review or the plan is shown in the flow (95 answered, none shown)
+ok   the flow carries no look-up summary and no answer text
+ok   Copy for the log: the steps, the open questions, the signs and the cameras
+ok   "I-40 EB MM 289": scenario 1's RouteID and LRS (6.292)
+ok   "I-440 EB near Wade Ave": scenario 4's carriageway, LRS 3.813 (device anchor 3.882)
+ok   "I-540 WB near Aviation Pkwy": scenario 9's carriageway, LRS 23.655 (device anchor 23.675)
+ok   "I-40 W exit 289": placed by the ramp NCDOT names for the exit, on the westbound carriageway
+ok   an exit with no ramp named for it is placed from NCDOT's exit table (I-95 NB exit 141, NC-43)
+ok   an exit in neither is taken as its mile marker and labelled APPROXIMATE
+ok   a road met at several places offers each, with its county (Guilford, Gaston, Guilford, Guilford)
+ok   a missing direction lists both to pick from, an unknown road is said, and a US route is placed
+ok   typed in words, the incident loads into the flow (11 Fatal crash, I-440 EB at Wade Ave (exit 4) (Wake), 9 steps), listed under Your incidents
+ok   the page opens next time on the operator's newest incident
+ok   no page errors
+ALL PASS
+---- workbench places and detours an incident on any road, any phrasing: NC-540 to NC-54 (exit 69), US and NC freeways, streets, undivided roads (Austin, 20 Dec)
+ok   "NC-540 to NC-54" is found, each direction offered
+ok   eastbound: RouteID 30000540092 at 32.541 (the exit table's point for exit 69), Wake County, mile marker 69 by NCDOT's signs
+ok   westbound: RouteID 30600540092 at 0.67, named exit 69 (NC-54, Cary, Chapel Hill)
+ok   the answer says no direction was given and asks for a pick
+ok   "NC-540 at NC-54" is the same place
+ok   "NC-540 & NC-54" is the same place
+ok   "NC-540/NC-54" is the same place
+ok   "NC-540 @ NC-54" is the same place
+ok   "NC-540 near NC-54" is the same place
+ok   "NC-540 x NC-54" is the same place
+ok   "NC-540 and NC-54" is the same place
+ok   "NC 540 to NC 54" is the same place
+ok   "NC540 to NC54" is the same place
+ok   "nc-540 at nc-54" is the same place
+ok   "NC-540 EB at NC-54" is the same place
+ok   "NC-540 east at NC-54" is the same place
+ok   "NC-540 eastbound at NC-54" is the same place
+ok   "Eastbound NC-540 at NC-54" is the same place
+ok   "NC-540 EB at Chapel Hill Rd" is the same place
+ok   "on NC-540 EB near the NC-54 interchange" is the same place
+ok   exit 69 on NC-540 comes from NCDOT's exit table, with or without a direction
+ok   westbound exit 69 is the exit table's westbound point
+ok   mile marker 69 on NC-540 eastbound is placed by NCDOT's signs there
+ok   an exit number NCDOT does not list is refused, and the route's exits are named
+ok   a US freeway: US-1 N at Tryon Rd (exit 98A, the exit NCDOT names for Tryon Road)
+ok   the other carriageway: US-1 S near Ten Ten Rd (exit 96)
+ok   a street name: Capital Blvd is US-1, placed at Spring Forest Rd
+ok   with no direction both carriageways of Capital Blvd are offered
+ok   an undivided secondary road: Six Forks Rd (SR-1005) at I-440, both directions on one RouteID, one against its measure
+ok   an exit on an NC route: NC-147 N exit 12B, from the exit table
+ok   a bypass NCDOT records under the plain number is said so
+ok   a road that does not meet the route is refused, not guessed
+ok   words with no road in them are refused with examples
+ok   a route on shared pavement: US-64 E at NC-50 is on I-40's RouteID, and the answer says the numbering is I-40's
+ok   a mile marker with no sign near is refused
+ok   I-40 EB MM 289 is scenario 1's place, as before
+ok   I-440 EB near Wade Ave and I-540 WB near Aviation Pkwy are where 1.9.16 placed them
+ok   I-40 W exit 289 is placed by the ramps NCDOT names for it, as before
+ok   I-40/I-440 with no direction lists both ends of the shared stretch on both carriageways
+ok   NC-540 EB at NC-54 loads: 11 Incident, NC-540 EB at NC-54 (exit 69) (Wake)
+ok   NC-540 is treated as a freeway: 5 detours, left and rejoined by ramps
+ok   its carriageway is followed onto I-540 past I-40, and the opposite carriageway is kept out
+ok   turn-by-turn: Leave NC-540 eastbound by the exit ramp (Nc 540 To NC 147 Hwy Ramp NB) … Rejoin NC-540 eastbound past the closure
+ok   Capital Blvd is a surface road: 3 detours, left at a junction (Leave Capital Blvd (US-1) northbound onto Louisburg Rd (US-401))
+ok   Six Forks Rd northbound runs against its county route's measure and gets a detour (Leave Six Forks Rd (SR-1005) northbound onto Falls Of Neuse Rd (SR-2000))
+ok   a map click on Six Forks Rd offers SR-1005 northbound and southbound
+ok   no page errors
+ALL PASS
+---- workbench looks its questions up before asking: 15 Dec review, incident plan, NCDOT road data (Austin, 17 Dec)
+ok   offline: the 36 questions settled on imagery 15 Dec are answered from that review (36)
+ok   offline: every ramp-direction question is answered from the stored one-way data or the review
+ok   offline: 11 message-sign questions answered by the incident plan's signs (11)
+ok   no signal-retiming question (out of scope, L35)
+ok   offline: the panel says NCDOT road data could not be reached
+ok   offline: scenario 1's panel says so ()
+ok   offline: no page errors
+ok   live: every deciding question answered (98)
+ok   live: 145 questions, 96 from NCDOT data, 36 from the review, 11 by the plan, 2 left (145, 96, 36, 11, 2)
+ok   live: left for the reviewer are only the 2 sign questions of scenario 10 (every truck question answered)
+ok   live: no NO from data on a deciding question (no barrier through a turn)
+ok   live: 5 truck NOs from data, scenario 5 courses 1, 3, 4 and scenario 8 courses 3, 4 (5:c:truck, 5:c:truck, 5:c:truck, 8:c:truck, 8:c:truck)
+ok   live: the courses are those of the offline run
+ok   live: scenario 10's flow shows the question left on its detour (1) and when NCDOT data was read
+ok   live: scenario 1's flow shows no question and no answer: every one was answered before asking
+ok   without the 15 Dec answers, NCDOT's data answers the same 36 questions the same way as the imagery (36/36)
+ok   live: no page errors
+ok   scenario 1: a barrier median through "Can traffic on N Harrison Ave turn left onto Chapel Hill Rd here?" makes it NO from data (NCDOT records a rigid positive barrier median on N Harrison Ave from 3.346 to 3.446 (40001…)
+ok   the search ran again and no course makes that movement (rounds 1)
+ok   barrier case: no page errors
+ok   the reviewer's No overrides a yes from data and bans the movement
+ok   the JSON export carries the answer, who answered it, the evidence and the look-up summary
+ok   reviewer case: no page errors
+ok   scenario 5: the NO names NCDOT's ordinances (US 64 1079826 on course 3, Berkeley Rd 1080858 on course 1)
+ok   scenario 8: course 3 NO on the light-traffic road (77-001); course 1 only meets it at its end and stays YES
+ok   truck case: no page errors
+ok   ordinance layer unreachable: scenario 1's truck question stays open and says so
+ok   a lane-only ordinance on the course is named, not a NO
+ok   a posted structure on the course is a NO naming it
+ok   truck cases: no page errors
+ALL PASS
+---- workbench truck question checks the clearance under structures over the course: NCDOT 2021 routing source (20 Dec)
+ok   ten scenarios: 34 truck questions, the same 5 NOs (scenarios 5 and 8), none from clearance (34, 5)
+ok   ten scenarios: every YES says no structure over the course is lower than 13 ft 6 in and gives the 2021 date
+ok   no answer says clearances are not in NCDOT's data
+ok   every YES says temporary work zone limits (DriveNC's WZDx feed) are not read (20 Dec, L116)
+ok   ten scenarios: no page errors
+ok   a 12.25 ft structure over the course is a NO naming it, 12 ft 3 in, the legal height and the 2021 source
+ok   low structure: no page errors
+ok   a 13.5 ft structure is not a NO
+ok   2021 source unreachable: the truck question stays open and says so
+ALL PASS
+---- workbench carriageway across a stretch recorded under another interstate (14 Dec)
+ok   follows the carriageway through the shared mile
+ok   the shared mile's other carriageway is the opposite side
+ok   without Route2 fields it stops before the shared mile (files before 1.9.4)
+ok   no page errors
+ALL PASS 4
+---- workbench sign named for an interstate sharing the pavement counts; another interstate's is set aside (19 Dec)
+ok   the I-73 sign counts
+ok   the I-40 sign on the shared mile counts
+ok   the I-95 sign is set aside
+ok   the page says 1.9.10 or later
+ok   no page errors
+ALL PASS 5
+---- incident log exit-list notes: movements apart from context (14 Dec)
+ok   “Westbound exit and eastbound entrance” hides the exit for eastbound travel only
+ok   “No westbound exit; eastbound left exit” hides it for westbound only
+ok   “Northbound exit only” hides it for southbound
+ok   “Southbound exits and northbound entrance” (plural) hides it for northbound
+ok   a left exit says that direction has an exit, not that the other has none
+ok   both directions described without a separator: nothing hidden
+ok   notes that disagree hide nothing
+ok   history: “was an eastbound exit and westbound entrance” hides nothing
+ok   history inside a signing clause is split off and kept
+ok   construction: an opening date makes the exit exist, it does not close the other direction
+ok   construction with an unclear movement is flagged incomplete and hides nothing
+ok   connected road: “No access from US 421 south to I-40 west” hides nothing
+ok   connected road: “US 220 south exit 79” is not a movement on the route
+ok   signing: “Signed westbound as exits 283A (I-540 east) and 283B (NC 540 west)” hides nothing
+ok   managed lanes: an HOV/toll-lane movement does not hide a general-purpose exit
+ok   another axis: a north/south movement on an east/west route is shown as a connected road's direction
+ok   route's own movement in an uncertain wording is flagged, not guessed: “southbound access is via exit 85”
+ok   “Bus.” does not end a sentence: the clause stays whole
+ok   NCDOT contradicts I-85 exit 174A (Durham): the clause is shown as contradicted and hides nothing
+ok   no source text lost: the clauses of every note put back together give the note
+ok   every hidden exit traces to a movement clause on the axis of travel
+ok   every note cut at 90 characters in the stored list says so
+ALL PASS 22
+---- incident log exit mileposts against NCDOT's mile-marker signs (14 Dec)
+ok: all 46 exits carry NCDOT's signed milepost (4 by county shift, APPROXIMATE)
+---- incident log county list against NCDOT's county layer (14 Dec)
+ok: all 100 counties at NCDOT's code and in NCDOT's division (Surry 11, Yadkin 11)
+---- incident log trial and variants
+ok   full_trial.js: 25 of 25 on the candidate
+note variant v0_original: candidate differs from stored recordings_51e968e1
+note variant v1_cleared: candidate differs from stored recordings_51e968e1
+note variant v2a_dual_route: candidate differs from stored recordings_51e968e1
+note variant v2b_concurrent_incident: candidate differs from stored recordings_51e968e1
+note variant v3_dismissed: candidate differs from stored recordings_51e968e1
+note variant v4_i485_inner: candidate differs from stored recordings_51e968e1
+note variant v5_us_route: candidate differs from stored recordings_51e968e1
+note variant v6_icm: candidate differs from stored recordings_51e968e1
+ok   variant recordings: 8 of 8 identical between reference and candidate
+     stored recordings_51e968e1: 0 of 8 identical to the candidate's
+ALL PASS
+---- incident log look
+incident_log: 6 of 6 screenshots identical; page errors: none
+---- incident log lane view (Austin's 4 Dec test entry)
+ok   entry loaded from the saved data
+ok   no false "lanes are required"
+ok   earlier lane states shown (15:56, 16:13, 16:55, 17:16)
+ok   current view says cleared at 17:30
+ok   no page errors
+ALL PASS 5
+---- incident log shoulder entry moved to a lane (Austin's 4 Dec export)
+ok   as saved: 1 of 3 Lanes Closed, no error
+ok   as saved: 6:35 PM update names Inner Left
+ok   edit: Report as was Shoulder Closed, follows the diagram to Primary Lanes
+ok   edit: Shift Update gives the lane, no error
+ok   no page errors
+ALL PASS 5
+---- incident log snapshot on a Business route (Austin's US 70 BUS entry)
+ok   no "not offered for BUS routes" message
+ok   asked NCDOT for US 70 BUS (RouteQualifier='9')
+ok   then for US 70 itself (RouteQualifier='0')
+ok   fixed where Raynor crosses the route
+ok   says NCDOT has no US 70 BUS in the county, and why
+ok   US 19E written "US 19E North"
+ok   no page errors
+ALL PASS 7
+---- incident log snapshot on a stretch two interstates share: side from the route's own inventory digit (14 Dec)
+ok   fixed where Test Rd crosses the route
+ok   I-74 East is on the I-73 southbound line (y 715060)
+ok   the measure is said to run along I-73
+ok   the carriageway is EB
+ok   the route query asked for Route2Inventory
+ok   I-74 West is on the I-73 northbound line (y 714940)
+ok   no page errors
+ALL PASS 7
+---- incident log: interstate coded under an NC number, same number kept apart, shared-pavement side with no direction, Route5-6 (19 Dec)
+ok   A: fixed where Test Rd crosses I-74 on its NC 74-coded pieces
+ok   A: the entry says the pieces are coded NC 74 and names their RouteIDs
+ok   A: the measure is said to run along NC 74
+ok   A: the NC-coded query asked for qualifier 0 of number 74 in Forsyth only
+ok   B: I-74's own pieces answer, the NC-coded query is not asked
+ok   C: no direction on shared pavement: the carriageway is not I-73's Direction
+ok   D: the route query reads Route5 and Route6 slots
+ok   E: no page errors
+ALL PASS 8
+---- incident log snapshot at typed coordinates: other carriageway said, the road a pin is on named (15 Dec)
+ok   a pin on the other carriageway is said (26 ft vs 94 ft)
+ok   the pin on the other carriageway is placed on the entry's SB carriageway
+ok   a pin 3,000 ft off names the road it is on
+ok   a pin 2,880 ft off is not placed and gets no measure
+ok   a pin on the entry's carriageway gives no note
+ok   a pin 2 ft from SB is placed there
+ok   no page errors
+ALL PASS 7
+---- incident log snapshot lists truck restrictions within 3 mi: ordinances, light-traffic roads, posted structures (Austin, 18 Dec)
+ok   1. summary line counts each kind
+ok   2. ordinance on the entry's road at the incident
+ok   3. light-traffic road in two pieces listed once
+ok   4. lane-only ordinance named a lane restriction
+ok   5. closed pipe said closed
+ok   6. record beyond 3 mi left out
+ok   7. the entry keeps the nearest 5
+ok   8. turn radii said to be missing, clearances from the 2021 source (20 Dec, L115)
+ok   8c. temporary work zone limits said not read (DriveNC WZDx feed, 20 Dec, L116)
+ok   8b. a low clearance near the point is listed with the road beneath, its height and the 2021 source (20 Dec, L115)
+ok   9. ArcGIS Online down: others listed, ordinances not checked
+ok   10. every truck source down: under "Not retrieved", no truck line
+ok   11. no page errors
+ALL PASS 13
+---- incident log in two tabs (Austin's cleared log refilled, 4 Dec)
+ok   B's Clear All reaches A
+ok   A says the log was changed in another tab
+ok   reloading A leaves the log empty
+ok   B reloaded is still empty
+ok   an entry added in A is the one entry B sees
+ok   no page errors
+ALL PASS 6
+---- incident log new line on an empty log (Austin's 5 identical entries, 4 Dec)
+ok   five clicks make one entry
+ok   that entry has 5 lanes closed
+ok   it is saved (a reload shows the same one entry)
+ok   a count typed in the new line makes one more entry
+ok   typing "40" in the new line makes one entry with road 40, shown with Show "Cleared" on
+ok   no page errors
+ALL PASS 6
+---- incident log one record per moment: no reopened, cleared or initial closure logged twice (Austin, 16 Dec)
+ok   line counts + diagram at Start, reopened twice, cleared twice: one lane entry, one reopened, one cleared
+ok   the kept lane entry has the diagram (Inner Left, Center)
+ok   the account names each milestone once, the note kept
+ok   Cleared logged again at 09:45 moves the one cleared time and says so
+ok   two different lane states at one minute stay two entries
+ok   a saved log with pairs is joined on opening: 7 entries become 4, notes kept, saved
+ok   Undo gives the saved log back
+ok   Austin's 4 Dec lane test log opens unchanged
+ok   no page errors
+ALL PASS 9
+---- incident log lane counts kept after reopening or clearing (Austin, 17 Dec)
+ok   the line keeps the highest closure, 1 of 3, and says why
+ok   the Shift Update keeps 1 of 3 and each later state
+ok   the lane view keeps the earlier states (07:53, 07:56)
+ok   a total typed after clearing does not close lanes again
+ok   a count above 0 typed after reopening is a new closure
+ok   a lanes entry that changes nothing records nothing, and says so
+ok   Cleared again asks for no reopened time and moves the one cleared time
+ok   a count filled in hours later stays at its own time
+ok   a reopened time typed in the line leaves the lanes entry's time alone
+ok   no page errors
+ALL PASS 10
+---- incident log lanes reopened keep a closed shoulder, Cleared resolves all, line counts and diagram one entry (Austin, 19 Dec)
+ok   the diagram drawn at 08:25 fills in the 08:24 counts entry, and says so
+ok   a saved log holding both is joined when it opens
+ok   a diagram with a different count stays a second entry
+ok   after reopening: lanes open, left shoulder still blocked
+ok   the lanes form after reopening: lanes open, shoulder still marked
+ok   after clearing: nothing blocked in the view or the lanes form
+ok   the Shift Update details say the shoulder was closed
+ok   no page errors
+ALL PASS 8
+---- incident log cross street and exit fill each other (Austin, 17 Dec)
+PASS 1. the exit list names the road the exit serves
+PASS 2. choosing Exit 295 fills the cross street; the Shift Update reads "Exit 295 (Gorman Street)"
+PASS 3. another exit replaces a cross street the page filled
+PASS 4. a typed cross street is kept when the exit changes
+PASS 5. clearing the exit clears a cross street the page filled
+PASS 6. a typed cross street fills the only exit that serves it, marked as filled by the page
+PASS 7. a route number as the cross street fills its exit (NC 54 -> 290)
+PASS 8. a cross street two exits serve fills nothing (US 70: 298, 306)
+PASS 9. changing a typed cross street replaces the exit found from it
+PASS 10. no page errors
+all 10 passed
+---- incident log exits of US and NC routes from NCDOT's exit table: US 1 (Austin, 18 Dec)
+PASS 1. before NCDOT answers the exit is typed; after, the list is offered; the request names the route by RouteID
+PASS 2. the list names the road each exit serves, in travel order (southbound: 125 first, 1A last)
+PASS 3. an exit on both carriageways is listed once; an exit with no number is left out
+PASS 4. choosing an exit fills the cross street; the Shift Update reads "Exit 99 (Cary Parkway)"
+PASS 5. a typed cross street ("walnut") fills its exit, marked as filled by the page
+PASS 6. sign text with no road in it is shown as destinations and fills no cross street
+PASS 7. a county with one listed exit does not get that exit filled in; the county list is not narrowed to counties with exits
+PASS 8. after a reload with NCDOT unreachable the list is still offered, with no new request
+PASS 9. a route NCDOT lists no exits for keeps the typed exit and is asked for once
+PASS 10. when NCDOT fails the exit is typed
+PASS 11. I-40 still uses the stored exit list and NCDOT's exit table is not asked for it
+PASS 12. no page errors
+all 12 passed
+---- incident log location in words: "US-1 S at Tryon Road", "on US-1 heading towards Tryon Road" fill a new entry (Austin, 20 Dec)
+PASS 1. the box is above the log
+PASS 2. "US-1 S at Tryon Road": US 1 South, Tryon Road, Exit 98A from NCDOT's exit table; Shift Update "US 1 South near Exit 98A (Tryon Road)"
+PASS 3. "on US-1 heading towards Tryon Road": no direction set and said, Exit 98A, approaching said
+PASS 4. "I-40 E approaching Gorman St": I-40 East, Exit 295, Wake from the exit
+PASS 5. "from Lake Wheeler Rd towards Gorman St on I-40": West from the exit order, said as filled
+PASS 6. "from Ten Ten Rd towards Tryon Rd on US-1": no direction on a US route, order given
+PASS 7. "I40 wb before Lake Wheeler Rd, Wake Co": I-40 West, Exit 297, Wake as typed
+PASS 8. "I-40/I-85 W at exit 172 in Orange County": dual route I-85, West, Exit 172, Orange
+PASS 9. "US-1 between Ten Ten Road and Tryon Road": no exit, both places kept
+PASS 10. "I-40 E at US 70": two exits serve US 70, none filled
+PASS 11. "from Upward Rd towards NC 280 on I-26": Exit 53 to 40 is falling, so West (I-26 numbers rise eastbound, Madison 3 to Polk 67)
+PASS 12. words with no route make no entry and say why
+PASS 13. OK removes the notes
+PASS 14. the entries already in the log are unchanged
+PASS 15. no page errors
+all 15 passed
+---- incident log random actions, empty log (seed 31)
+ALL PASS (60 random actions, seed 31)
+---- incident log random actions, Austin's lane test (seed 42)
+ALL PASS (60 random actions, seed 42)
+---- incident log shift buttons: Export, Import, New shift, Clear All, Undo (5 Dec)
+ok   export equals the log
+ok   export file name has the shift date
+ok   new shift removes cleared entries
+ok   new shift sets the date to today (ET)
+ok   saved after new shift
+ok   undo restores the log and its date
+ok   saved after undo
+ok   clear all empties the log, date today
+ok   undo after clear all restores it
+ok   remove takes one entry
+ok   undo remove
+ok   import replace loads the other log
+ok   merge adds the other entries
+ok   merged entry numbers are unique
+ok   next number after the highest
+ok   merging the same file again adds nothing
+ok   all entries shown
+ok   a non-log file is refused with a message
+ok   reload keeps the merged log
+ok   no page errors
+ALL PASS 20
+---- incident log clean-up: numbering from 1, unfilled entries quiet until Compose, snapshot map (10 Dec)
+bad where POSTED_TTST<40 OR POSTED_SV=0 POSTED_TTST<40 || POSTED_SV=0
+bad where POSTED_TTST<40 OR POSTED_SV=0 POSTED_TTST<40 || POSTED_SV=0
+bad where POSTED_TTST<40 OR POSTED_SV=0 POSTED_TTST<40 || POSTED_SV=0
+bad where POSTED_TTST<40 OR POSTED_SV=0 POSTED_TTST<40 || POSTED_SV=0
+bad where POSTED_TTST<40 OR POSTED_SV=0 POSTED_TTST<40 || POSTED_SV=0
+bad where MIN_VERT_UND_CLR>0 AND MIN_VERT_UND_CLR<13.5 AND UNDERRTE_I<>'NA' MIN_VERT_UND_CLR>0 && MIN_VERT_UND_CLR<13.5 && UNDERRTE_I<>'NA'
+bad where POSTED_TTST<40 OR POSTED_SV=0 POSTED_TTST<40 || POSTED_SV=0
+bad where POSTED_TTST<40 OR POSTED_SV=0 POSTED_TTST<40 || POSTED_SV=0
+bad where POSTED_TTST<40 OR POSTED_SV=0 POSTED_TTST<40 || POSTED_SV=0
+bad where POSTED_TTST<40 OR POSTED_SV=0 POSTED_TTST<40 || POSTED_SV=0
+bad where POSTED_TTST<40 OR POSTED_SV=0 POSTED_TTST<40 || POSTED_SV=0
+bad where MIN_VERT_UND_CLR>0 AND MIN_VERT_UND_CLR<13.5 AND UNDERRTE_I<>'NA' MIN_VERT_UND_CLR>0 && MIN_VERT_UND_CLR<13.5 && UNDERRTE_I<>'NA'
+ok   first opening: the new line is #1
+ok   three entries, #1 removed: #1 #2 and the new line #3
+ok   Clear All, then a new entry: #1
+ok   New shift: the two open entries are #1 #2
+ok   blank entry: nothing marked
+ok   blank entry: left out of the Shift Update and both chronologies
+ok   blank entry: Mini-Update says it is blank
+ok   half-filled entry: no missing-field errors after leaving it or reloading; gaps shown as ___
+ok   a wrong ATMS number is pointed out at once, and only that
+ok   Compose marks the missing fields
+ok   the snapshot draws a 1200-wide map
+ok   the map has its title, pop-up, shields, legend and sources
+ok   no page errors
+ALL PASS 13
+---- incident log snapshot map: Esri layers asked for at the scale Esri serves (10 Dec, read live)
+bad where POSTED_TTST<40 OR POSTED_SV=0 POSTED_TTST<40 || POSTED_SV=0
+bad where POSTED_TTST<40 OR POSTED_SV=0 POSTED_TTST<40 || POSTED_SV=0
+bad where POSTED_TTST<40 OR POSTED_SV=0 POSTED_TTST<40 || POSTED_SV=0
+bad where POSTED_TTST<40 OR POSTED_SV=0 POSTED_TTST<40 || POSTED_SV=0
+bad where POSTED_TTST<40 OR POSTED_SV=0 POSTED_TTST<40 || POSTED_SV=0
+bad where MIN_VERT_UND_CLR>0 AND MIN_VERT_UND_CLR<13.5 AND UNDERRTE_I<>'NA' MIN_VERT_UND_CLR>0 && MIN_VERT_UND_CLR<13.5 && UNDERRTE_I<>'NA'
+ok   every Esri request is 8 ft a pixel or coarser (3 asked, finest 9.01)
+ok   the map names Esri for the shaded relief and the local streets
+ok   the map is 1200 wide
+ok   no page errors
+ALL PASS 4
+---- workbench on the ten live networks of 18 Nov (compare_192.js)
+
+FAIL workbench module tests
+ok   workbench look
+ok   list kit cross-check (workbench)
+ok   workbench on the network stored in the page: same input as live NCDOT, junctions from the prebuilt graph (20 Dec), routes as 1.9.7, 10 scenarios x 2 areas (15 Dec)
+ok   workbench starts from any interstate place: route, direction and mile marker by NCDOT's signs, or a click on the map; the scenarios typed in give the same results (Austin, 20 Dec)
+ok   workbench is one incident flow with tools on demand: no tabs, turn-by-turn detour, only unanswered questions shown, location in words (Austin, 20 Dec)
+ok   workbench places and detours an incident on any road, any phrasing: NC-540 to NC-54 (exit 69), US and NC freeways, streets, undivided roads (Austin, 20 Dec)
+ok   workbench looks its questions up before asking: 15 Dec review, incident plan, NCDOT road data (Austin, 17 Dec)
+ok   workbench truck question checks the clearance under structures over the course: NCDOT 2021 routing source (20 Dec)
+ok   workbench carriageway across a stretch recorded under another interstate (14 Dec)
+ok   workbench sign named for an interstate sharing the pavement counts; another interstate's is set aside (19 Dec)
+ok   incident log exit-list notes: movements apart from context (14 Dec)
+ok   incident log exit mileposts against NCDOT's mile-marker signs (14 Dec)
+ok   incident log county list against NCDOT's county layer (14 Dec)
+ok   incident log trial and variants
+ok   incident log look
+ok   incident log lane view (Austin's 4 Dec test entry)
+ok   incident log shoulder entry moved to a lane (Austin's 4 Dec export)
+ok   incident log snapshot on a Business route (Austin's US 70 BUS entry)
+ok   incident log snapshot on a stretch two interstates share: side from the route's own inventory digit (14 Dec)
+ok   incident log: interstate coded under an NC number, same number kept apart, shared-pavement side with no direction, Route5-6 (19 Dec)
+ok   incident log snapshot at typed coordinates: other carriageway said, the road a pin is on named (15 Dec)
+ok   incident log snapshot lists truck restrictions within 3 mi: ordinances, light-traffic roads, posted structures (Austin, 18 Dec)
+ok   incident log in two tabs (Austin's cleared log refilled, 4 Dec)
+ok   incident log new line on an empty log (Austin's 5 identical entries, 4 Dec)
+ok   incident log one record per moment: no reopened, cleared or initial closure logged twice (Austin, 16 Dec)
+ok   incident log lane counts kept after reopening or clearing (Austin, 17 Dec)
+ok   incident log lanes reopened keep a closed shoulder, Cleared resolves all, line counts and diagram one entry (Austin, 19 Dec)
+ok   incident log cross street and exit fill each other (Austin, 17 Dec)
+ok   incident log exits of US and NC routes from NCDOT's exit table: US 1 (Austin, 18 Dec)
+ok   incident log location in words: "US-1 S at Tryon Road", "on US-1 heading towards Tryon Road" fill a new entry (Austin, 20 Dec)
+ok   incident log random actions, empty log (seed 31)
+ok   incident log random actions, Austin's lane test (seed 42)
+ok   incident log shift buttons: Export, Import, New shift, Clear All, Undo (5 Dec)
+ok   incident log clean-up: numbering from 1, unfilled entries quiet until Compose, snapshot map (10 Dec)
+ok   incident log snapshot map: Esri layers asked for at the scale Esri serves (10 Dec, read live)
+ok   workbench on the ten live networks of 18 Nov (compare_192.js)
+outputs in /tmp/tmp.AdAQJ6TlkE

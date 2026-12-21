@@ -1441,13 +1441,20 @@ async function placeOnRoute(features, line, county, sp, inputLL) {
       const clsDigit = ROUTE_CLASS_CODE[cls], qualDigit = ROUTE_QUAL_CODE[qual];
       const sameRoad = on.some(v => v.length === 11 && v[0] === clsDigit && parseInt(v.slice(3, 8), 10) === parseInt(num, 10) && v[1] === qualDigit);
       const agree = p.m != null && Math.abs(Number(a0.Milepost) - p.m) < 0.0005;
+      // On shared pavement the answer's Direction is the recorded route's (19 Dec 2026, L113; the skill's live run 8 printed
+      // I-440 WB as I-87's NB): the asked route's side is its own slot's inventory digit (0 or 8 north or east, 4, 6 or 9 the other).
+      const own = String(a0.RouteID || ""), ownIsAsked = own.length === 11 && own[0] === clsDigit && parseInt(own.slice(3, 8), 10) === parseInt(num, 10) && own[1] === qualDigit;
+      const slot = [2, 3, 4, 5, 6].find(k => String(a0[`Route${k}Class`]) === clsDigit && parseInt(a0[`Route${k}Number`], 10) === parseInt(num, 10) && String(a0[`Route${k}Qualifier`] ?? "0") === qualDigit);
+      const sideNote = sameRoad && !ownIsAsked && slot && a0[`Route${slot}Inventory`] != null
+        ? `${a0.Direction} is ${(a0.RouteName || "the recorded route").trim()}'s direction (NCDOT records this pavement under it); ${name} is on its ${"08".includes(String(a0[`Route${slot}Inventory`])) ? "north- or eastbound (inventory)" : "south- or westbound"} side here (Route${slot}Inventory ${a0[`Route${slot}Inventory`]})` : "";
       const a = drawMilepost(f, r.value.spatialReference, inputLL, "Milepost on the named route", "#2e7d32", {
         "Job ID": sub.jobId, "Placed by": `the input point projected onto ${name} (Return Route, part ${p.i}, ${p.d.toFixed(1)} ft from the input), then the milepost tool at that spot`,
         "Return Route measure at that spot": p.m == null ? "" : p.m.toFixed(3), "Agrees with the milepost tool": agree ? "yes" : "no",
-        "Matched route": sameRoad ? `${name} (on the segment's route list)` : `NOT ${name}: the tool answered another route at this spot (often where the route ends); do not use this answer` });
+        "Matched route": sameRoad ? `${name} (on the segment's route list)` : `NOT ${name}: the tool answered another route at this spot (often where the route ends); do not use this answer`,
+        ...(sideNote ? { "Direction on shared pavement": sideNote } : {}) });
       if (sameRoad) n++;
       step.done(sameRoad && agree ? "ok" : "warn", `${a.RouteName} ${a.Direction} (${a.RouteID}), milepost ${Number(a.Milepost).toFixed(3)}` +
-        (sameRoad ? "" : `: not ${name}, do not use`) + (agree ? "" : `; Return Route measure there ${p.m == null ? "missing" : p.m.toFixed(3)}`));
+        (sameRoad ? "" : `: not ${name}, do not use`) + (sideNote ? `; ${sideNote}` : "") + (agree ? "" : `; Return Route measure there ${p.m == null ? "missing" : p.m.toFixed(3)}`));
     } catch (e) { step.done("bad", "failed: " + e.message); }
   }
   return n;
@@ -1557,12 +1564,17 @@ async function run() {
     } catch (e) { step.done("bad", "failed: " + e.message); }
   }
   if (!county && routeLines.length) { logStep("6. Whole routes").done("warn", "skipped: no county given and none could be read from the milepost tool's answer"); routeLines.length = 0; }
-  for (const line of routeLines) {
+  // An interstate NCDOT codes, in part, under an NC or US route of the same number (19 Dec 2026, ledger L113; the skill's
+  // live runs, read live 19 Dec: in Forsyth I-74 has pieces of its own and 13 more miles coded NC 74, 30000074034 and
+  // 30600074034, with no I-74 in any Route2-6 slot, so Return Route for Interstate 74 does not hold them). When the input
+  // point is not placed on the interstate asked, the same number is asked as an NC Route, then a US Route, and the step
+  // says why; the same number can also be a road of its own (NC 540 beyond I-540), so that is never asked first.
+  async function oneRoute(line) {
     const [cls, num, qual] = line.split("|").map(s => s.trim());
-    step = logStep(`6. Whole route: ${cls} ${num} (${qual}) in ${county} (Return Route tool)`);
+    let step = logStep(`6. Whole route: ${cls} ${num} (${qual}) in ${county} (Return Route tool)`);
     if (/^(Ramp|Rest Area|Non-Mainline)$/i.test(cls) || /^(Ramp|Rest Area|Non-Mainline)$/i.test(qual)) {
       step.done("warn", "skipped: this tool cannot return ramp or rest-area routes (16 Dec 2026: those qualifiers make the job fail, and class Ramp with Normal Route finds nothing). Their shapes are in the road segments layer.");
-      continue;
+      return 0;
     }
     try {
       // State Plane feet with the measure at every vertex (returnM=true): the point is measured against the route in
@@ -1586,8 +1598,23 @@ async function run() {
       routesDrawn += r.value.features.length;
       step.done(r.value.features.length && sq.ok ? "ok" : "warn",
         (r.value.features.length ? `worked: ${r.value.features.length} feature(s), ${verts} vertices` : "the job finished but found no such route in that county") + `; ${sq.note}`);
-      if (r.value.features.length && sp) placed += await placeOnRoute(r.value.features, line, county, sp, [lat, lon]);
+      if (r.value.features.length && sp) return await placeOnRoute(r.value.features, line, county, sp, [lat, lon]);
     } catch (e) { step.done("bad", "failed: " + e.message); }
+    return 0;
+  }
+  for (const line of routeLines) {
+    const [cls, num, qual] = line.split("|").map(s => s.trim());
+    const got = await oneRoute(line);
+    placed += got;
+    if (got || cls !== "Interstate" || !sp || /^(Ramp|Rest Area|Non-Mainline)$/i.test(qual)) continue;
+    for (const alt of ["NC Route", "US Route"]) {
+      const l2 = `${alt} | ${num} | ${qual}`;
+      if (routeLines.includes(l2)) continue;
+      logStep(`6. ${cls} ${num} not placed: asking ${alt} ${num} too`).done("warn", `NCDOT codes part of some interstates under an NC or US route of the same number (I-74 in Forsyth is coded NC 74, read 19 Dec 2026). A placement on ${alt} ${num} below is on NCDOT's ${alt} ${num} pieces: check that the road is ${cls} ${num}, since the number can also be a road of its own.`);
+      const g2 = await oneRoute(l2);
+      placed += g2;
+      if (g2) break;
+    }
   }
   counts["Whole routes"] = routesDrawn;
   counts["Points placed on a named route"] = placed;

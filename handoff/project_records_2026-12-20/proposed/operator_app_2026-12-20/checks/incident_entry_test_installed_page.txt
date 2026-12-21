@@ -1,0 +1,25 @@
+ok   #1 I-40 Eastbound 289: [["10000040092",6.292]] (scenario 10000040092 6.292)
+ok   #2 I-95 Northbound 142: [["10000095064",17.334]] (scenario 10000095064 17.334)
+ok   #3 I-85 Southbound 111: [["10400085076",1.1]] (scenario 10400085076 1.1)
+ok   #5 I-26 Eastbound 44: [["10000026045",3.526]] (scenario 10000026045 3.526)
+ok   #6 I-77 Southbound 18: [["10400077060",11.932]] (scenario 10400077060 11.932)
+ok   #7 I-95 Southbound 10: [["10400095078",28.631]] (scenario 10400095078 28.631)
+ok   #8 I-40 Westbound 303: [["10600040092",7.244]] (scenario 10600040092 7.244)
+ok   #1 typed in as "11 test 1, I-40 EB MM 289 (Wake)": window, 2 courses, quick routes and 54 sign-area signs as the scenario's
+ok   #8 typed in as "12 test 8, I-40 WB MM 303 (Wake)": window, 6 courses, quick routes and 47 sign-area signs as the scenario's
+ok   #1 clicked on the map:  I-40 EB MM 289, Wake County · RouteID 10000040092 LRS 6.292clicked on the map, 0 ft from 
+ok   #2 clicked on the map:  I-95 NB MM 142, Nash County · RouteID 10000095064 LRS 17.334clicked on the map, 0 ft from
+ok   #3 clicked on the map:  I-85 SB MM 111, Randolph County · RouteID 10400085076 LRS 1.1clicked on the map, 0 ft fro
+ok   #4 clicked on the map:  I-440 EB, Wake County · RouteID 10000440092 LRS 3.882clicked on the map, 0 ft from the ca
+ok   #5 clicked on the map:  I-26 EB MM 44, Henderson County · RouteID 10000026045 LRS 3.526clicked on the map, 0 ft f
+ok   #6 clicked on the map:  I-77 SB MM 18, Mecklenburg County · RouteID 10400077060 LRS 11.932clicked on the map, 0 f
+ok   #7 clicked on the map:  I-95 SB MM 10, Robeson County · RouteID 10400095078 LRS 28.631clicked on the map, 0 ft fr
+ok   #8 clicked on the map:  I-40 WB MM 303, Wake County · RouteID 10600040092 LRS 7.244clicked on the map, 0 ft from 
+ok   #9 clicked on the map:  I-540 WB MM 1.62, Wake County · RouteID 10600540092 LRS 23.675clicked on the map, 0 ft fr
+ok   #10 clicked on the map:  I-73 NB, Guilford County · RouteID 10000073041 LRS 7.509clicked on the map, 0 ft from the
+ok   a click away from any interstate is refused
+ok   a mile marker no sign places (I-74 EB MM 300) is refused, pointing to the map
+ok   entered incidents kept after a reload: 11 test 1, I-40 EB MM 289 (Wake); 12 test 8, I-40 WB MM 303 (Wake)
+ok   a network file saved for an incident opens it in a fresh browser: 11 test 1, I-40 EB MM 289 (Wake)
+ok   no page errors
+ALL PASS

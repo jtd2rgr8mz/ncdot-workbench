@@ -127,6 +127,8 @@ function saveEvForm(){
     else addEventTo(inc,t,at,patch,text);
   }
   mergeDuplicates(inc);
+  var jn=lastJoins.filter(function(x){return x.from!==x.to;})[0];
+  if(jn)bar("The diagram fills in the lanes entry of "+atTime(jn.to,S.fmt24)+" (same closure, now with which lanes) instead of a second entry at "+atTime(jn.from,S.fmt24)+".",[],false,8000);
   ui.form=null; ui.ld=null; touch(true);
 }
 function collectPatchEdit(ev,stNow){  // editing a conditions/ICM entry: re-read every box and keep only values that differ from "before this entry"

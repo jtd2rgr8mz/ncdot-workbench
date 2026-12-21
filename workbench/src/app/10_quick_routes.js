@@ -7,15 +7,15 @@ function dijkstra(g, opt) {      // opt: start {node, c}, goal(node, c), cost(e)
       if (nd < (dist.get(kk) ?? Infinity)) { dist.set(kk, nd); prev.set(kk, {k: K(n, c), e, from: n, to}); h.push(nd, [to, e.c]); } } }
   return null; }
 function quickRoutes(g) {
-  const start = {node: g.src, c: "1"}, goal = (n, c) => n === g.dst && c === "1";      // arrive on the interstate itself, not on a road that only shares its end node
+  const start = {node: g.src, c: g.cwC || "1"}, goal = (n, c) => n === g.dst && c === (g.cwC || "1");      // arrive on the interstate itself, not on a road that only shares its end node
   const len = r => r && Object.assign(r, {ft: r.path.reduce((a, s) => a + s.e.L, 0)});
   const normal = len(dijkstra(g, {start, goal, cost: e => e.L, block: e => e.rf === 2}));
   const primary = len(dijkstra(g, {start, goal, cost: e => e.L, block: e => e.closed || e.rf === 2}));
   let alternate = null;
-  if (primary) { const used = new Set(primary.path.filter(s => s.e.c !== "1").map(s => s.e)); const alt = dijkstra(g, {start, goal, cost: e => used.has(e) ? e.L * 6 : e.L, block: e => e.closed || e.rf === 2});
-    if (alt && alt.path.some(s => !used.has(s.e) && s.e.c !== "1")) alternate = len(alt); }
+  if (primary) { const used = new Set(primary.path.filter(s => s.e.c !== "1" && s.e.c !== "1s").map(s => s.e)); const alt = dijkstra(g, {start, goal, cost: e => used.has(e) ? e.L * 6 : e.L, block: e => e.closed || e.rf === 2});
+    if (alt && alt.path.some(s => !used.has(s.e) && s.e.c !== "1" && s.e.c !== "1s")) alternate = len(alt); }
   // where two ramps meet at a node, name the road crossed there (the turn happens at that crossroad)
-  const crossAt = n => { const names = new Set(); g.edges.forEach(e => { if ((e.u === n || e.v === n) && !link(e.c) && e.c !== "1") names.add(e.sn || e.rn); }); return [...names].filter(Boolean).join(" / "); };
+  const crossAt = n => { const names = new Set(); g.edges.forEach(e => { if ((e.u === n || e.v === n) && !link(e.c) && e.c !== "1" && e.c !== "1s") names.add(e.sn || e.rn); }); return [...names].filter(Boolean).join(" / "); };
   const view = r => r && {ft: r.ft, path: r.path.map((s, i) => { const nx = r.path[i + 1]; return {rn: s.e.rn, sn: s.e.sn, c: s.e.c, L: s.e.L, pts: orient(s.e, s.from), at: s.to.p, cross: nx && link(s.e.c) && link(nx.e.c) ? crossAt(s.to) : ""}; })};
   return {normal: normal && {ft: normal.ft}, primary: view(primary), alternate: view(alternate)};
 }

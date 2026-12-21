@@ -1,0 +1,48 @@
+ok   "NC-540 to NC-54" is found, each direction offered
+ok   eastbound: RouteID 30000540092 at 32.541 (the exit table's point for exit 69), Wake County, mile marker 69 by NCDOT's signs
+ok   westbound: RouteID 30600540092 at 0.67, named exit 69 (NC-54, Cary, Chapel Hill)
+ok   the answer says no direction was given and asks for a pick
+ok   "NC-540 at NC-54" is the same place
+ok   "NC-540 & NC-54" is the same place
+ok   "NC-540/NC-54" is the same place
+ok   "NC-540 @ NC-54" is the same place
+ok   "NC-540 near NC-54" is the same place
+ok   "NC-540 x NC-54" is the same place
+ok   "NC-540 and NC-54" is the same place
+ok   "NC 540 to NC 54" is the same place
+ok   "NC540 to NC54" is the same place
+ok   "nc-540 at nc-54" is the same place
+ok   "NC-540 EB at NC-54" is the same place
+ok   "NC-540 east at NC-54" is the same place
+ok   "NC-540 eastbound at NC-54" is the same place
+ok   "Eastbound NC-540 at NC-54" is the same place
+ok   "NC-540 EB at Chapel Hill Rd" is the same place
+ok   "on NC-540 EB near the NC-54 interchange" is the same place
+ok   exit 69 on NC-540 comes from NCDOT's exit table, with or without a direction
+ok   westbound exit 69 is the exit table's westbound point
+ok   mile marker 69 on NC-540 eastbound is placed by NCDOT's signs there
+ok   an exit number NCDOT does not list is refused, and the route's exits are named
+ok   a US freeway: US-1 N at Tryon Rd (exit 98A, the exit NCDOT names for Tryon Road)
+ok   the other carriageway: US-1 S near Ten Ten Rd (exit 96)
+ok   a street name: Capital Blvd is US-1, placed at Spring Forest Rd
+ok   with no direction both carriageways of Capital Blvd are offered
+ok   an undivided secondary road: Six Forks Rd (SR-1005) at I-440, both directions on one RouteID, one against its measure
+ok   an exit on an NC route: NC-147 N exit 12B, from the exit table
+ok   a bypass NCDOT records under the plain number is said so
+ok   a road that does not meet the route is refused, not guessed
+ok   words with no road in them are refused with examples
+ok   a route on shared pavement: US-64 E at NC-50 is on I-40's RouteID, and the answer says the numbering is I-40's
+ok   a mile marker with no sign near is refused
+ok   I-40 EB MM 289 is scenario 1's place, as before
+ok   I-440 EB near Wade Ave and I-540 WB near Aviation Pkwy are where 1.9.16 placed them
+ok   I-40 W exit 289 is placed by the ramps NCDOT names for it, as before
+ok   I-40/I-440 with no direction lists both ends of the shared stretch on both carriageways
+ok   NC-540 EB at NC-54 loads: 11 Incident, NC-540 EB at NC-54 (exit 69) (Wake)
+ok   NC-540 is treated as a freeway: 5 detours, left and rejoined by ramps
+ok   its carriageway is followed onto I-540 past I-40, and the opposite carriageway is kept out
+ok   turn-by-turn: Leave NC-540 eastbound by the exit ramp (Nc 540 To NC 147 Hwy Ramp NB) … Rejoin NC-540 eastbound past the closure
+ok   Capital Blvd is a surface road: 3 detours, left at a junction (Leave Capital Blvd (US-1) northbound onto Louisburg Rd (US-401))
+ok   Six Forks Rd northbound runs against its county route's measure and gets a detour (Leave Six Forks Rd (SR-1005) northbound onto Falls Of Neuse Rd (SR-2000))
+ok   a map click on Six Forks Rd offers SR-1005 northbound and southbound
+ok   no page errors
+ALL PASS

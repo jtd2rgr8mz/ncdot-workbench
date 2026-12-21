@@ -1,0 +1,2377 @@
+{
+ "version": "1.9.8",
+ "scenarios": [
+  {
+   "id": 1,
+   "summary": {
+    "questions": 7,
+    "byReviewer": 0,
+    "byReview": 4,
+    "byData": 1,
+    "byPlan": 0,
+    "open": 2,
+    "deciding": 5,
+    "decidingOpen": 0,
+    "data": {
+     "state": "live",
+     "taken": "2026-12-17T17:51:33.266Z",
+     "error": null
+    }
+   },
+   "courses": [
+    {
+     "n": 1,
+     "mi": 8.3,
+     "turns": 4,
+     "roads": "N Harrison Ave > NE Maynard Rd / Chapel Hill Rd",
+     "qs": [
+      {
+       "id": "m:n236|231|918",
+       "key": "m:|80001222092:0.1600-0.2300|40001652092:0.3260-0.3716",
+       "dq": true,
+       "text": "Can traffic on the ramp continue straight onto N Harrison Ave here?",
+       "a": "yes",
+       "by": "review",
+       "how": "Settled on aerial imagery by Claude's review of 15 Dec 2026 (L89) for scenario 1's leading course: an at-grade junction or a ramp merge or diverge with no barrier."
+      },
+      {
+       "id": "m:n239|961|236",
+       "key": "m:|40001652092:2.6429-2.6476|30000054092:6.7578-6.8424",
+       "dq": true,
+       "text": "Can traffic on N Harrison Ave turn left onto NE Maynard Rd here?",
+       "a": "yes",
+       "by": "review",
+       "how": "Settled on aerial imagery by Claude's review of 15 Dec 2026 (L89) for scenario 1's leading course: an at-grade junction or a ramp merge or diverge with no barrier."
+      },
+      {
+       "id": "m:n216|248|250",
+       "key": "m:|30000054092:7.9472-8.1377|30000054092:8.1377-8.1467",
+       "dq": true,
+       "text": "Can traffic on NE Maynard Rd turn left onto Chapel Hill Rd here?",
+       "a": "yes",
+       "by": "review",
+       "how": "Settled on aerial imagery by Claude's review of 15 Dec 2026 (L89) for scenario 1's leading course: an at-grade junction or a ramp merge or diverge with no barrier."
+      },
+      {
+       "id": "m:n176|259|171",
+       "key": "m:|30000054092:9.0757-9.1437|80001112092:0.0000-0.0251",
+       "dq": true,
+       "text": "Can traffic on Chapel Hill Rd continue straight onto the ramp (Chapel Hill Rd To I 40 Ramp EB) here?",
+       "a": "yes",
+       "by": "review",
+       "how": "Settled on aerial imagery by Claude's review of 15 Dec 2026 (L89) for scenario 1's leading course: an at-grade junction or a ramp merge or diverge with no barrier."
+      },
+      {
+       "id": "c:truck|n67|SR-1652>NC-54|n84",
+       "key": null,
+       "dq": false,
+       "text": "Is this course suitable for trucks? Secondary roads used: N Harrison Ave.",
+       "a": null,
+       "by": null,
+       "how": "Checked: no weight-posted bridge on the course's 65 road pieces (NCDOT structures, read live 5:51 PM). Still yours: the secondary roads (N Harrison Ave); turn radii and clearances are not in NCDOT's data."
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "mi": 8.82,
+     "turns": 3,
+     "roads": "N Harrison Ave > Chapel Hill Rd",
+     "qs": [
+      {
+       "id": "m:n236|231|918",
+       "key": "m:|80001222092:0.1600-0.2300|40001652092:0.3260-0.3716",
+       "dq": true,
+       "text": "Can traffic on the ramp continue straight onto N Harrison Ave here?",
+       "a": "yes",
+       "by": "review",
+       "how": "Settled on aerial imagery by Claude's review of 15 Dec 2026 (L89) for scenario 1's leading course: an at-grade junction or a ramp merge or diverge with no barrier."
+      },
+      {
+       "id": "m:n812|975|1214",
+       "key": "m:|40001652092:3.3312-3.3958|40003081092:0.9031-1.0191",
+       "dq": true,
+       "text": "Can traffic on N Harrison Ave turn left onto Chapel Hill Rd here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and both directions are kept; no barrier median to cross; no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "m:n176|259|171",
+       "key": "m:|30000054092:9.0757-9.1437|80001112092:0.0000-0.0251",
+       "dq": true,
+       "text": "Can traffic on Chapel Hill Rd continue straight onto the ramp (Chapel Hill Rd To I 40 Ramp EB) here?",
+       "a": "yes",
+       "by": "review",
+       "how": "Settled on aerial imagery by Claude's review of 15 Dec 2026 (L89) for scenario 1's leading course: an at-grade junction or a ramp merge or diverge with no barrier."
+      },
+      {
+       "id": "c:truck|n67|SR-1652>SR-3081>NC-54|n84",
+       "key": null,
+       "dq": false,
+       "text": "Is this course suitable for trucks? Secondary roads used: N Harrison Ave, Chapel Hill Rd.",
+       "a": null,
+       "by": null,
+       "how": "Checked: no weight-posted bridge on the course's 68 road pieces (NCDOT structures, read live 5:51 PM). Still yours: the secondary roads (N Harrison Ave, Chapel Hill Rd); turn radii and clearances are not in NCDOT's data."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "summary": {
+    "questions": 10,
+    "byReviewer": 0,
+    "byReview": 0,
+    "byData": 7,
+    "byPlan": 2,
+    "open": 1,
+    "deciding": 6,
+    "decidingOpen": 0,
+    "data": {
+     "state": "live",
+     "taken": "2026-12-17T17:51:34.277Z",
+     "error": null
+    }
+   },
+   "courses": [
+    {
+     "n": 1,
+     "mi": 7.55,
+     "turns": 0,
+     "roads": "",
+     "qs": [
+      {
+       "id": "c:sign|-0.3673192266609335",
+       "key": null,
+       "dq": false,
+       "text": "No message sign was found upstream of the exit on the affected carriageway. Is there another way to warn approaching traffic?",
+       "a": "yes",
+       "by": "plan",
+       "how": "NCDIV04-DMS-I-95 NB MM 134 (I-95 NB MM 134), 7.3 mi before the exit on the affected route; 2 more in the incident plan."
+      },
+      {
+       "id": "c:truck|n40||n41",
+       "key": null,
+       "dq": false,
+       "text": "Is this course suitable for trucks? Secondary roads used: none.",
+       "a": "yes",
+       "by": "data",
+       "how": "Ramps and US or NC routes only; no weight-posted bridge on the course's 5 road pieces (NCDOT structures, read live 5:51 PM)."
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "mi": 8.11,
+     "turns": 5,
+     "roads": "Dortches Blvd > N Halifax Rd",
+     "qs": [
+      {
+       "id": "m:n57|54|120",
+       "key": "m:|80000417064:0.0000-0.3000|30000043064:5.8006-6.0706",
+       "dq": true,
+       "text": "Can traffic on the ramp (I95 N Nc43 Ramp) turn right onto Dortches Blvd here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and both directions are kept; no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "m:n120|120|555",
+       "key": "m:|30000043064:5.8006-6.0706|40001544064:12.0657-12.4057",
+       "dq": true,
+       "text": "Can traffic on Dortches Blvd turn left onto N Halifax Rd here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and both directions are kept; no barrier median to cross; left-turn lane recorded on Dortches Blvd (Single); no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "m:n140|574|144",
+       "key": "m:|40001544064:16.6041-16.6170|80006637064:0.0412-0.0548",
+       "dq": true,
+       "text": "Can traffic on N Halifax Rd turn left onto the ramp here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and the ramp is one-way in this direction; no two-way road to cross; no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "m:n139|144|330",
+       "key": "m:|80006637064:0.0412-0.0548|40401544064:0.1146-0.1221",
+       "dq": true,
+       "text": "Can traffic on the ramp turn left onto N Halifax Rd here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and N Halifax Rd is one-way in this direction; no two-way road to cross; no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "m:n136|329|141",
+       "key": "m:|40401544064:0.1221-0.1254|80006637064:0.0663-0.1898",
+       "dq": true,
+       "text": "Can traffic on N Halifax Rd continue straight onto the ramp here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and the ramp is one-way in this direction; no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "e:144:n140",
+       "key": "e:|80006637064:0.0412-0.0548",
+       "dq": true,
+       "text": "Does the ramp carry traffic from N Halifax Rd toward N Halifax Rd?",
+       "a": "yes",
+       "by": "data",
+       "how": "The ramp one-way, driven along its drawn direction (RoadData 16: OI One-way). NCDOT's one-way pieces run along their own geometry (rule 11); read live 5:51 PM."
+      },
+      {
+       "id": "c:sign|-1.562705585497364",
+       "key": null,
+       "dq": false,
+       "text": "No message sign was found upstream of the exit on the affected carriageway. Is there another way to warn approaching traffic?",
+       "a": "yes",
+       "by": "plan",
+       "how": "NCDIV04-DMS-I-95 NB MM 134 (I-95 NB MM 134), 6.1 mi before the exit on the affected route; 2 more in the incident plan."
+      },
+      {
+       "id": "c:truck|n35|NC-43>SR-1544|n52",
+       "key": null,
+       "dq": false,
+       "text": "Is this course suitable for trucks? Secondary roads used: N Halifax Rd.",
+       "a": null,
+       "by": null,
+       "how": "Checked: no weight-posted bridge on the course's 27 road pieces (NCDOT structures, read live 5:51 PM). Still yours: the secondary roads (N Halifax Rd); turn radii and clearances are not in NCDOT's data."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "summary": {
+    "questions": 13,
+    "byReviewer": 0,
+    "byReview": 0,
+    "byData": 8,
+    "byPlan": 2,
+    "open": 3,
+    "deciding": 7,
+    "decidingOpen": 0,
+    "data": {
+     "state": "live",
+     "taken": "2026-12-17T17:51:34.936Z",
+     "error": null
+    }
+   },
+   "courses": [
+    {
+     "n": 1,
+     "mi": 10.57,
+     "turns": 0,
+     "roads": "",
+     "qs": [
+      {
+       "id": "c:sign|-0.38594020508988147",
+       "key": null,
+       "dq": false,
+       "text": "No message sign was found upstream of the exit on the affected carriageway. Is there another way to warn approaching traffic?",
+       "a": "yes",
+       "by": "plan",
+       "how": "DMS07-I85-124S (I-85 SB @ mm 124), on I-85 S [I-85], 3.5 mi from where it joins the affected route, 9.5 mi before the exit; 3 more in the incident plan."
+      },
+      {
+       "id": "c:truck|n35||n37",
+       "key": null,
+       "dq": false,
+       "text": "Is this course suitable for trucks? Secondary roads used: none.",
+       "a": "yes",
+       "by": "data",
+       "how": "Ramps and US or NC routes only; no weight-posted bridge on the course's 2 road pieces (NCDOT structures, read live 5:51 PM)."
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "mi": 11.03,
+     "turns": 3,
+     "roads": "Liberty Rd / Trindale Rd / NC Hwy 62",
+     "qs": [
+      {
+       "id": "m:n144|298|147",
+       "key": "m:|80004264041:1.2290-1.4660|30600062041:25.2518-25.3258",
+       "dq": true,
+       "text": "Can traffic on the ramp (Exit Nc-62) turn right onto Liberty Rd here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and Liberty Rd is one-way in this direction; no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "m:n150|153|593",
+       "key": "m:|30000062076:2.6558-2.7768|40003252076:0.0000-0.1360",
+       "dq": true,
+       "text": "Can traffic on NC Hwy 62 turn left onto Hopewell Church Rd here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and both directions are kept; no barrier median to cross; left-turn lane recorded on NC Hwy 62 (Single); no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "m:n137|594|138",
+       "key": "m:|40003252076:0.1360-0.1420|80003904076:0.0000-0.1730",
+       "dq": true,
+       "text": "Can traffic on Hopewell Church Rd turn left onto the ramp here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and the ramp is one-way in this direction; no barrier median to cross; no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "c:sign|-3.2109721091146666",
+       "key": null,
+       "dq": false,
+       "text": "No message sign was found upstream of the exit on the affected carriageway. Is there another way to warn approaching traffic?",
+       "a": "yes",
+       "by": "plan",
+       "how": "DMS07-I85-124S (I-85 SB @ mm 124), on I-85 S [I-85], 3.5 mi from where it joins the affected route, 6.7 mi before the exit; 3 more in the incident plan."
+      },
+      {
+       "id": "c:truck|n253|NC-62|n44",
+       "key": null,
+       "dq": false,
+       "text": "Is this course suitable for trucks? Secondary roads used: Hopewell Church Rd.",
+       "a": null,
+       "by": null,
+       "how": "Checked: no weight-posted bridge on the course's 58 road pieces (NCDOT structures, read live 5:51 PM). Still yours: the secondary roads (Hopewell Church Rd); turn radii and clearances are not in NCDOT's data."
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "mi": 11.21,
+     "turns": 4,
+     "roads": "Liberty Rd > Ashland St",
+     "qs": [
+      {
+       "id": "m:n144|298|147",
+       "key": "m:|80004264041:1.2290-1.4660|30600062041:25.2518-25.3258",
+       "dq": true,
+       "text": "Can traffic on the ramp (Exit Nc-62) turn right onto Liberty Rd here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and Liberty Rd is one-way in this direction; no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "m:n108|108|398",
+       "key": "m:|30000062041:0.3184-0.4795|40001174041:0.0000-0.0440",
+       "dq": true,
+       "text": "Can traffic on Liberty Rd turn left onto Ashland St here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and both directions are kept; no barrier median to cross; no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "m:n719|782|831",
+       "key": "m:|40001911076:0.0000-0.0888|40001009076:11.0642-11.1442",
+       "dq": true,
+       "text": "Can traffic on Ashland St turn left onto N Main St here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and both directions are kept; no barrier median to cross; no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "m:n140|831|140",
+       "key": "m:|40001009076:11.0642-11.1442|80003908076:0.0000-0.4080",
+       "dq": true,
+       "text": "Can traffic on N Main St turn right onto the ramp here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and the ramp is one-way in this direction; no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "c:sign|-3.2109721091146666",
+       "key": null,
+       "dq": false,
+       "text": "No message sign was found upstream of the exit on the affected carriageway. Is there another way to warn approaching traffic?",
+       "a": "yes",
+       "by": "plan",
+       "how": "DMS07-I85-124S (I-85 SB @ mm 124), on I-85 S [I-85], 3.5 mi from where it joins the affected route, 6.7 mi before the exit; 3 more in the incident plan."
+      },
+      {
+       "id": "c:truck|n253|NC-62>SR-1911|n37",
+       "key": null,
+       "dq": false,
+       "text": "Is this course suitable for trucks? Secondary roads used: Ashland St, N Main St.",
+       "a": null,
+       "by": null,
+       "how": "Checked: no weight-posted bridge on the course's 33 road pieces (NCDOT structures, read live 5:51 PM). Still yours: the secondary roads (Ashland St, N Main St); turn radii and clearances are not in NCDOT's data."
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "mi": 12.24,
+     "turns": 3,
+     "roads": "Liberty Rd > N Main St",
+     "qs": [
+      {
+       "id": "m:n144|298|147",
+       "key": "m:|80004264041:1.2290-1.4660|30600062041:25.2518-25.3258",
+       "dq": true,
+       "text": "Can traffic on the ramp (Exit Nc-62) turn right onto Liberty Rd here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and Liberty Rd is one-way in this direction; no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "m:n173|177|843",
+       "key": "m:|30000062076:5.8358-5.8894|40001009076:12.1975-12.3062",
+       "dq": true,
+       "text": "Can traffic on Liberty Rd turn left onto N Main St here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and both directions are kept; no barrier median to cross; no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "m:n140|831|140",
+       "key": "m:|40001009076:11.0642-11.1442|80003908076:0.0000-0.4080",
+       "dq": true,
+       "text": "Can traffic on N Main St turn right onto the ramp here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and the ramp is one-way in this direction; no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "c:sign|-3.2109721091146666",
+       "key": null,
+       "dq": false,
+       "text": "No message sign was found upstream of the exit on the affected carriageway. Is there another way to warn approaching traffic?",
+       "a": "yes",
+       "by": "plan",
+       "how": "DMS07-I85-124S (I-85 SB @ mm 124), on I-85 S [I-85], 3.5 mi from where it joins the affected route, 6.7 mi before the exit; 3 more in the incident plan."
+      },
+      {
+       "id": "c:truck|n253|NC-62>SR-1009|n37",
+       "key": null,
+       "dq": false,
+       "text": "Is this course suitable for trucks? Secondary roads used: N Main St.",
+       "a": null,
+       "by": null,
+       "how": "Checked: no weight-posted bridge on the course's 46 road pieces (NCDOT structures, read live 5:51 PM). Still yours: the secondary roads (N Main St); turn radii and clearances are not in NCDOT's data."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "summary": {
+    "questions": 14,
+    "byReviewer": 0,
+    "byReview": 5,
+    "byData": 5,
+    "byPlan": 1,
+    "open": 3,
+    "deciding": 10,
+    "decidingOpen": 0,
+    "data": {
+     "state": "live",
+     "taken": "2026-12-17T17:51:35.704Z",
+     "error": null
+    }
+   },
+   "courses": [
+    {
+     "n": 1,
+     "mi": 10.51,
+     "turns": 5,
+     "roads": "Western Blvd > Blue Ridge Rd / Duraleigh Rd > Edwards Mill Rd / Creedmoor Rd > Glenwood Ave",
+     "qs": [
+      {
+       "id": "m:n392|394|889",
+       "key": "m:|80000780092:0.0000-0.2240|40401012092:3.3910-3.4149",
+       "dq": true,
+       "text": "Can traffic on the ramp (I 440 Exit 2 Ramp EB) continue straight onto Western Blvd here?",
+       "a": "yes",
+       "by": "review",
+       "how": "Settled on aerial imagery by Claude's review of 15 Dec 2026 (L89) for scenario 4's leading course: an at-grade junction or a ramp merge or diverge with no barrier."
+      },
+      {
+       "id": "m:n786|893|909",
+       "key": "m:|40401012092:3.6450-3.6468|40001664092:0.0100-0.1332",
+       "dq": true,
+       "text": "Can traffic on Western Blvd turn right onto Blue Ridge Rd here?",
+       "a": "yes",
+       "by": "review",
+       "how": "Settled on aerial imagery by Claude's review of 15 Dec 2026 (L89) for scenario 4's leading course: an at-grade junction or a ramp merge or diverge with no barrier."
+      },
+      {
+       "id": "m:n836|959|1080",
+       "key": "m:|40001664092:2.8029-2.8060|40003009092:1.8095-1.9956",
+       "dq": true,
+       "text": "Can traffic on Duraleigh Rd turn right onto Edwards Mill Rd here?",
+       "a": "yes",
+       "by": "review",
+       "how": "Settled on aerial imagery by Claude's review of 15 Dec 2026 (L89) for scenario 4's leading course: an at-grade junction or a ramp merge or diverge with no barrier."
+      },
+      {
+       "id": "m:n554|1295|601",
+       "key": "m:|40403009092:4.6431-4.8041|20000070092:8.9664-9.1664",
+       "dq": true,
+       "text": "Can traffic on Creedmoor Rd turn right onto Glenwood Ave here?",
+       "a": "yes",
+       "by": "review",
+       "how": "Settled on aerial imagery by Claude's review of 15 Dec 2026 (L89) for scenario 4's leading course: an at-grade junction or a ramp merge or diverge with no barrier."
+      },
+      {
+       "id": "m:n559|608|708",
+       "key": "m:|20000070092:9.8174-9.8324|80000913092:0.0000-0.2230",
+       "dq": true,
+       "text": "Can traffic on Glenwood Ave continue straight onto the ramp (Glenwood Ave To I 440 Ramp EB) here?",
+       "a": "yes",
+       "by": "review",
+       "how": "Settled on aerial imagery by Claude's review of 15 Dec 2026 (L89) for scenario 4's leading course: an at-grade junction or a ramp merge or diverge with no barrier."
+      },
+      {
+       "id": "c:truck|n267|SR-1012>SR-1664>SR-3009>US-70|n295",
+       "key": null,
+       "dq": false,
+       "text": "Is this course suitable for trucks? Secondary roads used: Western Blvd, Blue Ridge Rd, Duraleigh Rd, Edwards Mill Rd, Creedmoor Rd.",
+       "a": null,
+       "by": null,
+       "how": "Checked: no weight-posted bridge on the course's 79 road pieces (NCDOT structures, read live 5:51 PM). Still yours: the secondary roads (Western Blvd, Blue Ridge Rd, Duraleigh Rd, Edwards Mill Rd, Creedmoor Rd); turn radii and clearances are not in NCDOT's data."
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "mi": 11.07,
+     "turns": 5,
+     "roads": "Hillsborough St > Blue Ridge Rd / Duraleigh Rd > Edwards Mill Rd / Creedmoor Rd > Glenwood Ave",
+     "qs": [
+      {
+       "id": "m:n514|544|757",
+       "key": "m:|80000791092:0.1130-0.1750|40403007092:0.2045-0.2151",
+       "dq": true,
+       "text": "Can traffic on the ramp continue straight onto Hillsborough St here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and Hillsborough St is one-way in this direction; no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "m:n474|487|923",
+       "key": "m:|30600054092:0.4706-0.6630|40001664092:0.7021-0.9760",
+       "dq": true,
+       "text": "Can traffic on Hillsborough St turn right onto Blue Ridge Rd here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and both directions are kept; no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "m:n836|959|1080",
+       "key": "m:|40001664092:2.8029-2.8060|40003009092:1.8095-1.9956",
+       "dq": true,
+       "text": "Can traffic on Duraleigh Rd turn right onto Edwards Mill Rd here?",
+       "a": "yes",
+       "by": "review",
+       "how": "Settled on aerial imagery by Claude's review of 15 Dec 2026 (L89) for scenario 4's leading course: an at-grade junction or a ramp merge or diverge with no barrier."
+      },
+      {
+       "id": "m:n554|1295|601",
+       "key": "m:|40403009092:4.6431-4.8041|20000070092:8.9664-9.1664",
+       "dq": true,
+       "text": "Can traffic on Creedmoor Rd turn right onto Glenwood Ave here?",
+       "a": "yes",
+       "by": "review",
+       "how": "Settled on aerial imagery by Claude's review of 15 Dec 2026 (L89) for scenario 4's leading course: an at-grade junction or a ramp merge or diverge with no barrier."
+      },
+      {
+       "id": "m:n559|608|708",
+       "key": "m:|20000070092:9.8174-9.8324|80000913092:0.0000-0.2230",
+       "dq": true,
+       "text": "Can traffic on Glenwood Ave continue straight onto the ramp (Glenwood Ave To I 440 Ramp EB) here?",
+       "a": "yes",
+       "by": "review",
+       "how": "Settled on aerial imagery by Claude's review of 15 Dec 2026 (L89) for scenario 4's leading course: an at-grade junction or a ramp merge or diverge with no barrier."
+      },
+      {
+       "id": "c:truck|n277|NC-54>SR-1664>SR-3009>US-70|n295",
+       "key": null,
+       "dq": false,
+       "text": "Is this course suitable for trucks? Secondary roads used: Hillsborough St, Blue Ridge Rd, Duraleigh Rd, Edwards Mill Rd, Creedmoor Rd.",
+       "a": null,
+       "by": null,
+       "how": "Checked: no weight-posted bridge on the course's 74 road pieces (NCDOT structures, read live 5:51 PM). Still yours: the secondary roads (Hillsborough St, Blue Ridge Rd, Duraleigh Rd, Edwards Mill Rd, Creedmoor Rd); turn radii and clearances are not in NCDOT's data."
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "mi": 9.95,
+     "turns": 6,
+     "roads": "Jones Franklin Rd > Western Blvd / Hillsborough St > Hillsborough St > Blue Ridge Rd / Duraleigh Rd > Edwards Mill Rd / Creedmoor Rd > Glenwood Ave",
+     "qs": [
+      {
+       "id": "m:n21|13|1456",
+       "key": "m:|80000776092:0.0000-0.1900|40001319092:2.1356-2.1856",
+       "dq": true,
+       "text": "Can traffic on the ramp (I 440 Exit 1c Ramp EB) turn left onto Jones Franklin Rd here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and both directions are kept; no barrier median to cross; no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "m:n665|1470|1166",
+       "key": "m:|40001319092:3.1267-3.2262|40405808092:2.4152-2.4496",
+       "dq": true,
+       "text": "Can traffic on Jones Franklin Rd turn right onto Western Blvd here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and Western Blvd is one-way in this direction; no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "m:n474|527|923",
+       "key": "m:|30000054092:11.1413-11.5754|40001664092:0.7021-0.9760",
+       "dq": true,
+       "text": "Can traffic on Hillsborough St turn left onto Blue Ridge Rd here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and both directions are kept; no barrier median to cross; left-turn lane recorded on Hillsborough St (Single, Single); no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "m:n836|959|1080",
+       "key": "m:|40001664092:2.8029-2.8060|40003009092:1.8095-1.9956",
+       "dq": true,
+       "text": "Can traffic on Duraleigh Rd turn right onto Edwards Mill Rd here?",
+       "a": "yes",
+       "by": "review",
+       "how": "Settled on aerial imagery by Claude's review of 15 Dec 2026 (L89) for scenario 4's leading course: an at-grade junction or a ramp merge or diverge with no barrier."
+      },
+      {
+       "id": "m:n554|1295|601",
+       "key": "m:|40403009092:4.6431-4.8041|20000070092:8.9664-9.1664",
+       "dq": true,
+       "text": "Can traffic on Creedmoor Rd turn right onto Glenwood Ave here?",
+       "a": "yes",
+       "by": "review",
+       "how": "Settled on aerial imagery by Claude's review of 15 Dec 2026 (L89) for scenario 4's leading course: an at-grade junction or a ramp merge or diverge with no barrier."
+      },
+      {
+       "id": "m:n559|608|708",
+       "key": "m:|20000070092:9.8174-9.8324|80000913092:0.0000-0.2230",
+       "dq": true,
+       "text": "Can traffic on Glenwood Ave continue straight onto the ramp (Glenwood Ave To I 440 Ramp EB) here?",
+       "a": "yes",
+       "by": "review",
+       "how": "Settled on aerial imagery by Claude's review of 15 Dec 2026 (L89) for scenario 4's leading course: an at-grade junction or a ramp merge or diverge with no barrier."
+      },
+      {
+       "id": "c:sign|-3.3289287413778155",
+       "key": null,
+       "dq": false,
+       "text": "No message sign was found upstream of the exit on the affected carriageway. Is there another way to warn approaching traffic?",
+       "a": "yes",
+       "by": "plan",
+       "how": "NCDIV04-DMS-I-95 SB MM 158 (I-95 SB MM 158), on I 40 EB [I-40], 0.8 mi from where it joins the affected route, 0.6 mi before the exit; 2 more in the incident plan."
+      },
+      {
+       "id": "c:truck|n20|SR-1319>SR-5808>NC-54>SR-1664>SR-3009>US-70|n295",
+       "key": null,
+       "dq": false,
+       "text": "Is this course suitable for trucks? Secondary roads used: Jones Franklin Rd, Western Blvd, Hillsborough St, SR-5808, Blue Ridge Rd, Duraleigh Rd, Edwards Mill Rd, Creedmoor Rd.",
+       "a": null,
+       "by": null,
+       "how": "Checked: no weight-posted bridge on the course's 94 road pieces (NCDOT structures, read live 5:51 PM). Still yours: the secondary roads (Jones Franklin Rd, Western Blvd, Hillsborough St, SR-5808, Blue Ridge Rd, Duraleigh Rd, Edwards Mill Rd, Creedmoor Rd); turn radii and clearances are not in NCDOT's data."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "summary": {
+    "questions": 16,
+    "byReviewer": 0,
+    "byReview": 6,
+    "byData": 7,
+    "byPlan": 1,
+    "open": 2,
+    "deciding": 11,
+    "decidingOpen": 0,
+    "data": {
+     "state": "live",
+     "taken": "2026-12-17T17:51:37.116Z",
+     "error": null
+    }
+   },
+   "courses": [
+    {
+     "n": 1,
+     "mi": 16.87,
+     "turns": 6,
+     "roads": "Asheville Hwy > Berkeley Rd / Signal Hill Rd",
+     "qs": [
+      {
+       "id": "m:n312|815|354",
+       "key": "m:|80003116045:0.0000-0.2240|29400025045:0.0490-0.1106",
+       "dq": true,
+       "text": "Can traffic on the ramp (Ramp) turn right onto Asheville Hwy here?",
+       "a": "yes",
+       "by": "review",
+       "how": "Settled on aerial imagery by Claude's review of 15 Dec 2026 (L89) for scenario 5's leading course: an at-grade junction or a ramp merge or diverge with no barrier."
+      },
+      {
+       "id": "m:n595|697|2662",
+       "key": "m:|29000025045:7.7050-7.7766|40001511045:0.0000-0.0315",
+       "dq": true,
+       "text": "Can traffic on Asheville Hwy turn left onto Berkeley Rd here?",
+       "a": "yes",
+       "by": "review",
+       "how": "Settled on aerial imagery by Claude's review of 15 Dec 2026 (L89) for scenario 5's leading course: an at-grade junction or a ramp merge or diverge with no barrier."
+      },
+      {
+       "id": "m:n2044|2664|2296",
+       "key": "m:|40001511045:0.0843-0.1209|40001508045:1.0921-1.7347",
+       "dq": true,
+       "text": "Can traffic on Berkeley Rd turn right onto Berkeley Rd here?",
+       "a": "yes",
+       "by": "review",
+       "how": "Settled on aerial imagery by Claude's review of 15 Dec 2026 (L89) for scenario 5's leading course: an at-grade junction or a ramp merge or diverge with no barrier."
+      },
+      {
+       "id": "m:n2024|2276|3815",
+       "key": "m:|40001508045:0.0000-0.0081|40001519045:0.0000-0.1360",
+       "dq": true,
+       "text": "Can traffic on Signal Hill Rd turn right onto Thompson St here?",
+       "a": "yes",
+       "by": "review",
+       "how": "Settled on aerial imagery by Claude's review of 15 Dec 2026 (L89) for scenario 5's leading course: an at-grade junction or a ramp merge or diverge with no barrier."
+      },
+      {
+       "id": "m:n857|3815|1013",
+       "key": "m:|40001519045:0.0000-0.1360|20000064045:12.2085-12.3145",
+       "dq": true,
+       "text": "Can traffic on Thompson St turn left onto Four Seasons Blvd here?",
+       "a": "yes",
+       "by": "review",
+       "how": "Settled on aerial imagery by Claude's review of 15 Dec 2026 (L89) for scenario 5's leading course: an at-grade junction or a ramp merge or diverge with no barrier."
+      },
+      {
+       "id": "m:n858|1014|1125",
+       "key": "m:|20000064045:12.3145-12.4275|80003122045:0.0000-0.3110",
+       "dq": true,
+       "text": "Can traffic on Four Seasons Blvd continue straight onto the ramp (Ramp) here?",
+       "a": "yes",
+       "by": "review",
+       "how": "Settled on aerial imagery by Claude's review of 15 Dec 2026 (L89) for scenario 5's leading course: an at-grade junction or a ramp merge or diverge with no barrier."
+      },
+      {
+       "id": "c:sign|-0.4235080908767366",
+       "key": null,
+       "dq": false,
+       "text": "No message sign was found upstream of the exit on the affected carriageway. Is there another way to warn approaching traffic?",
+       "a": "yes",
+       "by": "plan",
+       "how": "PCMS13-ICM03_I26-32E (I-26 EB mm 35), 11.7 mi before the exit on the affected route; 1 more in the incident plan."
+      },
+      {
+       "id": "c:truck|n528|US-25 BUS>SR-1508|n544",
+       "key": null,
+       "dq": false,
+       "text": "Is this course suitable for trucks? Secondary roads used: Berkeley Rd, Signal Hill Rd, Thompson St.",
+       "a": null,
+       "by": null,
+       "how": "Checked: no weight-posted bridge on the course's 84 road pieces (NCDOT structures, read live 5:51 PM). Still yours: the secondary roads (Berkeley Rd, Signal Hill Rd, Thompson St); turn radii and clearances are not in NCDOT's data."
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "mi": 17.29,
+     "turns": 5,
+     "roads": "Asheville Hwy > Naples Rd > Howard Gap Rd > Chimney Rock Rd / Four Seasons Blvd",
+     "qs": [
+      {
+       "id": "m:n312|815|354",
+       "key": "m:|80003116045:0.0000-0.2240|29400025045:0.0490-0.1106",
+       "dq": true,
+       "text": "Can traffic on the ramp (Ramp) turn right onto Asheville Hwy here?",
+       "a": "yes",
+       "by": "review",
+       "how": "Settled on aerial imagery by Claude's review of 15 Dec 2026 (L89) for scenario 5's leading course: an at-grade junction or a ramp merge or diverge with no barrier."
+      },
+      {
+       "id": "m:n646|748|4478",
+       "key": "m:|29000025045:11.9930-12.1190|40001534045:0.0000-0.1050",
+       "dq": true,
+       "text": "Can traffic on Asheville Hwy turn left onto Naples Rd here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and both directions are kept; no barrier median to cross; left-turn lane recorded on Asheville Hwy (Single); no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "m:n2898|4499|3308",
+       "key": "m:|40001534045:1.2710-1.3307|40001006045:2.7387-2.9808",
+       "dq": true,
+       "text": "Can traffic on Naples Rd turn right onto Howard Gap Rd here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and both directions are kept; right-turn lane recorded on Naples Rd (Single); no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "m:n44|3383|46",
+       "key": "m:|40001006045:7.1524-7.3971|20600064045:12.3630-12.5406",
+       "dq": true,
+       "text": "Can traffic on Howard Gap Rd turn right onto Chimney Rock Rd here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and Chimney Rock Rd is one-way in this direction; right-turn lane recorded on Howard Gap Rd (Single); no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "m:n56|55|800",
+       "key": "m:|20600064045:13.1637-13.1667|80003129045:0.0000-0.2060",
+       "dq": true,
+       "text": "Can traffic on Four Seasons Blvd continue straight onto the ramp (Ramp) here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and the ramp (Ramp) is one-way in this direction; no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "c:sign|-0.4235080908767366",
+       "key": null,
+       "dq": false,
+       "text": "No message sign was found upstream of the exit on the affected carriageway. Is there another way to warn approaching traffic?",
+       "a": "yes",
+       "by": "plan",
+       "how": "PCMS13-ICM03_I26-32E (I-26 EB mm 35), 11.7 mi before the exit on the affected route; 1 more in the incident plan."
+      },
+      {
+       "id": "c:truck|n528|US-25 BUS>SR-1534>SR-1006>US-64|n539",
+       "key": null,
+       "dq": false,
+       "text": "Is this course suitable for trucks? Secondary roads used: Naples Rd, Howard Gap Rd.",
+       "a": null,
+       "by": null,
+       "how": "Checked: no weight-posted bridge on the course's 114 road pieces (NCDOT structures, read live 5:51 PM). Still yours: the secondary roads (Naples Rd, Howard Gap Rd); turn radii and clearances are not in NCDOT's data."
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "mi": 18.7,
+     "turns": 3,
+     "roads": "Asheville Hwy / N Church St > 6th Ave W / 6th Ave E / Martin Luther King Jr Blvd / Four Seasons Blvd",
+     "qs": [
+      {
+       "id": "m:n312|815|354",
+       "key": "m:|80003116045:0.0000-0.2240|29400025045:0.0490-0.1106",
+       "dq": true,
+       "text": "Can traffic on the ramp (Ramp) turn right onto Asheville Hwy here?",
+       "a": "yes",
+       "by": "review",
+       "how": "Settled on aerial imagery by Claude's review of 15 Dec 2026 (L89) for scenario 5's leading course: an at-grade junction or a ramp merge or diverge with no barrier."
+      },
+      {
+       "id": "m:n300|341|996",
+       "key": "m:|29400025045:6.6437-6.7097|20000064045:10.4725-10.5075",
+       "dq": true,
+       "text": "Can traffic on N Church St turn left onto 6th Ave W here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and 6th Ave W is one-way in this direction; no two-way road to cross; no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "m:n858|1014|1125",
+       "key": "m:|20000064045:12.3145-12.4275|80003122045:0.0000-0.3110",
+       "dq": true,
+       "text": "Can traffic on Four Seasons Blvd continue straight onto the ramp (Ramp) here?",
+       "a": "yes",
+       "by": "review",
+       "how": "Settled on aerial imagery by Claude's review of 15 Dec 2026 (L89) for scenario 5's leading course: an at-grade junction or a ramp merge or diverge with no barrier."
+      },
+      {
+       "id": "c:sign|-0.4235080908767366",
+       "key": null,
+       "dq": false,
+       "text": "No message sign was found upstream of the exit on the affected carriageway. Is there another way to warn approaching traffic?",
+       "a": "yes",
+       "by": "plan",
+       "how": "PCMS13-ICM03_I26-32E (I-26 EB mm 35), 11.7 mi before the exit on the affected route; 1 more in the incident plan."
+      },
+      {
+       "id": "c:truck|n528|US-25 BUS>US-64|n544",
+       "key": null,
+       "dq": false,
+       "text": "Is this course suitable for trucks? Secondary roads used: none.",
+       "a": "yes",
+       "by": "data",
+       "how": "Ramps and US or NC routes only; no weight-posted bridge on the course's 108 road pieces (NCDOT structures, read live 5:51 PM)."
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "mi": 21.18,
+     "turns": 3,
+     "roads": "Asheville Hwy / N Church St > 6th Ave W / 6th Ave E / Martin Luther King Jr Blvd / Four Seasons Blvd / Chimney Rock Rd",
+     "qs": [
+      {
+       "id": "m:n312|815|354",
+       "key": "m:|80003116045:0.0000-0.2240|29400025045:0.0490-0.1106",
+       "dq": true,
+       "text": "Can traffic on the ramp (Ramp) turn right onto Asheville Hwy here?",
+       "a": "yes",
+       "by": "review",
+       "how": "Settled on aerial imagery by Claude's review of 15 Dec 2026 (L89) for scenario 5's leading course: an at-grade junction or a ramp merge or diverge with no barrier."
+      },
+      {
+       "id": "m:n300|341|996",
+       "key": "m:|29400025045:6.6437-6.7097|20000064045:10.4725-10.5075",
+       "dq": true,
+       "text": "Can traffic on N Church St turn left onto 6th Ave W here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and 6th Ave W is one-way in this direction; no two-way road to cross; no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "m:n56|55|800",
+       "key": "m:|20600064045:13.1637-13.1667|80003129045:0.0000-0.2060",
+       "dq": true,
+       "text": "Can traffic on Four Seasons Blvd continue straight onto the ramp (Ramp) here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and the ramp (Ramp) is one-way in this direction; no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "c:sign|-0.4235080908767366",
+       "key": null,
+       "dq": false,
+       "text": "No message sign was found upstream of the exit on the affected carriageway. Is there another way to warn approaching traffic?",
+       "a": "yes",
+       "by": "plan",
+       "how": "PCMS13-ICM03_I26-32E (I-26 EB mm 35), 11.7 mi before the exit on the affected route; 1 more in the incident plan."
+      },
+      {
+       "id": "c:truck|n528|US-25 BUS>US-64|n539",
+       "key": null,
+       "dq": false,
+       "text": "Is this course suitable for trucks? Secondary roads used: none.",
+       "a": "yes",
+       "by": "data",
+       "how": "Ramps and US or NC routes only; no weight-posted bridge on the course's 143 road pieces (NCDOT structures, read live 5:51 PM)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "summary": {
+    "questions": 9,
+    "byReviewer": 0,
+    "byReview": 5,
+    "byData": 1,
+    "byPlan": 1,
+    "open": 2,
+    "deciding": 6,
+    "decidingOpen": 0,
+    "data": {
+     "state": "live",
+     "taken": "2026-12-17T17:51:37.860Z",
+     "error": null
+    }
+   },
+   "courses": [
+    {
+     "n": 1,
+     "mi": 8.54,
+     "turns": 5,
+     "roads": "W W T Harris Bv > Statesville Rd > Lakeview Rd > Reames Rd",
+     "qs": [
+      {
+       "id": "m:n100|411|166",
+       "key": "m:|80003654060:0.0000-0.2811|30000024060:1.0299-1.0775",
+       "dq": true,
+       "text": "Can traffic on the ramp (I-77 To W W T Harris Bv Ra SB) turn left onto W W T Harris Bv here?",
+       "a": "yes",
+       "by": "review",
+       "how": "Settled on aerial imagery by Claude's review of 15 Dec 2026 (L89) for scenario 6's leading course: an at-grade junction or a ramp merge or diverge with no barrier."
+      },
+      {
+       "id": "m:n174|177|271",
+       "key": "m:|30000024060:1.4844-1.4860|20000021060:18.6698-18.8374",
+       "dq": true,
+       "text": "Can traffic on W W T Harris Bv turn right onto Statesville Rd here?",
+       "a": "yes",
+       "by": "review",
+       "how": "Settled on aerial imagery by Claude's review of 15 Dec 2026 (L89) for scenario 6's leading course: an at-grade junction or a ramp merge or diverge with no barrier."
+      },
+      {
+       "id": "m:n250|268|890",
+       "key": "m:|20000021060:18.0774-18.3640|40002112060:0.0000-0.3456",
+       "dq": true,
+       "text": "Can traffic on Statesville Rd turn right onto Lakeview Rd here?",
+       "a": "yes",
+       "by": "review",
+       "how": "Settled on aerial imagery by Claude's review of 15 Dec 2026 (L89) for scenario 6's leading course: an at-grade junction or a ramp merge or diverge with no barrier."
+      },
+      {
+       "id": "m:n640|895|727",
+       "key": "m:|40002112060:0.4857-0.6170|40002110060:1.7100-1.8400",
+       "dq": true,
+       "text": "Can traffic on Lakeview Rd turn left onto Reames Rd here?",
+       "a": "yes",
+       "by": "review",
+       "how": "Settled on aerial imagery by Claude's review of 15 Dec 2026 (L89) for scenario 6's leading course: an at-grade junction or a ramp merge or diverge with no barrier."
+      },
+      {
+       "id": "m:n360|713|405",
+       "key": "m:|40002110060:0.0000-0.4854|80004404060:0.0000-0.2853",
+       "dq": true,
+       "text": "Can traffic on Reames Rd continue straight onto the ramp (S I-77 Exit 16 Ra SB) here?",
+       "a": "yes",
+       "by": "review",
+       "how": "Settled on aerial imagery by Claude's review of 15 Dec 2026 (L89) for scenario 6's leading course: an at-grade junction or a ramp merge or diverge with no barrier."
+      },
+      {
+       "id": "c:sign|-0.45217715492743144",
+       "key": null,
+       "dq": false,
+       "text": "No message sign was found upstream of the exit on the affected carriageway. Is there another way to warn approaching traffic?",
+       "a": "yes",
+       "by": "plan",
+       "how": "DMS10-I485-26.4O (I-485  Outer Loop @ 26.4 (Benefield Rd)), on N I-485 Outer Hy [I-485], 3.3 mi from where it joins the affected route, 0.8 mi before the exit; 2 more in the incident plan."
+      },
+      {
+       "id": "c:truck|n364|NC-24>US-21>SR-2112>SR-2110|n361",
+       "key": null,
+       "dq": false,
+       "text": "Is this course suitable for trucks? Secondary roads used: Lakeview Rd, Reames Rd.",
+       "a": null,
+       "by": null,
+       "how": "Checked: no weight-posted bridge on the course's 40 road pieces (NCDOT structures, read live 5:51 PM). Still yours: the secondary roads (Lakeview Rd, Reames Rd); turn radii and clearances are not in NCDOT's data."
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "mi": 8.6,
+     "turns": 3,
+     "roads": "W W T Harris Bv > Statesville Rd / Sunset Rd",
+     "qs": [
+      {
+       "id": "m:n100|411|166",
+       "key": "m:|80003654060:0.0000-0.2811|30000024060:1.0299-1.0775",
+       "dq": true,
+       "text": "Can traffic on the ramp (I-77 To W W T Harris Bv Ra SB) turn left onto W W T Harris Bv here?",
+       "a": "yes",
+       "by": "review",
+       "how": "Settled on aerial imagery by Claude's review of 15 Dec 2026 (L89) for scenario 6's leading course: an at-grade junction or a ramp merge or diverge with no barrier."
+      },
+      {
+       "id": "m:n174|177|271",
+       "key": "m:|30000024060:1.4844-1.4860|20000021060:18.6698-18.8374",
+       "dq": true,
+       "text": "Can traffic on W W T Harris Bv turn right onto Statesville Rd here?",
+       "a": "yes",
+       "by": "review",
+       "how": "Settled on aerial imagery by Claude's review of 15 Dec 2026 (L89) for scenario 6's leading course: an at-grade junction or a ramp merge or diverge with no barrier."
+      },
+      {
+       "id": "m:n360|597|405",
+       "key": "m:|40402108060:0.0645-0.1345|80004404060:0.0000-0.2853",
+       "dq": true,
+       "text": "Can traffic on Sunset Rd turn left onto the ramp (S I-77 Exit 16 Ra SB) here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and the ramp (S I-77 Exit 16 Ra SB) is one-way in this direction; no two-way road to cross; no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "c:sign|-0.45217715492743144",
+       "key": null,
+       "dq": false,
+       "text": "No message sign was found upstream of the exit on the affected carriageway. Is there another way to warn approaching traffic?",
+       "a": "yes",
+       "by": "plan",
+       "how": "DMS10-I485-26.4O (I-485  Outer Loop @ 26.4 (Benefield Rd)), on N I-485 Outer Hy [I-485], 3.3 mi from where it joins the affected route, 0.8 mi before the exit; 2 more in the incident plan."
+      },
+      {
+       "id": "c:truck|n364|NC-24>US-21|n361",
+       "key": null,
+       "dq": false,
+       "text": "Is this course suitable for trucks? Secondary roads used: Sunset Rd.",
+       "a": null,
+       "by": null,
+       "how": "Checked: no weight-posted bridge on the course's 42 road pieces (NCDOT structures, read live 5:51 PM). Still yours: the secondary roads (Sunset Rd); turn radii and clearances are not in NCDOT's data."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "summary": {
+    "questions": 11,
+    "byReviewer": 0,
+    "byReview": 4,
+    "byData": 4,
+    "byPlan": 1,
+    "open": 2,
+    "deciding": 8,
+    "decidingOpen": 0,
+    "data": {
+     "state": "live",
+     "taken": "2026-12-17T17:51:38.351Z",
+     "error": null
+    }
+   },
+   "courses": [
+    {
+     "n": 1,
+     "mi": 8.8,
+     "turns": 4,
+     "roads": "S Chicken Rd / Us301  S > Raynham Rd",
+     "qs": [
+      {
+       "id": "m:n15|148|193",
+       "key": "m:|80005869078:0.0000-0.3370|20000301078:11.3900-11.7430",
+       "dq": true,
+       "text": "Can traffic on the ramp (Rd) turn right onto S Chicken Rd here?",
+       "a": "yes",
+       "by": "review",
+       "how": "Settled on aerial imagery by Claude's review of 15 Dec 2026 (L89) for scenario 7's leading course: an at-grade junction or a ramp merge or diverge with no barrier."
+      },
+      {
+       "id": "m:n176|193|192",
+       "key": "m:|20000301078:11.3900-11.7430|20000301078:11.3270-11.3900",
+       "dq": true,
+       "text": "Can traffic on S Chicken Rd turn left onto Us301  S here?",
+       "a": "yes",
+       "by": "review",
+       "how": "Settled on aerial imagery by Claude's review of 15 Dec 2026 (L89) for scenario 7's leading course: an at-grade junction or a ramp merge or diverge with no barrier."
+      },
+      {
+       "id": "m:n156|174|233",
+       "key": "m:|20000301078:8.9380-9.0780|40002455078:10.5503-10.5895",
+       "dq": true,
+       "text": "Can traffic on Us301  S turn left onto Raynham Rd here?",
+       "a": "yes",
+       "by": "review",
+       "how": "Settled on aerial imagery by Claude's review of 15 Dec 2026 (L89) for scenario 7's leading course: an at-grade junction or a ramp merge or diverge with no barrier."
+      },
+      {
+       "id": "m:n0|230|0",
+       "key": "m:|40002455078:9.1795-9.3395|80000667078:0.0000-0.3081",
+       "dq": true,
+       "text": "Can traffic on Raynham Rd turn right onto the ramp here?",
+       "a": "yes",
+       "by": "review",
+       "how": "Settled on aerial imagery by Claude's review of 15 Dec 2026 (L89) for scenario 7's leading course: an at-grade junction or a ramp merge or diverge with no barrier."
+      },
+      {
+       "id": "c:sign|-0.6668292497590119",
+       "key": null,
+       "dq": false,
+       "text": "No message sign was found upstream of the exit on the affected carriageway. Is there another way to warn approaching traffic?",
+       "a": "yes",
+       "by": "plan",
+       "how": "I-95 mm 16 DMS (I-95 @ mm 16), 5.1 mi before the exit on the affected route; 4 more in the incident plan."
+      },
+      {
+       "id": "c:truck|n139|US-301>SR-2455|n1",
+       "key": null,
+       "dq": false,
+       "text": "Is this course suitable for trucks? Secondary roads used: Raynham Rd.",
+       "a": null,
+       "by": null,
+       "how": "Checked: no weight-posted bridge on the course's 26 road pieces (NCDOT structures, read live 5:51 PM). Still yours: the secondary roads (Raynham Rd); turn radii and clearances are not in NCDOT's data."
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "mi": 10.94,
+     "turns": 4,
+     "roads": "S Chicken Rd > E Mcdonald Rd > E Raynham Rd / Raynham Rd",
+     "qs": [
+      {
+       "id": "m:n15|148|194",
+       "key": "m:|80005869078:0.0000-0.3370|20000301078:11.7430-11.8220",
+       "dq": true,
+       "text": "Can traffic on the ramp (Rd) turn left onto S Chicken Rd here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and both directions are kept; no barrier median to cross; no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "m:n257|419|281",
+       "key": "m:|40001003078:3.6900-5.1970|40002422078:1.9910-2.4615",
+       "dq": true,
+       "text": "Can traffic on S Chicken Rd turn right onto E Mcdonald Rd here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and both directions are kept; no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "m:n202|299|221",
+       "key": "m:|40002422078:5.0910-6.3936|40002455078:8.9019-8.9297",
+       "dq": true,
+       "text": "Can traffic on E Mcdonald Rd turn right onto E Raynham Rd here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and both directions are kept; no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "m:n0|229|0",
+       "key": "m:|40002455078:9.1668-9.1795|80000667078:0.0000-0.3081",
+       "dq": true,
+       "text": "Can traffic on Raynham Rd turn left onto the ramp here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and the ramp is one-way in this direction; no barrier median to cross; no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "c:sign|-0.6668292497590119",
+       "key": null,
+       "dq": false,
+       "text": "No message sign was found upstream of the exit on the affected carriageway. Is there another way to warn approaching traffic?",
+       "a": "yes",
+       "by": "plan",
+       "how": "I-95 mm 16 DMS (I-95 @ mm 16), 5.1 mi before the exit on the affected route; 4 more in the incident plan."
+      },
+      {
+       "id": "c:truck|n139|SR-1003>SR-2422>SR-2455|n1",
+       "key": null,
+       "dq": false,
+       "text": "Is this course suitable for trucks? Secondary roads used: S Chicken Rd, E Mcdonald Rd, E Raynham Rd, Raynham Rd.",
+       "a": null,
+       "by": null,
+       "how": "Checked: no weight-posted bridge on the course's 33 road pieces (NCDOT structures, read live 5:51 PM). Still yours: the secondary roads (S Chicken Rd, E Mcdonald Rd, E Raynham Rd, Raynham Rd); turn radii and clearances are not in NCDOT's data."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "summary": {
+    "questions": 23,
+    "byReviewer": 0,
+    "byReview": 5,
+    "byData": 10,
+    "byPlan": 2,
+    "open": 6,
+    "deciding": 15,
+    "decidingOpen": 0,
+    "data": {
+     "state": "live",
+     "taken": "2026-12-17T17:51:38.994Z",
+     "error": null
+    }
+   },
+   "courses": [
+    {
+     "n": 1,
+     "mi": 12.19,
+     "turns": 5,
+     "roads": "Jones Sausage Rd > E Garner Rd > Creech Rd / Sanderford Rd > Rock Quarry Rd",
+     "qs": [
+      {
+       "id": "m:n161|265|506",
+       "key": "m:|80001117092:0.0000-0.4600|40005220092:1.3693-1.4493",
+       "dq": true,
+       "text": "Can traffic on the ramp (I 40 Exit 303 Ramp WB) turn left onto Jones Sausage Rd here?",
+       "a": "yes",
+       "by": "review",
+       "how": "Settled on aerial imagery by Claude's review of 15 Dec 2026 (L89) for scenario 8's leading course: an at-grade junction or a ramp merge or diverge with no barrier."
+      },
+      {
+       "id": "m:n500|521|1267",
+       "key": "m:|40005220092:2.8306-2.9188|40001004092:3.4817-3.6769",
+       "dq": true,
+       "text": "Can traffic on Jones Sausage Rd turn right onto E Garner Rd here?",
+       "a": "yes",
+       "by": "review",
+       "how": "Settled on aerial imagery by Claude's review of 15 Dec 2026 (L89) for scenario 8's leading course: an at-grade junction or a ramp merge or diverge with no barrier."
+      },
+      {
+       "id": "m:n910|1264|1045",
+       "key": "m:|40001004092:2.7034-2.9875|40002564092:3.1046-3.4239",
+       "dq": true,
+       "text": "Can traffic on E Garner Rd turn right onto Creech Rd here?",
+       "a": "yes",
+       "by": "review",
+       "how": "Settled on aerial imagery by Claude's review of 15 Dec 2026 (L89) for scenario 8's leading course: an at-grade junction or a ramp merge or diverge with no barrier."
+      },
+      {
+       "id": "m:n588|1007|627",
+       "key": "m:|40002564092:0.0000-0.1622|40002542092:7.2680-7.2854",
+       "dq": true,
+       "text": "Can traffic on Sanderford Rd turn left onto Rock Quarry Rd here?",
+       "a": "yes",
+       "by": "review",
+       "how": "Settled on aerial imagery by Claude's review of 15 Dec 2026 (L89) for scenario 8's leading course: an at-grade junction or a ramp merge or diverge with no barrier."
+      },
+      {
+       "id": "m:n175|637|167",
+       "key": "m:|40002542092:7.8455-7.8755|80000958092:0.0000-0.3360",
+       "dq": true,
+       "text": "Can traffic on Rock Quarry Rd turn left onto the ramp (Rock Quarry Rd To I 40 Ramp WB) here?",
+       "a": "yes",
+       "by": "review",
+       "how": "Settled on aerial imagery by Claude's review of 15 Dec 2026 (L89) for scenario 8's leading course: an at-grade junction or a ramp merge or diverge with no barrier."
+      },
+      {
+       "id": "c:truck|n196|SR-5220>SR-1004>SR-2564>SR-2542|n176",
+       "key": null,
+       "dq": false,
+       "text": "Is this course suitable for trucks? Secondary roads used: Jones Sausage Rd, E Garner Rd, Creech Rd, Sanderford Rd, Rock Quarry Rd.",
+       "a": null,
+       "by": null,
+       "how": "Checked: no weight-posted bridge on the course's 66 road pieces (NCDOT structures, read live 5:51 PM). Still yours: the secondary roads (Jones Sausage Rd, E Garner Rd, Creech Rd, Sanderford Rd, Rock Quarry Rd); turn radii and clearances are not in NCDOT's data."
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "mi": 12.18,
+     "turns": 6,
+     "roads": "Jones Sausage Rd > E Garner Rd > Creech Rd > Rock Quarry Rd",
+     "qs": [
+      {
+       "id": "m:n161|265|506",
+       "key": "m:|80001117092:0.0000-0.4600|40005220092:1.3693-1.4493",
+       "dq": true,
+       "text": "Can traffic on the ramp (I 40 Exit 303 Ramp WB) turn left onto Jones Sausage Rd here?",
+       "a": "yes",
+       "by": "review",
+       "how": "Settled on aerial imagery by Claude's review of 15 Dec 2026 (L89) for scenario 8's leading course: an at-grade junction or a ramp merge or diverge with no barrier."
+      },
+      {
+       "id": "m:n500|521|1267",
+       "key": "m:|40005220092:2.8306-2.9188|40001004092:3.4817-3.6769",
+       "dq": true,
+       "text": "Can traffic on Jones Sausage Rd turn right onto E Garner Rd here?",
+       "a": "yes",
+       "by": "review",
+       "how": "Settled on aerial imagery by Claude's review of 15 Dec 2026 (L89) for scenario 8's leading course: an at-grade junction or a ramp merge or diverge with no barrier."
+      },
+      {
+       "id": "m:n910|1264|1045",
+       "key": "m:|40001004092:2.7034-2.9875|40002564092:3.1046-3.4239",
+       "dq": true,
+       "text": "Can traffic on E Garner Rd turn right onto Creech Rd here?",
+       "a": "yes",
+       "by": "review",
+       "how": "Settled on aerial imagery by Claude's review of 15 Dec 2026 (L89) for scenario 8's leading course: an at-grade junction or a ramp merge or diverge with no barrier."
+      },
+      {
+       "id": "m:n453|1027|465",
+       "key": "m:|40002564092:1.2188-1.4569|40002537092:0.0000-0.1025",
+       "dq": true,
+       "text": "Can traffic on Creech Rd turn right onto Creech Rd here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and both directions are kept; no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "m:n461|478|617",
+       "key": "m:|40002537092:0.8070-0.8669|40002542092:6.9288-6.9379",
+       "dq": true,
+       "text": "Can traffic on Creech Rd turn left onto Rock Quarry Rd here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and both directions are kept; no barrier median to cross; no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "m:n175|637|167",
+       "key": "m:|40002542092:7.8455-7.8755|80000958092:0.0000-0.3360",
+       "dq": true,
+       "text": "Can traffic on Rock Quarry Rd turn left onto the ramp (Rock Quarry Rd To I 40 Ramp WB) here?",
+       "a": "yes",
+       "by": "review",
+       "how": "Settled on aerial imagery by Claude's review of 15 Dec 2026 (L89) for scenario 8's leading course: an at-grade junction or a ramp merge or diverge with no barrier."
+      },
+      {
+       "id": "c:truck|n196|SR-5220>SR-1004>SR-2564>SR-2537>SR-2542|n176",
+       "key": null,
+       "dq": false,
+       "text": "Is this course suitable for trucks? Secondary roads used: Jones Sausage Rd, E Garner Rd, Creech Rd, Rock Quarry Rd.",
+       "a": null,
+       "by": null,
+       "how": "Checked: no weight-posted bridge on the course's 64 road pieces (NCDOT structures, read live 5:51 PM). Still yours: the secondary roads (Jones Sausage Rd, E Garner Rd, Creech Rd, Rock Quarry Rd); turn radii and clearances are not in NCDOT's data."
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "mi": 10.02,
+     "turns": 6,
+     "roads": "US 70 Hwy W / US 70 Hwy E > Jones Sausage Rd > E Garner Rd > Creech Rd / Sanderford Rd > Rock Quarry Rd",
+     "qs": [
+      {
+       "id": "m:n17|131|13",
+       "key": "m:|80001133092:0.0000-0.3460|20600070092:3.8855-3.9101",
+       "dq": true,
+       "text": "Can traffic on the ramp (I 40 Exit 306 Ramp WB) continue straight onto US 70 Hwy W here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and US 70 Hwy W is one-way in this direction; no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "m:n27|21|721",
+       "key": "m:|20600070092:4.3887-4.4631|40405220092:0.0109-0.0819",
+       "dq": true,
+       "text": "Can traffic on US 70 Hwy E turn right onto Jones Sausage Rd here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and Jones Sausage Rd is one-way in this direction; no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "m:n500|522|1267",
+       "key": "m:|40005220092:2.9188-3.0425|40001004092:3.4817-3.6769",
+       "dq": true,
+       "text": "Can traffic on Jones Sausage Rd turn left onto E Garner Rd here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and both directions are kept; no barrier median to cross; no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "m:n910|1264|1045",
+       "key": "m:|40001004092:2.7034-2.9875|40002564092:3.1046-3.4239",
+       "dq": true,
+       "text": "Can traffic on E Garner Rd turn right onto Creech Rd here?",
+       "a": "yes",
+       "by": "review",
+       "how": "Settled on aerial imagery by Claude's review of 15 Dec 2026 (L89) for scenario 8's leading course: an at-grade junction or a ramp merge or diverge with no barrier."
+      },
+      {
+       "id": "m:n588|1007|627",
+       "key": "m:|40002564092:0.0000-0.1622|40002542092:7.2680-7.2854",
+       "dq": true,
+       "text": "Can traffic on Sanderford Rd turn left onto Rock Quarry Rd here?",
+       "a": "yes",
+       "by": "review",
+       "how": "Settled on aerial imagery by Claude's review of 15 Dec 2026 (L89) for scenario 8's leading course: an at-grade junction or a ramp merge or diverge with no barrier."
+      },
+      {
+       "id": "m:n175|637|167",
+       "key": "m:|40002542092:7.8455-7.8755|80000958092:0.0000-0.3360",
+       "dq": true,
+       "text": "Can traffic on Rock Quarry Rd turn left onto the ramp (Rock Quarry Rd To I 40 Ramp WB) here?",
+       "a": "yes",
+       "by": "review",
+       "how": "Settled on aerial imagery by Claude's review of 15 Dec 2026 (L89) for scenario 8's leading course: an at-grade junction or a ramp merge or diverge with no barrier."
+      },
+      {
+       "id": "c:sign|-2.5523427093559743",
+       "key": null,
+       "dq": false,
+       "text": "No message sign was found upstream of the exit on the affected carriageway. Is there another way to warn approaching traffic?",
+       "a": "yes",
+       "by": "plan",
+       "how": "DMS05-I40-307.5W (I-40 WB @ W of White Oak Rd), 1.5 mi before the exit on the affected route; 3 more in the incident plan."
+      },
+      {
+       "id": "c:truck|n136|US-70>SR-5220>SR-1004>SR-2564>SR-2542|n176",
+       "key": null,
+       "dq": false,
+       "text": "Is this course suitable for trucks? Secondary roads used: Jones Sausage Rd, E Garner Rd, Creech Rd, Sanderford Rd, Rock Quarry Rd.",
+       "a": null,
+       "by": null,
+       "how": "Checked: no weight-posted bridge on the course's 71 road pieces (NCDOT structures, read live 5:51 PM). Still yours: the secondary roads (Jones Sausage Rd, E Garner Rd, Creech Rd, Sanderford Rd, Rock Quarry Rd); turn radii and clearances are not in NCDOT's data."
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "mi": 10.01,
+     "turns": 7,
+     "roads": "US 70 Hwy W / US 70 Hwy E > Jones Sausage Rd > E Garner Rd > Creech Rd > Rock Quarry Rd",
+     "qs": [
+      {
+       "id": "m:n17|131|13",
+       "key": "m:|80001133092:0.0000-0.3460|20600070092:3.8855-3.9101",
+       "dq": true,
+       "text": "Can traffic on the ramp (I 40 Exit 306 Ramp WB) continue straight onto US 70 Hwy W here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and US 70 Hwy W is one-way in this direction; no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "m:n27|21|721",
+       "key": "m:|20600070092:4.3887-4.4631|40405220092:0.0109-0.0819",
+       "dq": true,
+       "text": "Can traffic on US 70 Hwy E turn right onto Jones Sausage Rd here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and Jones Sausage Rd is one-way in this direction; no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "m:n500|522|1267",
+       "key": "m:|40005220092:2.9188-3.0425|40001004092:3.4817-3.6769",
+       "dq": true,
+       "text": "Can traffic on Jones Sausage Rd turn left onto E Garner Rd here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and both directions are kept; no barrier median to cross; no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "m:n910|1264|1045",
+       "key": "m:|40001004092:2.7034-2.9875|40002564092:3.1046-3.4239",
+       "dq": true,
+       "text": "Can traffic on E Garner Rd turn right onto Creech Rd here?",
+       "a": "yes",
+       "by": "review",
+       "how": "Settled on aerial imagery by Claude's review of 15 Dec 2026 (L89) for scenario 8's leading course: an at-grade junction or a ramp merge or diverge with no barrier."
+      },
+      {
+       "id": "m:n453|1027|465",
+       "key": "m:|40002564092:1.2188-1.4569|40002537092:0.0000-0.1025",
+       "dq": true,
+       "text": "Can traffic on Creech Rd turn right onto Creech Rd here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and both directions are kept; no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "m:n461|478|617",
+       "key": "m:|40002537092:0.8070-0.8669|40002542092:6.9288-6.9379",
+       "dq": true,
+       "text": "Can traffic on Creech Rd turn left onto Rock Quarry Rd here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and both directions are kept; no barrier median to cross; no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "m:n175|637|167",
+       "key": "m:|40002542092:7.8455-7.8755|80000958092:0.0000-0.3360",
+       "dq": true,
+       "text": "Can traffic on Rock Quarry Rd turn left onto the ramp (Rock Quarry Rd To I 40 Ramp WB) here?",
+       "a": "yes",
+       "by": "review",
+       "how": "Settled on aerial imagery by Claude's review of 15 Dec 2026 (L89) for scenario 8's leading course: an at-grade junction or a ramp merge or diverge with no barrier."
+      },
+      {
+       "id": "c:sign|-2.5523427093559743",
+       "key": null,
+       "dq": false,
+       "text": "No message sign was found upstream of the exit on the affected carriageway. Is there another way to warn approaching traffic?",
+       "a": "yes",
+       "by": "plan",
+       "how": "DMS05-I40-307.5W (I-40 WB @ W of White Oak Rd), 1.5 mi before the exit on the affected route; 3 more in the incident plan."
+      },
+      {
+       "id": "c:truck|n136|US-70>SR-5220>SR-1004>SR-2564>SR-2537>SR-2542|n176",
+       "key": null,
+       "dq": false,
+       "text": "Is this course suitable for trucks? Secondary roads used: Jones Sausage Rd, E Garner Rd, Creech Rd, Rock Quarry Rd.",
+       "a": null,
+       "by": null,
+       "how": "Checked: no weight-posted bridge on the course's 69 road pieces (NCDOT structures, read live 5:51 PM). Still yours: the secondary roads (Jones Sausage Rd, E Garner Rd, Creech Rd, Rock Quarry Rd); turn radii and clearances are not in NCDOT's data."
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "mi": 12.6,
+     "turns": 4,
+     "roads": "US 70 Hwy E > Raynor Rd / Auburn Knightdale Rd > Rock Quarry Rd",
+     "qs": [
+      {
+       "id": "m:n179|169|248",
+       "key": "m:|80001129092:0.3240-0.5640|20000070092:23.6502-23.9515",
+       "dq": true,
+       "text": "Can traffic on the ramp (I 40 Exit 306 Ramp WB) continue straight onto US 70 Hwy E here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and US 70 Hwy E is one-way in this direction; no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "m:n236|251|426",
+       "key": "m:|20000070092:24.2955-24.5194|40002555092:5.6027-5.6127",
+       "dq": true,
+       "text": "Can traffic on US 70 Hwy E turn left onto Raynor Rd here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and both directions are kept; no barrier median to cross; no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "m:n403|415|558",
+       "key": "m:|40002555092:3.9690-4.1437|40002542092:1.3960-1.7940",
+       "dq": true,
+       "text": "Can traffic on Auburn Knightdale Rd turn left onto Rock Quarry Rd here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and both directions are kept; no barrier median to cross; no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "m:n175|637|167",
+       "key": "m:|40002542092:7.8455-7.8755|80000958092:0.0000-0.3360",
+       "dq": true,
+       "text": "Can traffic on Rock Quarry Rd turn left onto the ramp (Rock Quarry Rd To I 40 Ramp WB) here?",
+       "a": "yes",
+       "by": "review",
+       "how": "Settled on aerial imagery by Claude's review of 15 Dec 2026 (L89) for scenario 8's leading course: an at-grade junction or a ramp merge or diverge with no barrier."
+      },
+      {
+       "id": "c:sign|-3.029012858550812",
+       "key": null,
+       "dq": false,
+       "text": "No message sign was found upstream of the exit on the affected carriageway. Is there another way to warn approaching traffic?",
+       "a": "yes",
+       "by": "plan",
+       "how": "DMS05-I40-307.5W (I-40 WB @ W of White Oak Rd), 1.0 mi before the exit on the affected route; 3 more in the incident plan."
+      },
+      {
+       "id": "c:truck|n177|US-70>SR-2555>SR-2542|n176",
+       "key": null,
+       "dq": false,
+       "text": "Is this course suitable for trucks? Secondary roads used: Raynor Rd, Auburn Knightdale Rd, Rock Quarry Rd.",
+       "a": null,
+       "by": null,
+       "how": "Checked: no weight-posted bridge on the course's 93 road pieces (NCDOT structures, read live 5:51 PM). Still yours: the secondary roads (Raynor Rd, Auburn Knightdale Rd, Rock Quarry Rd); turn radii and clearances are not in NCDOT's data."
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "mi": 16.69,
+     "turns": 6,
+     "roads": "US 70 Hwy W / US 70 Hwy E > US 70 Hwy E > Raynor Rd / Auburn Knightdale Rd > Rock Quarry Rd",
+     "qs": [
+      {
+       "id": "m:n17|131|13",
+       "key": "m:|80001133092:0.0000-0.3460|20600070092:3.8855-3.9101",
+       "dq": true,
+       "text": "Can traffic on the ramp (I 40 Exit 306 Ramp WB) continue straight onto US 70 Hwy W here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and US 70 Hwy W is one-way in this direction; no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "m:n42|37|941",
+       "key": "m:|20600070092:5.4403-5.5101|40002562092:0.9719-0.9819",
+       "dq": true,
+       "text": "Can traffic on US 70 Hwy E turn left onto New Rand Rd here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and both directions are kept; no barrier median to cross; no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "m:n224|941|233",
+       "key": "m:|40002562092:0.9719-0.9819|20000070092:21.4454-21.7801",
+       "dq": true,
+       "text": "Can traffic on New Rand Rd turn left onto US 70 Hwy E here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and US 70 Hwy E is one-way in this direction; no barrier median to cross; no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "m:n236|251|426",
+       "key": "m:|20000070092:24.2955-24.5194|40002555092:5.6027-5.6127",
+       "dq": true,
+       "text": "Can traffic on US 70 Hwy E turn left onto Raynor Rd here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and both directions are kept; no barrier median to cross; no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "m:n403|415|558",
+       "key": "m:|40002555092:3.9690-4.1437|40002542092:1.3960-1.7940",
+       "dq": true,
+       "text": "Can traffic on Auburn Knightdale Rd turn left onto Rock Quarry Rd here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and both directions are kept; no barrier median to cross; no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "m:n175|637|167",
+       "key": "m:|40002542092:7.8455-7.8755|80000958092:0.0000-0.3360",
+       "dq": true,
+       "text": "Can traffic on Rock Quarry Rd turn left onto the ramp (Rock Quarry Rd To I 40 Ramp WB) here?",
+       "a": "yes",
+       "by": "review",
+       "how": "Settled on aerial imagery by Claude's review of 15 Dec 2026 (L89) for scenario 8's leading course: an at-grade junction or a ramp merge or diverge with no barrier."
+      },
+      {
+       "id": "c:sign|-2.5523427093559743",
+       "key": null,
+       "dq": false,
+       "text": "No message sign was found upstream of the exit on the affected carriageway. Is there another way to warn approaching traffic?",
+       "a": "yes",
+       "by": "plan",
+       "how": "DMS05-I40-307.5W (I-40 WB @ W of White Oak Rd), 1.5 mi before the exit on the affected route; 3 more in the incident plan."
+      },
+      {
+       "id": "c:truck|n136|US-70>SR-2555>SR-2542|n176",
+       "key": null,
+       "dq": false,
+       "text": "Is this course suitable for trucks? Secondary roads used: New Rand Rd, Raynor Rd, Auburn Knightdale Rd, Rock Quarry Rd.",
+       "a": null,
+       "by": null,
+       "how": "Checked: no weight-posted bridge on the course's 133 road pieces (NCDOT structures, read live 5:51 PM). Still yours: the secondary roads (New Rand Rd, Raynor Rd, Auburn Knightdale Rd, Rock Quarry Rd); turn radii and clearances are not in NCDOT's data."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "summary": {
+    "questions": 10,
+    "byReviewer": 0,
+    "byReview": 0,
+    "byData": 7,
+    "byPlan": 1,
+    "open": 2,
+    "deciding": 6,
+    "decidingOpen": 0,
+    "data": {
+     "state": "live",
+     "taken": "2026-12-17T17:51:39.746Z",
+     "error": null
+    }
+   },
+   "courses": [
+    {
+     "n": 1,
+     "mi": 6.62,
+     "turns": 0,
+     "roads": "",
+     "qs": [
+      {
+       "id": "c:truck|n23||n245",
+       "key": null,
+       "dq": false,
+       "text": "Is this course suitable for trucks? Secondary roads used: none.",
+       "a": "yes",
+       "by": "data",
+       "how": "Ramps and US or NC routes only; no weight-posted bridge on the course's 6 road pieces (NCDOT structures, read live 5:51 PM)."
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "mi": 7.67,
+     "turns": 3,
+     "roads": "Aviation Pkwy",
+     "qs": [
+      {
+       "id": "m:n25|29|953",
+       "key": "m:|80002018092:0.2200-0.6430|40403097092:2.2150-2.5610",
+       "dq": true,
+       "text": "Can traffic on the ramp (I 540 Exit 2 Ramp WB) continue straight onto Aviation Pkwy here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and Aviation Pkwy is one-way in this direction; no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "m:n816|953|1357",
+       "key": "m:|40403097092:2.2150-2.5610|40001644092:0.2927-0.2972",
+       "dq": true,
+       "text": "Can traffic on Aviation Pkwy turn left onto Globe Rd here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and both directions are kept; no barrier median to cross; no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "m:n1019|1356|1264",
+       "key": "m:|40001644092:0.2902-0.2927|40003097092:0.0000-0.5060",
+       "dq": true,
+       "text": "Can traffic on Globe Rd turn left onto Aviation Pkwy here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and Aviation Pkwy is one-way in this direction; no barrier median to cross; no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "c:truck|n23|SR-3097|n245",
+       "key": null,
+       "dq": false,
+       "text": "Is this course suitable for trucks? Secondary roads used: Aviation Pkwy, Globe Rd.",
+       "a": null,
+       "by": null,
+       "how": "Checked: no weight-posted bridge on the course's 10 road pieces (NCDOT structures, read live 5:51 PM). Still yours: the secondary roads (Aviation Pkwy, Globe Rd); turn radii and clearances are not in NCDOT's data."
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "mi": 7.45,
+     "turns": 4,
+     "roads": "Glenwood Ave > Brier Creek Pkwy > Aviation Pkwy",
+     "qs": [
+      {
+       "id": "m:n66|274|68",
+       "key": "m:|80002028092:0.2960-0.4800|20600070092:25.0496-25.4363",
+       "dq": true,
+       "text": "Can traffic on the ramp (I 540 Exit 4 Ramp WB) continue straight onto Glenwood Ave here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and Glenwood Ave is one-way in this direction; no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "m:n69|70|1289",
+       "key": "m:|20600070092:25.4953-25.5066|40403100092:1.1902-1.2050",
+       "dq": true,
+       "text": "Can traffic on Glenwood Ave turn left onto Brier Creek Pkwy here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and Brier Creek Pkwy is one-way in this direction; no two-way road to cross; no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "m:n823|1398|961",
+       "key": "m:|40003109092:1.7109-1.9056|40401644092:1.3560-1.5270",
+       "dq": true,
+       "text": "Can traffic on Brier Creek Pkwy continue straight onto Globe Rd here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and Globe Rd is one-way in this direction; no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "m:n1019|1356|1264",
+       "key": "m:|40001644092:0.2902-0.2927|40003097092:0.0000-0.5060",
+       "dq": true,
+       "text": "Can traffic on Globe Rd turn left onto Aviation Pkwy here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and Aviation Pkwy is one-way in this direction; no barrier median to cross; no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "c:sign|-2.8375316660889087",
+       "key": null,
+       "dq": false,
+       "text": "No message sign was found upstream of the exit on the affected carriageway. Is there another way to warn approaching traffic?",
+       "a": "yes",
+       "by": "plan",
+       "how": "DMS05-I540-19.2W (I-540 WB @ Neuse River), 14.8 mi before the exit on the affected route; 3 more in the incident plan."
+      },
+      {
+       "id": "c:truck|n230|US-70>SR-3109>SR-3097|n245",
+       "key": null,
+       "dq": false,
+       "text": "Is this course suitable for trucks? Secondary roads used: Brier Creek Pkwy, Globe Rd, Aviation Pkwy.",
+       "a": null,
+       "by": null,
+       "how": "Checked: no weight-posted bridge on the course's 26 road pieces (NCDOT structures, read live 5:51 PM). Still yours: the secondary roads (Brier Creek Pkwy, Globe Rd, Aviation Pkwy); turn radii and clearances are not in NCDOT's data."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "summary": {
+    "questions": 32,
+    "byReviewer": 0,
+    "byReview": 7,
+    "byData": 17,
+    "byPlan": 0,
+    "open": 8,
+    "deciding": 24,
+    "decidingOpen": 0,
+    "data": {
+     "state": "live",
+     "taken": "2026-12-17T17:51:40.517Z",
+     "error": null
+    }
+   },
+   "courses": [
+    {
+     "n": 1,
+     "mi": 10.12,
+     "turns": 6,
+     "roads": "Old Randleman Rd > Harris Dr / S Holden Rd > S Holden Rd > US-29",
+     "qs": [
+      {
+       "id": "m:n391|458|555",
+       "key": "m:|80004173041:0.0000-0.0027|40401104041:1.3679-1.4388",
+       "dq": true,
+       "text": "Can traffic on the ramp (On Ramp I-73 N/US 220 N) turn left onto Old Randleman Rd here?",
+       "a": "yes",
+       "by": "review",
+       "how": "Settled on aerial imagery by Claude's review of 15 Dec 2026 (L89) for scenario 10's leading course: an at-grade junction or a ramp merge or diverge with no barrier."
+      },
+      {
+       "id": "m:n547|649|1241",
+       "key": "m:|40001104041:4.3102-4.3702|40001392041:1.3411-1.5450",
+       "dq": true,
+       "text": "Can traffic on Old Randleman Rd turn right onto Harris Dr here?",
+       "a": "yes",
+       "by": "review",
+       "how": "Settled on aerial imagery by Claude's review of 15 Dec 2026 (L89) for scenario 10's leading course: an at-grade junction or a ramp merge or diverge with no barrier."
+      },
+      {
+       "id": "m:n1056|1241|1242",
+       "key": "m:|40001392041:1.3411-1.5450|40001392041:0.8030-1.3411",
+       "dq": true,
+       "text": "Can traffic on Harris Dr turn right onto S Holden Rd here?",
+       "a": "yes",
+       "by": "review",
+       "how": "Settled on aerial imagery by Claude's review of 15 Dec 2026 (L89) for scenario 10's leading course: an at-grade junction or a ramp merge or diverge with no barrier."
+      },
+      {
+       "id": "m:n3|564|235",
+       "key": "m:|40401117041:0.5440-0.6160|80004046041:0.0000-0.1500",
+       "dq": true,
+       "text": "Can traffic on S Holden Rd turn right onto the ramp (US 29 On Ramp) here?",
+       "a": "yes",
+       "by": "review",
+       "how": "Settled on aerial imagery by Claude's review of 15 Dec 2026 (L89) for scenario 10's leading course: an at-grade junction or a ramp merge or diverge with no barrier."
+      },
+      {
+       "id": "m:n26|235|26",
+       "key": "m:|80004046041:0.0000-0.1500|20400029041:20.1759-20.1879",
+       "dq": true,
+       "text": "Can traffic on the ramp (US 29 On Ramp) continue straight onto US-29 here?",
+       "a": "yes",
+       "by": "review",
+       "how": "Settled on aerial imagery by Claude's review of 15 Dec 2026 (L89) for scenario 10's leading course: an at-grade junction or a ramp merge or diverge with no barrier."
+      },
+      {
+       "id": "m:n5|28|5",
+       "key": "m:|20400029041:20.1959-20.4939|80004255041:0.0000-0.0730",
+       "dq": true,
+       "text": "Can traffic on US-29 continue straight onto the ramp (Off Ramp I-85 S) here?",
+       "a": "yes",
+       "by": "review",
+       "how": "Settled on aerial imagery by Claude's review of 15 Dec 2026 (L89) for scenario 10's leading course: an at-grade junction or a ramp merge or diverge with no barrier."
+      },
+      {
+       "id": "e:235:n3",
+       "key": "e:|80004046041:0.0000-0.1500",
+       "dq": true,
+       "text": "Does the ramp (US 29 On Ramp) carry traffic from S Holden Rd toward US-29?",
+       "a": "yes",
+       "by": "review",
+       "how": "Settled on aerial imagery by Claude's review of 15 Dec 2026 (L89) for scenario 10's leading course: the ramp carries traffic this way."
+      },
+      {
+       "id": "c:sign|-2.406696133756902",
+       "key": null,
+       "dq": false,
+       "text": "No message sign was found upstream of the exit on the affected carriageway. Is there another way to warn approaching traffic?",
+       "a": null,
+       "by": null,
+       "how": "The incident plan lists no message sign upstream of this exit within 20 mi on the route or 10 mi on feeding roads. Portable signs and live sign status are not in NCDOT's inventory."
+      },
+      {
+       "id": "c:truck|n165|SR-1104>SR-1392>SR-1117>US-29|n245",
+       "key": null,
+       "dq": false,
+       "text": "Is this course suitable for trucks? Secondary roads used: Old Randleman Rd, Harris Dr, S Holden Rd.",
+       "a": null,
+       "by": null,
+       "how": "Checked: no weight-posted bridge on the course's 32 road pieces (NCDOT structures, read live 5:51 PM). Still yours: the secondary roads (Old Randleman Rd, Harris Dr, S Holden Rd); turn radii and clearances are not in NCDOT's data."
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "mi": 10.31,
+     "turns": 6,
+     "roads": "Old Randleman Rd > Harris Dr / S Holden Rd > S Holden Rd > US-29",
+     "qs": [
+      {
+       "id": "m:n391|458|555",
+       "key": "m:|80004173041:0.0000-0.0027|40401104041:1.3679-1.4388",
+       "dq": true,
+       "text": "Can traffic on the ramp (On Ramp I-73 N/US 220 N) turn left onto Old Randleman Rd here?",
+       "a": "yes",
+       "by": "review",
+       "how": "Settled on aerial imagery by Claude's review of 15 Dec 2026 (L89) for scenario 10's leading course: an at-grade junction or a ramp merge or diverge with no barrier."
+      },
+      {
+       "id": "m:n547|649|1241",
+       "key": "m:|40001104041:4.3102-4.3702|40001392041:1.3411-1.5450",
+       "dq": true,
+       "text": "Can traffic on Old Randleman Rd turn right onto Harris Dr here?",
+       "a": "yes",
+       "by": "review",
+       "how": "Settled on aerial imagery by Claude's review of 15 Dec 2026 (L89) for scenario 10's leading course: an at-grade junction or a ramp merge or diverge with no barrier."
+      },
+      {
+       "id": "m:n1056|1241|1242",
+       "key": "m:|40001392041:1.3411-1.5450|40001392041:0.8030-1.3411",
+       "dq": true,
+       "text": "Can traffic on Harris Dr turn right onto S Holden Rd here?",
+       "a": "yes",
+       "by": "review",
+       "how": "Settled on aerial imagery by Claude's review of 15 Dec 2026 (L89) for scenario 10's leading course: an at-grade junction or a ramp merge or diverge with no barrier."
+      },
+      {
+       "id": "m:n3|564|235",
+       "key": "m:|40401117041:0.5440-0.6160|80004046041:0.0000-0.1500",
+       "dq": true,
+       "text": "Can traffic on S Holden Rd turn right onto the ramp (US 29 On Ramp) here?",
+       "a": "yes",
+       "by": "review",
+       "how": "Settled on aerial imagery by Claude's review of 15 Dec 2026 (L89) for scenario 10's leading course: an at-grade junction or a ramp merge or diverge with no barrier."
+      },
+      {
+       "id": "m:n26|235|26",
+       "key": "m:|80004046041:0.0000-0.1500|20400029041:20.1759-20.1879",
+       "dq": true,
+       "text": "Can traffic on the ramp (US 29 On Ramp) continue straight onto US-29 here?",
+       "a": "yes",
+       "by": "review",
+       "how": "Settled on aerial imagery by Claude's review of 15 Dec 2026 (L89) for scenario 10's leading course: an at-grade junction or a ramp merge or diverge with no barrier."
+      },
+      {
+       "id": "m:n30|30|517",
+       "key": "m:|20400029041:20.7429-20.8879|80004252041:1.6370-1.6497",
+       "dq": true,
+       "text": "Can traffic on US-29 turn right onto the ramp (Exit 122a I-73n) here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and the ramp (Exit 122a I-73n) is one-way in this direction; no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "e:235:n3",
+       "key": "e:|80004046041:0.0000-0.1500",
+       "dq": true,
+       "text": "Does the ramp (US 29 On Ramp) carry traffic from S Holden Rd toward US-29?",
+       "a": "yes",
+       "by": "review",
+       "how": "Settled on aerial imagery by Claude's review of 15 Dec 2026 (L89) for scenario 10's leading course: the ramp carries traffic this way."
+      },
+      {
+       "id": "c:sign|-2.406696133756902",
+       "key": null,
+       "dq": false,
+       "text": "No message sign was found upstream of the exit on the affected carriageway. Is there another way to warn approaching traffic?",
+       "a": null,
+       "by": null,
+       "how": "The incident plan lists no message sign upstream of this exit within 20 mi on the route or 10 mi on feeding roads. Portable signs and live sign status are not in NCDOT's inventory."
+      },
+      {
+       "id": "c:truck|n165|SR-1104>SR-1392>SR-1117>US-29|n279",
+       "key": null,
+       "dq": false,
+       "text": "Is this course suitable for trucks? Secondary roads used: Old Randleman Rd, Harris Dr, S Holden Rd.",
+       "a": null,
+       "by": null,
+       "how": "Checked: no weight-posted bridge on the course's 35 road pieces (NCDOT structures, read live 5:51 PM). Still yours: the secondary roads (Old Randleman Rd, Harris Dr, S Holden Rd); turn radii and clearances are not in NCDOT's data."
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "mi": 11.72,
+     "turns": 5,
+     "roads": "Old Randleman Rd > Rehobeth Church Rd > US-29",
+     "qs": [
+      {
+       "id": "m:n166|170|654",
+       "key": "m:|80004172041:0.0000-0.3137|40001104041:4.5657-4.6238",
+       "dq": true,
+       "text": "Can traffic on the ramp (Exit 94 Old Randleman Rd) turn right onto Old Randleman Rd here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and Old Randleman Rd is one-way in this direction; no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "m:n489|656|599",
+       "key": "m:|40001104041:4.6531-4.9251|40001115041:1.9700-2.1860",
+       "dq": true,
+       "text": "Can traffic on Old Randleman Rd turn left onto Rehobeth Church Rd here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and both directions are kept; no barrier median to cross; no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "m:n158|577|240",
+       "key": "m:|40001115041:0.0000-0.0610|80004056041:0.0000-0.1860",
+       "dq": true,
+       "text": "Can traffic on Rehobeth Church Rd turn right onto the ramp (Off Ramp) here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and the ramp (Off Ramp) is one-way in this direction; no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "m:n18|240|17",
+       "key": "m:|80004056041:0.0000-0.1860|20400029041:18.7369-18.7969",
+       "dq": true,
+       "text": "Can traffic on the ramp (Off Ramp) continue straight onto US-29 here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and US-29 is one-way in this direction; no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "m:n5|28|5",
+       "key": "m:|20400029041:20.1959-20.4939|80004255041:0.0000-0.0730",
+       "dq": true,
+       "text": "Can traffic on US-29 continue straight onto the ramp (Off Ramp I-85 S) here?",
+       "a": "yes",
+       "by": "review",
+       "how": "Settled on aerial imagery by Claude's review of 15 Dec 2026 (L89) for scenario 10's leading course: an at-grade junction or a ramp merge or diverge with no barrier."
+      },
+      {
+       "id": "e:240:n158",
+       "key": "e:|80004056041:0.0000-0.1860",
+       "dq": true,
+       "text": "Does the ramp (Off Ramp) carry traffic from Rehobeth Church Rd toward US-29?",
+       "a": "yes",
+       "by": "data",
+       "how": "The ramp (Off Ramp) one-way, driven along its drawn direction (RoadData 16: OI One-way). NCDOT's one-way pieces run along their own geometry (rule 11); read live 5:51 PM."
+      },
+      {
+       "id": "c:sign|-2.406696133756902",
+       "key": null,
+       "dq": false,
+       "text": "No message sign was found upstream of the exit on the affected carriageway. Is there another way to warn approaching traffic?",
+       "a": null,
+       "by": null,
+       "how": "The incident plan lists no message sign upstream of this exit within 20 mi on the route or 10 mi on feeding roads. Portable signs and live sign status are not in NCDOT's inventory."
+      },
+      {
+       "id": "c:truck|n165|SR-1104>SR-1115>US-29|n245",
+       "key": null,
+       "dq": false,
+       "text": "Is this course suitable for trucks? Secondary roads used: Old Randleman Rd, Rehobeth Church Rd.",
+       "a": null,
+       "by": null,
+       "how": "Checked: no weight-posted bridge on the course's 41 road pieces (NCDOT structures, read live 5:51 PM). Still yours: the secondary roads (Old Randleman Rd, Rehobeth Church Rd); turn radii and clearances are not in NCDOT's data."
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "mi": 11.91,
+     "turns": 5,
+     "roads": "Old Randleman Rd > Rehobeth Church Rd > US-29",
+     "qs": [
+      {
+       "id": "m:n166|170|654",
+       "key": "m:|80004172041:0.0000-0.3137|40001104041:4.5657-4.6238",
+       "dq": true,
+       "text": "Can traffic on the ramp (Exit 94 Old Randleman Rd) turn right onto Old Randleman Rd here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and Old Randleman Rd is one-way in this direction; no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "m:n489|656|599",
+       "key": "m:|40001104041:4.6531-4.9251|40001115041:1.9700-2.1860",
+       "dq": true,
+       "text": "Can traffic on Old Randleman Rd turn left onto Rehobeth Church Rd here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and both directions are kept; no barrier median to cross; no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "m:n158|577|240",
+       "key": "m:|40001115041:0.0000-0.0610|80004056041:0.0000-0.1860",
+       "dq": true,
+       "text": "Can traffic on Rehobeth Church Rd turn right onto the ramp (Off Ramp) here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and the ramp (Off Ramp) is one-way in this direction; no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "m:n18|240|17",
+       "key": "m:|80004056041:0.0000-0.1860|20400029041:18.7369-18.7969",
+       "dq": true,
+       "text": "Can traffic on the ramp (Off Ramp) continue straight onto US-29 here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and US-29 is one-way in this direction; no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "m:n30|30|517",
+       "key": "m:|20400029041:20.7429-20.8879|80004252041:1.6370-1.6497",
+       "dq": true,
+       "text": "Can traffic on US-29 turn right onto the ramp (Exit 122a I-73n) here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and the ramp (Exit 122a I-73n) is one-way in this direction; no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "e:240:n158",
+       "key": "e:|80004056041:0.0000-0.1860",
+       "dq": true,
+       "text": "Does the ramp (Off Ramp) carry traffic from Rehobeth Church Rd toward US-29?",
+       "a": "yes",
+       "by": "data",
+       "how": "The ramp (Off Ramp) one-way, driven along its drawn direction (RoadData 16: OI One-way). NCDOT's one-way pieces run along their own geometry (rule 11); read live 5:51 PM."
+      },
+      {
+       "id": "c:sign|-2.406696133756902",
+       "key": null,
+       "dq": false,
+       "text": "No message sign was found upstream of the exit on the affected carriageway. Is there another way to warn approaching traffic?",
+       "a": null,
+       "by": null,
+       "how": "The incident plan lists no message sign upstream of this exit within 20 mi on the route or 10 mi on feeding roads. Portable signs and live sign status are not in NCDOT's inventory."
+      },
+      {
+       "id": "c:truck|n165|SR-1104>SR-1115>US-29|n279",
+       "key": null,
+       "dq": false,
+       "text": "Is this course suitable for trucks? Secondary roads used: Old Randleman Rd, Rehobeth Church Rd.",
+       "a": null,
+       "by": null,
+       "how": "Checked: no weight-posted bridge on the course's 44 road pieces (NCDOT structures, read live 5:51 PM). Still yours: the secondary roads (Old Randleman Rd, Rehobeth Church Rd); turn radii and clearances are not in NCDOT's data."
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "mi": 14.21,
+     "turns": 4,
+     "roads": "Old Randleman Rd > Kivett Dr > Groometown Rd",
+     "qs": [
+      {
+       "id": "m:n391|458|555",
+       "key": "m:|80004173041:0.0000-0.0027|40401104041:1.3679-1.4388",
+       "dq": true,
+       "text": "Can traffic on the ramp (On Ramp I-73 N/US 220 N) turn left onto Old Randleman Rd here?",
+       "a": "yes",
+       "by": "review",
+       "how": "Settled on aerial imagery by Claude's review of 15 Dec 2026 (L89) for scenario 10's leading course: an at-grade junction or a ramp merge or diverge with no barrier."
+      },
+      {
+       "id": "m:n543|645|828",
+       "key": "m:|40001104041:3.9432-4.0162|40001113041:10.2431-10.5951",
+       "dq": true,
+       "text": "Can traffic on Old Randleman Rd turn right onto Kivett Dr here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and both directions are kept; no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "m:n724|818|938",
+       "key": "m:|40001113041:7.7031-7.8821|40001129041:3.8495-4.0445",
+       "dq": true,
+       "text": "Can traffic on Kivett Dr turn right onto Groometown Rd here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and both directions are kept; no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "m:n342|947|379",
+       "key": "m:|40001129041:5.9233-6.0475|80004258041:0.0000-0.3560",
+       "dq": true,
+       "text": "Can traffic on Groometown Rd turn right onto the ramp (On Ramp US 220 S) here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and the ramp (On Ramp US 220 S) is one-way in this direction; no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "c:sign|-2.406696133756902",
+       "key": null,
+       "dq": false,
+       "text": "No message sign was found upstream of the exit on the affected carriageway. Is there another way to warn approaching traffic?",
+       "a": null,
+       "by": null,
+       "how": "The incident plan lists no message sign upstream of this exit within 20 mi on the route or 10 mi on feeding roads. Portable signs and live sign status are not in NCDOT's inventory."
+      },
+      {
+       "id": "c:truck|n165|SR-1104>SR-1113>SR-1129|n245",
+       "key": null,
+       "dq": false,
+       "text": "Is this course suitable for trucks? Secondary roads used: Old Randleman Rd, Kivett Dr, Groometown Rd.",
+       "a": null,
+       "by": null,
+       "how": "Checked: no weight-posted bridge on the course's 46 road pieces (NCDOT structures, read live 5:51 PM). Still yours: the secondary roads (Old Randleman Rd, Kivett Dr, Groometown Rd); turn radii and clearances are not in NCDOT's data."
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "mi": 17.55,
+     "turns": 5,
+     "roads": "I-85 N > S Elm-Eugene St > Randleman Rd > I-40 W > High Point Rd",
+     "qs": [
+      {
+       "id": "m:n389|455|708",
+       "key": "m:|80004245041:0.0000-0.2680|40003300041:1.2976-1.3790",
+       "dq": true,
+       "text": "Can traffic on the ramp (S Elm Eugene On Ramp) turn right onto S Elm-Eugene St here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and both directions are kept; no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "m:n603|702|1115",
+       "key": "m:|40003300041:0.0000-0.0490|40001007041:5.0606-5.4856",
+       "dq": true,
+       "text": "Can traffic on SR-3300 turn right onto Randleman Rd here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and both directions are kept; no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "m:n1|1149|498",
+       "key": "m:|40001007041:8.6996-8.7376|80004061041:0.0000-0.0230",
+       "dq": true,
+       "text": "Can traffic on Randleman Rd turn left onto the ramp (On Ramp) here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and the ramp (On Ramp) is one-way in this direction; no barrier median to cross; left-turn lane recorded on Randleman Rd (Continuous); no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "m:n361|412|1321",
+       "key": "m:|80004100041:0.1710-0.4900|40004121041:7.2478-7.3277",
+       "dq": true,
+       "text": "Can traffic on the ramp (Off Ramp I-40w) turn left onto High Point Rd here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and both directions are kept; no barrier median to cross; no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "m:n148|862|156",
+       "key": "m:|40404121041:2.7290-2.8355|80006832041:0.0000-0.0964",
+       "dq": true,
+       "text": "Can traffic on High Point Rd continue straight onto the ramp here?",
+       "a": "yes",
+       "by": "data",
+       "how": "The two roads meet at grade here and the ramp is one-way in this direction; no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live 5:51 PM); turn-prohibition signs are not in NCDOT's data."
+      },
+      {
+       "id": "e:455:n47",
+       "key": "e:|80004245041:0.0000-0.2680",
+       "dq": true,
+       "text": "Does the ramp (S Elm Eugene On Ramp) carry traffic from I-85 N toward S Elm-Eugene St?",
+       "a": "yes",
+       "by": "data",
+       "how": "The ramp (S Elm Eugene On Ramp) one-way, driven along its drawn direction (RoadData 16: OI One-way). NCDOT's one-way pieces run along their own geometry (rule 11); read live 5:51 PM."
+      },
+      {
+       "id": "e:498:n1",
+       "key": "e:|80004061041:0.0000-0.0230",
+       "dq": true,
+       "text": "Does the ramp (On Ramp) carry traffic from Randleman Rd toward I-40 W?",
+       "a": "yes",
+       "by": "data",
+       "how": "The ramp (On Ramp) one-way, driven along its drawn direction (RoadData 16: OI One-way); the ramp (On Ramp) one-way, driven along its drawn direction (RoadData 16: OI One-way). NCDOT's one-way pieces run along their own geometry (rule 11); read live 5:51 PM."
+      },
+      {
+       "id": "e:361:n263",
+       "key": "e:|80004099041:0.0000-0.1262",
+       "dq": true,
+       "text": "Does the ramp (Off Ramp I-40w) carry traffic from I-40 W toward High Point Rd?",
+       "a": "yes",
+       "by": "data",
+       "how": "The ramp (Off Ramp I-40w) one-way, driven along its drawn direction (RoadData 16: OI One-way); the ramp (Off Ramp I-40w) one-way, driven along its drawn direction (RoadData 16: OI One-way); the ramp (Off Ramp I-40w) one-way, driven along its drawn direction (RoadData 16: OI One-way). NCDOT's one-way pieces run along their own geometry (rule 11); read live 5:51 PM."
+      },
+      {
+       "id": "c:sign|-1.4880719853836526",
+       "key": null,
+       "dq": false,
+       "text": "No message sign was found upstream of the exit on the affected carriageway. Is there another way to warn approaching traffic?",
+       "a": null,
+       "by": null,
+       "how": "The incident plan lists no message sign upstream of this exit within 20 mi on the route or 10 mi on feeding roads. Portable signs and live sign status are not in NCDOT's inventory."
+      },
+      {
+       "id": "c:truck|n39|I-85>SR-3300>SR-1007>I-40>SR-4121|n149",
+       "key": null,
+       "dq": false,
+       "text": "Is this course suitable for trucks? Secondary roads used: S Elm-Eugene St, SR-3300, Randleman Rd, High Point Rd.",
+       "a": null,
+       "by": null,
+       "how": "Checked: no weight-posted bridge on the course's 94 road pieces (NCDOT structures, read live 5:51 PM). Still yours: the secondary roads (S Elm-Eugene St, SR-3300, Randleman Rd, High Point Rd); turn radii and clearances are not in NCDOT's data."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "errors": []
+}

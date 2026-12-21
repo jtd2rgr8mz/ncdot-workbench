@@ -104,12 +104,12 @@ function initMap() {
 const SCEN_START = [2076207, 753492];
 function fitTo(pts) { if (!pts.length || !MAP) return; MAP.invalidateSize(); MAP.fitBounds(L.latLngBounds(lls(pts)).pad(0.06), {animate: false}); }
 function overlayPts() { const c = G && RESULT && RESULT.courses[SEL];
-  if (TAB === "courses" && c) return c.steps.filter(s => s.e.rf !== 1).flatMap(s => s.e.pts);
+  const qk = TAB === "quick" || (TAB === "courses" && !c);
+  if ((TAB === "courses" || TAB === "data") && c) return c.steps.filter(s => s.e.rf !== 1).flatMap(s => s.e.pts);
   if (TAB === "router" && ROUTE.res && ROUTE.res.path && ROUTE.res.path.length) return ROUTE.res.path.flatMap(s => s.e.pts);
-  if (TAB === "plan" && G) { const sg = plan().signs.map(x => x.d.p); return sg.length ? sg.concat([G.P]) : []; }
-  if (TAB === "courses" && !c && QUICK && QUICK.primary) return QUICK.primary.path.filter(e => e.c !== "1").flatMap(e => e.pts).concat(QUICK.alternate ? QUICK.alternate.path.filter(e => e.c !== "1").flatMap(e => e.pts) : []);
+  if (qk && QUICK && QUICK.primary) return QUICK.primary.path.filter(e => e.c !== "1" && e.c !== "1s").flatMap(e => e.pts).concat(QUICK.alternate ? QUICK.alternate.path.filter(e => e.c !== "1" && e.c !== "1s").flatMap(e => e.pts) : []);
   return []; }
-const STEPNAME = {quick: "Shortest", courses: "Courses", plan: "Plan", router: "Router"};
+const STEPNAME = {quick: "Shortest", courses: "Detour", plan: "Signs", router: "Router"};
 function showLegend(rows) { const d = LEGEND && LEGEND.getContainer(); if (!d) return; d.hidden = !rows.length;
   d.innerHTML = rows.map(([s, on, h]) => `<div class="${on ? "on" : ""}"><b>${STEPNAME[s]}</b>${h}</div>`).join(""); }
 function bringInto(pts) { MAP.invalidateSize(); const b = L.latLngBounds(lls(pts)).pad(0.04), cur = MAP.getBounds(); if (!cur.contains(b)) MAP.fitBounds(cur.extend(b), {animate: false}); }
@@ -121,9 +121,9 @@ function draw() {
   const onBg = !!BASE, line = (pts, o, grp) => L.polyline(lls(pts), Object.assign({lineCap: "round", lineJoin: "round"}, o)).addTo(grp);
   const num = (p, n, cls) => L.marker(ll(p), {icon: L.divIcon({className: "", html: `<div class="num ${cls || ""}">${n}</div>`, iconSize: [22, 22], iconAnchor: [11, 11]}), interactive: false, keyboard: false}).addTo(LAY.pts);
   // the road lines the search and router use (thinner and lighter over a background, which already shows the roads)
-  if (G) G.edges.forEach(e => { const own = e.closed || e.rf === 1; if (!own && !$("net").checked) return; const [col, w] = STY[e.c] || ["#999", 1.2];
+  if (G) G.edges.forEach(e => { const own = e.closed || e.rf === 1; if (!own && !$("net").checked) return; const [col, w] = STY[e.c0 || e.c] || ["#999", 1.2];
     const l = own ? line(e.pts, {pane: "cw", color: e.closed ? "#d01010" : "#1f5fbf", weight: e.closed ? 7 : 5, opacity: .9}, LAY.cw) : line(e.pts, {renderer: NETR, color: col, weight: w, opacity: onBg ? .7 : .95}, LAY.net);
-    l.bindTooltip(`${esc(e.sn || "")} ${esc(e.rn || "")} (${CLASS[e.c] || e.c})${e.one ? " one-way" : ""}${e.closed ? " · closed stretch" : e.rf === 1 ? " · affected carriageway" : e.rf === 2 ? " · opposite carriageway" : ""}`, {sticky: true}); });
+    l.bindTooltip(`${esc(e.sn || "")} ${esc(e.rn || "")} (${CLASS[e.c0 || e.c] || e.c0 || e.c})${e.one ? " one-way" : ""}${e.closed ? " · closed stretch" : e.rf === 1 ? " · affected carriageway" : e.rf === 2 ? " · opposite carriageway" : ""}`, {sticky: true}); });
   else SV.segs.forEach(sg => { if (!sg.on && !$("net").checked) return; const [col, w] = STY[sg.c] || ["#999", 1.2]; if (sg.on) line(sg.pts, {pane: "cw", color: "#1f5fbf", weight: 5, opacity: .9, interactive: false}, LAY.cw); else line(sg.pts, {renderer: NETR, color: col, weight: w, opacity: onBg ? .7 : .95, interactive: false}, LAY.net); });
   if (G && G.crossings) G.crossings.forEach(x => L.circleMarker(ll(x.at), {pane: "dev", radius: 5, color: "#fff", weight: 1.5, fillColor: "#6a1b9a", fillOpacity: 1}).addTo(LAY.dev)
     .bindTooltip(`Ramp crossing, not a junction: ${esc(x.ramp)} continues across ${esc(x.with)} here, so the two are not joined. Read from the road data; not confirmed on imagery.`));
@@ -138,8 +138,8 @@ function draw() {
       if (on) C.forEach((c, i) => { if (i !== SEL) L.polyline(parts(c), Object.assign({color: "#e08a00", weight: 4, dashArray: "8 7", opacity: .9, interactive: false}, ov)).addTo(LAY.over); });
       if (!sel) return; const col = SEL === 0 ? "#12a150" : "#1f5fbf";
       L.polyline(parts(sel), Object.assign({color: col, weight: on ? 7 : 5, opacity: on ? .9 : .55, interactive: false}, ov)).addTo(LAY.over);
-      if (on || TAB === "plan") sel.qs.forEach((q, n) => { if (q.p) num(q.p, n + 1, answers.get(q.id) || ""); });
-      LEG.push(["courses", on, `<i style="border-top:5px solid ${col}"></i>course ${SEL + 1}, ${mi(sel.len)} mi${on && C.length > 1 ? ` <i style="border-top:3px dashed #e08a00"></i>others` : ""}`]); },
+      if (on) askedQs(sel).forEach((q, n) => { if (q.p) num(q.p, n + 1, answerOf(q.id) || ""); });   // only the questions the panel shows
+      LEG.push(["courses", on, `<i style="border-top:5px solid ${col}"></i>detour ${SEL + 1}, ${mi(sel.len)} mi${on && C.length > 1 ? ` <i style="border-top:3px dashed #e08a00"></i>others` : ""}`]); },
     plan(on) { if (!G) return; const pl = plan(), a = on ? 1 : .6;
       if (on && G.wide) G.wide.edges.forEach(e => { if (e.rf === 1 && e.beg <= 0.3 && e.end >= -(SIGN_ROUTE_MI + 0.2)) line(e.pts, {pane: "cw", color: "#1f5fbf", weight: 3, opacity: .75, dashArray: "6 6", interactive: false}, LAY.cw); });
       pl.signs.forEach((x, n) => L.marker(ll(x.d.p), {opacity: a, icon: L.divIcon({className: "", html: `<div class="sg ${x.pos === "adjacent" ? "adj" : ""}">${n + 1}</div>`, iconSize: [26, 18], iconAnchor: [13, 9]}), keyboard: false}).addTo(LAY.pts)
@@ -154,16 +154,18 @@ function draw() {
         L.marker(ll(node ? node.p : pt.p), {icon: L.divIcon({className: "", html: `<div class="ab">${nme}</div>`, iconSize: [26, 26], iconAnchor: [13, 13]}), interactive: false, keyboard: false}).addTo(LAY.pts); });
       if (ROUTE.kept.length || (r && r.path)) LEG.push(["router", on, `${r && r.path ? `<i style="border-top:4px solid #c2185b"></i>route, ${mi(r.ft)} mi ` : ""}${ROUTE.kept.length ? `<i style="border-top:3px dashed #8e24aa"></i>${ROUTE.kept.length} kept` : ""}`]); }
   };
-  REACHED.add(TAB); const shown = s => s === TAB || REACHED.has(s) || (s === "courses" && TAB === "plan");
-  if (TAB === "courses" && QUICK && (!G || OPEN.has("courses:" + QSEC))) stages.quick(!G);
-  ORDER.forEach(s => { if (stages[s] && s !== TAB && shown(s)) stages[s](false); }); if (stages[TAB]) stages[TAB](true);
-  showLegend(LEG.sort((x, y) => ORDER.indexOf(x[0]) - ORDER.indexOf(y[0])));
+  // the incident flow (and Network details) draws the detour and its message signs; a tool draws its own result on top of a faint detour
+  REACHED.add(TAB); const flow = TAB === "courses" || TAB === "data";
+  if (!G) stages.quick(true);
+  else if (flow) { stages.courses(true); stages.plan(true); }
+  else { stages.courses(false); if (stages[TAB]) stages[TAB](true); if (TAB !== "router" && ROUTE.kept.length) stages.router(false); }
+  const LO = ["courses", "plan", "quick", "router"]; showLegend(LEG.sort((x, y) => LO.indexOf(x[0]) - LO.indexOf(y[0])));
   if ($("dev").checked) (G ? G.devsAll : SV.devs).forEach(v => { if (G && !v.counts && !$("devout").checked) return; const off = G && !v.counts;
     const tip = (v.dms ? "Message sign " : "Camera ") + esc(v.name) + (v.descr ? " · " + esc(v.descr) : "") + (off ? " · doesn't count: " + esc(v.why) : v.wrongRoute ? " · names another interstate: never picked as this carriageway's sign" : "") + " · inventory record, not live status";
     (v.dms ? L.marker(ll(v.p), {pane: "dev", icon: L.divIcon({className: "", html: `<div class="dms ${off ? "off" : ""}"></div>`, iconSize: [14, 10], iconAnchor: [7, 5]}), keyboard: false})
       : L.circleMarker(ll(v.p), {pane: "dev", radius: 4.5, color: "#0b4f6e", weight: 1.2, fillColor: off ? "#9a9a9a" : "#29a3d9", fillOpacity: 1})).addTo(LAY.dev).bindTooltip(tip); });
   L.marker(ll(src.P), {icon: L.divIcon({className: "", html: '<div class="inc">✕<span>Incident</span></div>', iconSize: [26, 26], iconAnchor: [9, 13]}), interactive: false, keyboard: false}).addTo(LAY.pts);
 }
-function onTap(p) { if (!G || TAB !== "router" || !ROUTE.pick) return; const hit = nearestEdge(p); if (!hit) return;
+function onTap(p) { if (INC_PICK) { pickIncident(p); return; } if (!G || TAB !== "router" || !ROUTE.pick) return; const hit = nearestEdge(p); if (!hit) return;
   if (ROUTE.pick === "via") ROUTE.via.push(Object.assign(hit, {p})); else { ROUTE[ROUTE.pick] = Object.assign(hit, {p}); ROUTE.pick = ROUTE.pick === "a" && !ROUTE.b ? "b" : null; } routeAB(); render(); }
 

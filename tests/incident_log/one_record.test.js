@@ -16,6 +16,9 @@ const {chromium}=require('playwright');
   const b=await chromium.launch(); const ctx=await b.newContext({viewport:{width:1500,height:1100}}); await ctx.route(/^https?:/,r=>r.abort());
   const p=await ctx.newPage(); p.on('pageerror',e=>errs.push(String(e)));
   const today=new Date().toISOString().slice(0,10);
+  /* the page's clock is held at noon of that day (20 Dec 2026, the fix kept_lanes.test.js had on 19 Dec): run between 00:00 and
+     about 08:00 UTC, "now" fell before the fixture's 08:00 entries and "two different lane states at one minute" failed on any build */
+  await p.clock.setFixedTime(new Date(today+'T12:00:00'));
   const empty=JSON.stringify({v:1,shift:{date:today,crossesMidnight:false},fmt24:true,autoIcm:true,nextN:1,publishedAt:null,incidents:[]});
   const W=ms=>p.waitForTimeout(ms||250);
   const load=async d=>{await p.evaluate(d=>localStorage.setItem('tmc-incident-log-v1',d),d); await p.reload(); await W(400);};

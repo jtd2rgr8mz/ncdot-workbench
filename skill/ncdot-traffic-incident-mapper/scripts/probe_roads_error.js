@@ -3,7 +3,7 @@
 // Run it in a browser tab that is already on https://gis11.services.ncdot.gov (any page there), by pasting it into
 // the console or through the browser tool's JavaScript call. It is read-only and sends its requests one at a time:
 // about 150 small count queries, under a minute in all. It prints one JSON summary; compare it with the
-// 2026-11-06 result in references/locating.md section 8.
+// 2026-11-06 result in the Project's locating.md section 8.
 //
 // What it measures, and why each part is there:
 //   spatial      envelope count queries on the roads layer at three places. These are the queries that fail

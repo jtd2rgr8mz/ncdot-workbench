@@ -7,3 +7,5 @@ icm_engine/data/** -text
 # The project's records copied on 17 Dec are kept byte for byte (their SHA256SUMS checks them); two results.csv files
 # there have CRLF line endings, as the project holds them.
 handoff/project_records_2026-12-17/** -text
+# The detour skill carries its own copy of the ICM backend tables (fourth handoff, 21 Dec), byte for byte as above.
+skill/ncdot-incident-detour-planner/scripts/data/icm/** -text

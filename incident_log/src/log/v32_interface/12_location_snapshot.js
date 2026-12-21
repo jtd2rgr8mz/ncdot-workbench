@@ -46,7 +46,7 @@ function neighbourExits(inc){
   var rows=((IDX.routes[k])||[]).filter(function(r){return !isBadRow(r);}), i=-1;
   rows.forEach(function(r,n){if(i<0&&r[0].toUpperCase()===ex&&(!r[2]||r[2]===inc.base.county))i=n;});
   if(i<0)return "";
-  var back=/^(South|West)/.test(inc.base.direction||""), say=function(r){return r?"Exit "+r[0]+(r[4]?" ("+r[4]+")":""):"none listed";};
+  var back=/^(South|West)/.test(inc.base.direction||""), say=function(r){return r?"Exit "+r[0]+(r[4]||r[3]?" ("+(r[4]||r[3])+")":""):"none listed";};
   var lower=rows[i-1], higher=rows[i+1];
   if(!/^(North|South|East|West)/.test(inc.base.direction||""))return "Listed exits on either side: "+say(lower)+" · "+say(higher);
   return "Previous listed exit: "+say(back?higher:lower)+" · Next: "+say(back?lower:higher);
@@ -66,8 +66,20 @@ function snapLines(inc,s){
   if(s.structures)L.push("Structures within 2500 ft: "+ft(s.structures,function(a){return a.kind+" "+a.no+" ("+a.ft+" ft)";}));
   if(s.cameras)L.push("Nearest cameras (straight line, within 8000 ft): "+ft(s.cameras,function(a){return a.no+" ("+a.ft+" ft)";}));
   if(s.signs)L.push("Nearest message signs (straight line, either direction): "+ft(s.signs,function(a){return a.no+" ("+a.ft+" ft)";}));
+  if(s.trucks)truckLines(s.trucks).forEach(function(l){L.push(l);});
   if(s.missing&&s.missing.length)L.push("Not retrieved: "+s.missing.join(", ")+". Take the snapshot again to retry.");
   L.push("From NCDOT services, taken "+s.taken+". Cameras and signs are not checked for being in service.");
+  return L;
+}
+/* truck restrictions near the point (18 Dec 2026, L106): for setting up a detour or alternate route */
+function truckLines(t){
+  var L=[], say=function(i){return i.road+": "+i.kind+(i.no?" "+i.no:"")+(i.since?" (effective "+i.since+")":"")+" — "+i.text+" ("+(i.ft<=t.atFt?"at the incident":(i.ft/5280).toFixed(1)+" mi")+")";};
+  var total=0,kinds=Object.keys(t.counts||{}).map(function(k){total+=t.counts[k];return t.counts[k]+" "+k+(t.counts[k]>1?(/s$/.test(k)?"":"s"):"");});
+  if(!total)L.push("Truck restrictions within "+t.mi+" mi: none found in NCDOT's records"+(t.missing&&t.missing.length?" that answered":"")+" (truck ordinances, light-traffic roads, truck network, posted bridges, pipes and culverts, low clearances).");
+  else{L.push("Truck restrictions within "+t.mi+" mi (NCDOT; check before routing trucks on a detour): "+kinds.join(", ")+(total>t.items.length?"; nearest "+t.items.length+":":":"));
+    t.items.forEach(function(i){L.push("  "+say(i));});}
+  if(t.missing&&t.missing.length)L.push("  Not checked for trucks (NCDOT did not answer): "+t.missing.join(", ")+".");
+  L.push("  Turn radii are not in NCDOT's data; clearances are from NCDOT's 2021 routing source. Temporary work zone limits are not read: they are in DriveNC's WZDx feed, which needs a developer key.");
   return L;
 }
 /* the operator has put the incident on a bridge (Special location) */

@@ -19,6 +19,10 @@ const {chromium}=require('playwright');
   const p=await ctx.newPage(); p.on('pageerror',e=>errs.push(String(e)));
   const W=ms=>p.waitForTimeout(ms||300);
   const today=new Date().toISOString().slice(0,10);
+  /* the page's clock is held at noon of that day (19 Dec 2026): a value typed in the line is logged at the time it is typed,
+     and run between 00:00 and about 08:00 UTC (7 PM to 3 AM ET) that time fell before the fixture's 07:5x entries, so three
+     checks failed on any build, this one or an earlier one */
+  await p.clock.setFixedTime(new Date(today+'T12:00:00'));
   const fx=require('fs').readFileSync(fixture,'utf8').replace(/2026-12-17/g,today);
   const load=async d=>{await p.evaluate(d=>localStorage.setItem('tmc-incident-log-v1',d),d); await p.reload(); await W(400);};
   const typeIn=async(sel,v)=>{await p.click(sel); await p.keyboard.press('Control+A'); await p.keyboard.type(v); await p.keyboard.press('Tab'); await W();};

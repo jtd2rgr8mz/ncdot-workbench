@@ -1,0 +1,14 @@
+const {chromium} = require("playwright"), path = require("path");
+(async () => { const b = await chromium.launch(), ctx = await b.newContext({viewport: {width: 1366, height: 800}, deviceScaleFactor: 2}), p = await ctx.newPage(); await ctx.route(/^https?:/, r => r.abort());
+  await p.goto("file://" + path.resolve(process.argv[2])); await p.waitForFunction(() => window.__t && window.__t.RESULT, null, {timeout: 180000});
+  const D = process.argv[3];
+  await p.click("#inc summary"); await p.fill("#incwords", "NC-540 to NC-54"); await p.click("#incwfind"); await p.waitForFunction(() => !document.getElementById("incgo").disabled); await p.waitForTimeout(300);
+  await p.screenshot({path: D + "/1_nc540_to_nc54_found.png"});
+  await p.evaluate(() => { document.querySelectorAll('input[name="incpick"]')[1].checked = true; }); await p.fill("#incwhat", "Crash"); await p.fill("#inclanes", "All lanes closed");
+  await p.click("#incgo"); await p.waitForFunction(() => window.__t.G && window.__t.G.scen.custom && window.__t.RESULT && window.__t.RESULT.courses, null, {timeout: 180000}); await p.waitForTimeout(6000);
+  await p.screenshot({path: D + "/2_nc540_eb_detour.png"});
+  await p.click("#inc summary"); await p.fill("#incwords", "Capital Blvd & Spring Forest Rd"); await p.click("#incwfind"); await p.waitForFunction(() => !document.getElementById("incgo").disabled); await p.waitForTimeout(300);
+  await p.screenshot({path: D + "/3_capital_blvd_found.png"});
+  const id = await p.evaluate(() => window.__t.G.scen.id); await p.click("#incgo"); await p.waitForFunction(id => window.__t.G && window.__t.G.scen.id !== id && window.__t.RESULT && window.__t.RESULT.courses, id, {timeout: 180000}); await p.waitForTimeout(6000);
+  await p.screenshot({path: D + "/4_capital_blvd_detour.png"});
+  await b.close(); })();

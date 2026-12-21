@@ -15,8 +15,10 @@ function fold(inc){
       noteLanes(s,ev);
     }
     else if(ev.type==="queue"){ if(p.queue!=null){s.queue=p.queue; var qn=parseFloat(p.queue); if(p.queue!==""&&!isNaN(qn)&&(s.maxQueue===""||qn>parseFloat(s.maxQueue)))s.maxQueue=p.queue;} }
-    else if(ev.type==="reopened"){ s.reopenedAt=ev.at; s.autoReopen=false; if(s.status!=="cleared")s.status="reopened"; }
-    else if(ev.type==="cleared"){ s.clearedAt=ev.at; s.status="cleared"; }
+    else if(ev.type==="reopened"){ s.reopenedAt=ev.at; s.autoReopen=false; if(s.status!=="cleared")s.status="reopened";
+      /* 19 Dec, Austin: reopening the lanes opens the travel lanes; a shoulder marked closed stays closed until it is cleared */
+      if(s.layout)s.blocked=cleanBlocked(s.layout,s.blocked).filter(function(k){return k==="LS"||k==="RS";}); }
+    else if(ev.type==="cleared"){ s.clearedAt=ev.at; s.status="cleared"; s.blocked=[]; }   /* clearing resolves everything, shoulders too */
     else if(ev.type==="cond"){ Object.keys(p).forEach(function(k){if(k==="weather"||k==="road")s.wx[k]=p[k];else s.cond[k]=!!p[k];}); }
     else if(ev.type==="icm"){ Object.keys(p).forEach(function(k){s.icm[k]=p[k];}); }
   });

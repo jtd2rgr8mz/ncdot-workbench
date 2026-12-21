@@ -1,0 +1,4824 @@
+{
+ "unique_missing": 249,
+ "kinds": {
+  "grade separated (bridge record or ramp-crossing rule)": 71,
+  "junction point is off one of the two roads (placement or measure mismatch)": 159,
+  "roads come close but do not meet: Claude-review question": 11,
+  "lines cross with no shared end and no bridge record: Claude-review question": 8
+ },
+ "items": [
+  {
+   "a": "10000040092",
+   "a_name": "I-40 / I 40 EB",
+   "b": "30000054092",
+   "b_name": "NC-54 / Chapel Hill Rd",
+   "at": [
+    2075472,
+    743372
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910348"
+   ],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 0,
+   "interior_crossings": 4,
+   "bridges_within_250ft": [
+    "910348"
+   ]
+  },
+  {
+   "a": "10000040092",
+   "a_name": "I-40 / I 40 EB",
+   "b": "30600054092",
+   "b_name": "NC-54 / Chapel Hill Rd",
+   "at": [
+    2075494,
+    743412
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910348"
+   ],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 0,
+   "interior_crossings": 4,
+   "bridges_within_250ft": [
+    "910348"
+   ]
+  },
+  {
+   "a": "10000040092",
+   "a_name": "I-40 / I 40 EB",
+   "b": "40001497092",
+   "b_name": "SR-1497 / Western Blvd",
+   "at": [
+    2074506,
+    739009
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910580"
+   ],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 0,
+   "interior_crossings": 4,
+   "bridges_within_250ft": [
+    "910580"
+   ]
+  },
+  {
+   "a": "10000040092",
+   "a_name": "I-40 / I 40 EB",
+   "b": "40001652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2070016,
+    757710
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910138"
+   ],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 0,
+   "interior_crossings": 4,
+   "bridges_within_250ft": [
+    "910138"
+   ]
+  },
+  {
+   "a": "10000040092",
+   "a_name": "I-40 / I 40 EB",
+   "b": "40001655092",
+   "b_name": "SR-1655 / Trinity Rd",
+   "at": [
+    2076190,
+    753505
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910142"
+   ],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 0,
+   "interior_crossings": 4,
+   "bridges_within_250ft": [
+    "910142"
+   ]
+  },
+  {
+   "a": "10000040092",
+   "a_name": "I-40 / I 40 EB",
+   "b": "40001656092",
+   "b_name": "SR-1656 / Trinity Rd",
+   "at": [
+    2077114,
+    748406
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910570"
+   ],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 0,
+   "interior_crossings": 4,
+   "bridges_within_250ft": [
+    "910570"
+   ]
+  },
+  {
+   "a": "10000040092",
+   "a_name": "I-40 / I 40 EB",
+   "b": "40005808092",
+   "b_name": "SR-5808",
+   "at": [
+    2074886,
+    742344
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910557"
+   ],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 0,
+   "interior_crossings": 4,
+   "bridges_within_250ft": [
+    "910557"
+   ]
+  },
+  {
+   "a": "10000040092",
+   "a_name": "I-40 / I 40 EB",
+   "b": "40401002092",
+   "b_name": "SR-1002 / Aviation Pkwy",
+   "at": [
+    2059680,
+    764416
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 1737,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "10000040092",
+   "a_name": "I-40 / I 40 EB",
+   "b": "40401497092",
+   "b_name": "SR-1497 / Cary Towne Blvd",
+   "at": [
+    2074496,
+    739034
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910580"
+   ],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 0,
+   "interior_crossings": 4,
+   "bridges_within_250ft": [
+    "910580"
+   ]
+  },
+  {
+   "a": "10000040092",
+   "a_name": "I-40 / I 40 EB",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2070016,
+    757710
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [
+    "#bridge910138"
+   ],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 6254,
+   "interior_crossings": 0,
+   "bridges_within_250ft": [
+    "910138"
+   ]
+  },
+  {
+   "a": "10000040092",
+   "a_name": "I-40 / I 40 EB",
+   "b": "40401728092",
+   "b_name": "SR-1728 / Wade Ave",
+   "at": [
+    2077452,
+    751944
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910553"
+   ],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 0,
+   "interior_crossings": 4,
+   "bridges_within_250ft": [
+    "910552",
+    "910553",
+    "910554"
+   ]
+  },
+  {
+   "a": "10000040092",
+   "a_name": "I-40 / I 40 EB",
+   "b": "40405808092",
+   "b_name": "SR-5808 / Western Blvd",
+   "at": [
+    2074886,
+    742344
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [
+    "#bridge910557"
+   ],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 6223,
+   "interior_crossings": 0,
+   "bridges_within_250ft": [
+    "910557"
+   ]
+  },
+  {
+   "a": "10000040092",
+   "a_name": "I-40 / I 40 EB",
+   "b": "80001106092",
+   "b_name": "RMP-1106 / Wade Ave To I 40 Ramp EB",
+   "at": [
+    2077368,
+    752163
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#x80001106092"
+   ],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 0,
+   "interior_crossings": 4,
+   "bridges_within_250ft": [
+    "910552",
+    "910553"
+   ]
+  },
+  {
+   "a": "10000040092",
+   "a_name": "I-40 / I 40 EB",
+   "b": "80001111092",
+   "b_name": "RMP-1111 / Chapel Hill Rd To I 40 Ramp EB",
+   "at": [
+    2075494,
+    743412
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910348"
+   ],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 0,
+   "interior_crossings": 4,
+   "bridges_within_250ft": [
+    "910348"
+   ]
+  },
+  {
+   "a": "10000040092",
+   "a_name": "I-40 / I 40 EB",
+   "b": "80001222092",
+   "b_name": "RMP-1222",
+   "at": [
+    2069026,
+    758275
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 817,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "10000040092",
+   "a_name": "I-40 / I 40 EB",
+   "b": "80004813092",
+   "b_name": "RMP-4813 / I 40 Exit 291 Ramp EB",
+   "at": [
+    2074301,
+    740555
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 1538,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "10000040092",
+   "a_name": "I-40 / I 40 EB",
+   "b": "80004814092",
+   "b_name": "RMP-4814 / Cary Towne Blvd To I 40 Ramp EB",
+   "at": [
+    2075154,
+    737762
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 1451,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "10000440092",
+   "a_name": "I-440 / I 440 EB",
+   "b": "30000054092",
+   "b_name": "NC-54 / Chapel Hill Rd",
+   "at": [
+    2090506,
+    744587
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910223"
+   ],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 0,
+   "interior_crossings": 2,
+   "bridges_within_250ft": [
+    "910223"
+   ]
+  },
+  {
+   "a": "10000440092",
+   "a_name": "I-440 / I 440 EB",
+   "b": "30600054092",
+   "b_name": "NC-54 / Chapel Hill Rd",
+   "at": [
+    2090520,
+    744634
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910223"
+   ],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 0,
+   "interior_crossings": 2,
+   "bridges_within_250ft": [
+    "910223"
+   ]
+  },
+  {
+   "a": "10000440092",
+   "a_name": "I-440 / I 440 EB",
+   "b": "40001012092",
+   "b_name": "SR-1012 / Western Blvd",
+   "at": [
+    2088975,
+    740359
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910210"
+   ],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 0,
+   "interior_crossings": 4,
+   "bridges_within_250ft": [
+    "910210",
+    "910211"
+   ]
+  },
+  {
+   "a": "10000440092",
+   "a_name": "I-440 / I 440 EB",
+   "b": "40001728092",
+   "b_name": "SR-1728 / Wade Ave",
+   "at": [
+    2090841,
+    747625
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910238"
+   ],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 0,
+   "interior_crossings": 4,
+   "bridges_within_250ft": [
+    "910238",
+    "911627"
+   ]
+  },
+  {
+   "a": "10000440092",
+   "a_name": "I-440 / I 440 EB",
+   "b": "40003007092",
+   "b_name": "SR-3007 / Hillsborough St",
+   "at": [
+    2090506,
+    744587
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910223"
+   ],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 0,
+   "interior_crossings": 2,
+   "bridges_within_250ft": [
+    "910223"
+   ]
+  },
+  {
+   "a": "10000440092",
+   "a_name": "I-440 / I 440 EB",
+   "b": "40401012092",
+   "b_name": "SR-1012 / Western Blvd",
+   "at": [
+    2088999,
+    740388
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910210"
+   ],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 0,
+   "interior_crossings": 4,
+   "bridges_within_250ft": [
+    "910210",
+    "910211"
+   ]
+  },
+  {
+   "a": "10000440092",
+   "a_name": "I-440 / I 440 EB",
+   "b": "40401728092",
+   "b_name": "SR-1728 / Wade Ave",
+   "at": [
+    2090844,
+    747549
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910238"
+   ],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 0,
+   "interior_crossings": 4,
+   "bridges_within_250ft": [
+    "910238",
+    "911627"
+   ]
+  },
+  {
+   "a": "10000440092",
+   "a_name": "I-440 / I 440 EB",
+   "b": "40403007092",
+   "b_name": "SR-3007 / Hillsborough St",
+   "at": [
+    2090520,
+    744634
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910223"
+   ],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 0,
+   "interior_crossings": 2,
+   "bridges_within_250ft": [
+    "910223"
+   ]
+  },
+  {
+   "a": "10000440092",
+   "a_name": "I-440 / I 440 EB",
+   "b": "80000779092",
+   "b_name": "RMP-779 / Western Blvd To I 440 Ramp WB",
+   "at": [
+    2089293,
+    740796
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#x80000779092"
+   ],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 0,
+   "interior_crossings": 4,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "10000440092",
+   "a_name": "I-440 / I 440 EB",
+   "b": "80000791092",
+   "b_name": "RMP-791",
+   "at": [
+    2090573,
+    744844
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "roads come close but do not meet: Claude-review question",
+   "dist_a_ft": 0,
+   "dist_b_ft": 221,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "10000440092",
+   "a_name": "I-440 / I 440 EB",
+   "b": "80000793092",
+   "b_name": "RMP-793 / Hillsborough St To I 440 Ramp EB",
+   "at": [
+    2090771,
+    745644
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 914,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "10000440092",
+   "a_name": "I-440 / I 440 EB",
+   "b": "80000905092",
+   "b_name": "RMP-905 / Wade Ave To I 440 Ramp EB",
+   "at": [
+    2090844,
+    747549
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910238"
+   ],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 0,
+   "interior_crossings": 4,
+   "bridges_within_250ft": [
+    "910238",
+    "911627"
+   ]
+  },
+  {
+   "a": "10600040092",
+   "a_name": "I-40 / I 40 WB",
+   "b": "30000054092",
+   "b_name": "NC-54 / Chapel Hill Rd",
+   "at": [
+    2075587,
+    743313
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910348"
+   ],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 0,
+   "interior_crossings": 4,
+   "bridges_within_250ft": [
+    "910348"
+   ]
+  },
+  {
+   "a": "10600040092",
+   "a_name": "I-40 / I 40 WB",
+   "b": "30600054092",
+   "b_name": "NC-54 / Chapel Hill Rd",
+   "at": [
+    2075606,
+    743351
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910348"
+   ],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 0,
+   "interior_crossings": 4,
+   "bridges_within_250ft": [
+    "910348"
+   ]
+  },
+  {
+   "a": "10600040092",
+   "a_name": "I-40 / I 40 WB",
+   "b": "40001497092",
+   "b_name": "SR-1497 / Western Blvd",
+   "at": [
+    2074624,
+    739036
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910580"
+   ],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 0,
+   "interior_crossings": 4,
+   "bridges_within_250ft": [
+    "910580"
+   ]
+  },
+  {
+   "a": "10600040092",
+   "a_name": "I-40 / I 40 WB",
+   "b": "40001652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2070093,
+    757745
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910138"
+   ],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 0,
+   "interior_crossings": 4,
+   "bridges_within_250ft": [
+    "910138"
+   ]
+  },
+  {
+   "a": "10600040092",
+   "a_name": "I-40 / I 40 WB",
+   "b": "40001655092",
+   "b_name": "SR-1655 / Trinity Rd",
+   "at": [
+    2076248,
+    753586
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910142"
+   ],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 0,
+   "interior_crossings": 2,
+   "bridges_within_250ft": [
+    "910142"
+   ]
+  },
+  {
+   "a": "10600040092",
+   "a_name": "I-40 / I 40 WB",
+   "b": "40001656092",
+   "b_name": "SR-1656 / Trinity Rd",
+   "at": [
+    2077227,
+    748361
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910570"
+   ],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 0,
+   "interior_crossings": 4,
+   "bridges_within_250ft": [
+    "910570"
+   ]
+  },
+  {
+   "a": "10600040092",
+   "a_name": "I-40 / I 40 WB",
+   "b": "40005808092",
+   "b_name": "SR-5808",
+   "at": [
+    2075018,
+    742315
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910557"
+   ],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 0,
+   "interior_crossings": 4,
+   "bridges_within_250ft": [
+    "910557"
+   ]
+  },
+  {
+   "a": "10600040092",
+   "a_name": "I-40 / I 40 WB",
+   "b": "40401497092",
+   "b_name": "SR-1497 / Cary Towne Blvd",
+   "at": [
+    2074617,
+    739062
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910580"
+   ],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 0,
+   "interior_crossings": 4,
+   "bridges_within_250ft": [
+    "910580"
+   ]
+  },
+  {
+   "a": "10600040092",
+   "a_name": "I-40 / I 40 WB",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2070093,
+    757745
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [
+    "#bridge910138"
+   ],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 6321,
+   "interior_crossings": 0,
+   "bridges_within_250ft": [
+    "910138"
+   ]
+  },
+  {
+   "a": "10600040092",
+   "a_name": "I-40 / I 40 WB",
+   "b": "40401728092",
+   "b_name": "SR-1728 / Wade Ave",
+   "at": [
+    2077628,
+    751831
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910554"
+   ],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 0,
+   "interior_crossings": 4,
+   "bridges_within_250ft": [
+    "910553",
+    "910554"
+   ]
+  },
+  {
+   "a": "10600040092",
+   "a_name": "I-40 / I 40 WB",
+   "b": "40405808092",
+   "b_name": "SR-5808 / Western Blvd",
+   "at": [
+    2075018,
+    742315
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [
+    "#bridge910557"
+   ],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 6088,
+   "interior_crossings": 0,
+   "bridges_within_250ft": [
+    "910557"
+   ]
+  },
+  {
+   "a": "10600040092",
+   "a_name": "I-40 / I 40 WB",
+   "b": "80001106092",
+   "b_name": "RMP-1106 / Wade Ave To I 40 Ramp EB",
+   "at": [
+    2077437,
+    752323
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#x80001106092"
+   ],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 0,
+   "interior_crossings": 4,
+   "bridges_within_250ft": [
+    "910552"
+   ]
+  },
+  {
+   "a": "10600040092",
+   "a_name": "I-40 / I 40 WB",
+   "b": "80004810092",
+   "b_name": "RMP-4810 / I 40 Exit 291 Ramp WB",
+   "at": [
+    2074590,
+    739139
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 479,
+   "interior_crossings": 0,
+   "bridges_within_250ft": [
+    "910580"
+   ]
+  },
+  {
+   "a": "10600440092",
+   "a_name": "I-440 / I 440 WB",
+   "b": "30000054092",
+   "b_name": "NC-54 / Chapel Hill Rd",
+   "at": [
+    2090467,
+    744595
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910223"
+   ],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 0,
+   "interior_crossings": 4,
+   "bridges_within_250ft": [
+    "910223"
+   ]
+  },
+  {
+   "a": "10600440092",
+   "a_name": "I-440 / I 440 WB",
+   "b": "30600054092",
+   "b_name": "NC-54 / Chapel Hill Rd",
+   "at": [
+    2090483,
+    744642
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910223"
+   ],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 0,
+   "interior_crossings": 4,
+   "bridges_within_250ft": [
+    "910223"
+   ]
+  },
+  {
+   "a": "10600440092",
+   "a_name": "I-440 / I 440 WB",
+   "b": "40001012092",
+   "b_name": "SR-1012 / Western Blvd",
+   "at": [
+    2088851,
+    740404
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910210"
+   ],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 0,
+   "interior_crossings": 4,
+   "bridges_within_250ft": [
+    "910210",
+    "910211"
+   ]
+  },
+  {
+   "a": "10600440092",
+   "a_name": "I-440 / I 440 WB",
+   "b": "40001728092",
+   "b_name": "SR-1728 / Wade Ave",
+   "at": [
+    2090776,
+    747642
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910238"
+   ],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 0,
+   "interior_crossings": 4,
+   "bridges_within_250ft": [
+    "910238",
+    "911627"
+   ]
+  },
+  {
+   "a": "10600440092",
+   "a_name": "I-440 / I 440 WB",
+   "b": "40401012092",
+   "b_name": "SR-1012 / Western Blvd",
+   "at": [
+    2088870,
+    740435
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910210"
+   ],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 0,
+   "interior_crossings": 4,
+   "bridges_within_250ft": [
+    "910210",
+    "910211"
+   ]
+  },
+  {
+   "a": "10600440092",
+   "a_name": "I-440 / I 440 WB",
+   "b": "40401728092",
+   "b_name": "SR-1728 / Wade Ave",
+   "at": [
+    2090780,
+    747561
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910238"
+   ],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 0,
+   "interior_crossings": 4,
+   "bridges_within_250ft": [
+    "910238",
+    "911627"
+   ]
+  },
+  {
+   "a": "10600440092",
+   "a_name": "I-440 / I 440 WB",
+   "b": "80000787092",
+   "b_name": "RMP-787 / I 440 Exit 3 Ramp WB",
+   "at": [
+    2090699,
+    745481
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 821,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "10600440092",
+   "a_name": "I-440 / I 440 WB",
+   "b": "80000789092",
+   "b_name": "RMP-789",
+   "at": [
+    2090544,
+    744854
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 391,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "10600440092",
+   "a_name": "I-440 / I 440 WB",
+   "b": "80000799092",
+   "b_name": "RMP-799 / Wade Ave To I 440 Ramp WB",
+   "at": [
+    2090776,
+    747642
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910238"
+   ],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 0,
+   "interior_crossings": 4,
+   "bridges_within_250ft": [
+    "910238",
+    "911627"
+   ]
+  },
+  {
+   "a": "20600070092",
+   "a_name": "US-70 / Glenwood Ave",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2085379,
+    769047
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "roads come close but do not meet: Claude-review question",
+   "dist_a_ft": 0,
+   "dist_b_ft": 68,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "30000054092",
+   "a_name": "NC-54 / Chapel Hill Rd",
+   "b": "30600054092",
+   "b_name": "NC-54 / Chapel Hill Rd",
+   "at": [
+    2060480,
+    745701
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "lines cross with no shared end and no bridge record: Claude-review question",
+   "dist_a_ft": 0,
+   "dist_b_ft": 49,
+   "interior_crossings": 2,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "30000054092",
+   "a_name": "NC-54 / Chapel Hill Rd",
+   "b": "30600054092",
+   "b_name": "NC-54 / Chapel Hill Rd",
+   "at": [
+    2072252,
+    744898
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 564,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "30000054092",
+   "a_name": "NC-54 / Chapel Hill Rd",
+   "b": "30600054092",
+   "b_name": "NC-54 / Chapel Hill Rd",
+   "at": [
+    2073886,
+    744267
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 979,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "30000054092",
+   "a_name": "NC-54 / Chapel Hill Rd",
+   "b": "30600054092",
+   "b_name": "NC-54 / Chapel Hill Rd",
+   "at": [
+    2074300,
+    744041
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 508,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "30000054092",
+   "a_name": "NC-54 / Chapel Hill Rd",
+   "b": "30600054092",
+   "b_name": "NC-54 / Chapel Hill Rd",
+   "at": [
+    2074537,
+    743911
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "lines cross with no shared end and no bridge record: Claude-review question",
+   "dist_a_ft": 0,
+   "dist_b_ft": 237,
+   "interior_crossings": 2,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "30000054092",
+   "a_name": "NC-54 / Chapel Hill Rd",
+   "b": "30600054092",
+   "b_name": "NC-54 / Chapel Hill Rd",
+   "at": [
+    2078679,
+    742541
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 1025,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "30000054092",
+   "a_name": "NC-54 / Chapel Hill Rd",
+   "b": "30600054092",
+   "b_name": "NC-54 / Chapel Hill Rd",
+   "at": [
+    2079521,
+    742473
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 1870,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "30000054092",
+   "a_name": "NC-54 / Chapel Hill Rd",
+   "b": "30600054092",
+   "b_name": "NC-54 / Chapel Hill Rd",
+   "at": [
+    2080066,
+    742418
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 1574,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "30000054092",
+   "a_name": "NC-54 / Chapel Hill Rd",
+   "b": "30600054092",
+   "b_name": "NC-54 / Chapel Hill Rd",
+   "at": [
+    2084457,
+    742947
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "lines cross with no shared end and no bridge record: Claude-review question",
+   "dist_a_ft": 0,
+   "dist_b_ft": 134,
+   "interior_crossings": 2,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "30000054092",
+   "a_name": "NC-54 / Chapel Hill Rd",
+   "b": "30600054092",
+   "b_name": "NC-54 / Chapel Hill Rd",
+   "at": [
+    2084642,
+    743016
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 332,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "30000054092",
+   "a_name": "NC-54 / Chapel Hill Rd",
+   "b": "30600054092",
+   "b_name": "NC-54 / Chapel Hill Rd",
+   "at": [
+    2085074,
+    743173
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 791,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "30000054092",
+   "a_name": "NC-54 / Chapel Hill Rd",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2064361,
+    747094
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "roads come close but do not meet: Claude-review question",
+   "dist_a_ft": 0,
+   "dist_b_ft": 46,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "30000054092",
+   "a_name": "NC-54 / Chapel Hill Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2087108,
+    744217
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 4243,
+   "interior_crossings": 0,
+   "bridges_within_250ft": [
+    "911629",
+    "911632"
+   ]
+  },
+  {
+   "a": "30000054092",
+   "a_name": "NC-54 / Chapel Hill Rd",
+   "b": "40405808092",
+   "b_name": "SR-5808 / Western Blvd",
+   "at": [
+    2084019,
+    742687
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 741,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "30000054092",
+   "a_name": "NC-54 / Chapel Hill Rd",
+   "b": "80001108092",
+   "b_name": "RMP-1108 / Chapel Hill Rd To I 40 Ramp WB",
+   "at": [
+    2075587,
+    743313
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910348"
+   ],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 0,
+   "interior_crossings": 4,
+   "bridges_within_250ft": [
+    "910348"
+   ]
+  },
+  {
+   "a": "30600054092",
+   "a_name": "NC-54 / Chapel Hill Rd",
+   "b": "40001342092",
+   "b_name": "SR-1342 / Powell Dr",
+   "at": [
+    2084457,
+    742947
+   ],
+   "a_node_near": false,
+   "b_node_near": true,
+   "tags_near": [],
+   "kind": "roads come close but do not meet: Claude-review question",
+   "dist_a_ft": 134,
+   "dist_b_ft": 0,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "30600054092",
+   "a_name": "NC-54 / Chapel Hill Rd",
+   "b": "40001653092",
+   "b_name": "SR-1653 / Evans Rd",
+   "at": [
+    2060835,
+    746023
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [],
+   "kind": "roads come close but do not meet: Claude-review question",
+   "dist_a_ft": 25,
+   "dist_b_ft": 0,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "30600054092",
+   "a_name": "NC-54 / Chapel Hill Rd",
+   "b": "40001655092",
+   "b_name": "SR-1655 / Trinity Rd",
+   "at": [
+    2073886,
+    744267
+   ],
+   "a_node_near": false,
+   "b_node_near": true,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 979,
+   "dist_b_ft": 0,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "30600054092",
+   "a_name": "NC-54 / Chapel Hill Rd",
+   "b": "40001657092",
+   "b_name": "SR-1657 / Nowell Rd",
+   "at": [
+    2078679,
+    742541
+   ],
+   "a_node_near": false,
+   "b_node_near": true,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 1025,
+   "dist_b_ft": 0,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "30600054092",
+   "a_name": "NC-54 / Chapel Hill Rd",
+   "b": "40001658092",
+   "b_name": "SR-1658 / Youth Center Dr",
+   "at": [
+    2085074,
+    743173
+   ],
+   "a_node_near": false,
+   "b_node_near": true,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 791,
+   "dist_b_ft": 0,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "30600054092",
+   "a_name": "NC-54 / Chapel Hill Rd",
+   "b": "40001730092",
+   "b_name": "SR-1730 / Hooker Dr",
+   "at": [
+    2080066,
+    742418
+   ],
+   "a_node_near": false,
+   "b_node_near": true,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 1574,
+   "dist_b_ft": 0,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "30600054092",
+   "a_name": "NC-54 / Chapel Hill Rd",
+   "b": "40003073092",
+   "b_name": "SR-3073 / NW Maynard Rd",
+   "at": [
+    2060480,
+    745701
+   ],
+   "a_node_near": false,
+   "b_node_near": true,
+   "tags_near": [],
+   "kind": "roads come close but do not meet: Claude-review question",
+   "dist_a_ft": 49,
+   "dist_b_ft": 0,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "30600054092",
+   "a_name": "NC-54 / Chapel Hill Rd",
+   "b": "40003081092",
+   "b_name": "SR-3081 / Chapel Hill Rd",
+   "at": [
+    2060480,
+    745701
+   ],
+   "a_node_near": false,
+   "b_node_near": true,
+   "tags_near": [],
+   "kind": "roads come close but do not meet: Claude-review question",
+   "dist_a_ft": 49,
+   "dist_b_ft": 0,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "30600054092",
+   "a_name": "NC-54 / Chapel Hill Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2087108,
+    744217
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 4243,
+   "interior_crossings": 0,
+   "bridges_within_250ft": [
+    "911629",
+    "911632"
+   ]
+  },
+  {
+   "a": "30600054092",
+   "a_name": "NC-54 / Chapel Hill Rd",
+   "b": "40403073092",
+   "b_name": "SR-3073 / NW Maynard Rd",
+   "at": [
+    2060480,
+    745701
+   ],
+   "a_node_near": false,
+   "b_node_near": true,
+   "tags_near": [],
+   "kind": "roads come close but do not meet: Claude-review question",
+   "dist_a_ft": 49,
+   "dist_b_ft": 0,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "30600054092",
+   "a_name": "NC-54 / Chapel Hill Rd",
+   "b": "40405808092",
+   "b_name": "SR-5808 / Western Blvd",
+   "at": [
+    2083940,
+    742755
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 779,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40001012092",
+   "a_name": "SR-1012 / Western Blvd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2087952,
+    740747
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 7766,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40001314092",
+   "a_name": "SR-1314 / Bashford Rd",
+   "b": "40405808092",
+   "b_name": "SR-5808 / Western Blvd",
+   "at": [
+    2076273,
+    742059
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 4807,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40001317092",
+   "a_name": "SR-1317 / Oakdale Dr",
+   "b": "40405808092",
+   "b_name": "SR-5808 / Western Blvd",
+   "at": [
+    2080460,
+    741186
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 530,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40001415092",
+   "a_name": "SR-1415 / NE Maynard Rd",
+   "b": "40405808092",
+   "b_name": "SR-5808 / Western Blvd",
+   "at": [
+    2070055,
+    743260
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 11140,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40001462092",
+   "a_name": "SR-1462 / Singleton St",
+   "b": "40405808092",
+   "b_name": "SR-5808 / Western Blvd",
+   "at": [
+    2077999,
+    741718
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 3048,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40001497092",
+   "a_name": "SR-1497 / Western Blvd",
+   "b": "40401497092",
+   "b_name": "SR-1497 / Cary Towne Blvd",
+   "at": [
+    2075995,
+    739190
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 885,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40001649092",
+   "a_name": "SR-1649 / Ebenezer Church Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2085780,
+    756019
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 2757,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40001652092",
+   "a_name": "SR-1652 / N Harrison Ave",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2071000,
+    758291
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 7251,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40001652092",
+   "a_name": "SR-1652 / N Harrison Ave",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2070750,
+    758063
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 6925,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40001652092",
+   "a_name": "SR-1652 / N Harrison Ave",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2070377,
+    757888
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 6584,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40001652092",
+   "a_name": "SR-1652 / N Harrison Ave",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2070093,
+    757745
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 6321,
+   "interior_crossings": 0,
+   "bridges_within_250ft": [
+    "910138"
+   ]
+  },
+  {
+   "a": "40001652092",
+   "a_name": "SR-1652 / N Harrison Ave",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2070016,
+    757710
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 6254,
+   "interior_crossings": 0,
+   "bridges_within_250ft": [
+    "910138"
+   ]
+  },
+  {
+   "a": "40001652092",
+   "a_name": "SR-1652 / N Harrison Ave",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2069729,
+    757565
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 5994,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40001652092",
+   "a_name": "SR-1652 / N Harrison Ave",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2069474,
+    757447
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 5779,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40001652092",
+   "a_name": "SR-1652 / N Harrison Ave",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2069261,
+    757334
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 5590,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40001652092",
+   "a_name": "SR-1652 / N Harrison Ave",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2069217,
+    757313
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 5554,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40001652092",
+   "a_name": "SR-1652 / N Harrison Ave",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2069009,
+    757212
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 5384,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40001652092",
+   "a_name": "SR-1652 / N Harrison Ave",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2068982,
+    757198
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 5361,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40001652092",
+   "a_name": "SR-1652 / N Harrison Ave",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2068635,
+    756980
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 5041,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40001652092",
+   "a_name": "SR-1652 / N Harrison Ave",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2068148,
+    756194
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 4150,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40001652092",
+   "a_name": "SR-1652 / N Harrison Ave",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2068145,
+    756185
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 4141,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40001652092",
+   "a_name": "SR-1652 / N Harrison Ave",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2068141,
+    756154
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 4110,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40001652092",
+   "a_name": "SR-1652 / N Harrison Ave",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2068081,
+    755615
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 3574,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40001652092",
+   "a_name": "SR-1652 / N Harrison Ave",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2067915,
+    754318
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 2290,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40001652092",
+   "a_name": "SR-1652 / N Harrison Ave",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2067749,
+    753167
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 1183,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40001652092",
+   "a_name": "SR-1652 / N Harrison Ave",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2067595,
+    752807
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 801,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40001652092",
+   "a_name": "SR-1652 / N Harrison Ave",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2067519,
+    752682
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 656,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40001652092",
+   "a_name": "SR-1652 / N Harrison Ave",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2064361,
+    747094
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "lines cross with no shared end and no bridge record: Claude-review question",
+   "dist_a_ft": 0,
+   "dist_b_ft": 46,
+   "interior_crossings": 2,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40001652092",
+   "a_name": "SR-1652 / N Harrison Ave",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2064352,
+    746751
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 389,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40001652092",
+   "a_name": "SR-1652 / N Harrison Ave",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2064331,
+    745501
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 1639,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40001652092",
+   "a_name": "SR-1652 / N Harrison Ave",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2064320,
+    744752
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 2388,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40001652092",
+   "a_name": "SR-1652 / N Harrison Ave",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2064311,
+    744128
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 3012,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40001652092",
+   "a_name": "SR-1652 / N Harrison Ave",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2064307,
+    743832
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 3308,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40001652092",
+   "a_name": "SR-1652 / N Harrison Ave",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2064301,
+    743486
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 3654,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40001652092",
+   "a_name": "SR-1652 / N Harrison Ave",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2064300,
+    743146
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 3994,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40001655092",
+   "a_name": "SR-1655 / Trinity Rd",
+   "b": "40401728092",
+   "b_name": "SR-1728 / Wade Ave",
+   "at": [
+    2076161,
+    753461
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910142"
+   ],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 0,
+   "interior_crossings": 4,
+   "bridges_within_250ft": [
+    "910142"
+   ]
+  },
+  {
+   "a": "40001655092",
+   "a_name": "SR-1655 / Trinity Rd",
+   "b": "40405808092",
+   "b_name": "SR-5808 / Western Blvd",
+   "at": [
+    2074044,
+    742515
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 7082,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40001656092",
+   "a_name": "SR-1656 / Trinity Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2086688,
+    745564
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 2918,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40001657092",
+   "a_name": "SR-1657 / Nowell Rd",
+   "b": "40405808092",
+   "b_name": "SR-5808 / Western Blvd",
+   "at": [
+    2079302,
+    741444
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 1716,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40001664092",
+   "a_name": "SR-1664 / Blue Ridge Rd",
+   "b": "40001728092",
+   "b_name": "SR-1728 / Wade Ave",
+   "at": [
+    2086898,
+    747712
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910549"
+   ],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 0,
+   "interior_crossings": 4,
+   "bridges_within_250ft": [
+    "910549"
+   ]
+  },
+  {
+   "a": "40001664092",
+   "a_name": "SR-1664 / Blue Ridge Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2087952,
+    740747
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 7766,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40001664092",
+   "a_name": "SR-1664 / Blue Ridge Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2087967,
+    740790
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 7725,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40001664092",
+   "a_name": "SR-1664 / Blue Ridge Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2087997,
+    741741
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 6786,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40001664092",
+   "a_name": "SR-1664 / Blue Ridge Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2087749,
+    742194
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 6305,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40001664092",
+   "a_name": "SR-1664 / Blue Ridge Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2087747,
+    742199
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 6300,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40001664092",
+   "a_name": "SR-1664 / Blue Ridge Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2087600,
+    743199
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 5290,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40001664092",
+   "a_name": "SR-1664 / Blue Ridge Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2087199,
+    744030
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 4433,
+   "interior_crossings": 0,
+   "bridges_within_250ft": [
+    "911629",
+    "911632"
+   ]
+  },
+  {
+   "a": "40001664092",
+   "a_name": "SR-1664 / Blue Ridge Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2087108,
+    744217
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 4243,
+   "interior_crossings": 0,
+   "bridges_within_250ft": [
+    "911629",
+    "911632"
+   ]
+  },
+  {
+   "a": "40001664092",
+   "a_name": "SR-1664 / Blue Ridge Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2086688,
+    745564
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 2918,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40001664092",
+   "a_name": "SR-1664 / Blue Ridge Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2086759,
+    746436
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 2044,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40001664092",
+   "a_name": "SR-1664 / Blue Ridge Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2086794,
+    746892
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 1588,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40001664092",
+   "a_name": "SR-1664 / Blue Ridge Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2086833,
+    747296
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 1183,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40001664092",
+   "a_name": "SR-1664 / Blue Ridge Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2086885,
+    747623
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 852,
+   "interior_crossings": 0,
+   "bridges_within_250ft": [
+    "910549"
+   ]
+  },
+  {
+   "a": "40001664092",
+   "a_name": "SR-1664 / Blue Ridge Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2086898,
+    747712
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 762,
+   "interior_crossings": 0,
+   "bridges_within_250ft": [
+    "910549"
+   ]
+  },
+  {
+   "a": "40001664092",
+   "a_name": "SR-1664 / Blue Ridge Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2086945,
+    747959
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 511,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40001664092",
+   "a_name": "SR-1664 / Blue Ridge Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2087480,
+    753894
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "lines cross with no shared end and no bridge record: Claude-review question",
+   "dist_a_ft": 0,
+   "dist_b_ft": 41,
+   "interior_crossings": 2,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40001664092",
+   "a_name": "SR-1664 / Blue Ridge Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2086883,
+    754922
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 1227,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40001664092",
+   "a_name": "SR-1664 / Blue Ridge Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2086397,
+    755230
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 1755,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40001664092",
+   "a_name": "SR-1664 / Blue Ridge Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2085780,
+    756019
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 2757,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40001664092",
+   "a_name": "SR-1664 / Blue Ridge Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2085830,
+    757435
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 3678,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40001664092",
+   "a_name": "SR-1664 / Blue Ridge Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2085318,
+    758657
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 2359,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40001664092",
+   "a_name": "SR-1664 / Blue Ridge Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2084937,
+    759756
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 1198,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40001664092",
+   "a_name": "SR-1664 / Blue Ridge Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2084867,
+    760056
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 890,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40001664092",
+   "a_name": "SR-1664 / Blue Ridge Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2085804,
+    763739
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "lines cross with no shared end and no bridge record: Claude-review question",
+   "dist_a_ft": 0,
+   "dist_b_ft": 113,
+   "interior_crossings": 2,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40001664092",
+   "a_name": "SR-1664 / Blue Ridge Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2085639,
+    764591
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 980,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40001664092",
+   "a_name": "SR-1664 / Blue Ridge Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2085584,
+    765040
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 1432,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40001664092",
+   "a_name": "SR-1664 / Blue Ridge Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2085560,
+    765491
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 1881,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40001664092",
+   "a_name": "SR-1664 / Blue Ridge Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2085544,
+    765785
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 1895,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40001664092",
+   "a_name": "SR-1664 / Blue Ridge Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2085522,
+    766029
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 1654,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40001664092",
+   "a_name": "SR-1664 / Blue Ridge Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2085243,
+    766840
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 798,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40001664092",
+   "a_name": "SR-1664 / Blue Ridge Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2085379,
+    769047
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "lines cross with no shared end and no bridge record: Claude-review question",
+   "dist_a_ft": 0,
+   "dist_b_ft": 68,
+   "interior_crossings": 2,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40001664092",
+   "a_name": "SR-1664 / Blue Ridge Rd",
+   "b": "40401728092",
+   "b_name": "SR-1728 / Wade Ave",
+   "at": [
+    2086885,
+    747623
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910549"
+   ],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 0,
+   "interior_crossings": 4,
+   "bridges_within_250ft": [
+    "910549"
+   ]
+  },
+  {
+   "a": "40001719092",
+   "a_name": "SR-1719 / Research Dr",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2067915,
+    754318
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 2290,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40001728092",
+   "a_name": "SR-1728 / Wade Ave",
+   "b": "40003009092",
+   "b_name": "SR-3009 / Creedmoor Rd",
+   "at": [
+    2082114,
+    748992
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910738"
+   ],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 0,
+   "interior_crossings": 4,
+   "bridges_within_250ft": [
+    "910738",
+    "910739"
+   ]
+  },
+  {
+   "a": "40001728092",
+   "a_name": "SR-1728 / Wade Ave",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2086898,
+    747712
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [
+    "#bridge910549"
+   ],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 762,
+   "interior_crossings": 0,
+   "bridges_within_250ft": [
+    "910549"
+   ]
+  },
+  {
+   "a": "40001728092",
+   "a_name": "SR-1728 / Wade Ave",
+   "b": "40403009092",
+   "b_name": "SR-3009 / Edwards Mill Rd",
+   "at": [
+    2082114,
+    748992
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 55,
+   "interior_crossings": 0,
+   "bridges_within_250ft": [
+    "910738",
+    "910739"
+   ]
+  },
+  {
+   "a": "40001728092",
+   "a_name": "SR-1728 / Wade Ave",
+   "b": "80006141092",
+   "b_name": "RMP-6141",
+   "at": [
+    2083728,
+    748269
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 1261,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40001728092",
+   "a_name": "SR-1728 / Wade Ave",
+   "b": "80006142092",
+   "b_name": "RMP-6142",
+   "at": [
+    2080662,
+    749997
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 1214,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40001790092",
+   "a_name": "SR-1790",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2070750,
+    758063
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 6925,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40003005092",
+   "a_name": "SR-3005 / Richard Dr",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2068145,
+    756185
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 4141,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40003009092",
+   "a_name": "SR-3009 / Creedmoor Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2086883,
+    754922
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 1227,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40003009092",
+   "a_name": "SR-3009 / Creedmoor Rd",
+   "b": "40401728092",
+   "b_name": "SR-1728 / Wade Ave",
+   "at": [
+    2082051,
+    748918
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910738"
+   ],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 0,
+   "interior_crossings": 4,
+   "bridges_within_250ft": [
+    "910738",
+    "910739"
+   ]
+  },
+  {
+   "a": "40003009092",
+   "a_name": "SR-3009 / Creedmoor Rd",
+   "b": "40403009092",
+   "b_name": "SR-3009 / Edwards Mill Rd",
+   "at": [
+    2092137,
+    760282
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 7506,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40003009092",
+   "a_name": "SR-3009 / Creedmoor Rd",
+   "b": "40403009092",
+   "b_name": "SR-3009 / Edwards Mill Rd",
+   "at": [
+    2091678,
+    759962
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 6957,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40003009092",
+   "a_name": "SR-3009 / Creedmoor Rd",
+   "b": "40403009092",
+   "b_name": "SR-3009 / Edwards Mill Rd",
+   "at": [
+    2091651,
+    759942
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 6923,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40003009092",
+   "a_name": "SR-3009 / Creedmoor Rd",
+   "b": "40403009092",
+   "b_name": "SR-3009 / Edwards Mill Rd",
+   "at": [
+    2090854,
+    759345
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 5944,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40003009092",
+   "a_name": "SR-3009 / Creedmoor Rd",
+   "b": "40403009092",
+   "b_name": "SR-3009 / Edwards Mill Rd",
+   "at": [
+    2090686,
+    759219
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 5738,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40003009092",
+   "a_name": "SR-3009 / Creedmoor Rd",
+   "b": "40403009092",
+   "b_name": "SR-3009 / Edwards Mill Rd",
+   "at": [
+    2090472,
+    759074
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 5488,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40003009092",
+   "a_name": "SR-3009 / Creedmoor Rd",
+   "b": "40403009092",
+   "b_name": "SR-3009 / Edwards Mill Rd",
+   "at": [
+    2090425,
+    759043
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 5434,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40003009092",
+   "a_name": "SR-3009 / Creedmoor Rd",
+   "b": "40403009092",
+   "b_name": "SR-3009 / Edwards Mill Rd",
+   "at": [
+    2090384,
+    759017
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 5388,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40003009092",
+   "a_name": "SR-3009 / Creedmoor Rd",
+   "b": "40403009092",
+   "b_name": "SR-3009 / Edwards Mill Rd",
+   "at": [
+    2090042,
+    758811
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 5010,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40003009092",
+   "a_name": "SR-3009 / Creedmoor Rd",
+   "b": "40403009092",
+   "b_name": "SR-3009 / Edwards Mill Rd",
+   "at": [
+    2089672,
+    758551
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 4577,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40003009092",
+   "a_name": "SR-3009 / Creedmoor Rd",
+   "b": "40403009092",
+   "b_name": "SR-3009 / Edwards Mill Rd",
+   "at": [
+    2089384,
+    758219
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 4138,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40003009092",
+   "a_name": "SR-3009 / Creedmoor Rd",
+   "b": "40403009092",
+   "b_name": "SR-3009 / Edwards Mill Rd",
+   "at": [
+    2088738,
+    757374
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 3075,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40003009092",
+   "a_name": "SR-3009 / Creedmoor Rd",
+   "b": "40403009092",
+   "b_name": "SR-3009 / Edwards Mill Rd",
+   "at": [
+    2088537,
+    757105
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 2739,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40003009092",
+   "a_name": "SR-3009 / Creedmoor Rd",
+   "b": "40403009092",
+   "b_name": "SR-3009 / Edwards Mill Rd",
+   "at": [
+    2088221,
+    756686
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 2214,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40003009092",
+   "a_name": "SR-3009 / Creedmoor Rd",
+   "b": "40403009092",
+   "b_name": "SR-3009 / Edwards Mill Rd",
+   "at": [
+    2087913,
+    756284
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 1708,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40003009092",
+   "a_name": "SR-3009 / Creedmoor Rd",
+   "b": "40403009092",
+   "b_name": "SR-3009 / Edwards Mill Rd",
+   "at": [
+    2087466,
+    755709
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 979,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40003009092",
+   "a_name": "SR-3009 / Creedmoor Rd",
+   "b": "40403009092",
+   "b_name": "SR-3009 / Edwards Mill Rd",
+   "at": [
+    2082114,
+    748992
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [
+    "#bridge910738"
+   ],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 55,
+   "interior_crossings": 2,
+   "bridges_within_250ft": [
+    "910738",
+    "910739"
+   ]
+  },
+  {
+   "a": "40003009092",
+   "a_name": "SR-3009 / Creedmoor Rd",
+   "b": "40403009092",
+   "b_name": "SR-3009 / Edwards Mill Rd",
+   "at": [
+    2082051,
+    748918
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [
+    "#bridge910738"
+   ],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 152,
+   "interior_crossings": 2,
+   "bridges_within_250ft": [
+    "910738",
+    "910739"
+   ]
+  },
+  {
+   "a": "40003009092",
+   "a_name": "SR-3009 / Creedmoor Rd",
+   "b": "40403009092",
+   "b_name": "SR-3009 / Edwards Mill Rd",
+   "at": [
+    2082009,
+    748871
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 215,
+   "interior_crossings": 2,
+   "bridges_within_250ft": [
+    "910738",
+    "910739"
+   ]
+  },
+  {
+   "a": "40003009092",
+   "a_name": "SR-3009 / Creedmoor Rd",
+   "b": "40403009092",
+   "b_name": "SR-3009 / Edwards Mill Rd",
+   "at": [
+    2081605,
+    748409
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 829,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40003009092",
+   "a_name": "SR-3009 / Creedmoor Rd",
+   "b": "40403009092",
+   "b_name": "SR-3009 / Edwards Mill Rd",
+   "at": [
+    2081176,
+    747852
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 1531,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40003009092",
+   "a_name": "SR-3009 / Creedmoor Rd",
+   "b": "40403009092",
+   "b_name": "SR-3009 / Edwards Mill Rd",
+   "at": [
+    2081009,
+    746645
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 501,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40003036092",
+   "a_name": "SR-3036 / Westchase Blvd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2086794,
+    746892
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 1588,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40003081092",
+   "a_name": "SR-3081 / Chapel Hill Rd",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2064300,
+    743146
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 3994,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40003112092",
+   "a_name": "SR-3112 / NW Cary Pkwy",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2067749,
+    753167
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 1183,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40003112092",
+   "a_name": "SR-3112 / NW Cary Pkwy",
+   "b": "40403112092",
+   "b_name": "SR-3112 / NW Cary Pkwy",
+   "at": [
+    2065657,
+    753690
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "lines cross with no shared end and no bridge record: Claude-review question",
+   "dist_a_ft": 0,
+   "dist_b_ft": 165,
+   "interior_crossings": 2,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40003112092",
+   "a_name": "SR-3112 / NW Cary Pkwy",
+   "b": "40403112092",
+   "b_name": "SR-3112 / NW Cary Pkwy",
+   "at": [
+    2065151,
+    753692
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 671,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40003112092",
+   "a_name": "SR-3112 / NW Cary Pkwy",
+   "b": "40403112092",
+   "b_name": "SR-3112 / NW Cary Pkwy",
+   "at": [
+    2064727,
+    753699
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 1095,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40003112092",
+   "a_name": "SR-3112 / NW Cary Pkwy",
+   "b": "40403112092",
+   "b_name": "SR-3112 / NW Cary Pkwy",
+   "at": [
+    2064301,
+    753704
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 1521,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40003112092",
+   "a_name": "SR-3112 / NW Cary Pkwy",
+   "b": "40403112092",
+   "b_name": "SR-3112 / NW Cary Pkwy",
+   "at": [
+    2062571,
+    753183
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 3290,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40003112092",
+   "a_name": "SR-3112 / NW Cary Pkwy",
+   "b": "40403112092",
+   "b_name": "SR-3112 / NW Cary Pkwy",
+   "at": [
+    2062175,
+    752919
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 3727,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40003112092",
+   "a_name": "SR-3112 / NW Cary Pkwy",
+   "b": "40403112092",
+   "b_name": "SR-3112 / NW Cary Pkwy",
+   "at": [
+    2061720,
+    752698
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 4220,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40003112092",
+   "a_name": "SR-3112 / NW Cary Pkwy",
+   "b": "40403112092",
+   "b_name": "SR-3112 / NW Cary Pkwy",
+   "at": [
+    2060790,
+    752847
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 5102,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40003112092",
+   "a_name": "SR-3112 / NW Cary Pkwy",
+   "b": "40403112092",
+   "b_name": "SR-3112 / NW Cary Pkwy",
+   "at": [
+    2059631,
+    752511
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 6302,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40003134092",
+   "a_name": "SR-3134 / Blue Ridge Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2087485,
+    753864
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [],
+   "kind": "roads come close but do not meet: Claude-review question",
+   "dist_a_ft": 0,
+   "dist_b_ft": 10,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40003466092",
+   "a_name": "SR-3466 / W Millbrook Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2085379,
+    769047
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "roads come close but do not meet: Claude-review question",
+   "dist_a_ft": 0,
+   "dist_b_ft": 68,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40005808092",
+   "a_name": "SR-5808",
+   "b": "40405808092",
+   "b_name": "SR-5808 / Western Blvd",
+   "at": [
+    2083940,
+    742755
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 779,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40005808092",
+   "a_name": "SR-5808",
+   "b": "40405808092",
+   "b_name": "SR-5808 / Western Blvd",
+   "at": [
+    2084019,
+    742687
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 741,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40005808092",
+   "a_name": "SR-5808",
+   "b": "40405808092",
+   "b_name": "SR-5808 / Western Blvd",
+   "at": [
+    2080460,
+    741186
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 530,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40005808092",
+   "a_name": "SR-5808",
+   "b": "40405808092",
+   "b_name": "SR-5808 / Western Blvd",
+   "at": [
+    2079773,
+    741315
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 1229,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40005808092",
+   "a_name": "SR-5808",
+   "b": "40405808092",
+   "b_name": "SR-5808 / Western Blvd",
+   "at": [
+    2079302,
+    741444
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 1716,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40005808092",
+   "a_name": "SR-5808",
+   "b": "40405808092",
+   "b_name": "SR-5808 / Western Blvd",
+   "at": [
+    2078674,
+    741586
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 2360,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40005808092",
+   "a_name": "SR-5808",
+   "b": "40405808092",
+   "b_name": "SR-5808 / Western Blvd",
+   "at": [
+    2077999,
+    741718
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 3048,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40005808092",
+   "a_name": "SR-5808",
+   "b": "40405808092",
+   "b_name": "SR-5808 / Western Blvd",
+   "at": [
+    2077551,
+    741807
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 3504,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40005808092",
+   "a_name": "SR-5808",
+   "b": "40405808092",
+   "b_name": "SR-5808 / Western Blvd",
+   "at": [
+    2077383,
+    741840
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 3676,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40005808092",
+   "a_name": "SR-5808",
+   "b": "40405808092",
+   "b_name": "SR-5808 / Western Blvd",
+   "at": [
+    2076273,
+    742059
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 4807,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40005808092",
+   "a_name": "SR-5808",
+   "b": "40405808092",
+   "b_name": "SR-5808 / Western Blvd",
+   "at": [
+    2075018,
+    742315
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 6088,
+   "interior_crossings": 0,
+   "bridges_within_250ft": [
+    "910557"
+   ]
+  },
+  {
+   "a": "40005808092",
+   "a_name": "SR-5808",
+   "b": "40405808092",
+   "b_name": "SR-5808 / Western Blvd",
+   "at": [
+    2074886,
+    742344
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 6223,
+   "interior_crossings": 0,
+   "bridges_within_250ft": [
+    "910557"
+   ]
+  },
+  {
+   "a": "40005808092",
+   "a_name": "SR-5808",
+   "b": "40405808092",
+   "b_name": "SR-5808 / Western Blvd",
+   "at": [
+    2074546,
+    742410
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 6569,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40005808092",
+   "a_name": "SR-5808",
+   "b": "40405808092",
+   "b_name": "SR-5808 / Western Blvd",
+   "at": [
+    2074044,
+    742515
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 7082,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40005808092",
+   "a_name": "SR-5808",
+   "b": "40405808092",
+   "b_name": "SR-5808 / Western Blvd",
+   "at": [
+    2073080,
+    742711
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 8066,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40005808092",
+   "a_name": "SR-5808",
+   "b": "40405808092",
+   "b_name": "SR-5808 / Western Blvd",
+   "at": [
+    2072277,
+    742867
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 8884,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40005808092",
+   "a_name": "SR-5808",
+   "b": "40405808092",
+   "b_name": "SR-5808 / Western Blvd",
+   "at": [
+    2070055,
+    743260
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 11140,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40401002092",
+   "a_name": "SR-1002 / Aviation Pkwy",
+   "b": "80001219092",
+   "b_name": "RMP-1219 / I 40 Exit 285 Ramp WB",
+   "at": [
+    2059981,
+    765009
+   ],
+   "a_node_near": false,
+   "b_node_near": true,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 1074,
+   "dist_b_ft": 0,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40401012092",
+   "a_name": "SR-1012 / Western Blvd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2087967,
+    740790
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 7725,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40401012092",
+   "a_name": "SR-1012 / Western Blvd",
+   "b": "80000779092",
+   "b_name": "RMP-779 / Western Blvd To I 440 Ramp WB",
+   "at": [
+    2090198,
+    740403
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 506,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40401652092",
+   "a_name": "SR-1652 / N Harrison Ave",
+   "b": "40403112092",
+   "b_name": "SR-3112 / NW Cary Pkwy",
+   "at": [
+    2067749,
+    753167
+   ],
+   "a_node_near": false,
+   "b_node_near": true,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 1183,
+   "dist_b_ft": 0,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40401652092",
+   "a_name": "SR-1652 / N Harrison Ave",
+   "b": "80001221092",
+   "b_name": "RMP-1221 / I 40 Exit 287 Ramp EB",
+   "at": [
+    2069729,
+    757565
+   ],
+   "a_node_near": false,
+   "b_node_near": true,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 5994,
+   "dist_b_ft": 0,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40401652092",
+   "a_name": "SR-1652 / N Harrison Ave",
+   "b": "80001222092",
+   "b_name": "RMP-1222",
+   "at": [
+    2069474,
+    757447
+   ],
+   "a_node_near": false,
+   "b_node_near": true,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 5779,
+   "dist_b_ft": 0,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40401652092",
+   "a_name": "SR-1652 / N Harrison Ave",
+   "b": "80001223092",
+   "b_name": "RMP-1223 / Harrison Ave To I 40 Ramp EB",
+   "at": [
+    2069729,
+    757565
+   ],
+   "a_node_near": false,
+   "b_node_near": true,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 5994,
+   "dist_b_ft": 0,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40401652092",
+   "a_name": "SR-1652 / N Harrison Ave",
+   "b": "80001224092",
+   "b_name": "RMP-1224 / Harrison Ave To I 40 Ramp WB",
+   "at": [
+    2070377,
+    757888
+   ],
+   "a_node_near": false,
+   "b_node_near": true,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 6584,
+   "dist_b_ft": 0,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40401652092",
+   "a_name": "SR-1652 / N Harrison Ave",
+   "b": "80001225092",
+   "b_name": "RMP-1225 / I 40 Exit 287 Ramp WB",
+   "at": [
+    2070377,
+    757888
+   ],
+   "a_node_near": false,
+   "b_node_near": true,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 6584,
+   "dist_b_ft": 0,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40401664092",
+   "a_name": "SR-1664 / Duraleigh Rd",
+   "b": "40401728092",
+   "b_name": "SR-1728 / Wade Ave",
+   "at": [
+    2086885,
+    747623
+   ],
+   "a_node_near": false,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910549"
+   ],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 852,
+   "dist_b_ft": 0,
+   "interior_crossings": 0,
+   "bridges_within_250ft": [
+    "910549"
+   ]
+  },
+  {
+   "a": "40401664092",
+   "a_name": "SR-1664 / Duraleigh Rd",
+   "b": "40403009092",
+   "b_name": "SR-3009 / Edwards Mill Rd",
+   "at": [
+    2086883,
+    754922
+   ],
+   "a_node_near": false,
+   "b_node_near": true,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 1227,
+   "dist_b_ft": 0,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40401664092",
+   "a_name": "SR-1664 / Duraleigh Rd",
+   "b": "80001102092",
+   "b_name": "RMP-1102 / Blue Ridge Rd To Wade Ave Ramp WB",
+   "at": [
+    2086945,
+    747959
+   ],
+   "a_node_near": false,
+   "b_node_near": true,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 511,
+   "dist_b_ft": 0,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40401664092",
+   "a_name": "SR-1664 / Duraleigh Rd",
+   "b": "80001103092",
+   "b_name": "RMP-1103 / Wade Ave To Blue Ridge Rd Ramp",
+   "at": [
+    2086833,
+    747296
+   ],
+   "a_node_near": false,
+   "b_node_near": true,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 1183,
+   "dist_b_ft": 0,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40401664092",
+   "a_name": "SR-1664 / Duraleigh Rd",
+   "b": "80001104092",
+   "b_name": "RMP-1104 / Blue Ridge Rd To Wade Ave Ramp EB",
+   "at": [
+    2086833,
+    747296
+   ],
+   "a_node_near": false,
+   "b_node_near": true,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 1183,
+   "dist_b_ft": 0,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40401728092",
+   "a_name": "SR-1728 / Wade Ave",
+   "b": "40403009092",
+   "b_name": "SR-3009 / Edwards Mill Rd",
+   "at": [
+    2082051,
+    748918
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 152,
+   "interior_crossings": 0,
+   "bridges_within_250ft": [
+    "910738",
+    "910739"
+   ]
+  },
+  {
+   "a": "40401728092",
+   "a_name": "SR-1728 / Wade Ave",
+   "b": "80000798092",
+   "b_name": "RMP-798 / I 440 Exit 4 Ramp WB",
+   "at": [
+    2090780,
+    747561
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910238"
+   ],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 0,
+   "interior_crossings": 2,
+   "bridges_within_250ft": [
+    "910238",
+    "911627"
+   ]
+  },
+  {
+   "a": "40401728092",
+   "a_name": "SR-1728 / Wade Ave",
+   "b": "80001106092",
+   "b_name": "RMP-1106 / Wade Ave To I 40 Ramp EB",
+   "at": [
+    2077322,
+    752045
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#x80001106092"
+   ],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 0,
+   "interior_crossings": 4,
+   "bridges_within_250ft": [
+    "910552",
+    "910553"
+   ]
+  },
+  {
+   "a": "40401728092",
+   "a_name": "SR-1728 / Wade Ave",
+   "b": "80006140092",
+   "b_name": "RMP-6140 / Edwards Mill Rd To Wade A Ramp EB",
+   "at": [
+    2083683,
+    748180
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 1496,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40401728092",
+   "a_name": "SR-1728 / Wade Ave",
+   "b": "80006143092",
+   "b_name": "RMP-6143 / Wade Ave To Edwards Mill Ramp",
+   "at": [
+    2080573,
+    749933
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 1427,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40403009092",
+   "a_name": "SR-3009 / Edwards Mill Rd",
+   "b": "80004820092",
+   "b_name": "RMP-4820 / Wade Ave To Edwards Mill Ramp",
+   "at": [
+    2081605,
+    748409
+   ],
+   "a_node_near": false,
+   "b_node_near": true,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 829,
+   "dist_b_ft": 0,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40403009092",
+   "a_name": "SR-3009 / Edwards Mill Rd",
+   "b": "80004821092",
+   "b_name": "RMP-4821",
+   "at": [
+    2081605,
+    748409
+   ],
+   "a_node_near": false,
+   "b_node_near": true,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 829,
+   "dist_b_ft": 0,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "40403009092",
+   "a_name": "SR-3009 / Edwards Mill Rd",
+   "b": "80006140092",
+   "b_name": "RMP-6140 / Edwards Mill Rd To Wade A Ramp EB",
+   "at": [
+    2082009,
+    748871
+   ],
+   "a_node_near": false,
+   "b_node_near": true,
+   "tags_near": [],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 215,
+   "dist_b_ft": 0,
+   "interior_crossings": 0,
+   "bridges_within_250ft": [
+    "910738",
+    "910739"
+   ]
+  },
+  {
+   "a": "40403009092",
+   "a_name": "SR-3009 / Edwards Mill Rd",
+   "b": "80006143092",
+   "b_name": "RMP-6143 / Wade Ave To Edwards Mill Ramp",
+   "at": [
+    2082009,
+    748871
+   ],
+   "a_node_near": false,
+   "b_node_near": true,
+   "tags_near": [],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 215,
+   "dist_b_ft": 0,
+   "interior_crossings": 0,
+   "bridges_within_250ft": [
+    "910738",
+    "910739"
+   ]
+  },
+  {
+   "a": "80000778092",
+   "a_name": "RMP-778 / Western Blvd To I 440 Ramp",
+   "b": "80000779092",
+   "b_name": "RMP-779 / Western Blvd To I 440 Ramp WB",
+   "at": [
+    2090198,
+    740403
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 506,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "80000786092",
+   "a_name": "RMP-786 / I 440 Exit 3 Ramp WB",
+   "b": "80000787092",
+   "b_name": "RMP-787 / I 440 Exit 3 Ramp WB",
+   "at": [
+    2090699,
+    745481
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 821,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "80000788092",
+   "a_name": "RMP-788 / Hillsborough St To I 440 Ramp WB",
+   "b": "80000789092",
+   "b_name": "RMP-789",
+   "at": [
+    2090544,
+    744854
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 391,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "80000790092",
+   "a_name": "RMP-790 / I 440 Exit 3 Ramp EB",
+   "b": "80000791092",
+   "b_name": "RMP-791",
+   "at": [
+    2090573,
+    744844
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "roads come close but do not meet: Claude-review question",
+   "dist_a_ft": 0,
+   "dist_b_ft": 221,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "80000792092",
+   "a_name": "RMP-792 / Hillsborough St To I 440 Ramp EB",
+   "b": "80000793092",
+   "b_name": "RMP-793 / Hillsborough St To I 440 Ramp EB",
+   "at": [
+    2090771,
+    745644
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 914,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "80001113092",
+   "a_name": "RMP-1113 / Cary Towne Blvd To I 40 Ramp EB",
+   "b": "80004814092",
+   "b_name": "RMP-4814 / Cary Towne Blvd To I 40 Ramp EB",
+   "at": [
+    2075154,
+    737762
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 1451,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "80001115092",
+   "a_name": "RMP-1115 / I 40 Exit 291 Ramp WB",
+   "b": "80004810092",
+   "b_name": "RMP-4810 / I 40 Exit 291 Ramp WB",
+   "at": [
+    2074590,
+    739139
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "grade separated (bridge record or ramp-crossing rule)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 479,
+   "interior_crossings": 0,
+   "bridges_within_250ft": [
+    "910580"
+   ]
+  },
+  {
+   "a": "80001116092",
+   "a_name": "RMP-1116 / I 40 Exit 291 Ramp EB",
+   "b": "80004813092",
+   "b_name": "RMP-4813 / I 40 Exit 291 Ramp EB",
+   "at": [
+    2074301,
+    740555
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 1538,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "80001221092",
+   "a_name": "RMP-1221 / I 40 Exit 287 Ramp EB",
+   "b": "80001222092",
+   "b_name": "RMP-1222",
+   "at": [
+    2069026,
+    758275
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 817,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "80004820092",
+   "a_name": "RMP-4820 / Wade Ave To Edwards Mill Ramp",
+   "b": "80006143092",
+   "b_name": "RMP-6143 / Wade Ave To Edwards Mill Ramp",
+   "at": [
+    2080573,
+    749933
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 1427,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "80004821092",
+   "a_name": "RMP-4821",
+   "b": "80006140092",
+   "b_name": "RMP-6140 / Edwards Mill Rd To Wade A Ramp EB",
+   "at": [
+    2083683,
+    748180
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 1496,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "80004822092",
+   "a_name": "RMP-4822 / Wade Ave To Edwards Mill Ramp",
+   "b": "80006141092",
+   "b_name": "RMP-6141",
+   "at": [
+    2083728,
+    748269
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 1261,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  },
+  {
+   "a": "80004823092",
+   "a_name": "RMP-4823 / Edwards Mill Rd To Wade A Ramp WB",
+   "b": "80006142092",
+   "b_name": "RMP-6142",
+   "at": [
+    2080662,
+    749997
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [],
+   "kind": "junction point is off one of the two roads (placement or measure mismatch)",
+   "dist_a_ft": 0,
+   "dist_b_ft": 1214,
+   "interior_crossings": 0,
+   "bridges_within_250ft": []
+  }
+ ],
+ "graph_only": [
+  {
+   "node": "n184",
+   "at": [
+    2086948,
+    747959
+   ],
+   "tag": "",
+   "a": "40001664092",
+   "a_name": "SR-1664 / Blue Ridge Rd",
+   "b": "80001101092",
+   "b_name": "RMP-1101 / Wade Ave To Blue Ridge Rd Ramp",
+   "ncdot_has_pair_elsewhere": false
+  },
+  {
+   "node": "n215",
+   "at": [
+    2084296,
+    742888
+   ],
+   "tag": "",
+   "a": "30000054092",
+   "a_name": "NC-54 / Chapel Hill Rd",
+   "b": "30600054092",
+   "b_name": "NC-54 / Chapel Hill Rd",
+   "ncdot_has_pair_elsewhere": true
+  },
+  {
+   "node": "n379",
+   "at": [
+    2075290,
+    745286
+   ],
+   "tag": "",
+   "a": "40001737092",
+   "a_name": "SR-1737 / Azalea Dr",
+   "b": "40001761092",
+   "b_name": "SR-1761 / Mullens Dr",
+   "ncdot_has_pair_elsewhere": false
+  },
+  {
+   "node": "n890",
+   "at": [
+    2071912,
+    748407
+   ],
+   "tag": "",
+   "a": "40003002092",
+   "a_name": "SR-3002 / Electra Dr",
+   "b": "40003004092",
+   "b_name": "SR-3004 / Su John Rd",
+   "ncdot_has_pair_elsewhere": false
+  }
+ ]
+}

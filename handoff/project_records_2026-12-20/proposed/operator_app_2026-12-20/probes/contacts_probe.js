@@ -1,0 +1,12 @@
+const {chromium} = require("playwright"), path = require("path");
+(async () => { const b = await chromium.launch(), p = await b.newPage(); await p.route(/^https?:/, r => r.abort());
+  await p.goto("file://" + path.resolve(process.argv[2])); await p.waitForFunction(() => window.__t && window.__t.RESULT, null, {timeout: 180000});
+  const out = await p.evaluate(async w => { const t = window.__t, r = await t.placeWords(w); const o = r.found[0]; t.addIncident(Object.assign({}, o, {from: "probe"}), true);
+    await new Promise(res => { const iv = setInterval(() => { if (t.G && t.G.scen.custom && t.RESULT) { clearInterval(iv); res(); } }, 300); });
+    const G = t.G, at = new Map(); G.edges.forEach(e => [e.u, e.v].forEach(n => (at.get(n) || at.set(n, []).get(n)).push(e)));
+    const br = (G.raw.bridges || []).filter(f => f.geometry).map(f => ({p: [f.geometry.x, f.geometry.y], a: f.attributes}));
+    const L = [], seen = new Set(); G.edges.filter(e => e.rf === 1 || e.rf === 2).forEach(e => [e.u, e.v].forEach(n => { if (seen.has(n)) return; seen.add(n);
+      (at.get(n) || []).forEach(x => { if (x.rf === 1 || x.rf === 2 || ["80", "81", "82"].includes(x.c)) return; const nb = br.map(b => [Math.hypot(b.p[0] - n.p[0], b.p[1] - n.p[1]), b.a]).sort((a, b) => a[0] - b[0])[0];
+        L.push({road: x.sn + " / " + x.rn + " " + x.rid + " c" + x.c, at: n.p.map(Math.round), tag: n.tag, nb: nb ? [Math.round(nb[0]), nb[1].BRDG_NBR, nb[1].F_CARRIED, nb[1].FTR_INTRSC, nb[1].RTE_ID, nb[1].SERVICEUNDER] : null}); }); }));
+    return {pre: G.prebuilt, splits: (G.bridgeSplits || []).length, L}; }, process.argv[3]);
+  console.log(JSON.stringify(out, null, 0).replace(/\},\{/g, "},\n{")); await b.close(); })();

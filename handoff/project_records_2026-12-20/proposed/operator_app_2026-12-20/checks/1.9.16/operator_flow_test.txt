@@ -1,0 +1,21 @@
+ok   no tabs on the page
+ok   the Tools menu offers shortest routes, the router and network details
+ok   quick: opens from Tools, shows "Back to the incident", and goes back to the flow
+ok   router: opens from Tools, shows "Back to the incident", and goes back to the flow
+ok   data: opens from Tools, shows "Back to the incident", and goes back to the flow
+ok   all ten scenarios open straight on the detour: turn-by-turn from leaving the interstate to rejoining it (6, 2, 2, 9, 9, 7, 6, 8, 2, 9 steps)
+ok   scenario 1's steps: Leave I-40 eastbound by the exit ramp (I 40 Exit 287 Ramp EB) / Continue onto N Harrison Ave (SR-1652) / Turn left onto NE Maynard Rd (NC-54) / Turn left onto Chapel Hill Rd (NC-54) / Continue straight onto the ramp (Chapel Hill Rd To I 40 Ramp EB) back onto I-40 eastbound / Rejoin I-40 eastbound past the closure
+ok   no question answered from data, the review or the plan is shown in the flow (95 answered, none shown)
+ok   the flow carries no look-up summary and no answer text
+ok   Copy for the log: the steps, the open questions, the signs and the cameras
+ok   "I-40 EB MM 289": scenario 1's RouteID and LRS (6.292)
+ok   "I-440 EB near Wade Ave": scenario 4's carriageway, LRS 3.813 (device anchor 3.882)
+ok   "I-540 WB near Aviation Pkwy": scenario 9's carriageway, LRS 23.655 (device anchor 23.675)
+ok   "I-40 W exit 289": placed by the ramp NCDOT names for the exit, on the westbound carriageway
+ok   an exit with no ramp named for it is taken as its mile marker and labelled APPROXIMATE
+ok   a road met at several places offers each, with its county (Guilford, Gaston, Guilford, Guilford)
+ok   a missing direction, an unknown road and a non-interstate are said, not guessed
+ok   typed in words, the incident loads into the flow (11 Fatal crash, I-440 EB at Wade Ave (Wake), 9 steps), listed under Your incidents
+ok   the page opens next time on the operator's newest incident
+ok   no page errors
+ALL PASS

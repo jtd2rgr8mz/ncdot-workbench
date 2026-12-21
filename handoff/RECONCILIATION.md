@@ -136,4 +136,46 @@ Paths, project to repository, added by this handoff (sections 4 and 6 still hold
 | `proposed/return_route_events_2026-12-15/tests/geometry_map_place.test.js` and the folders it reads | `handoff/project_records_2026-12-17/proposed/` (same paths below it) |
 | `claude/index.md`, `claude/ncdot_route_data_ways_of_working.md`, `proposed/LEDGER.md`, `unified/README.md`, the 15 to 17 Dec folders and READMEs | `handoff/project_records_2026-12-17/` |
 
+## 8. The fourth handoff, 21 Dec 2026 (D44)
+
+The user connected this thread to the repository on 20 Dec ("We need to handoff to the Code, repo portion to get updated to this now", 7:09 PM ET, read), as section 1 provides. Between the third and fourth handoffs only the project had changed: this repository's `main` was still the merge of the third handoff (`3e27539`, run: no commit since).
+
+| Project (ledger, L101 to L124) | Repository |
+|---|---|
+| L101, L102: the project's record of the third handoff and of its merge | D43 |
+| L103, L104, L113, L115, L116, L120 to L124: workbench 1.9.8 to 1.9.17 | none (1.9.7 stood) |
+| L106, L107, L111, L113 to L116: incident log builds `b9de7fb1…`, `ef1ef61a…`, `d8984f77…`, `cbaa888e…`, `1b47b6d3…`, `b91e1c50…`, `15b4a37b…` | none (the joined build of D43 stood) |
+| L113: geometry map `293cd3d3…` | none (`f6011b41…` stood) |
+| L104, L105, L108 to L110, L112, L116: skill builds 18 Dec to 19k, and the detour-planner skill 19k and 20a | none (16b stood) |
+| L103 to L116: route-data rules 17 to 28; index rule 8 | none |
+| L117 to L119: decisions with no tool change (exits shown by wording stay hidden; junction pilot; ERM full row not adopted) | none |
+| L126 (21 Dec, after this handoff's pull request was opened): the project adopts the joined incident log `c559b3e7…` as its working copy | D44, N3 closed; the same page as here |
+
+How they were joined:
+
+- **Workbench:** only the project had changed it, so its source was taken as is; the page built here equals the project's working copy `cba5471b…` (run). Before taking it, the project's source tree (`proposed/modular_restructure_2026-11-28/`) was built in a scratch folder and gave exactly the project's two working copies (run), so no uninstalled change from another thread came with it (the third handoff had had to leave such changes out).
+- **Incident log:** the project's source was committed on top of the commit that held its L100 source (`b0df225`, branch `side/project-l124` locally) and merged into the handoff branch, so git applied only the project's changes since 17 Dec to the joined source. No source file conflicted; only the two `build.json` files did (each side's expected checksum), and they were set to this build's. The lines only this repository has (D37 and the joins of D42 and D43) are the same 71 added or removed lines against the project's source before and after the merge (run, `git diff` of `b0df225` with `main` against the project's new source with the merge). The result is `c559b3e709f5005d…`, new to both records, as `c077c23c…` and `a7f1b3d4…` were. On 21 Dec the project adopted it as its working copy (ledger L126, on the user's "Go ahead"), so the two records now hold the same incident log.
+- **Skills:** the project's packages unpacked: `skill/ncdot-traffic-incident-mapper/` replaced by build 19k (57 files, tree `c31b0b9015ae`), and the new `skill/ncdot-incident-detour-planner/` from build 20a (34 files, tree `1cf45232361e`) (run). The detour planner's ICM tables are marked `-text` in `.gitattributes`, and `CONTRIBUTING.md` names them (a check of `tests/incident_log/review_fixes.test.js` requires it).
+- **Geometry map:** the project's working copy replaces the page (`293cd3d3…`, run).
+- **Tests:** the project's new workbench tests (`question_answers`, `truck_clearance`, `shared_sign_names`, `incident_entry`, `operator_flow`, `any_route`, with `roaddata_stub.js`) go to `tests/`, their recorded NCDOT replies to `tests/fixtures/roaddata/` (the stub's three paths changed to match); the new incident log tests (`reopen_clear`, `us_route_exits`, `location_in_words`, `truck_snapshot`, `number_coded_interstate`) to `tests/incident_log/`; the changed `stored_network.test.js` to `tests/`, with its 1.9.14 expectation in `tests/fixtures/stored_network/`; `kept_lanes` and `one_record` replaced by the project's versions, which hold the page's clock at noon (both failed on any build when run between 00:00 and about 08:00 UTC); the geometry map's new test as `tests/geometry_map/number_coded.test.js`, its one data path pointed at `project_records_2026-12-17/`. The skill steps of `tests/run_all.sh` now run each skill's own self-test script. `tests/app/engines.test.mjs` expects workbench 1.9.17. The project's other test files changed only in comments and paths since 17 Dec (or, for `cleanup.test.js`, are older than this repository's D37 version), so the repository's versions were kept; so was `tests/incident_log/ncdot_stub.js`, which the D37 test uses: it cannot evaluate the log's new truck queries and prints "bad where" for each (run), so in that test the truck list is presumably reported as not retrieved (inferred); the test's checks do not touch the truck list and pass (run).
+- **Scripts:** the project's `make_prebuilt_embed.py`, `prebuild_graph.js`, `make_mm_signs.py` and `make_route_refs.py` are copied to `scripts/`.
+- **Records:** `project_records_2026-12-20/` (its README lists every file; `SHA256SUMS`, run against the project). No file there has a carriage return, so it needs no `-text` line. `project_records/`, `_2026-12-15/` and `_2026-12-17/` stay as they were.
+- **Not taken:** the project's `tool_versions/` (earlier builds), the skill packages and their build sources, and the project's standalone source zip (`downloads/ncdot-detour-workbench-and-incident-log.zip`, building `cba5471b…` and `15b4a37b…`): this repository replaces it (section 4).
+- **The operator app** (`app/`) was not changed: it loads the workbench's logic files up to `12_incident_plan` and runs with 1.9.17's versions of them (its four tests pass, run). It does not have the workbench's new operator flow (`OPEN_ITEMS.md` N24).
+
+Paths, project to repository, added by this handoff (sections 4, 6 and 7 still hold for the rest):
+
+| Project path (under `knowledge/`) | Here |
+|---|---|
+| `proposed/modular_restructure_2026-11-28/workbench/data/{prebuilt_graph.b64,reviewed_questions.json,mm_signs.json,route_refs.json}` and their `*_output.txt` | `workbench/data/` |
+| `proposed/modular_restructure_2026-11-28/scripts/{make_prebuilt_embed.py,prebuild_graph.js,make_mm_signs.py,make_route_refs.py}` | `scripts/` |
+| `proposed/modular_restructure_2026-11-28/tests/{question_answers,truck_clearance,shared_sign_names,incident_entry,operator_flow,any_route}.test.js`, `roaddata_stub.js` | `tests/` |
+| `proposed/modular_restructure_2026-11-28/tests/{reopen_clear,us_route_exits,location_in_words,truck_snapshot,number_coded_interstate}.test.js` | `tests/incident_log/` |
+| `proposed/modular_restructure_2026-11-28/tests/inputs/{roaddata_questions_2026-12-17,clearance_ncdot_pims_2026-12-20,truck_questions_2026-12-18}.json` | `tests/fixtures/roaddata/` |
+| `proposed/modular_restructure_2026-11-28/tests/inputs/stored_network_expect_1.9.14.json` | `tests/fixtures/stored_network/` |
+| `proposed/apps_live_run_faults_2026-12-19/tests/geometry_map_number_coded.test.js` | `tests/geometry_map/number_coded.test.js` (one path changed); also unchanged in `project_records_2026-12-20/` |
+| `proposed/skill_code_first_2026-12-19/for_install/ncdot-traffic-incident-mapper_build_2026-12-19k.skill` (unpacked) | `skill/ncdot-traffic-incident-mapper/` |
+| `proposed/skill_clearance_2026-12-20/for_install/ncdot-incident-detour-planner_build_2026-12-20a.skill` (unpacked) | `skill/ncdot-incident-detour-planner/` |
+| `claude/index.md`, `claude/ncdot_route_data_ways_of_working.md`, `proposed/LEDGER.md`, the 17 to 20 Dec folders and READMEs | `handoff/project_records_2026-12-20/` |
+
 After this handoff the repository is read-only context again until the user connects a thread or session to it (section 1).

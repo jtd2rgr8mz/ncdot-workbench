@@ -11,11 +11,17 @@
 //  Since 1.9.7 (15 Dec 2026, L88) step 2 compares with 1.9.7's own results on the stored input (<expect>), because the
 //  ramp-crossing rule changes junctions in every scenario; how they differ from 1.9.4's, and the imagery checks of every
 //  course that went away, are in proposed/claude_review_2026-12-15/. Without <expect>, step 2 compares with 1.9.4 as before.
-// Usage: node stored_network.test.js <workbench page> <check4_inputs.json.gz> <check4_graphs_out.json> [<expect>]
+//  Since 1.9.14 (20 Dec 2026, L121) a stored box takes its junctions from the prebuilt graph, so its junction, bridge-split
+//  and ramp-crossing counts (and the search's partial-route count) are 1.9.14's own (<expect> = stored_network_expect_1.9.14.json),
+//  and <routes expect> (stored_network_expect_1.9.7.json) checks that the courses, quick routes and window are still 1.9.7's.
+// Usage: node stored_network.test.js <workbench page> <check4_inputs.json.gz> <check4_graphs_out.json> [<expect> [<routes expect>]]
 const {chromium} = require("playwright"), fs = require("fs"), zlib = require("zlib"), path = require("path");
-const [page_, inputs_, graphs_, expect_] = process.argv.slice(2);
+const [page_, inputs_, graphs_, expect_, routes_] = process.argv.slice(2);
 const runs = JSON.parse(zlib.gunzipSync(fs.readFileSync(inputs_))), ref = JSON.parse(fs.readFileSync(graphs_, "utf8")).runs;
-const EXP = expect_ ? JSON.parse(fs.readFileSync(expect_, "utf8")).runs : null, VS = EXP ? "1.9.7 on the stored input" : "1.9.4 on live";
+const ver = f => (f.match(/(\d+\.\d+\.\d+)\.json$/) || [, "1.9.7"])[1];
+const EXP = expect_ ? JSON.parse(fs.readFileSync(expect_, "utf8")).runs : null, VS = EXP ? ver(expect_) + " on the stored input" : "1.9.4 on live";
+const ROUTES = routes_ ? JSON.parse(fs.readFileSync(routes_, "utf8")).runs : null, RV = routes_ ? ver(routes_) : "";
+const routeOf = o => JSON.stringify({cw: o.cw, courses: o.courses, limit: o.limit, quick: o.quick});
 const canon = f => JSON.stringify(Object.keys(f.attributes).sort().map(k => [k, f.attributes[k]])) + JSON.stringify(f.geometry);
 const KNOWN_LIVE = {"5_15840": ["segs", "devs"], "5_31680": ["devs"], "6_31680": ["devs"]};   // check 4's own findings
 (async () => {
@@ -44,6 +50,7 @@ const KNOWN_LIVE = {"5_15840": ["segs", "devs"], "5_31680": ["devs"], "6_31680":
     ok(JSON.stringify(vsLive) === JSON.stringify(want), `${key}: against live 15 Dec 05:00 UTC, differs only where check 4 found NCDOT changes (${vsLive.join(", ") || "none"})`);
     const r = EXP ? EXP[key] : ref[key].live, s = got.res, drop = o => Object.assign({}, o, {nodes: 0, edges: 0});
     const same = JSON.stringify(key === "5_15840" ? drop(s) : s) === JSON.stringify(key === "5_15840" ? drop(r) : r);
+    if (ROUTES) ok(routeOf(got.res) === routeOf(ROUTES[key]), `${key}: courses, quick routes and window = ${RV} on the stored input`);
     ok(same, `${key}: courses, routes and window = ${VS} (${s.courses.length} courses; quick ${s.quick.normal}/${s.quick.primary && s.quick.primary.mi}/${s.quick.alternate && s.quick.alternate.mi})` + (key === "5_15840" ? `; junctions/edges ${s.nodes}/${s.edges} vs live ${r.nodes}/${r.edges}` : ""));
   }
   ok(errs.length === 0, "no page errors" + (errs.length ? ": " + errs.join(" | ") : ""));

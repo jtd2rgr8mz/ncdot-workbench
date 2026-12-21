@@ -35,8 +35,30 @@ function sameClosure(a,b){   /* two lane entries' patches describe the same clos
   var ca=c.affecting||"primary", da=d.affecting||dd.affecting;
   return ca===da||(travel(ca)&&travel(da))||(ca==="primary"&&da==="shoulder"&&dd.closed===0);
 }
+/* 19 Dec, Austin: "the redundant first entry of road lane selection still persists". Lane counts typed in the line and
+   the diagram drawn a minute or two later for that same closure are one closure, not two states: the diagram only says
+   which lanes. So a counts-only lanes entry is joined with the next lanes entry when that one is a diagram of the same
+   closure and nothing reopened or cleared between them. Only counts that close a travel lane are joined. The joined entry keeps the earlier time (when the closure was
+   first logged) and takes the diagram's detail; a diagram that shows a different count is a real change and stays apart. */
+var lastJoins=[];   /* the joins of the last call, for the bar; kept off the record */
+function joinCountsWithDiagram(inc,evs,gone){
+  var joined=[];
+  evs.forEach(function(a,i){
+    if(a.type!=="lanes"||gone.indexOf(a)>=0||!countsOnly(a.patch||{})||!closesTravel(a.patch.affecting,a.patch.lanesClosed))return;   /* "0 closed" is no closure: a shoulder drawn after it is a change */
+    for(var j=i+1;j<evs.length;j++){
+      var b=evs[j]; if(gone.indexOf(b)>=0)continue;
+      if(b.type==="reopened"||b.type==="cleared")return;
+      if(b.type!=="lanes")continue;
+      if(countsOnly(b.patch||{})||!sameClosure(a.patch,b.patch))return;
+      a.patch=JSON.parse(JSON.stringify(b.patch)); a.text=joinText(a.text,b.text); if(b.logged>a.logged)a.logged=b.logged;
+      gone.push(b); joined.push({from:b.at,to:a.at}); return;
+    }
+  });
+  lastJoins=joined;
+}
 function mergeDuplicates(inc){
   var evs=sortedEvents(inc), gone=[];
+  joinCountsWithDiagram(inc,evs,gone);
   evs.forEach(function(a,i){
     if(gone.indexOf(a)>=0)return;
     for(var j=i+1;j<evs.length&&evs[j].at===a.at;j++){

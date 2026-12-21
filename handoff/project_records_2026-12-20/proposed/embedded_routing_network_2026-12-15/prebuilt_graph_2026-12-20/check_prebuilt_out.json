@@ -1,0 +1,297 @@
+{
+ "prebuilt": {
+  "version": "1.9.13",
+  "built": "2026-12-20T12:53:27.215Z"
+ },
+ "runs": {
+  "1_15840": {
+   "pieces": 1308,
+   "unmatched": 0,
+   "junctions": 1087,
+   "agree": 1087,
+   "differ": 0,
+   "bad": []
+  },
+  "1_31680": {
+   "pieces": 5499,
+   "unmatched": 0,
+   "junctions": 4659,
+   "agree": 4659,
+   "differ": 0,
+   "bad": []
+  },
+  "2_15840": {
+   "pieces": 807,
+   "unmatched": 0,
+   "junctions": 682,
+   "agree": 682,
+   "differ": 0,
+   "bad": []
+  },
+  "2_31680": {
+   "pieces": 2507,
+   "unmatched": 0,
+   "junctions": 2090,
+   "agree": 2090,
+   "differ": 0,
+   "bad": []
+  },
+  "3_15840": {
+   "pieces": 1168,
+   "unmatched": 0,
+   "junctions": 1027,
+   "agree": 1027,
+   "differ": 0,
+   "bad": []
+  },
+  "3_31680": {
+   "pieces": 3504,
+   "unmatched": 0,
+   "junctions": 2924,
+   "agree": 2924,
+   "differ": 0,
+   "bad": []
+  },
+  "4_15840": {
+   "pieces": 1525,
+   "unmatched": 0,
+   "junctions": 1292,
+   "agree": 1290,
+   "differ": 2,
+   "bad": [
+    {
+     "at": [
+      2074624,
+      739036
+     ],
+     "tag": "",
+     "ends": 2,
+     "prebuiltJunctions": 2,
+     "prebuiltEnds": [
+      1,
+      1
+     ],
+     "nearBoxEdgeFt": 366,
+     "roads": [
+      "I 40 WB",
+      "Western Blvd"
+     ]
+    },
+    {
+     "at": [
+      2075018,
+      742315
+     ],
+     "tag": "",
+     "ends": 4,
+     "prebuiltJunctions": 2,
+     "prebuiltEnds": [
+      2,
+      2
+     ],
+     "nearBoxEdgeFt": 28,
+     "roads": [
+      "I 40 WB",
+      "Hillsborough St",
+      "E Chatham St"
+     ]
+    }
+   ]
+  },
+  "4_31680": {
+   "pieces": 4825,
+   "unmatched": 0,
+   "junctions": 4083,
+   "agree": 4083,
+   "differ": 0,
+   "bad": []
+  },
+  "5_15840": {
+   "pieces": 1495,
+   "unmatched": 0,
+   "junctions": 1273,
+   "agree": 1273,
+   "differ": 0,
+   "bad": []
+  },
+  "5_31680": {
+   "pieces": 5708,
+   "unmatched": 0,
+   "junctions": 4709,
+   "agree": 4709,
+   "differ": 0,
+   "bad": []
+  },
+  "6_15840": {
+   "pieces": 1009,
+   "unmatched": 0,
+   "junctions": 886,
+   "agree": 886,
+   "differ": 0,
+   "bad": []
+  },
+  "6_31680": {
+   "pieces": 3463,
+   "unmatched": 0,
+   "junctions": 2934,
+   "agree": 2934,
+   "differ": 0,
+   "bad": []
+  },
+  "7_15840": {
+   "pieces": 534,
+   "unmatched": 0,
+   "junctions": 462,
+   "agree": 462,
+   "differ": 0,
+   "bad": []
+  },
+  "7_31680": {
+   "pieces": 1788,
+   "unmatched": 0,
+   "junctions": 1521,
+   "agree": 1521,
+   "differ": 0,
+   "bad": []
+  },
+  "8_15840": {
+   "pieces": 1270,
+   "unmatched": 0,
+   "junctions": 1080,
+   "agree": 1080,
+   "differ": 0,
+   "bad": []
+  },
+  "8_31680": {
+   "pieces": 4744,
+   "unmatched": 0,
+   "junctions": 4075,
+   "agree": 4074,
+   "differ": 1,
+   "bad": [
+    {
+     "at": [
+      2127990,
+      686381
+     ],
+     "tag": "",
+     "ends": 2,
+     "prebuiltJunctions": 2,
+     "prebuiltEnds": [
+      1,
+      1
+     ],
+     "nearBoxEdgeFt": 318,
+     "roads": [
+      "I 42 E",
+      "RMP-7333"
+     ]
+    }
+   ]
+  },
+  "9_15840": {
+   "pieces": 1417,
+   "unmatched": 0,
+   "junctions": 1160,
+   "agree": 1160,
+   "differ": 0,
+   "bad": []
+  },
+  "9_31680": {
+   "pieces": 5001,
+   "unmatched": 0,
+   "junctions": 4074,
+   "agree": 4072,
+   "differ": 2,
+   "bad": [
+    {
+     "at": [
+      2033094,
+      794778
+     ],
+     "tag": "",
+     "ends": 5,
+     "prebuiltJunctions": 1,
+     "prebuiltEnds": [
+      8
+     ],
+     "nearBoxEdgeFt": 9658,
+     "roads": [
+      "NC 55 Hwy",
+      "E Cornwallis Rd"
+     ]
+    },
+    {
+     "at": [
+      2033097,
+      794772
+     ],
+     "tag": "",
+     "ends": 3,
+     "prebuiltJunctions": 1,
+     "prebuiltEnds": [
+      8
+     ],
+     "nearBoxEdgeFt": 9661,
+     "roads": [
+      "E Cornwallis Rd"
+     ]
+    }
+   ]
+  },
+  "10_15840": {
+   "pieces": 1525,
+   "unmatched": 0,
+   "junctions": 1263,
+   "agree": 1263,
+   "differ": 0,
+   "bad": []
+  },
+  "10_31680": {
+   "pieces": 4483,
+   "unmatched": 0,
+   "junctions": 3777,
+   "agree": 3775,
+   "differ": 2,
+   "bad": [
+    {
+     "at": [
+      1781790,
+      813382
+     ],
+     "tag": "",
+     "ends": 2,
+     "prebuiltJunctions": 2,
+     "prebuiltEnds": [
+      1,
+      1
+     ],
+     "nearBoxEdgeFt": 324,
+     "roads": [
+      "US Highway 421",
+      "Neelley Rd"
+     ]
+    },
+    {
+     "at": [
+      1781865,
+      824287
+     ],
+     "tag": "",
+     "ends": 2,
+     "prebuiltJunctions": 2,
+     "prebuiltEnds": [
+      1,
+      1
+     ],
+     "nearBoxEdgeFt": 399,
+     "roads": [
+      "I-85 S",
+      "Wiley Lewis Rd"
+     ]
+    }
+   ]
+  }
+ },
+ "pageErrors": []
+}

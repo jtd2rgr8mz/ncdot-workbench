@@ -1,0 +1,7456 @@
+{
+ "version": "1.9.12",
+ "key": "1_15840",
+ "ncdot_rows": 4497,
+ "ncdot_taken": "2026-12-20T03:08:46.991Z",
+ "junction_groups": 2107,
+ "unplaced_on_store": 932,
+ "pairs_with_road_outside_input": 538,
+ "matched": 597,
+ "missing_in_graph": [
+  {
+   "a": "10000040092",
+   "a_name": "I-40 / I 40 EB",
+   "b": "30000054092",
+   "b_name": "NC-54 / Chapel Hill Rd",
+   "at": [
+    2075472,
+    743372
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910348"
+   ]
+  },
+  {
+   "a": "10000040092",
+   "a_name": "I-40 / I 40 EB",
+   "b": "30000054092",
+   "b_name": "NC-54 / Chapel Hill Rd",
+   "at": [
+    2075472,
+    743372
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910348"
+   ]
+  },
+  {
+   "a": "10000040092",
+   "a_name": "I-40 / I 40 EB",
+   "b": "30600054092",
+   "b_name": "NC-54 / Chapel Hill Rd",
+   "at": [
+    2075494,
+    743412
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910348"
+   ]
+  },
+  {
+   "a": "10000040092",
+   "a_name": "I-40 / I 40 EB",
+   "b": "30600054092",
+   "b_name": "NC-54 / Chapel Hill Rd",
+   "at": [
+    2075494,
+    743412
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910348"
+   ]
+  },
+  {
+   "a": "10000040092",
+   "a_name": "I-40 / I 40 EB",
+   "b": "40001497092",
+   "b_name": "SR-1497 / Western Blvd",
+   "at": [
+    2074506,
+    739009
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910580"
+   ]
+  },
+  {
+   "a": "10000040092",
+   "a_name": "I-40 / I 40 EB",
+   "b": "40001497092",
+   "b_name": "SR-1497 / Western Blvd",
+   "at": [
+    2074506,
+    739009
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910580"
+   ]
+  },
+  {
+   "a": "10000040092",
+   "a_name": "I-40 / I 40 EB",
+   "b": "40001652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2070016,
+    757710
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910138"
+   ]
+  },
+  {
+   "a": "10000040092",
+   "a_name": "I-40 / I 40 EB",
+   "b": "40001655092",
+   "b_name": "SR-1655 / Trinity Rd",
+   "at": [
+    2076190,
+    753505
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910142"
+   ]
+  },
+  {
+   "a": "10000040092",
+   "a_name": "I-40 / I 40 EB",
+   "b": "40001655092",
+   "b_name": "SR-1655 / Trinity Rd",
+   "at": [
+    2076190,
+    753505
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910142"
+   ]
+  },
+  {
+   "a": "10000040092",
+   "a_name": "I-40 / I 40 EB",
+   "b": "40001656092",
+   "b_name": "SR-1656 / Trinity Rd",
+   "at": [
+    2077114,
+    748406
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910570"
+   ]
+  },
+  {
+   "a": "10000040092",
+   "a_name": "I-40 / I 40 EB",
+   "b": "40001656092",
+   "b_name": "SR-1656 / Trinity Rd",
+   "at": [
+    2077114,
+    748406
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910570"
+   ]
+  },
+  {
+   "a": "10000040092",
+   "a_name": "I-40 / I 40 EB",
+   "b": "40005808092",
+   "b_name": "SR-5808",
+   "at": [
+    2074886,
+    742344
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910557"
+   ]
+  },
+  {
+   "a": "10000040092",
+   "a_name": "I-40 / I 40 EB",
+   "b": "40401002092",
+   "b_name": "SR-1002 / Aviation Pkwy",
+   "at": [
+    2059680,
+    764416
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "10000040092",
+   "a_name": "I-40 / I 40 EB",
+   "b": "40401497092",
+   "b_name": "SR-1497 / Cary Towne Blvd",
+   "at": [
+    2074496,
+    739034
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910580"
+   ]
+  },
+  {
+   "a": "10000040092",
+   "a_name": "I-40 / I 40 EB",
+   "b": "40401497092",
+   "b_name": "SR-1497 / Cary Towne Blvd",
+   "at": [
+    2074496,
+    739034
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910580"
+   ]
+  },
+  {
+   "a": "10000040092",
+   "a_name": "I-40 / I 40 EB",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2070016,
+    757710
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [
+    "#bridge910138"
+   ]
+  },
+  {
+   "a": "10000040092",
+   "a_name": "I-40 / I 40 EB",
+   "b": "40401728092",
+   "b_name": "SR-1728 / Wade Ave",
+   "at": [
+    2077452,
+    751944
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910553"
+   ]
+  },
+  {
+   "a": "10000040092",
+   "a_name": "I-40 / I 40 EB",
+   "b": "40401728092",
+   "b_name": "SR-1728 / Wade Ave",
+   "at": [
+    2077452,
+    751944
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910553"
+   ]
+  },
+  {
+   "a": "10000040092",
+   "a_name": "I-40 / I 40 EB",
+   "b": "40405808092",
+   "b_name": "SR-5808 / Western Blvd",
+   "at": [
+    2074886,
+    742344
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [
+    "#bridge910557"
+   ]
+  },
+  {
+   "a": "10000040092",
+   "a_name": "I-40 / I 40 EB",
+   "b": "80001106092",
+   "b_name": "RMP-1106 / Wade Ave To I 40 Ramp EB",
+   "at": [
+    2077368,
+    752163
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#x80001106092"
+   ]
+  },
+  {
+   "a": "10000040092",
+   "a_name": "I-40 / I 40 EB",
+   "b": "80001106092",
+   "b_name": "RMP-1106 / Wade Ave To I 40 Ramp EB",
+   "at": [
+    2077368,
+    752163
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#x80001106092"
+   ]
+  },
+  {
+   "a": "10000040092",
+   "a_name": "I-40 / I 40 EB",
+   "b": "80001111092",
+   "b_name": "RMP-1111 / Chapel Hill Rd To I 40 Ramp EB",
+   "at": [
+    2075494,
+    743412
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910348"
+   ]
+  },
+  {
+   "a": "10000040092",
+   "a_name": "I-40 / I 40 EB",
+   "b": "80001111092",
+   "b_name": "RMP-1111 / Chapel Hill Rd To I 40 Ramp EB",
+   "at": [
+    2075494,
+    743412
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910348"
+   ]
+  },
+  {
+   "a": "10000040092",
+   "a_name": "I-40 / I 40 EB",
+   "b": "80001222092",
+   "b_name": "RMP-1222",
+   "at": [
+    2069026,
+    758275
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "10000040092",
+   "a_name": "I-40 / I 40 EB",
+   "b": "80004813092",
+   "b_name": "RMP-4813 / I 40 Exit 291 Ramp EB",
+   "at": [
+    2074301,
+    740555
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "10000040092",
+   "a_name": "I-40 / I 40 EB",
+   "b": "80004814092",
+   "b_name": "RMP-4814 / Cary Towne Blvd To I 40 Ramp EB",
+   "at": [
+    2075154,
+    737762
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "10000440092",
+   "a_name": "I-440 / I 440 EB",
+   "b": "30000054092",
+   "b_name": "NC-54 / Chapel Hill Rd",
+   "at": [
+    2090506,
+    744587
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910223"
+   ]
+  },
+  {
+   "a": "10000440092",
+   "a_name": "I-440 / I 440 EB",
+   "b": "30600054092",
+   "b_name": "NC-54 / Chapel Hill Rd",
+   "at": [
+    2090520,
+    744634
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910223"
+   ]
+  },
+  {
+   "a": "10000440092",
+   "a_name": "I-440 / I 440 EB",
+   "b": "40001012092",
+   "b_name": "SR-1012 / Western Blvd",
+   "at": [
+    2088975,
+    740359
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910210"
+   ]
+  },
+  {
+   "a": "10000440092",
+   "a_name": "I-440 / I 440 EB",
+   "b": "40001728092",
+   "b_name": "SR-1728 / Wade Ave",
+   "at": [
+    2090841,
+    747625
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910238"
+   ]
+  },
+  {
+   "a": "10000440092",
+   "a_name": "I-440 / I 440 EB",
+   "b": "40003007092",
+   "b_name": "SR-3007 / Hillsborough St",
+   "at": [
+    2090506,
+    744587
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910223"
+   ]
+  },
+  {
+   "a": "10000440092",
+   "a_name": "I-440 / I 440 EB",
+   "b": "40401012092",
+   "b_name": "SR-1012 / Western Blvd",
+   "at": [
+    2088999,
+    740388
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910210"
+   ]
+  },
+  {
+   "a": "10000440092",
+   "a_name": "I-440 / I 440 EB",
+   "b": "40401728092",
+   "b_name": "SR-1728 / Wade Ave",
+   "at": [
+    2090844,
+    747549
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910238"
+   ]
+  },
+  {
+   "a": "10000440092",
+   "a_name": "I-440 / I 440 EB",
+   "b": "40403007092",
+   "b_name": "SR-3007 / Hillsborough St",
+   "at": [
+    2090520,
+    744634
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910223"
+   ]
+  },
+  {
+   "a": "10000440092",
+   "a_name": "I-440 / I 440 EB",
+   "b": "80000779092",
+   "b_name": "RMP-779 / Western Blvd To I 440 Ramp WB",
+   "at": [
+    2089293,
+    740796
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#x80000779092"
+   ]
+  },
+  {
+   "a": "10000440092",
+   "a_name": "I-440 / I 440 EB",
+   "b": "80000791092",
+   "b_name": "RMP-791",
+   "at": [
+    2090573,
+    744844
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "10000440092",
+   "a_name": "I-440 / I 440 EB",
+   "b": "80000793092",
+   "b_name": "RMP-793 / Hillsborough St To I 440 Ramp EB",
+   "at": [
+    2090771,
+    745644
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "10000440092",
+   "a_name": "I-440 / I 440 EB",
+   "b": "80000905092",
+   "b_name": "RMP-905 / Wade Ave To I 440 Ramp EB",
+   "at": [
+    2090844,
+    747549
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910238"
+   ]
+  },
+  {
+   "a": "10600040092",
+   "a_name": "I-40 / I 40 WB",
+   "b": "30000054092",
+   "b_name": "NC-54 / Chapel Hill Rd",
+   "at": [
+    2075587,
+    743313
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910348"
+   ]
+  },
+  {
+   "a": "10600040092",
+   "a_name": "I-40 / I 40 WB",
+   "b": "30000054092",
+   "b_name": "NC-54 / Chapel Hill Rd",
+   "at": [
+    2075587,
+    743313
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910348"
+   ]
+  },
+  {
+   "a": "10600040092",
+   "a_name": "I-40 / I 40 WB",
+   "b": "30600054092",
+   "b_name": "NC-54 / Chapel Hill Rd",
+   "at": [
+    2075606,
+    743351
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910348"
+   ]
+  },
+  {
+   "a": "10600040092",
+   "a_name": "I-40 / I 40 WB",
+   "b": "30600054092",
+   "b_name": "NC-54 / Chapel Hill Rd",
+   "at": [
+    2075606,
+    743351
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910348"
+   ]
+  },
+  {
+   "a": "10600040092",
+   "a_name": "I-40 / I 40 WB",
+   "b": "40001497092",
+   "b_name": "SR-1497 / Western Blvd",
+   "at": [
+    2074624,
+    739036
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910580"
+   ]
+  },
+  {
+   "a": "10600040092",
+   "a_name": "I-40 / I 40 WB",
+   "b": "40001497092",
+   "b_name": "SR-1497 / Western Blvd",
+   "at": [
+    2074624,
+    739036
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910580"
+   ]
+  },
+  {
+   "a": "10600040092",
+   "a_name": "I-40 / I 40 WB",
+   "b": "40001652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2070093,
+    757745
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910138"
+   ]
+  },
+  {
+   "a": "10600040092",
+   "a_name": "I-40 / I 40 WB",
+   "b": "40001655092",
+   "b_name": "SR-1655 / Trinity Rd",
+   "at": [
+    2076248,
+    753586
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910142"
+   ]
+  },
+  {
+   "a": "10600040092",
+   "a_name": "I-40 / I 40 WB",
+   "b": "40001655092",
+   "b_name": "SR-1655 / Trinity Rd",
+   "at": [
+    2076248,
+    753586
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910142"
+   ]
+  },
+  {
+   "a": "10600040092",
+   "a_name": "I-40 / I 40 WB",
+   "b": "40001656092",
+   "b_name": "SR-1656 / Trinity Rd",
+   "at": [
+    2077227,
+    748361
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910570"
+   ]
+  },
+  {
+   "a": "10600040092",
+   "a_name": "I-40 / I 40 WB",
+   "b": "40001656092",
+   "b_name": "SR-1656 / Trinity Rd",
+   "at": [
+    2077227,
+    748361
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910570"
+   ]
+  },
+  {
+   "a": "10600040092",
+   "a_name": "I-40 / I 40 WB",
+   "b": "40005808092",
+   "b_name": "SR-5808",
+   "at": [
+    2075018,
+    742315
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910557"
+   ]
+  },
+  {
+   "a": "10600040092",
+   "a_name": "I-40 / I 40 WB",
+   "b": "40401497092",
+   "b_name": "SR-1497 / Cary Towne Blvd",
+   "at": [
+    2074617,
+    739062
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910580"
+   ]
+  },
+  {
+   "a": "10600040092",
+   "a_name": "I-40 / I 40 WB",
+   "b": "40401497092",
+   "b_name": "SR-1497 / Cary Towne Blvd",
+   "at": [
+    2074617,
+    739062
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910580"
+   ]
+  },
+  {
+   "a": "10600040092",
+   "a_name": "I-40 / I 40 WB",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2070093,
+    757745
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [
+    "#bridge910138"
+   ]
+  },
+  {
+   "a": "10600040092",
+   "a_name": "I-40 / I 40 WB",
+   "b": "40401728092",
+   "b_name": "SR-1728 / Wade Ave",
+   "at": [
+    2077628,
+    751831
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910554"
+   ]
+  },
+  {
+   "a": "10600040092",
+   "a_name": "I-40 / I 40 WB",
+   "b": "40401728092",
+   "b_name": "SR-1728 / Wade Ave",
+   "at": [
+    2077628,
+    751831
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910554"
+   ]
+  },
+  {
+   "a": "10600040092",
+   "a_name": "I-40 / I 40 WB",
+   "b": "40405808092",
+   "b_name": "SR-5808 / Western Blvd",
+   "at": [
+    2075018,
+    742315
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [
+    "#bridge910557"
+   ]
+  },
+  {
+   "a": "10600040092",
+   "a_name": "I-40 / I 40 WB",
+   "b": "80001106092",
+   "b_name": "RMP-1106 / Wade Ave To I 40 Ramp EB",
+   "at": [
+    2077437,
+    752323
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#x80001106092"
+   ]
+  },
+  {
+   "a": "10600040092",
+   "a_name": "I-40 / I 40 WB",
+   "b": "80001106092",
+   "b_name": "RMP-1106 / Wade Ave To I 40 Ramp EB",
+   "at": [
+    2077437,
+    752323
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#x80001106092"
+   ]
+  },
+  {
+   "a": "10600040092",
+   "a_name": "I-40 / I 40 WB",
+   "b": "80004810092",
+   "b_name": "RMP-4810 / I 40 Exit 291 Ramp WB",
+   "at": [
+    2074590,
+    739139
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "10600440092",
+   "a_name": "I-440 / I 440 WB",
+   "b": "30000054092",
+   "b_name": "NC-54 / Chapel Hill Rd",
+   "at": [
+    2090467,
+    744595
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910223"
+   ]
+  },
+  {
+   "a": "10600440092",
+   "a_name": "I-440 / I 440 WB",
+   "b": "30600054092",
+   "b_name": "NC-54 / Chapel Hill Rd",
+   "at": [
+    2090483,
+    744642
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910223"
+   ]
+  },
+  {
+   "a": "10600440092",
+   "a_name": "I-440 / I 440 WB",
+   "b": "40001012092",
+   "b_name": "SR-1012 / Western Blvd",
+   "at": [
+    2088851,
+    740404
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910210"
+   ]
+  },
+  {
+   "a": "10600440092",
+   "a_name": "I-440 / I 440 WB",
+   "b": "40001728092",
+   "b_name": "SR-1728 / Wade Ave",
+   "at": [
+    2090776,
+    747642
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910238"
+   ]
+  },
+  {
+   "a": "10600440092",
+   "a_name": "I-440 / I 440 WB",
+   "b": "40401012092",
+   "b_name": "SR-1012 / Western Blvd",
+   "at": [
+    2088870,
+    740435
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910210"
+   ]
+  },
+  {
+   "a": "10600440092",
+   "a_name": "I-440 / I 440 WB",
+   "b": "40401728092",
+   "b_name": "SR-1728 / Wade Ave",
+   "at": [
+    2090780,
+    747561
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910238"
+   ]
+  },
+  {
+   "a": "10600440092",
+   "a_name": "I-440 / I 440 WB",
+   "b": "80000787092",
+   "b_name": "RMP-787 / I 440 Exit 3 Ramp WB",
+   "at": [
+    2090699,
+    745481
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "10600440092",
+   "a_name": "I-440 / I 440 WB",
+   "b": "80000789092",
+   "b_name": "RMP-789",
+   "at": [
+    2090544,
+    744854
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "10600440092",
+   "a_name": "I-440 / I 440 WB",
+   "b": "80000799092",
+   "b_name": "RMP-799 / Wade Ave To I 440 Ramp WB",
+   "at": [
+    2090776,
+    747642
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910238"
+   ]
+  },
+  {
+   "a": "20600070092",
+   "a_name": "US-70 / Glenwood Ave",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2085379,
+    769047
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "30000054092",
+   "a_name": "NC-54 / Chapel Hill Rd",
+   "b": "30600054092",
+   "b_name": "NC-54 / Chapel Hill Rd",
+   "at": [
+    2060480,
+    745701
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "30000054092",
+   "a_name": "NC-54 / Chapel Hill Rd",
+   "b": "30600054092",
+   "b_name": "NC-54 / Chapel Hill Rd",
+   "at": [
+    2072252,
+    744898
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "30000054092",
+   "a_name": "NC-54 / Chapel Hill Rd",
+   "b": "30600054092",
+   "b_name": "NC-54 / Chapel Hill Rd",
+   "at": [
+    2073886,
+    744267
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "30000054092",
+   "a_name": "NC-54 / Chapel Hill Rd",
+   "b": "30600054092",
+   "b_name": "NC-54 / Chapel Hill Rd",
+   "at": [
+    2074300,
+    744041
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "30000054092",
+   "a_name": "NC-54 / Chapel Hill Rd",
+   "b": "30600054092",
+   "b_name": "NC-54 / Chapel Hill Rd",
+   "at": [
+    2074537,
+    743911
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "30000054092",
+   "a_name": "NC-54 / Chapel Hill Rd",
+   "b": "30600054092",
+   "b_name": "NC-54 / Chapel Hill Rd",
+   "at": [
+    2078679,
+    742541
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "30000054092",
+   "a_name": "NC-54 / Chapel Hill Rd",
+   "b": "30600054092",
+   "b_name": "NC-54 / Chapel Hill Rd",
+   "at": [
+    2079521,
+    742473
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "30000054092",
+   "a_name": "NC-54 / Chapel Hill Rd",
+   "b": "30600054092",
+   "b_name": "NC-54 / Chapel Hill Rd",
+   "at": [
+    2080066,
+    742418
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "30000054092",
+   "a_name": "NC-54 / Chapel Hill Rd",
+   "b": "30600054092",
+   "b_name": "NC-54 / Chapel Hill Rd",
+   "at": [
+    2084457,
+    742947
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "30000054092",
+   "a_name": "NC-54 / Chapel Hill Rd",
+   "b": "30600054092",
+   "b_name": "NC-54 / Chapel Hill Rd",
+   "at": [
+    2084642,
+    743016
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "30000054092",
+   "a_name": "NC-54 / Chapel Hill Rd",
+   "b": "30600054092",
+   "b_name": "NC-54 / Chapel Hill Rd",
+   "at": [
+    2085074,
+    743173
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "30000054092",
+   "a_name": "NC-54 / Chapel Hill Rd",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2064361,
+    747094
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "30000054092",
+   "a_name": "NC-54 / Chapel Hill Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2087108,
+    744217
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "30000054092",
+   "a_name": "NC-54 / Chapel Hill Rd",
+   "b": "40405808092",
+   "b_name": "SR-5808 / Western Blvd",
+   "at": [
+    2084019,
+    742687
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "30000054092",
+   "a_name": "NC-54 / Chapel Hill Rd",
+   "b": "80001108092",
+   "b_name": "RMP-1108 / Chapel Hill Rd To I 40 Ramp WB",
+   "at": [
+    2075587,
+    743313
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910348"
+   ]
+  },
+  {
+   "a": "30000054092",
+   "a_name": "NC-54 / Chapel Hill Rd",
+   "b": "80001108092",
+   "b_name": "RMP-1108 / Chapel Hill Rd To I 40 Ramp WB",
+   "at": [
+    2075587,
+    743313
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910348"
+   ]
+  },
+  {
+   "a": "30600054092",
+   "a_name": "NC-54 / Chapel Hill Rd",
+   "b": "40001342092",
+   "b_name": "SR-1342 / Powell Dr",
+   "at": [
+    2084457,
+    742947
+   ],
+   "a_node_near": false,
+   "b_node_near": true,
+   "tags_near": []
+  },
+  {
+   "a": "30600054092",
+   "a_name": "NC-54 / Chapel Hill Rd",
+   "b": "40001653092",
+   "b_name": "SR-1653 / Evans Rd",
+   "at": [
+    2060835,
+    746023
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": []
+  },
+  {
+   "a": "30600054092",
+   "a_name": "NC-54 / Chapel Hill Rd",
+   "b": "40001655092",
+   "b_name": "SR-1655 / Trinity Rd",
+   "at": [
+    2073886,
+    744267
+   ],
+   "a_node_near": false,
+   "b_node_near": true,
+   "tags_near": []
+  },
+  {
+   "a": "30600054092",
+   "a_name": "NC-54 / Chapel Hill Rd",
+   "b": "40001657092",
+   "b_name": "SR-1657 / Nowell Rd",
+   "at": [
+    2078679,
+    742541
+   ],
+   "a_node_near": false,
+   "b_node_near": true,
+   "tags_near": []
+  },
+  {
+   "a": "30600054092",
+   "a_name": "NC-54 / Chapel Hill Rd",
+   "b": "40001658092",
+   "b_name": "SR-1658 / Youth Center Dr",
+   "at": [
+    2085074,
+    743173
+   ],
+   "a_node_near": false,
+   "b_node_near": true,
+   "tags_near": []
+  },
+  {
+   "a": "30600054092",
+   "a_name": "NC-54 / Chapel Hill Rd",
+   "b": "40001730092",
+   "b_name": "SR-1730 / Hooker Dr",
+   "at": [
+    2080066,
+    742418
+   ],
+   "a_node_near": false,
+   "b_node_near": true,
+   "tags_near": []
+  },
+  {
+   "a": "30600054092",
+   "a_name": "NC-54 / Chapel Hill Rd",
+   "b": "40003073092",
+   "b_name": "SR-3073 / NW Maynard Rd",
+   "at": [
+    2060480,
+    745701
+   ],
+   "a_node_near": false,
+   "b_node_near": true,
+   "tags_near": []
+  },
+  {
+   "a": "30600054092",
+   "a_name": "NC-54 / Chapel Hill Rd",
+   "b": "40003081092",
+   "b_name": "SR-3081 / Chapel Hill Rd",
+   "at": [
+    2060480,
+    745701
+   ],
+   "a_node_near": false,
+   "b_node_near": true,
+   "tags_near": []
+  },
+  {
+   "a": "30600054092",
+   "a_name": "NC-54 / Chapel Hill Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2087108,
+    744217
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "30600054092",
+   "a_name": "NC-54 / Chapel Hill Rd",
+   "b": "40403073092",
+   "b_name": "SR-3073 / NW Maynard Rd",
+   "at": [
+    2060480,
+    745701
+   ],
+   "a_node_near": false,
+   "b_node_near": true,
+   "tags_near": []
+  },
+  {
+   "a": "30600054092",
+   "a_name": "NC-54 / Chapel Hill Rd",
+   "b": "40405808092",
+   "b_name": "SR-5808 / Western Blvd",
+   "at": [
+    2083940,
+    742755
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001012092",
+   "a_name": "SR-1012 / Western Blvd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2087952,
+    740747
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001314092",
+   "a_name": "SR-1314 / Bashford Rd",
+   "b": "40405808092",
+   "b_name": "SR-5808 / Western Blvd",
+   "at": [
+    2076273,
+    742059
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001317092",
+   "a_name": "SR-1317 / Oakdale Dr",
+   "b": "40405808092",
+   "b_name": "SR-5808 / Western Blvd",
+   "at": [
+    2080460,
+    741186
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001415092",
+   "a_name": "SR-1415 / NE Maynard Rd",
+   "b": "40405808092",
+   "b_name": "SR-5808 / Western Blvd",
+   "at": [
+    2070055,
+    743260
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001462092",
+   "a_name": "SR-1462 / Singleton St",
+   "b": "40405808092",
+   "b_name": "SR-5808 / Western Blvd",
+   "at": [
+    2077999,
+    741718
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001497092",
+   "a_name": "SR-1497 / Western Blvd",
+   "b": "40401497092",
+   "b_name": "SR-1497 / Cary Towne Blvd",
+   "at": [
+    2075995,
+    739190
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001649092",
+   "a_name": "SR-1649 / Ebenezer Church Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2085780,
+    756019
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001652092",
+   "a_name": "SR-1652 / N Harrison Ave",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2071000,
+    758291
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001652092",
+   "a_name": "SR-1652 / N Harrison Ave",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2070750,
+    758063
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001652092",
+   "a_name": "SR-1652 / N Harrison Ave",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2070377,
+    757888
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001652092",
+   "a_name": "SR-1652 / N Harrison Ave",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2070093,
+    757745
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001652092",
+   "a_name": "SR-1652 / N Harrison Ave",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2070016,
+    757710
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001652092",
+   "a_name": "SR-1652 / N Harrison Ave",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2069729,
+    757565
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001652092",
+   "a_name": "SR-1652 / N Harrison Ave",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2069474,
+    757447
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001652092",
+   "a_name": "SR-1652 / N Harrison Ave",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2069261,
+    757334
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001652092",
+   "a_name": "SR-1652 / N Harrison Ave",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2069217,
+    757313
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001652092",
+   "a_name": "SR-1652 / N Harrison Ave",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2069009,
+    757212
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001652092",
+   "a_name": "SR-1652 / N Harrison Ave",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2068982,
+    757198
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001652092",
+   "a_name": "SR-1652 / N Harrison Ave",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2068635,
+    756980
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001652092",
+   "a_name": "SR-1652 / N Harrison Ave",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2068148,
+    756194
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001652092",
+   "a_name": "SR-1652 / N Harrison Ave",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2068145,
+    756185
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001652092",
+   "a_name": "SR-1652 / N Harrison Ave",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2068141,
+    756154
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001652092",
+   "a_name": "SR-1652 / N Harrison Ave",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2068081,
+    755615
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001652092",
+   "a_name": "SR-1652 / N Harrison Ave",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2067915,
+    754318
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001652092",
+   "a_name": "SR-1652 / N Harrison Ave",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2067749,
+    753167
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001652092",
+   "a_name": "SR-1652 / N Harrison Ave",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2067595,
+    752807
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001652092",
+   "a_name": "SR-1652 / N Harrison Ave",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2067519,
+    752682
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001652092",
+   "a_name": "SR-1652 / N Harrison Ave",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2064361,
+    747094
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001652092",
+   "a_name": "SR-1652 / N Harrison Ave",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2064352,
+    746751
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001652092",
+   "a_name": "SR-1652 / N Harrison Ave",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2064331,
+    745501
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001652092",
+   "a_name": "SR-1652 / N Harrison Ave",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2064320,
+    744752
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001652092",
+   "a_name": "SR-1652 / N Harrison Ave",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2064311,
+    744128
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001652092",
+   "a_name": "SR-1652 / N Harrison Ave",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2064307,
+    743832
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001652092",
+   "a_name": "SR-1652 / N Harrison Ave",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2064301,
+    743486
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001652092",
+   "a_name": "SR-1652 / N Harrison Ave",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2064300,
+    743146
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001655092",
+   "a_name": "SR-1655 / Trinity Rd",
+   "b": "40401728092",
+   "b_name": "SR-1728 / Wade Ave",
+   "at": [
+    2076161,
+    753461
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910142"
+   ]
+  },
+  {
+   "a": "40001655092",
+   "a_name": "SR-1655 / Trinity Rd",
+   "b": "40401728092",
+   "b_name": "SR-1728 / Wade Ave",
+   "at": [
+    2076161,
+    753461
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910142"
+   ]
+  },
+  {
+   "a": "40001655092",
+   "a_name": "SR-1655 / Trinity Rd",
+   "b": "40405808092",
+   "b_name": "SR-5808 / Western Blvd",
+   "at": [
+    2074044,
+    742515
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001656092",
+   "a_name": "SR-1656 / Trinity Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2086688,
+    745564
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001657092",
+   "a_name": "SR-1657 / Nowell Rd",
+   "b": "40405808092",
+   "b_name": "SR-5808 / Western Blvd",
+   "at": [
+    2079302,
+    741444
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001664092",
+   "a_name": "SR-1664 / Blue Ridge Rd",
+   "b": "40001728092",
+   "b_name": "SR-1728 / Wade Ave",
+   "at": [
+    2086898,
+    747712
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910549"
+   ]
+  },
+  {
+   "a": "40001664092",
+   "a_name": "SR-1664 / Blue Ridge Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2087952,
+    740747
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001664092",
+   "a_name": "SR-1664 / Blue Ridge Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2087967,
+    740790
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001664092",
+   "a_name": "SR-1664 / Blue Ridge Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2087997,
+    741741
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001664092",
+   "a_name": "SR-1664 / Blue Ridge Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2087749,
+    742194
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001664092",
+   "a_name": "SR-1664 / Blue Ridge Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2087747,
+    742199
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001664092",
+   "a_name": "SR-1664 / Blue Ridge Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2087600,
+    743199
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001664092",
+   "a_name": "SR-1664 / Blue Ridge Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2087199,
+    744030
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001664092",
+   "a_name": "SR-1664 / Blue Ridge Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2087108,
+    744217
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001664092",
+   "a_name": "SR-1664 / Blue Ridge Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2086688,
+    745564
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001664092",
+   "a_name": "SR-1664 / Blue Ridge Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2086759,
+    746436
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001664092",
+   "a_name": "SR-1664 / Blue Ridge Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2086794,
+    746892
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001664092",
+   "a_name": "SR-1664 / Blue Ridge Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2086833,
+    747296
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001664092",
+   "a_name": "SR-1664 / Blue Ridge Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2086885,
+    747623
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001664092",
+   "a_name": "SR-1664 / Blue Ridge Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2086898,
+    747712
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001664092",
+   "a_name": "SR-1664 / Blue Ridge Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2086945,
+    747959
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001664092",
+   "a_name": "SR-1664 / Blue Ridge Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2087480,
+    753894
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001664092",
+   "a_name": "SR-1664 / Blue Ridge Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2086883,
+    754922
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001664092",
+   "a_name": "SR-1664 / Blue Ridge Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2086397,
+    755230
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001664092",
+   "a_name": "SR-1664 / Blue Ridge Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2085780,
+    756019
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001664092",
+   "a_name": "SR-1664 / Blue Ridge Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2085830,
+    757435
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001664092",
+   "a_name": "SR-1664 / Blue Ridge Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2085318,
+    758657
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001664092",
+   "a_name": "SR-1664 / Blue Ridge Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2084937,
+    759756
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001664092",
+   "a_name": "SR-1664 / Blue Ridge Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2084867,
+    760056
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001664092",
+   "a_name": "SR-1664 / Blue Ridge Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2085804,
+    763739
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001664092",
+   "a_name": "SR-1664 / Blue Ridge Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2085639,
+    764591
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001664092",
+   "a_name": "SR-1664 / Blue Ridge Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2085584,
+    765040
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001664092",
+   "a_name": "SR-1664 / Blue Ridge Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2085560,
+    765491
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001664092",
+   "a_name": "SR-1664 / Blue Ridge Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2085544,
+    765785
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001664092",
+   "a_name": "SR-1664 / Blue Ridge Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2085522,
+    766029
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001664092",
+   "a_name": "SR-1664 / Blue Ridge Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2085243,
+    766840
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001664092",
+   "a_name": "SR-1664 / Blue Ridge Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2085379,
+    769047
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001664092",
+   "a_name": "SR-1664 / Blue Ridge Rd",
+   "b": "40401728092",
+   "b_name": "SR-1728 / Wade Ave",
+   "at": [
+    2086885,
+    747623
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910549"
+   ]
+  },
+  {
+   "a": "40001719092",
+   "a_name": "SR-1719 / Research Dr",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2067915,
+    754318
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001728092",
+   "a_name": "SR-1728 / Wade Ave",
+   "b": "40003009092",
+   "b_name": "SR-3009 / Creedmoor Rd",
+   "at": [
+    2082114,
+    748992
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910738"
+   ]
+  },
+  {
+   "a": "40001728092",
+   "a_name": "SR-1728 / Wade Ave",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2086898,
+    747712
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [
+    "#bridge910549"
+   ]
+  },
+  {
+   "a": "40001728092",
+   "a_name": "SR-1728 / Wade Ave",
+   "b": "40403009092",
+   "b_name": "SR-3009 / Edwards Mill Rd",
+   "at": [
+    2082114,
+    748992
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001728092",
+   "a_name": "SR-1728 / Wade Ave",
+   "b": "80006141092",
+   "b_name": "RMP-6141",
+   "at": [
+    2083728,
+    748269
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001728092",
+   "a_name": "SR-1728 / Wade Ave",
+   "b": "80006142092",
+   "b_name": "RMP-6142",
+   "at": [
+    2080662,
+    749997
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40001790092",
+   "a_name": "SR-1790",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2070750,
+    758063
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40003005092",
+   "a_name": "SR-3005 / Richard Dr",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2068145,
+    756185
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40003009092",
+   "a_name": "SR-3009 / Creedmoor Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2086883,
+    754922
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40003009092",
+   "a_name": "SR-3009 / Creedmoor Rd",
+   "b": "40401728092",
+   "b_name": "SR-1728 / Wade Ave",
+   "at": [
+    2082051,
+    748918
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910738"
+   ]
+  },
+  {
+   "a": "40003009092",
+   "a_name": "SR-3009 / Creedmoor Rd",
+   "b": "40403009092",
+   "b_name": "SR-3009 / Edwards Mill Rd",
+   "at": [
+    2092137,
+    760282
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40003009092",
+   "a_name": "SR-3009 / Creedmoor Rd",
+   "b": "40403009092",
+   "b_name": "SR-3009 / Edwards Mill Rd",
+   "at": [
+    2091678,
+    759962
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40003009092",
+   "a_name": "SR-3009 / Creedmoor Rd",
+   "b": "40403009092",
+   "b_name": "SR-3009 / Edwards Mill Rd",
+   "at": [
+    2091651,
+    759942
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40003009092",
+   "a_name": "SR-3009 / Creedmoor Rd",
+   "b": "40403009092",
+   "b_name": "SR-3009 / Edwards Mill Rd",
+   "at": [
+    2090854,
+    759345
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40003009092",
+   "a_name": "SR-3009 / Creedmoor Rd",
+   "b": "40403009092",
+   "b_name": "SR-3009 / Edwards Mill Rd",
+   "at": [
+    2090686,
+    759219
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40003009092",
+   "a_name": "SR-3009 / Creedmoor Rd",
+   "b": "40403009092",
+   "b_name": "SR-3009 / Edwards Mill Rd",
+   "at": [
+    2090472,
+    759074
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40003009092",
+   "a_name": "SR-3009 / Creedmoor Rd",
+   "b": "40403009092",
+   "b_name": "SR-3009 / Edwards Mill Rd",
+   "at": [
+    2090425,
+    759043
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40003009092",
+   "a_name": "SR-3009 / Creedmoor Rd",
+   "b": "40403009092",
+   "b_name": "SR-3009 / Edwards Mill Rd",
+   "at": [
+    2090384,
+    759017
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40003009092",
+   "a_name": "SR-3009 / Creedmoor Rd",
+   "b": "40403009092",
+   "b_name": "SR-3009 / Edwards Mill Rd",
+   "at": [
+    2090042,
+    758811
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40003009092",
+   "a_name": "SR-3009 / Creedmoor Rd",
+   "b": "40403009092",
+   "b_name": "SR-3009 / Edwards Mill Rd",
+   "at": [
+    2089672,
+    758551
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40003009092",
+   "a_name": "SR-3009 / Creedmoor Rd",
+   "b": "40403009092",
+   "b_name": "SR-3009 / Edwards Mill Rd",
+   "at": [
+    2089384,
+    758219
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40003009092",
+   "a_name": "SR-3009 / Creedmoor Rd",
+   "b": "40403009092",
+   "b_name": "SR-3009 / Edwards Mill Rd",
+   "at": [
+    2088738,
+    757374
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40003009092",
+   "a_name": "SR-3009 / Creedmoor Rd",
+   "b": "40403009092",
+   "b_name": "SR-3009 / Edwards Mill Rd",
+   "at": [
+    2088537,
+    757105
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40003009092",
+   "a_name": "SR-3009 / Creedmoor Rd",
+   "b": "40403009092",
+   "b_name": "SR-3009 / Edwards Mill Rd",
+   "at": [
+    2088221,
+    756686
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40003009092",
+   "a_name": "SR-3009 / Creedmoor Rd",
+   "b": "40403009092",
+   "b_name": "SR-3009 / Edwards Mill Rd",
+   "at": [
+    2087913,
+    756284
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40003009092",
+   "a_name": "SR-3009 / Creedmoor Rd",
+   "b": "40403009092",
+   "b_name": "SR-3009 / Edwards Mill Rd",
+   "at": [
+    2087466,
+    755709
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40003009092",
+   "a_name": "SR-3009 / Creedmoor Rd",
+   "b": "40403009092",
+   "b_name": "SR-3009 / Edwards Mill Rd",
+   "at": [
+    2082114,
+    748992
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [
+    "#bridge910738"
+   ]
+  },
+  {
+   "a": "40003009092",
+   "a_name": "SR-3009 / Creedmoor Rd",
+   "b": "40403009092",
+   "b_name": "SR-3009 / Edwards Mill Rd",
+   "at": [
+    2082051,
+    748918
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": [
+    "#bridge910738"
+   ]
+  },
+  {
+   "a": "40003009092",
+   "a_name": "SR-3009 / Creedmoor Rd",
+   "b": "40403009092",
+   "b_name": "SR-3009 / Edwards Mill Rd",
+   "at": [
+    2082009,
+    748871
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40003009092",
+   "a_name": "SR-3009 / Creedmoor Rd",
+   "b": "40403009092",
+   "b_name": "SR-3009 / Edwards Mill Rd",
+   "at": [
+    2081605,
+    748409
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40003009092",
+   "a_name": "SR-3009 / Creedmoor Rd",
+   "b": "40403009092",
+   "b_name": "SR-3009 / Edwards Mill Rd",
+   "at": [
+    2081176,
+    747852
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40003009092",
+   "a_name": "SR-3009 / Creedmoor Rd",
+   "b": "40403009092",
+   "b_name": "SR-3009 / Edwards Mill Rd",
+   "at": [
+    2081009,
+    746645
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40003036092",
+   "a_name": "SR-3036 / Westchase Blvd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2086794,
+    746892
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40003081092",
+   "a_name": "SR-3081 / Chapel Hill Rd",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2064300,
+    743146
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40003112092",
+   "a_name": "SR-3112 / NW Cary Pkwy",
+   "b": "40401652092",
+   "b_name": "SR-1652 / N Harrison Ave",
+   "at": [
+    2067749,
+    753167
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40003112092",
+   "a_name": "SR-3112 / NW Cary Pkwy",
+   "b": "40403112092",
+   "b_name": "SR-3112 / NW Cary Pkwy",
+   "at": [
+    2065657,
+    753690
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40003112092",
+   "a_name": "SR-3112 / NW Cary Pkwy",
+   "b": "40403112092",
+   "b_name": "SR-3112 / NW Cary Pkwy",
+   "at": [
+    2065151,
+    753692
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40003112092",
+   "a_name": "SR-3112 / NW Cary Pkwy",
+   "b": "40403112092",
+   "b_name": "SR-3112 / NW Cary Pkwy",
+   "at": [
+    2064727,
+    753699
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40003112092",
+   "a_name": "SR-3112 / NW Cary Pkwy",
+   "b": "40403112092",
+   "b_name": "SR-3112 / NW Cary Pkwy",
+   "at": [
+    2064301,
+    753704
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40003112092",
+   "a_name": "SR-3112 / NW Cary Pkwy",
+   "b": "40403112092",
+   "b_name": "SR-3112 / NW Cary Pkwy",
+   "at": [
+    2062571,
+    753183
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40003112092",
+   "a_name": "SR-3112 / NW Cary Pkwy",
+   "b": "40403112092",
+   "b_name": "SR-3112 / NW Cary Pkwy",
+   "at": [
+    2062175,
+    752919
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40003112092",
+   "a_name": "SR-3112 / NW Cary Pkwy",
+   "b": "40403112092",
+   "b_name": "SR-3112 / NW Cary Pkwy",
+   "at": [
+    2061720,
+    752698
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40003112092",
+   "a_name": "SR-3112 / NW Cary Pkwy",
+   "b": "40403112092",
+   "b_name": "SR-3112 / NW Cary Pkwy",
+   "at": [
+    2060790,
+    752847
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40003112092",
+   "a_name": "SR-3112 / NW Cary Pkwy",
+   "b": "40403112092",
+   "b_name": "SR-3112 / NW Cary Pkwy",
+   "at": [
+    2059631,
+    752511
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40003134092",
+   "a_name": "SR-3134 / Blue Ridge Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2087485,
+    753864
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": []
+  },
+  {
+   "a": "40003466092",
+   "a_name": "SR-3466 / W Millbrook Rd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2085379,
+    769047
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40005808092",
+   "a_name": "SR-5808",
+   "b": "40405808092",
+   "b_name": "SR-5808 / Western Blvd",
+   "at": [
+    2083940,
+    742755
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40005808092",
+   "a_name": "SR-5808",
+   "b": "40405808092",
+   "b_name": "SR-5808 / Western Blvd",
+   "at": [
+    2084019,
+    742687
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40005808092",
+   "a_name": "SR-5808",
+   "b": "40405808092",
+   "b_name": "SR-5808 / Western Blvd",
+   "at": [
+    2080460,
+    741186
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40005808092",
+   "a_name": "SR-5808",
+   "b": "40405808092",
+   "b_name": "SR-5808 / Western Blvd",
+   "at": [
+    2079773,
+    741315
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40005808092",
+   "a_name": "SR-5808",
+   "b": "40405808092",
+   "b_name": "SR-5808 / Western Blvd",
+   "at": [
+    2079302,
+    741444
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40005808092",
+   "a_name": "SR-5808",
+   "b": "40405808092",
+   "b_name": "SR-5808 / Western Blvd",
+   "at": [
+    2078674,
+    741586
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40005808092",
+   "a_name": "SR-5808",
+   "b": "40405808092",
+   "b_name": "SR-5808 / Western Blvd",
+   "at": [
+    2077999,
+    741718
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40005808092",
+   "a_name": "SR-5808",
+   "b": "40405808092",
+   "b_name": "SR-5808 / Western Blvd",
+   "at": [
+    2077551,
+    741807
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40005808092",
+   "a_name": "SR-5808",
+   "b": "40405808092",
+   "b_name": "SR-5808 / Western Blvd",
+   "at": [
+    2077383,
+    741840
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40005808092",
+   "a_name": "SR-5808",
+   "b": "40405808092",
+   "b_name": "SR-5808 / Western Blvd",
+   "at": [
+    2076273,
+    742059
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40005808092",
+   "a_name": "SR-5808",
+   "b": "40405808092",
+   "b_name": "SR-5808 / Western Blvd",
+   "at": [
+    2075018,
+    742315
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40005808092",
+   "a_name": "SR-5808",
+   "b": "40405808092",
+   "b_name": "SR-5808 / Western Blvd",
+   "at": [
+    2074886,
+    742344
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40005808092",
+   "a_name": "SR-5808",
+   "b": "40405808092",
+   "b_name": "SR-5808 / Western Blvd",
+   "at": [
+    2074546,
+    742410
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40005808092",
+   "a_name": "SR-5808",
+   "b": "40405808092",
+   "b_name": "SR-5808 / Western Blvd",
+   "at": [
+    2074044,
+    742515
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40005808092",
+   "a_name": "SR-5808",
+   "b": "40405808092",
+   "b_name": "SR-5808 / Western Blvd",
+   "at": [
+    2073080,
+    742711
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40005808092",
+   "a_name": "SR-5808",
+   "b": "40405808092",
+   "b_name": "SR-5808 / Western Blvd",
+   "at": [
+    2072277,
+    742867
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40005808092",
+   "a_name": "SR-5808",
+   "b": "40405808092",
+   "b_name": "SR-5808 / Western Blvd",
+   "at": [
+    2070055,
+    743260
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40401002092",
+   "a_name": "SR-1002 / Aviation Pkwy",
+   "b": "80001219092",
+   "b_name": "RMP-1219 / I 40 Exit 285 Ramp WB",
+   "at": [
+    2059981,
+    765009
+   ],
+   "a_node_near": false,
+   "b_node_near": true,
+   "tags_near": []
+  },
+  {
+   "a": "40401012092",
+   "a_name": "SR-1012 / Western Blvd",
+   "b": "40401664092",
+   "b_name": "SR-1664 / Duraleigh Rd",
+   "at": [
+    2087967,
+    740790
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40401012092",
+   "a_name": "SR-1012 / Western Blvd",
+   "b": "80000779092",
+   "b_name": "RMP-779 / Western Blvd To I 440 Ramp WB",
+   "at": [
+    2090198,
+    740403
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40401652092",
+   "a_name": "SR-1652 / N Harrison Ave",
+   "b": "40403112092",
+   "b_name": "SR-3112 / NW Cary Pkwy",
+   "at": [
+    2067749,
+    753167
+   ],
+   "a_node_near": false,
+   "b_node_near": true,
+   "tags_near": []
+  },
+  {
+   "a": "40401652092",
+   "a_name": "SR-1652 / N Harrison Ave",
+   "b": "80001221092",
+   "b_name": "RMP-1221 / I 40 Exit 287 Ramp EB",
+   "at": [
+    2069729,
+    757565
+   ],
+   "a_node_near": false,
+   "b_node_near": true,
+   "tags_near": []
+  },
+  {
+   "a": "40401652092",
+   "a_name": "SR-1652 / N Harrison Ave",
+   "b": "80001222092",
+   "b_name": "RMP-1222",
+   "at": [
+    2069474,
+    757447
+   ],
+   "a_node_near": false,
+   "b_node_near": true,
+   "tags_near": []
+  },
+  {
+   "a": "40401652092",
+   "a_name": "SR-1652 / N Harrison Ave",
+   "b": "80001223092",
+   "b_name": "RMP-1223 / Harrison Ave To I 40 Ramp EB",
+   "at": [
+    2069729,
+    757565
+   ],
+   "a_node_near": false,
+   "b_node_near": true,
+   "tags_near": []
+  },
+  {
+   "a": "40401652092",
+   "a_name": "SR-1652 / N Harrison Ave",
+   "b": "80001224092",
+   "b_name": "RMP-1224 / Harrison Ave To I 40 Ramp WB",
+   "at": [
+    2070377,
+    757888
+   ],
+   "a_node_near": false,
+   "b_node_near": true,
+   "tags_near": []
+  },
+  {
+   "a": "40401652092",
+   "a_name": "SR-1652 / N Harrison Ave",
+   "b": "80001225092",
+   "b_name": "RMP-1225 / I 40 Exit 287 Ramp WB",
+   "at": [
+    2070377,
+    757888
+   ],
+   "a_node_near": false,
+   "b_node_near": true,
+   "tags_near": []
+  },
+  {
+   "a": "40401664092",
+   "a_name": "SR-1664 / Duraleigh Rd",
+   "b": "40401728092",
+   "b_name": "SR-1728 / Wade Ave",
+   "at": [
+    2086885,
+    747623
+   ],
+   "a_node_near": false,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910549"
+   ]
+  },
+  {
+   "a": "40401664092",
+   "a_name": "SR-1664 / Duraleigh Rd",
+   "b": "40403009092",
+   "b_name": "SR-3009 / Edwards Mill Rd",
+   "at": [
+    2086883,
+    754922
+   ],
+   "a_node_near": false,
+   "b_node_near": true,
+   "tags_near": []
+  },
+  {
+   "a": "40401664092",
+   "a_name": "SR-1664 / Duraleigh Rd",
+   "b": "80001102092",
+   "b_name": "RMP-1102 / Blue Ridge Rd To Wade Ave Ramp WB",
+   "at": [
+    2086945,
+    747959
+   ],
+   "a_node_near": false,
+   "b_node_near": true,
+   "tags_near": []
+  },
+  {
+   "a": "40401664092",
+   "a_name": "SR-1664 / Duraleigh Rd",
+   "b": "80001103092",
+   "b_name": "RMP-1103 / Wade Ave To Blue Ridge Rd Ramp",
+   "at": [
+    2086833,
+    747296
+   ],
+   "a_node_near": false,
+   "b_node_near": true,
+   "tags_near": []
+  },
+  {
+   "a": "40401664092",
+   "a_name": "SR-1664 / Duraleigh Rd",
+   "b": "80001104092",
+   "b_name": "RMP-1104 / Blue Ridge Rd To Wade Ave Ramp EB",
+   "at": [
+    2086833,
+    747296
+   ],
+   "a_node_near": false,
+   "b_node_near": true,
+   "tags_near": []
+  },
+  {
+   "a": "40401728092",
+   "a_name": "SR-1728 / Wade Ave",
+   "b": "40403009092",
+   "b_name": "SR-3009 / Edwards Mill Rd",
+   "at": [
+    2082051,
+    748918
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40401728092",
+   "a_name": "SR-1728 / Wade Ave",
+   "b": "80000798092",
+   "b_name": "RMP-798 / I 440 Exit 4 Ramp WB",
+   "at": [
+    2090780,
+    747561
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910238"
+   ]
+  },
+  {
+   "a": "40401728092",
+   "a_name": "SR-1728 / Wade Ave",
+   "b": "80000798092",
+   "b_name": "RMP-798 / I 440 Exit 4 Ramp WB",
+   "at": [
+    2090780,
+    747561
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#bridge910238"
+   ]
+  },
+  {
+   "a": "40401728092",
+   "a_name": "SR-1728 / Wade Ave",
+   "b": "80001106092",
+   "b_name": "RMP-1106 / Wade Ave To I 40 Ramp EB",
+   "at": [
+    2077322,
+    752045
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#x80001106092"
+   ]
+  },
+  {
+   "a": "40401728092",
+   "a_name": "SR-1728 / Wade Ave",
+   "b": "80001106092",
+   "b_name": "RMP-1106 / Wade Ave To I 40 Ramp EB",
+   "at": [
+    2077322,
+    752045
+   ],
+   "a_node_near": true,
+   "b_node_near": true,
+   "tags_near": [
+    "#x80001106092"
+   ]
+  },
+  {
+   "a": "40401728092",
+   "a_name": "SR-1728 / Wade Ave",
+   "b": "80006140092",
+   "b_name": "RMP-6140 / Edwards Mill Rd To Wade A Ramp EB",
+   "at": [
+    2083683,
+    748180
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40401728092",
+   "a_name": "SR-1728 / Wade Ave",
+   "b": "80006143092",
+   "b_name": "RMP-6143 / Wade Ave To Edwards Mill Ramp",
+   "at": [
+    2080573,
+    749933
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "40403009092",
+   "a_name": "SR-3009 / Edwards Mill Rd",
+   "b": "80004820092",
+   "b_name": "RMP-4820 / Wade Ave To Edwards Mill Ramp",
+   "at": [
+    2081605,
+    748409
+   ],
+   "a_node_near": false,
+   "b_node_near": true,
+   "tags_near": []
+  },
+  {
+   "a": "40403009092",
+   "a_name": "SR-3009 / Edwards Mill Rd",
+   "b": "80004821092",
+   "b_name": "RMP-4821",
+   "at": [
+    2081605,
+    748409
+   ],
+   "a_node_near": false,
+   "b_node_near": true,
+   "tags_near": []
+  },
+  {
+   "a": "40403009092",
+   "a_name": "SR-3009 / Edwards Mill Rd",
+   "b": "80006140092",
+   "b_name": "RMP-6140 / Edwards Mill Rd To Wade A Ramp EB",
+   "at": [
+    2082009,
+    748871
+   ],
+   "a_node_near": false,
+   "b_node_near": true,
+   "tags_near": []
+  },
+  {
+   "a": "40403009092",
+   "a_name": "SR-3009 / Edwards Mill Rd",
+   "b": "80006143092",
+   "b_name": "RMP-6143 / Wade Ave To Edwards Mill Ramp",
+   "at": [
+    2082009,
+    748871
+   ],
+   "a_node_near": false,
+   "b_node_near": true,
+   "tags_near": []
+  },
+  {
+   "a": "80000778092",
+   "a_name": "RMP-778 / Western Blvd To I 440 Ramp",
+   "b": "80000779092",
+   "b_name": "RMP-779 / Western Blvd To I 440 Ramp WB",
+   "at": [
+    2090198,
+    740403
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "80000786092",
+   "a_name": "RMP-786 / I 440 Exit 3 Ramp WB",
+   "b": "80000787092",
+   "b_name": "RMP-787 / I 440 Exit 3 Ramp WB",
+   "at": [
+    2090699,
+    745481
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "80000788092",
+   "a_name": "RMP-788 / Hillsborough St To I 440 Ramp WB",
+   "b": "80000789092",
+   "b_name": "RMP-789",
+   "at": [
+    2090544,
+    744854
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "80000790092",
+   "a_name": "RMP-790 / I 440 Exit 3 Ramp EB",
+   "b": "80000791092",
+   "b_name": "RMP-791",
+   "at": [
+    2090573,
+    744844
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "80000792092",
+   "a_name": "RMP-792 / Hillsborough St To I 440 Ramp EB",
+   "b": "80000793092",
+   "b_name": "RMP-793 / Hillsborough St To I 440 Ramp EB",
+   "at": [
+    2090771,
+    745644
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "80001113092",
+   "a_name": "RMP-1113 / Cary Towne Blvd To I 40 Ramp EB",
+   "b": "80004814092",
+   "b_name": "RMP-4814 / Cary Towne Blvd To I 40 Ramp EB",
+   "at": [
+    2075154,
+    737762
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "80001115092",
+   "a_name": "RMP-1115 / I 40 Exit 291 Ramp WB",
+   "b": "80004810092",
+   "b_name": "RMP-4810 / I 40 Exit 291 Ramp WB",
+   "at": [
+    2074590,
+    739139
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "80001116092",
+   "a_name": "RMP-1116 / I 40 Exit 291 Ramp EB",
+   "b": "80004813092",
+   "b_name": "RMP-4813 / I 40 Exit 291 Ramp EB",
+   "at": [
+    2074301,
+    740555
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "80001221092",
+   "a_name": "RMP-1221 / I 40 Exit 287 Ramp EB",
+   "b": "80001222092",
+   "b_name": "RMP-1222",
+   "at": [
+    2069026,
+    758275
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "80004820092",
+   "a_name": "RMP-4820 / Wade Ave To Edwards Mill Ramp",
+   "b": "80006143092",
+   "b_name": "RMP-6143 / Wade Ave To Edwards Mill Ramp",
+   "at": [
+    2080573,
+    749933
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "80004821092",
+   "a_name": "RMP-4821",
+   "b": "80006140092",
+   "b_name": "RMP-6140 / Edwards Mill Rd To Wade A Ramp EB",
+   "at": [
+    2083683,
+    748180
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "80004822092",
+   "a_name": "RMP-4822 / Wade Ave To Edwards Mill Ramp",
+   "b": "80006141092",
+   "b_name": "RMP-6141",
+   "at": [
+    2083728,
+    748269
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  },
+  {
+   "a": "80004823092",
+   "a_name": "RMP-4823 / Edwards Mill Rd To Wade A Ramp WB",
+   "b": "80006142092",
+   "b_name": "RMP-6142",
+   "at": [
+    2080662,
+    749997
+   ],
+   "a_node_near": true,
+   "b_node_near": false,
+   "tags_near": []
+  }
+ ],
+ "graph_only": [
+  {
+   "node": "n184",
+   "at": [
+    2086948,
+    747959
+   ],
+   "tag": "",
+   "a": "40001664092",
+   "a_name": "SR-1664 / Blue Ridge Rd",
+   "b": "80001101092",
+   "b_name": "RMP-1101 / Wade Ave To Blue Ridge Rd Ramp",
+   "ncdot_has_pair_elsewhere": false
+  },
+  {
+   "node": "n215",
+   "at": [
+    2084296,
+    742888
+   ],
+   "tag": "",
+   "a": "30000054092",
+   "a_name": "NC-54 / Chapel Hill Rd",
+   "b": "30600054092",
+   "b_name": "NC-54 / Chapel Hill Rd",
+   "ncdot_has_pair_elsewhere": true
+  },
+  {
+   "node": "n379",
+   "at": [
+    2075290,
+    745286
+   ],
+   "tag": "",
+   "a": "40001737092",
+   "a_name": "SR-1737 / Azalea Dr",
+   "b": "40001761092",
+   "b_name": "SR-1761 / Mullens Dr",
+   "ncdot_has_pair_elsewhere": false
+  },
+  {
+   "node": "n890",
+   "at": [
+    2071912,
+    748407
+   ],
+   "tag": "",
+   "a": "40003002092",
+   "a_name": "SR-3002 / Electra Dr",
+   "b": "40003004092",
+   "b_name": "SR-3004 / Su John Rd",
+   "ncdot_has_pair_elsewhere": false
+  }
+ ],
+ "unplaced": [
+  [
+   "20600070092",
+   0
+  ],
+  [
+   "30000054092",
+   0
+  ],
+  [
+   "10000040092",
+   0
+  ],
+  [
+   "40001497092",
+   0
+  ],
+  [
+   "10600440092",
+   0
+  ],
+  [
+   "10000440092",
+   0
+  ],
+  [
+   "20000070092",
+   0
+  ],
+  [
+   "10600040092",
+   0
+  ],
+  [
+   "40001319092",
+   0
+  ],
+  [
+   "10000440092",
+   0.022
+  ],
+  [
+   "10000440092",
+   0.036
+  ],
+  [
+   "20000070092",
+   0.047201
+  ],
+  [
+   "10000440092",
+   0.057
+  ],
+  [
+   "20600070092",
+   0.099197
+  ],
+  [
+   "10000040092",
+   0.11084
+  ],
+  [
+   "30000054092",
+   0.129646
+  ],
+  [
+   "10600040092",
+   0.130054
+  ],
+  [
+   "30000054092",
+   0.141629
+  ],
+  [
+   "10600040092",
+   0.164355
+  ],
+  [
+   "40001497092",
+   0.169196
+  ],
+  [
+   "10600040092",
+   0.185404
+  ],
+  [
+   "40001319092",
+   0.187332
+  ],
+  [
+   "20600070092",
+   0.206455
+  ],
+  [
+   "30000054092",
+   0.221328
+  ],
+  [
+   "40001319092",
+   0.221618
+  ],
+  [
+   "10600440092",
+   0.231
+  ],
+  [
+   "30000054092",
+   0.237071
+  ],
+  [
+   "40001497092",
+   0.250582
+  ],
+  [
+   "40001319092",
+   0.279987
+  ],
+  [
+   "20600070092",
+   0.342024
+  ],
+  [
+   "10000440092",
+   0.353
+  ],
+  [
+   "30000054092",
+   0.376328
+  ],
+  [
+   "40001319092",
+   0.391618
+  ],
+  [
+   "10600040092",
+   0.464721
+  ],
+  [
+   "30000054092",
+   0.470328
+  ],
+  [
+   "10600040092",
+   0.487313
+  ],
+  [
+   "30000054092",
+   0.490328
+  ],
+  [
+   "40001319092",
+   0.531618
+  ],
+  [
+   "10000440092",
+   0.552
+  ],
+  [
+   "20600070092",
+   0.571238
+  ],
+  [
+   "40001319092",
+   0.571369
+  ],
+  [
+   "30000054092",
+   0.599328
+  ],
+  [
+   "40001319092",
+   0.610258
+  ],
+  [
+   "20000070092",
+   0.610894
+  ],
+  [
+   "10600040092",
+   0.611331
+  ],
+  [
+   "20600070092",
+   0.637733
+  ],
+  [
+   "10600440092",
+   0.638
+  ],
+  [
+   "40001319092",
+   0.68092
+  ],
+  [
+   "10600040092",
+   0.718073
+  ],
+  [
+   "10000040092",
+   0.737607
+  ],
+  [
+   "10000440092",
+   0.768
+  ],
+  [
+   "30000054092",
+   0.824746
+  ],
+  [
+   "30000054092",
+   0.83509
+  ],
+  [
+   "40001319092",
+   0.850747
+  ],
+  [
+   "30000054092",
+   0.890328
+  ],
+  [
+   "40001319092",
+   0.915618
+  ],
+  [
+   "10600440092",
+   0.984
+  ],
+  [
+   "10000040092",
+   0.985807
+  ],
+  [
+   "20000070092",
+   0.990429
+  ],
+  [
+   "20000070092",
+   1.002429
+  ],
+  [
+   "10000040092",
+   1.003958
+  ],
+  [
+   "10000440092",
+   1.022
+  ],
+  [
+   "40001319092",
+   1.033297
+  ],
+  [
+   "10600040092",
+   1.069362
+  ],
+  [
+   "10600040092",
+   1.160031
+  ],
+  [
+   "30000054092",
+   1.171176
+  ],
+  [
+   "40001319092",
+   1.251618
+  ],
+  [
+   "10000040092",
+   1.254843
+  ],
+  [
+   "40001319092",
+   1.270618
+  ],
+  [
+   "20600070092",
+   1.317952
+  ],
+  [
+   "40001415092",
+   1.335013
+  ],
+  [
+   "40001319092",
+   1.394919
+  ],
+  [
+   "20600070092",
+   1.401722
+  ],
+  [
+   "40001319092",
+   1.402581
+  ],
+  [
+   "40001319092",
+   1.486264
+  ],
+  [
+   "20600070092",
+   1.490813
+  ],
+  [
+   "40001319092",
+   1.493702
+  ],
+  [
+   "20000070092",
+   1.517429
+  ],
+  [
+   "20000070092",
+   1.529194
+  ],
+  [
+   "40001319092",
+   1.539475
+  ],
+  [
+   "20600070092",
+   1.58312
+  ],
+  [
+   "40001415092",
+   1.59134
+  ],
+  [
+   "40001319092",
+   1.653188
+  ],
+  [
+   "40001319092",
+   1.661094
+  ],
+  [
+   "30000054092",
+   1.662328
+  ],
+  [
+   "40001415092",
+   1.689896
+  ],
+  [
+   "40001319092",
+   1.749249
+  ],
+  [
+   "30000054092",
+   1.780924
+  ],
+  [
+   "40001012092",
+   1.813276
+  ],
+  [
+   "40001319092",
+   1.818082
+  ],
+  [
+   "20000070092",
+   1.851429
+  ],
+  [
+   "20600070092",
+   1.852305
+  ],
+  [
+   "40001415092",
+   1.857266
+  ],
+  [
+   "30000054092",
+   1.861851
+  ],
+  [
+   "10600440092",
+   1.864
+  ],
+  [
+   "10000040092",
+   1.879843
+  ],
+  [
+   "40001415092",
+   1.921093
+  ],
+  [
+   "40001319092",
+   1.936273
+  ],
+  [
+   "20600070092",
+   1.99723
+  ],
+  [
+   "40001415092",
+   2.054616
+  ],
+  [
+   "20000070092",
+   2.056429
+  ],
+  [
+   "40001319092",
+   2.079683
+  ],
+  [
+   "40001012092",
+   2.08945
+  ],
+  [
+   "40001012092",
+   2.097827
+  ],
+  [
+   "40001319092",
+   2.135618
+  ],
+  [
+   "10600440092",
+   2.149929
+  ],
+  [
+   "30000054092",
+   2.161328
+  ],
+  [
+   "10000040092",
+   2.181175
+  ],
+  [
+   "10000040092",
+   2.183843
+  ],
+  [
+   "40001319092",
+   2.185618
+  ],
+  [
+   "40001319092",
+   2.205618
+  ],
+  [
+   "40001415092",
+   2.223422
+  ],
+  [
+   "20000070092",
+   2.270429
+  ],
+  [
+   "40001319092",
+   2.275618
+  ],
+  [
+   "20000070092",
+   2.278429
+  ],
+  [
+   "20000070092",
+   2.299429
+  ],
+  [
+   "20000070092",
+   2.304429
+  ],
+  [
+   "40001012092",
+   2.320238
+  ],
+  [
+   "40001319092",
+   2.325618
+  ],
+  [
+   "40001319092",
+   2.329772
+  ],
+  [
+   "40001319092",
+   2.335618
+  ],
+  [
+   "40001319092",
+   2.353694
+  ],
+  [
+   "40001319092",
+   2.409328
+  ],
+  [
+   "20600070092",
+   2.441847
+  ],
+  [
+   "10600440092",
+   2.446
+  ],
+  [
+   "40001415092",
+   2.455485
+  ],
+  [
+   "30000054092",
+   2.506167
+  ],
+  [
+   "10600040092",
+   2.516206
+  ],
+  [
+   "40001012092",
+   2.532155
+  ],
+  [
+   "40001415092",
+   2.618044
+  ],
+  [
+   "40001012092",
+   2.681605
+  ],
+  [
+   "20000070092",
+   2.695429
+  ],
+  [
+   "10600440092",
+   2.705
+  ],
+  [
+   "40001415092",
+   2.842357
+  ],
+  [
+   "30000054092",
+   2.846818
+  ],
+  [
+   "20600070092",
+   2.877082
+  ],
+  [
+   "20000070092",
+   2.966429
+  ],
+  [
+   "40001415092",
+   2.978978
+  ],
+  [
+   "30000054092",
+   2.996833
+  ],
+  [
+   "40001012092",
+   3.012881
+  ],
+  [
+   "30000054092",
+   3.085621
+  ],
+  [
+   "10600440092",
+   3.092
+  ],
+  [
+   "10600440092",
+   3.105
+  ],
+  [
+   "20600070092",
+   3.166884
+  ],
+  [
+   "40001415092",
+   3.177586
+  ],
+  [
+   "40001012092",
+   3.196837
+  ],
+  [
+   "40001012092",
+   3.286656
+  ],
+  [
+   "40001415092",
+   3.293722
+  ],
+  [
+   "30000054092",
+   3.376328
+  ],
+  [
+   "10600440092",
+   3.408
+  ],
+  [
+   "20000070092",
+   3.451984
+  ],
+  [
+   "40001415092",
+   3.462221
+  ],
+  [
+   "20600070092",
+   3.510763
+  ],
+  [
+   "40001012092",
+   3.597232
+  ],
+  [
+   "30000054092",
+   3.656801
+  ],
+  [
+   "40001012092",
+   3.690964
+  ],
+  [
+   "20000070092",
+   3.700991
+  ],
+  [
+   "30000054092",
+   3.768659
+  ],
+  [
+   "40001415092",
+   3.815154
+  ],
+  [
+   "20000070092",
+   3.859868
+  ],
+  [
+   "20600070092",
+   3.885477
+  ],
+  [
+   "20600070092",
+   3.910059
+  ],
+  [
+   "20600070092",
+   3.931059
+  ],
+  [
+   "30000054092",
+   3.946031
+  ],
+  [
+   "10600440092",
+   3.972
+  ],
+  [
+   "40001012092",
+   3.99692
+  ],
+  [
+   "40001415092",
+   3.998696
+  ],
+  [
+   "20000070092",
+   4.041737
+  ],
+  [
+   "20600070092",
+   4.052059
+  ],
+  [
+   "20000070092",
+   4.059661
+  ],
+  [
+   "30000054092",
+   4.078408
+  ],
+  [
+   "40001415092",
+   4.121798
+  ],
+  [
+   "20600070092",
+   4.152059
+  ],
+  [
+   "30000054092",
+   4.173001
+  ],
+  [
+   "20000070092",
+   4.190867
+  ],
+  [
+   "10600440092",
+   4.193
+  ],
+  [
+   "10600440092",
+   4.205
+  ],
+  [
+   "40001415092",
+   4.208546
+  ],
+  [
+   "10600040092",
+   4.214206
+  ],
+  [
+   "10600440092",
+   4.238
+  ],
+  [
+   "30000054092",
+   4.246081
+  ],
+  [
+   "20600070092",
+   4.251059
+  ],
+  [
+   "40001012092",
+   4.295968
+  ],
+  [
+   "40001012092",
+   4.336155
+  ],
+  [
+   "30000054092",
+   4.348428
+  ],
+  [
+   "20600070092",
+   4.371082
+  ],
+  [
+   "40001415092",
+   4.412546
+  ],
+  [
+   "10600440092",
+   4.413
+  ],
+  [
+   "10600040092",
+   4.414206
+  ],
+  [
+   "40001012092",
+   4.432155
+  ],
+  [
+   "30000054092",
+   4.443328
+  ],
+  [
+   "30000054092",
+   4.448823
+  ],
+  [
+   "30000054092",
+   4.454328
+  ],
+  [
+   "20600070092",
+   4.463123
+  ],
+  [
+   "20600070092",
+   4.473625
+  ],
+  [
+   "40001415092",
+   4.484302
+  ],
+  [
+   "40001012092",
+   4.492155
+  ],
+  [
+   "40001012092",
+   4.508155
+  ],
+  [
+   "10600040092",
+   4.523206
+  ],
+  [
+   "20000070092",
+   4.544429
+  ],
+  [
+   "20600070092",
+   4.601759
+  ],
+  [
+   "30000054092",
+   4.621723
+  ],
+  [
+   "30000054092",
+   4.630995
+  ],
+  [
+   "40001415092",
+   4.644221
+  ],
+  [
+   "10600040092",
+   4.652206
+  ],
+  [
+   "10600040092",
+   4.666206
+  ],
+  [
+   "20600070092",
+   4.687681
+  ],
+  [
+   "10600040092",
+   4.691206
+  ],
+  [
+   "20600070092",
+   4.770338
+  ],
+  [
+   "30000054092",
+   4.789357
+  ],
+  [
+   "30000054092",
+   4.801245
+  ],
+  [
+   "20000070092",
+   4.874785
+  ],
+  [
+   "20000070092",
+   4.891926
+  ],
+  [
+   "20600070092",
+   4.905221
+  ],
+  [
+   "30000054092",
+   4.919186
+  ],
+  [
+   "40001415092",
+   4.966546
+  ],
+  [
+   "20000070092",
+   5.014004
+  ],
+  [
+   "10600040092",
+   5.036206
+  ],
+  [
+   "30000054092",
+   5.066854
+  ],
+  [
+   "10600440092",
+   5.079
+  ],
+  [
+   "20000070092",
+   5.101557
+  ],
+  [
+   "20600070092",
+   5.168139
+  ],
+  [
+   "20600070092",
+   5.173447
+  ],
+  [
+   "30000054092",
+   5.23599
+  ],
+  [
+   "30000054092",
+   5.298041
+  ],
+  [
+   "20600070092",
+   5.32439
+  ],
+  [
+   "10600040092",
+   5.331206
+  ],
+  [
+   "30000054092",
+   5.337303
+  ],
+  [
+   "20000070092",
+   5.348163
+  ],
+  [
+   "20000070092",
+   5.357926
+  ],
+  [
+   "20000070092",
+   5.440429
+  ],
+  [
+   "30000054092",
+   5.445193
+  ],
+  [
+   "10600440092",
+   5.457
+  ],
+  [
+   "10000440092",
+   5.50632
+  ],
+  [
+   "20600070092",
+   5.510059
+  ],
+  [
+   "30000054092",
+   5.55062
+  ],
+  [
+   "20000070092",
+   5.588429
+  ],
+  [
+   "20600070092",
+   5.594455
+  ],
+  [
+   "30000054092",
+   5.700422
+  ],
+  [
+   "10600440092",
+   5.716
+  ],
+  [
+   "20000070092",
+   5.745953
+  ],
+  [
+   "30000054092",
+   5.761042
+  ],
+  [
+   "20000070092",
+   5.879844
+  ],
+  [
+   "20000070092",
+   5.885481
+  ],
+  [
+   "10600440092",
+   5.913
+  ],
+  [
+   "20000070092",
+   5.931663
+  ],
+  [
+   "20600070092",
+   5.969485
+  ],
+  [
+   "10600440092",
+   6.05
+  ],
+  [
+   "10000440092",
+   6.053
+  ],
+  [
+   "10600440092",
+   6.071
+  ],
+  [
+   "20000070092",
+   6.096596
+  ],
+  [
+   "10600440092",
+   6.112
+  ],
+  [
+   "10600440092",
+   6.131
+  ],
+  [
+   "20600070092",
+   6.233059
+  ],
+  [
+   "10000440092",
+   6.266
+  ],
+  [
+   "10600440092",
+   6.286
+  ],
+  [
+   "10000440092",
+   6.307
+  ],
+  [
+   "10600040092",
+   6.356206
+  ],
+  [
+   "30600054092",
+   6.47615
+  ],
+  [
+   "20600070092",
+   6.503059
+  ],
+  [
+   "10000440092",
+   6.515
+  ],
+  [
+   "10000440092",
+   6.527
+  ],
+  [
+   "30600054092",
+   6.537077
+  ],
+  [
+   "10000440092",
+   6.54
+  ],
+  [
+   "20600070092",
+   6.580059
+  ],
+  [
+   "10600440092",
+   6.680148
+  ],
+  [
+   "10600040092",
+   6.750206
+  ],
+  [
+   "10000440092",
+   6.79
+  ],
+  [
+   "20600070092",
+   6.846059
+  ],
+  [
+   "20600070092",
+   6.874059
+  ],
+  [
+   "10600040092",
+   7.083206
+  ],
+  [
+   "10600440092",
+   7.121
+  ],
+  [
+   "10000440092",
+   7.290526
+  ],
+  [
+   "10600440092",
+   7.297
+  ],
+  [
+   "10600440092",
+   7.308
+  ],
+  [
+   "20600070092",
+   7.360059
+  ],
+  [
+   "20600070092",
+   7.514437
+  ],
+  [
+   "10600440092",
+   7.536
+  ],
+  [
+   "20600070092",
+   7.598746
+  ],
+  [
+   "20600070092",
+   7.703079
+  ],
+  [
+   "10000440092",
+   7.86923
+  ],
+  [
+   "20600070092",
+   7.887059
+  ],
+  [
+   "20600070092",
+   7.897059
+  ],
+  [
+   "20600070092",
+   8.096551
+  ],
+  [
+   "10000440092",
+   8.167
+  ],
+  [
+   "20600070092",
+   8.178525
+  ],
+  [
+   "20600070092",
+   8.261435
+  ],
+  [
+   "10000440092",
+   8.295
+  ],
+  [
+   "10000440092",
+   8.325
+  ],
+  [
+   "10600440092",
+   8.326
+  ],
+  [
+   "10600440092",
+   8.525
+  ],
+  [
+   "10600040092",
+   8.534206
+  ],
+  [
+   "10000440092",
+   8.537
+  ],
+  [
+   "10600440092",
+   8.59
+  ],
+  [
+   "20600070092",
+   8.608561
+  ],
+  [
+   "10600040092",
+   8.634206
+  ],
+  [
+   "10600440092",
+   8.798
+  ],
+  [
+   "20600070092",
+   8.891059
+  ],
+  [
+   "10600440092",
+   8.94202
+  ],
+  [
+   "20000070092",
+   8.955429
+  ],
+  [
+   "20000070092",
+   8.966429
+  ],
+  [
+   "10600040092",
+   8.979206
+  ],
+  [
+   "20600070092",
+   9.041302
+  ],
+  [
+   "20600070092",
+   9.050184
+  ],
+  [
+   "20000070092",
+   9.166429
+  ],
+  [
+   "20600070092",
+   9.230597
+  ],
+  [
+   "10600040092",
+   9.272206
+  ],
+  [
+   "10000440092",
+   9.319
+  ],
+  [
+   "20600070092",
+   9.343049
+  ],
+  [
+   "20000070092",
+   9.473429
+  ],
+  [
+   "10000440092",
+   9.5
+  ],
+  [
+   "10000440092",
+   9.511
+  ],
+  [
+   "10600440092",
+   9.521108
+  ],
+  [
+   "20000070092",
+   9.541676
+  ],
+  [
+   "20000070092",
+   9.579916
+  ],
+  [
+   "20000070092",
+   9.609429
+  ],
+  [
+   "20600070092",
+   9.640049
+  ],
+  [
+   "10000040092",
+   9.65588
+  ],
+  [
+   "10000440092",
+   9.698
+  ],
+  [
+   "10600040092",
+   9.709206
+  ],
+  [
+   "10000040092",
+   9.75388
+  ],
+  [
+   "20000070092",
+   9.780429
+  ],
+  [
+   "20600070092",
+   9.787782
+  ],
+  [
+   "20000070092",
+   9.804429
+  ],
+  [
+   "20000070092",
+   9.817429
+  ],
+  [
+   "20000070092",
+   9.832429
+  ],
+  [
+   "20000070092",
+   9.898429
+  ],
+  [
+   "20000070092",
+   9.988429
+  ],
+  [
+   "20600070092",
+   10.003088
+  ],
+  [
+   "10600040092",
+   10.014206
+  ],
+  [
+   "20600070092",
+   10.044527
+  ],
+  [
+   "10600440092",
+   10.069
+  ],
+  [
+   "10000040092",
+   10.09788
+  ],
+  [
+   "10000040092",
+   10.10988
+  ],
+  [
+   "10000440092",
+   10.119554
+  ],
+  [
+   "10000040092",
+   10.12688
+  ],
+  [
+   "20000070092",
+   10.226778
+  ],
+  [
+   "20600070092",
+   10.26605
+  ],
+  [
+   "10600440092",
+   10.27
+  ],
+  [
+   "10600440092",
+   10.284
+  ],
+  [
+   "10600440092",
+   10.296
+  ],
+  [
+   "10600440092",
+   10.323
+  ],
+  [
+   "10600040092",
+   10.332206
+  ],
+  [
+   "20000070092",
+   10.368503
+  ],
+  [
+   "20600070092",
+   10.424049
+  ],
+  [
+   "10000440092",
+   10.441
+  ],
+  [
+   "20600070092",
+   10.454049
+  ],
+  [
+   "20600070092",
+   10.464049
+  ],
+  [
+   "20000070092",
+   10.480478
+  ],
+  [
+   "10600440092",
+   10.504615
+  ],
+  [
+   "20600070092",
+   10.538049
+  ],
+  [
+   "20600070092",
+   10.554049
+  ],
+  [
+   "10600040092",
+   10.580065
+  ],
+  [
+   "20000070092",
+   10.609897
+  ],
+  [
+   "20600070092",
+   10.626049
+  ],
+  [
+   "10000040092",
+   10.65588
+  ],
+  [
+   "10600440092",
+   10.661
+  ],
+  [
+   "10000440092",
+   10.676
+  ],
+  [
+   "10000440092",
+   10.685
+  ],
+  [
+   "10000440092",
+   10.729
+  ],
+  [
+   "20000070092",
+   10.734385
+  ],
+  [
+   "20600070092",
+   10.734774
+  ],
+  [
+   "20600070092",
+   10.797593
+  ],
+  [
+   "20000070092",
+   10.83843
+  ],
+  [
+   "10000040092",
+   10.84988
+  ],
+  [
+   "10000440092",
+   10.886
+  ],
+  [
+   "20600070092",
+   10.896914
+  ],
+  [
+   "10600040092",
+   10.958018
+  ],
+  [
+   "20000070092",
+   10.982248
+  ],
+  [
+   "20600070092",
+   11.024565
+  ],
+  [
+   "10000440092",
+   11.085
+  ],
+  [
+   "20600070092",
+   11.095571
+  ],
+  [
+   "20000070092",
+   11.125589
+  ],
+  [
+   "10600040092",
+   11.140206
+  ],
+  [
+   "10600040092",
+   11.146452
+  ],
+  [
+   "20600070092",
+   11.167141
+  ],
+  [
+   "20600070092",
+   11.238501
+  ],
+  [
+   "20000070092",
+   11.25152
+  ],
+  [
+   "20600070092",
+   11.256106
+  ],
+  [
+   "20000070092",
+   11.293429
+  ],
+  [
+   "10600440092",
+   11.318587
+  ],
+  [
+   "10000440092",
+   11.347
+  ],
+  [
+   "30600054092",
+   11.347455
+  ],
+  [
+   "20000070092",
+   11.362318
+  ],
+  [
+   "10600040092",
+   11.392206
+  ],
+  [
+   "30600054092",
+   11.403607
+  ],
+  [
+   "10600040092",
+   11.408206
+  ],
+  [
+   "30600054092",
+   11.414024
+  ],
+  [
+   "10000040092",
+   11.53588
+  ],
+  [
+   "20600070092",
+   11.547049
+  ],
+  [
+   "30600054092",
+   11.5503
+  ],
+  [
+   "30600054092",
+   11.5576
+  ],
+  [
+   "20000070092",
+   11.632802
+  ],
+  [
+   "30600054092",
+   11.643455
+  ],
+  [
+   "10600040092",
+   11.683703
+  ],
+  [
+   "10600040092",
+   11.730206
+  ],
+  [
+   "10000440092",
+   11.732
+  ],
+  [
+   "20600070092",
+   11.738049
+  ],
+  [
+   "10600040092",
+   11.744206
+  ],
+  [
+   "30600054092",
+   11.751455
+  ],
+  [
+   "20600070092",
+   11.753049
+  ],
+  [
+   "20000070092",
+   11.762484
+  ],
+  [
+   "20600070092",
+   11.766049
+  ],
+  [
+   "30600054092",
+   11.770455
+  ],
+  [
+   "30600054092",
+   11.865455
+  ],
+  [
+   "20600070092",
+   11.871049
+  ],
+  [
+   "10600040092",
+   11.906206
+  ],
+  [
+   "20000070092",
+   11.923727
+  ],
+  [
+   "20000070092",
+   11.972543
+  ],
+  [
+   "20600070092",
+   12.001805
+  ],
+  [
+   "20000070092",
+   12.002148
+  ],
+  [
+   "30600054092",
+   12.00572
+  ],
+  [
+   "30600054092",
+   12.021455
+  ],
+  [
+   "20600070092",
+   12.053052
+  ],
+  [
+   "20000070092",
+   12.067646
+  ],
+  [
+   "20000070092",
+   12.099071
+  ],
+  [
+   "20600070092",
+   12.147467
+  ],
+  [
+   "20000070092",
+   12.157998
+  ],
+  [
+   "20000070092",
+   12.163429
+  ],
+  [
+   "10600040092",
+   12.174206
+  ],
+  [
+   "10000040092",
+   12.182884
+  ],
+  [
+   "10000040092",
+   12.18388
+  ],
+  [
+   "10600040092",
+   12.184206
+  ],
+  [
+   "10600040092",
+   12.207206
+  ],
+  [
+   "20600070092",
+   12.239819
+  ],
+  [
+   "20000070092",
+   12.251407
+  ],
+  [
+   "20000070092",
+   12.327276
+  ],
+  [
+   "20600070092",
+   12.33114
+  ],
+  [
+   "20000070092",
+   12.360041
+  ],
+  [
+   "10000440092",
+   12.376
+  ],
+  [
+   "20600070092",
+   12.42397
+  ],
+  [
+   "10600040092",
+   12.484206
+  ],
+  [
+   "10000040092",
+   12.48888
+  ],
+  [
+   "10000040092",
+   12.50088
+  ],
+  [
+   "20000070092",
+   12.515429
+  ],
+  [
+   "20600070092",
+   12.516049
+  ],
+  [
+   "20000070092",
+   12.560303
+  ],
+  [
+   "20600070092",
+   12.570644
+  ],
+  [
+   "10000440092",
+   12.598
+  ],
+  [
+   "10000440092",
+   12.61
+  ],
+  [
+   "20600070092",
+   12.628049
+  ],
+  [
+   "10000440092",
+   12.643
+  ],
+  [
+   "20000070092",
+   12.652429
+  ],
+  [
+   "20600070092",
+   12.719957
+  ],
+  [
+   "20000070092",
+   12.794642
+  ],
+  [
+   "10000040092",
+   12.80888
+  ],
+  [
+   "20600070092",
+   12.810541
+  ],
+  [
+   "10000040092",
+   12.86188
+  ],
+  [
+   "10000440092",
+   12.878
+  ],
+  [
+   "20000070092",
+   12.905765
+  ],
+  [
+   "10600040092",
+   12.913206
+  ],
+  [
+   "20000070092",
+   12.922717
+  ],
+  [
+   "20000070092",
+   12.949429
+  ],
+  [
+   "20600070092",
+   12.956867
+  ],
+  [
+   "20000070092",
+   12.984429
+  ],
+  [
+   "20000070092",
+   12.991531
+  ],
+  [
+   "20600070092",
+   13.136876
+  ],
+  [
+   "20000070092",
+   13.139313
+  ],
+  [
+   "20600070092",
+   13.147137
+  ],
+  [
+   "10600040092",
+   13.148206
+  ],
+  [
+   "20000070092",
+   13.219324
+  ],
+  [
+   "20000070092",
+   13.278606
+  ],
+  [
+   "20600070092",
+   13.285034
+  ],
+  [
+   "10000440092",
+   13.31
+  ],
+  [
+   "20000070092",
+   13.348814
+  ],
+  [
+   "20000070092",
+   13.451777
+  ],
+  [
+   "20600070092",
+   13.512397
+  ],
+  [
+   "10600040092",
+   13.522206
+  ],
+  [
+   "10000440092",
+   13.678
+  ],
+  [
+   "10000440092",
+   13.69
+  ],
+  [
+   "20600070092",
+   13.704593
+  ],
+  [
+   "20600070092",
+   13.713156
+  ],
+  [
+   "20600070092",
+   13.817608
+  ],
+  [
+   "20000070092",
+   13.819918
+  ],
+  [
+   "20000070092",
+   13.829978
+  ],
+  [
+   "20600070092",
+   13.898617
+  ],
+  [
+   "20000070092",
+   13.925546
+  ],
+  [
+   "20600070092",
+   13.949608
+  ],
+  [
+   "20600070092",
+   14.046608
+  ],
+  [
+   "20600070092",
+   14.094826
+  ],
+  [
+   "20600070092",
+   14.136608
+  ],
+  [
+   "10000440092",
+   14.137
+  ],
+  [
+   "20000070092",
+   14.142337
+  ],
+  [
+   "20600070092",
+   14.162187
+  ],
+  [
+   "10000040092",
+   14.17788
+  ],
+  [
+   "20000070092",
+   14.233637
+  ],
+  [
+   "20600070092",
+   14.235828
+  ],
+  [
+   "20000070092",
+   14.325066
+  ],
+  [
+   "10000440092",
+   14.374
+  ],
+  [
+   "20600070092",
+   14.376608
+  ],
+  [
+   "20000070092",
+   14.383118
+  ],
+  [
+   "20000070092",
+   14.438066
+  ],
+  [
+   "20600070092",
+   14.513608
+  ],
+  [
+   "20000070092",
+   14.529151
+  ],
+  [
+   "10000040092",
+   14.55588
+  ],
+  [
+   "20000070092",
+   14.622237
+  ],
+  [
+   "10000440092",
+   14.64
+  ],
+  [
+   "20600070092",
+   14.668287
+  ],
+  [
+   "20000070092",
+   14.713663
+  ],
+  [
+   "20600070092",
+   14.777273
+  ],
+  [
+   "20000070092",
+   14.805449
+  ],
+  [
+   "10000040092",
+   14.83288
+  ],
+  [
+   "10600040092",
+   14.852206
+  ],
+  [
+   "20600070092",
+   14.866608
+  ],
+  [
+   "20000070092",
+   14.901059
+  ],
+  [
+   "10600040092",
+   14.901206
+  ],
+  [
+   "10000440092",
+   14.947
+  ],
+  [
+   "20000070092",
+   14.954632
+  ],
+  [
+   "20000070092",
+   15.024066
+  ],
+  [
+   "20000070092",
+   15.144073
+  ],
+  [
+   "20000070092",
+   15.152066
+  ],
+  [
+   "20000070092",
+   15.165066
+  ],
+  [
+   "10600040092",
+   15.211206
+  ],
+  [
+   "10600040092",
+   15.223206
+  ],
+  [
+   "10000040092",
+   15.30988
+  ],
+  [
+   "20000070092",
+   15.382066
+  ],
+  [
+   "20000070092",
+   15.521979
+  ],
+  [
+   "10600040092",
+   15.523206
+  ],
+  [
+   "10000040092",
+   15.52788
+  ],
+  [
+   "10000040092",
+   15.53788
+  ],
+  [
+   "10600040092",
+   15.547206
+  ],
+  [
+   "10000040092",
+   15.57388
+  ],
+  [
+   "20000070092",
+   15.688871
+  ],
+  [
+   "20600070092",
+   15.736608
+  ],
+  [
+   "20000070092",
+   15.760251
+  ],
+  [
+   "10000440092",
+   15.784
+  ],
+  [
+   "10600440092",
+   15.813
+  ],
+  [
+   "10000040092",
+   15.81888
+  ],
+  [
+   "20000070092",
+   15.831565
+  ],
+  [
+   "20600070092",
+   15.893334
+  ],
+  [
+   "20000070092",
+   15.902585
+  ],
+  [
+   "10000440092",
+   15.916
+  ],
+  [
+   "10600440092",
+   15.955
+  ],
+  [
+   "10000040092",
+   15.96388
+  ],
+  [
+   "10000040092",
+   15.97788
+  ],
+  [
+   "10000040092",
+   16.02088
+  ],
+  [
+   "20000070092",
+   16.033818
+  ],
+  [
+   "10600440092",
+   16.037
+  ],
+  [
+   "20600070092",
+   16.043886
+  ],
+  [
+   "10600040092",
+   16.175206
+  ],
+  [
+   "20600070092",
+   16.179859
+  ],
+  [
+   "10600440092",
+   16.201
+  ],
+  [
+   "20600070092",
+   16.287662
+  ],
+  [
+   "20000070092",
+   16.297066
+  ],
+  [
+   "10000040092",
+   16.297092
+  ],
+  [
+   "10000040092",
+   16.30288
+  ],
+  [
+   "20000070092",
+   16.317066
+  ],
+  [
+   "10000040092",
+   16.31988
+  ],
+  [
+   "20000070092",
+   16.374066
+  ],
+  [
+   "20000070092",
+   16.390066
+  ],
+  [
+   "20600070092",
+   16.410942
+  ],
+  [
+   "20000070092",
+   16.459111
+  ],
+  [
+   "10000440092",
+   16.46
+  ],
+  [
+   "20000070092",
+   16.468066
+  ],
+  [
+   "20600070092",
+   16.539855
+  ],
+  [
+   "10000040092",
+   16.56988
+  ],
+  [
+   "20600070092",
+   16.652521
+  ],
+  [
+   "20000070092",
+   16.660383
+  ],
+  [
+   "10000040092",
+   16.75743
+  ],
+  [
+   "10600440092",
+   16.78
+  ],
+  [
+   "10000440092",
+   16.787
+  ],
+  [
+   "20600070092",
+   16.79298
+  ],
+  [
+   "10600440092",
+   16.793
+  ],
+  [
+   "10600440092",
+   16.815
+  ],
+  [
+   "10600040092",
+   16.861206
+  ],
+  [
+   "20600070092",
+   16.880928
+  ],
+  [
+   "20000070092",
+   16.922978
+  ],
+  [
+   "20600070092",
+   17.033608
+  ],
+  [
+   "20000070092",
+   17.038105
+  ],
+  [
+   "10600040092",
+   17.089206
+  ],
+  [
+   "20600070092",
+   17.133608
+  ],
+  [
+   "10000040092",
+   17.141474
+  ],
+  [
+   "20000070092",
+   17.152532
+  ],
+  [
+   "20600070092",
+   17.203608
+  ],
+  [
+   "20600070092",
+   17.217608
+  ],
+  [
+   "20600070092",
+   17.237608
+  ],
+  [
+   "20600070092",
+   17.337608
+  ],
+  [
+   "20000070092",
+   17.358066
+  ],
+  [
+   "10000040092",
+   17.41588
+  ],
+  [
+   "20600070092",
+   17.549608
+  ],
+  [
+   "10600040092",
+   17.568206
+  ],
+  [
+   "20000070092",
+   17.585066
+  ],
+  [
+   "10600040092",
+   17.585206
+  ],
+  [
+   "10600040092",
+   17.597206
+  ],
+  [
+   "20000070092",
+   17.697377
+  ],
+  [
+   "10000040092",
+   17.70388
+  ],
+  [
+   "20600070092",
+   17.853396
+  ],
+  [
+   "20000070092",
+   17.875225
+  ],
+  [
+   "20000070092",
+   17.891066
+  ],
+  [
+   "10600040092",
+   17.952206
+  ],
+  [
+   "20600070092",
+   17.989608
+  ],
+  [
+   "20000070092",
+   18.001066
+  ],
+  [
+   "20600070092",
+   18.058608
+  ],
+  [
+   "10600040092",
+   18.061206
+  ],
+  [
+   "20600070092",
+   18.068608
+  ],
+  [
+   "20000070092",
+   18.200604
+  ],
+  [
+   "20600070092",
+   18.227869
+  ],
+  [
+   "20000070092",
+   18.333351
+  ],
+  [
+   "10000040092",
+   18.47788
+  ],
+  [
+   "20000070092",
+   18.689628
+  ],
+  [
+   "10000040092",
+   18.72188
+  ],
+  [
+   "20000070092",
+   18.855789
+  ],
+  [
+   "20000070092",
+   19.056351
+  ],
+  [
+   "20000070092",
+   19.066351
+  ],
+  [
+   "10000040092",
+   19.10688
+  ],
+  [
+   "10000040092",
+   19.20888
+  ],
+  [
+   "20000070092",
+   19.24876
+  ],
+  [
+   "20000070092",
+   19.355663
+  ],
+  [
+   "20000070092",
+   19.584351
+  ],
+  [
+   "20000070092",
+   19.915351
+  ],
+  [
+   "20000070092",
+   20.104351
+  ],
+  [
+   "20000070092",
+   20.115351
+  ],
+  [
+   "20000070092",
+   20.436351
+  ],
+  [
+   "10000040092",
+   20.51688
+  ],
+  [
+   "20000070092",
+   20.535351
+  ],
+  [
+   "20600070092",
+   20.645865
+  ],
+  [
+   "20000070092",
+   20.727351
+  ],
+  [
+   "10000040092",
+   20.91188
+  ],
+  [
+   "20600070092",
+   20.928444
+  ],
+  [
+   "20000070092",
+   20.934351
+  ],
+  [
+   "20000070092",
+   20.996521
+  ],
+  [
+   "20600070092",
+   21.132624
+  ],
+  [
+   "20600070092",
+   21.138143
+  ],
+  [
+   "20600070092",
+   21.237572
+  ],
+  [
+   "10000040092",
+   21.27988
+  ],
+  [
+   "20600070092",
+   21.435608
+  ],
+  [
+   "20000070092",
+   21.445351
+  ],
+  [
+   "20600070092",
+   21.582608
+  ],
+  [
+   "20600070092",
+   21.66549
+  ],
+  [
+   "20000070092",
+   21.780071
+  ],
+  [
+   "20000070092",
+   21.785496
+  ],
+  [
+   "20600070092",
+   21.797016
+  ],
+  [
+   "20600070092",
+   22.009288
+  ],
+  [
+   "20000070092",
+   22.048232
+  ],
+  [
+   "20600070092",
+   22.116017
+  ],
+  [
+   "20600070092",
+   22.131203
+  ],
+  [
+   "10000040092",
+   22.30488
+  ],
+  [
+   "20600070092",
+   22.333222
+  ],
+  [
+   "20600070092",
+   22.487608
+  ],
+  [
+   "20000070092",
+   22.494434
+  ],
+  [
+   "10000040092",
+   22.51688
+  ],
+  [
+   "20000070092",
+   22.642901
+  ],
+  [
+   "20000070092",
+   22.807351
+  ],
+  [
+   "20600070092",
+   22.819647
+  ],
+  [
+   "20000070092",
+   22.857351
+  ],
+  [
+   "10000040092",
+   22.88388
+  ],
+  [
+   "20600070092",
+   22.964795
+  ],
+  [
+   "10000040092",
+   22.97388
+  ],
+  [
+   "10000040092",
+   22.98788
+  ],
+  [
+   "20000070092",
+   23.037351
+  ],
+  [
+   "20000070092",
+   23.059309
+  ],
+  [
+   "20000070092",
+   23.071516
+  ],
+  [
+   "20600070092",
+   23.164083
+  ],
+  [
+   "10000040092",
+   23.19088
+  ],
+  [
+   "10000040092",
+   23.23588
+  ],
+  [
+   "20600070092",
+   23.323905
+  ],
+  [
+   "20600070092",
+   23.572012
+  ],
+  [
+   "20000070092",
+   23.65015
+  ],
+  [
+   "20600070092",
+   23.671032
+  ],
+  [
+   "20600070092",
+   23.765605
+  ],
+  [
+   "20000070092",
+   23.951543
+  ],
+  [
+   "20600070092",
+   24.026608
+  ],
+  [
+   "20000070092",
+   24.083439
+  ],
+  [
+   "20000070092",
+   24.295489
+  ],
+  [
+   "20600070092",
+   24.326608
+  ],
+  [
+   "20000070092",
+   24.519408
+  ],
+  [
+   "20600070092",
+   24.700608
+  ],
+  [
+   "20600070092",
+   24.713608
+  ],
+  [
+   "20600070092",
+   24.731608
+  ],
+  [
+   "20600070092",
+   24.738608
+  ],
+  [
+   "20600070092",
+   25.049608
+  ],
+  [
+   "20000070092",
+   25.105134
+  ],
+  [
+   "10000040092",
+   25.12788
+  ],
+  [
+   "20000070092",
+   25.373908
+  ],
+  [
+   "20000070092",
+   25.466431
+  ],
+  [
+   "20600070092",
+   25.495336
+  ],
+  [
+   "20600070092",
+   25.506608
+  ],
+  [
+   "10600040092",
+   25.512155
+  ],
+  [
+   "10600040092",
+   25.521278
+  ],
+  [
+   "10600040092",
+   25.553548
+  ],
+  [
+   "20000070092",
+   25.638585
+  ],
+  [
+   "20600070092",
+   25.657396
+  ],
+  [
+   "10600040092",
+   25.870289
+  ],
+  [
+   "20600070092",
+   26.012608
+  ],
+  [
+   "20600070092",
+   26.026608
+  ],
+  [
+   "20600070092",
+   26.174595
+  ],
+  [
+   "20600070092",
+   26.18798
+  ],
+  [
+   "20000070092",
+   26.238734
+  ],
+  [
+   "20000070092",
+   26.32923
+  ],
+  [
+   "20600070092",
+   26.413825
+  ],
+  [
+   "10600040092",
+   26.430092
+  ],
+  [
+   "10000040092",
+   26.569653
+  ],
+  [
+   "20000070092",
+   26.614182
+  ],
+  [
+   "10000040092",
+   26.635489
+  ],
+  [
+   "10600040092",
+   26.690082
+  ],
+  [
+   "10600040092",
+   26.708388
+  ],
+  [
+   "10000040092",
+   26.822292
+  ],
+  [
+   "20000070092",
+   26.856966
+  ],
+  [
+   "10000040092",
+   26.932288
+  ],
+  [
+   "10600040092",
+   26.941091
+  ],
+  [
+   "20000070092",
+   26.952975
+  ],
+  [
+   "20600070092",
+   26.977506
+  ],
+  [
+   "20600070092",
+   27.004305
+  ],
+  [
+   "10000040092",
+   27.167135
+  ],
+  [
+   "10000040092",
+   27.190037
+  ],
+  [
+   "10000040092",
+   27.260558
+  ],
+  [
+   "10600040092",
+   27.444091
+  ],
+  [
+   "10000040092",
+   27.457657
+  ],
+  [
+   "10000040092",
+   27.481808
+  ],
+  [
+   "10000040092",
+   27.517609
+  ],
+  [
+   "10000040092",
+   27.664641
+  ],
+  [
+   "10600040092",
+   27.706994
+  ],
+  [
+   "40001728092",
+   0
+  ],
+  [
+   "40001649092",
+   0
+  ],
+  [
+   "40001728092",
+   0.007191
+  ],
+  [
+   "40001728092",
+   0.017191
+  ],
+  [
+   "40001728092",
+   0.027191
+  ],
+  [
+   "40001728092",
+   0.033617
+  ],
+  [
+   "40001649092",
+   0.083676
+  ],
+  [
+   "40001728092",
+   0.1068
+  ],
+  [
+   "40001728092",
+   0.134229
+  ],
+  [
+   "40001649092",
+   0.226301
+  ],
+  [
+   "40001728092",
+   0.321216
+  ],
+  [
+   "40001728092",
+   0.406624
+  ],
+  [
+   "40001649092",
+   0.426769
+  ],
+  [
+   "40001728092",
+   0.477703
+  ],
+  [
+   "40001728092",
+   0.539192
+  ],
+  [
+   "40001649092",
+   0.547971
+  ],
+  [
+   "40001728092",
+   0.592723
+  ],
+  [
+   "40001649092",
+   0.660443
+  ],
+  [
+   "40001728092",
+   0.770191
+  ],
+  [
+   "40001728092",
+   0.836191
+  ],
+  [
+   "40001728092",
+   0.93453
+  ],
+  [
+   "40001728092",
+   0.954191
+  ],
+  [
+   "40001728092",
+   1.053191
+  ],
+  [
+   "40001728092",
+   1.057427
+  ],
+  [
+   "40001728092",
+   1.076191
+  ],
+  [
+   "40001728092",
+   1.147226
+  ],
+  [
+   "40001653092",
+   1.156517
+  ],
+  [
+   "40001653092",
+   1.234424
+  ],
+  [
+   "40001728092",
+   1.237901
+  ],
+  [
+   "40001728092",
+   1.297134
+  ],
+  [
+   "40001653092",
+   1.33119
+  ],
+  [
+   "40001653092",
+   1.342081
+  ],
+  [
+   "40001653092",
+   1.397872
+  ],
+  [
+   "40001728092",
+   1.471192
+  ],
+  [
+   "40001653092",
+   1.50161
+  ],
+  [
+   "40001728092",
+   1.545749
+  ],
+  [
+   "40001653092",
+   1.576543
+  ],
+  [
+   "40001728092",
+   1.630436
+  ],
+  [
+   "40001653092",
+   1.666247
+  ],
+  [
+   "40001728092",
+   1.723014
+  ],
+  [
+   "40001728092",
+   1.733564
+  ],
+  [
+   "40001653092",
+   1.767723
+  ],
+  [
+   "40001653092",
+   1.774324
+  ],
+  [
+   "40001728092",
+   1.77732
+  ],
+  [
+   "40001728092",
+   1.845346
+  ],
+  [
+   "40001728092",
+   1.954243
+  ],
+  [
+   "40001653092",
+   2.028123
+  ],
+  [
+   "40001653092",
+   2.064284
+  ],
+  [
+   "40001653092",
+   2.129187
+  ],
+  [
+   "40001728092",
+   2.130568
+  ],
+  [
+   "40001653092",
+   2.138651
+  ],
+  [
+   "40001728092",
+   2.229191
+  ],
+  [
+   "40001728092",
+   2.27792
+  ],
+  [
+   "40001822092",
+   0
+  ],
+  [
+   "40001796092",
+   0.138475
+  ],
+  [
+   "40001796092",
+   0.166443
+  ],
+  [
+   "40001822092",
+   0.351432
+  ],
+  [
+   "40001822092",
+   0.519261
+  ],
+  [
+   "40001822092",
+   0.873
+  ],
+  [
+   "40001822092",
+   1.465
+  ],
+  [
+   "40001822092",
+   1.601566
+  ],
+  [
+   "40001822092",
+   1.795
+  ],
+  [
+   "40001822092",
+   1.872448
+  ],
+  [
+   "40001822092",
+   1.996642
+  ],
+  [
+   "40001822092",
+   2.016888
+  ],
+  [
+   "40001822092",
+   2.100442
+  ],
+  [
+   "40001822092",
+   2.152821
+  ],
+  [
+   "40001822092",
+   2.219889
+  ],
+  [
+   "40001822092",
+   2.297
+  ],
+  [
+   "40001822092",
+   2.388
+  ],
+  [
+   "40001822092",
+   2.402
+  ],
+  [
+   "40001822092",
+   2.519624
+  ],
+  [
+   "40001822092",
+   2.632716
+  ],
+  [
+   "40001822092",
+   2.756617
+  ],
+  [
+   "40001822092",
+   3.748586
+  ],
+  [
+   "40001822092",
+   3.951145
+  ],
+  [
+   "40001822092",
+   4.029771
+  ],
+  [
+   "40001822092",
+   4.249947
+  ],
+  [
+   "40001822092",
+   4.273512
+  ],
+  [
+   "40001822092",
+   4.334983
+  ],
+  [
+   "40001822092",
+   4.431343
+  ],
+  [
+   "40001822092",
+   4.472211
+  ],
+  [
+   "40001822092",
+   4.548668
+  ],
+  [
+   "40001822092",
+   4.660805
+  ],
+  [
+   "40001822092",
+   4.745056
+  ],
+  [
+   "40001822092",
+   4.79225
+  ],
+  [
+   "40001822092",
+   4.852655
+  ],
+  [
+   "40001822092",
+   4.919027
+  ],
+  [
+   "40001822092",
+   4.968536
+  ],
+  [
+   "40001822092",
+   5.116363
+  ],
+  [
+   "40001822092",
+   5.771377
+  ],
+  [
+   "40001822092",
+   5.938911
+  ],
+  [
+   "40001822092",
+   6.109377
+  ],
+  [
+   "40001822092",
+   6.210375
+  ],
+  [
+   "40001822092",
+   6.352158
+  ],
+  [
+   "40001822092",
+   6.464607
+  ],
+  [
+   "40001822092",
+   6.744329
+  ],
+  [
+   "40001822092",
+   7.075329
+  ],
+  [
+   "40003009092",
+   0
+  ],
+  [
+   "40003009092",
+   0.154
+  ],
+  [
+   "40003009092",
+   0.22893
+  ],
+  [
+   "40003009092",
+   0.492197
+  ],
+  [
+   "40003073092",
+   0
+  ],
+  [
+   "40003073092",
+   0.191936
+  ],
+  [
+   "40003466092",
+   0.406354
+  ],
+  [
+   "40003073092",
+   0.41455
+  ],
+  [
+   "40003466092",
+   0.446617
+  ],
+  [
+   "40003466092",
+   0.541
+  ],
+  [
+   "40003073092",
+   0.717254
+  ],
+  [
+   "40003466092",
+   0.810962
+  ],
+  [
+   "40003466092",
+   0.849306
+  ],
+  [
+   "40003073092",
+   0.957787
+  ],
+  [
+   "40003466092",
+   0.968
+  ],
+  [
+   "40003112092",
+   1.658667
+  ],
+  [
+   "40003112092",
+   1.73744
+  ],
+  [
+   "40003112092",
+   1.930308
+  ],
+  [
+   "40003112092",
+   2.138929
+  ],
+  [
+   "40003112092",
+   2.292651
+  ],
+  [
+   "40003112092",
+   2.498244
+  ],
+  [
+   "40003112092",
+   2.69732
+  ],
+  [
+   "40003112092",
+   2.867132
+  ],
+  [
+   "40003112092",
+   3.248088
+  ],
+  [
+   "40003112092",
+   3.338385
+  ],
+  [
+   "40003112092",
+   3.501097
+  ],
+  [
+   "40003112092",
+   3.641473
+  ],
+  [
+   "40003112092",
+   3.897252
+  ],
+  [
+   "40003112092",
+   4.047891
+  ],
+  [
+   "40003112092",
+   4.181682
+  ],
+  [
+   "40003112092",
+   4.420729
+  ],
+  [
+   "80000779092",
+   0
+  ],
+  [
+   "40401012092",
+   0
+  ],
+  [
+   "40403112092",
+   0
+  ],
+  [
+   "40401012092",
+   0.015
+  ],
+  [
+   "40401012092",
+   0.031933
+  ],
+  [
+   "40401012092",
+   0.085
+  ],
+  [
+   "40401012092",
+   0.157
+  ],
+  [
+   "40401012092",
+   0.213337
+  ],
+  [
+   "40403112092",
+   0.236345
+  ],
+  [
+   "40403073092",
+   0.360107
+  ],
+  [
+   "40403112092",
+   0.369113
+  ],
+  [
+   "40401012092",
+   0.50135
+  ],
+  [
+   "40403112092",
+   0.519711
+  ],
+  [
+   "40403112092",
+   0.787121
+  ],
+  [
+   "40401002092",
+   0.811388
+  ],
+  [
+   "40401012092",
+   0.816821
+  ],
+  [
+   "40401012092",
+   0.912986
+  ],
+  [
+   "40401002092",
+   0.917196
+  ],
+  [
+   "40401002092",
+   0.927496
+  ],
+  [
+   "40403112092",
+   0.928563
+  ],
+  [
+   "40403073092",
+   0.958783
+  ],
+  [
+   "40401002092",
+   1.018816
+  ],
+  [
+   "40403073092",
+   1.067874
+  ],
+  [
+   "40401002092",
+   1.085484
+  ],
+  [
+   "40403112092",
+   1.091716
+  ],
+  [
+   "40401497092",
+   1.141214
+  ],
+  [
+   "40403073092",
+   1.182147
+  ],
+  [
+   "40403112092",
+   1.182185
+  ],
+  [
+   "40401497092",
+   1.210998
+  ],
+  [
+   "40401012092",
+   1.215956
+  ],
+  [
+   "40403073092",
+   1.288987
+  ],
+  [
+   "40401012092",
+   1.291143
+  ],
+  [
+   "40401012092",
+   1.446113
+  ],
+  [
+   "40403073092",
+   1.482882
+  ],
+  [
+   "40401012092",
+   1.501536
+  ],
+  [
+   "40403112092",
+   1.556597
+  ],
+  [
+   "40401012092",
+   1.589222
+  ],
+  [
+   "40403112092",
+   1.727739
+  ],
+  [
+   "40401012092",
+   1.827647
+  ],
+  [
+   "40403112092",
+   1.926667
+  ],
+  [
+   "40401012092",
+   1.975
+  ],
+  [
+   "40401002092",
+   1.975969
+  ],
+  [
+   "40401002092",
+   2.098802
+  ],
+  [
+   "40401002092",
+   2.103959
+  ],
+  [
+   "40401002092",
+   2.11026
+  ],
+  [
+   "40403112092",
+   2.12838
+  ],
+  [
+   "40401012092",
+   2.18817
+  ],
+  [
+   "40403112092",
+   2.280963
+  ],
+  [
+   "40401002092",
+   2.328216
+  ],
+  [
+   "40401002092",
+   2.355983
+  ],
+  [
+   "40401012092",
+   2.409463
+  ],
+  [
+   "40401012092",
+   2.417751
+  ],
+  [
+   "40401002092",
+   2.448311
+  ],
+  [
+   "40401002092",
+   2.462149
+  ],
+  [
+   "40403112092",
+   2.485192
+  ],
+  [
+   "40401002092",
+   2.575193
+  ],
+  [
+   "40401002092",
+   2.644295
+  ],
+  [
+   "40401002092",
+   2.655157
+  ],
+  [
+   "40403112092",
+   2.683522
+  ],
+  [
+   "40401012092",
+   2.699074
+  ],
+  [
+   "40403112092",
+   2.793843
+  ],
+  [
+   "40401002092",
+   3.650376
+  ],
+  [
+   "40401002092",
+   3.670376
+  ],
+  [
+   "40401002092",
+   3.757376
+  ],
+  [
+   "40401002092",
+   3.796046
+  ],
+  [
+   "40401728092",
+   3.835708
+  ],
+  [
+   "40401002092",
+   3.848376
+  ],
+  [
+   "40401728092",
+   3.884
+  ],
+  [
+   "40401822092",
+   4.32069
+  ],
+  [
+   "40401822092",
+   4.554944
+  ],
+  [
+   "40403009092",
+   4.64306
+  ],
+  [
+   "40401822092",
+   4.676329
+  ],
+  [
+   "40401822092",
+   4.690329
+  ],
+  [
+   "40401822092",
+   4.773329
+  ],
+  [
+   "40403009092",
+   4.80406
+  ],
+  [
+   "40403009092",
+   4.81706
+  ],
+  [
+   "40401822092",
+   5.605329
+  ],
+  [
+   "40401822092",
+   6.203329
+  ],
+  [
+   "80000787092",
+   0
+  ],
+  [
+   "80000791092",
+   0
+  ],
+  [
+   "80000789092",
+   0.178086
+  ],
+  [
+   "80000793092",
+   0.227977
+  ],
+  [
+   "80001218092",
+   0
+  ],
+  [
+   "80001222092",
+   0
+  ],
+  [
+   "80006141092",
+   0
+  ],
+  [
+   "80006143092",
+   0
+  ],
+  [
+   "80004813092",
+   0
+  ],
+  [
+   "80004810092",
+   0
+  ],
+  [
+   "80004814092",
+   0.314
+  ],
+  [
+   "80006140092",
+   0.349
+  ],
+  [
+   "80006142092",
+   0.388
+  ]
+ ]
+}
