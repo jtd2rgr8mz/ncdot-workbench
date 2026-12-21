@@ -47,7 +47,7 @@ function refreshRows(){
     [inc.base].concat(inc.base.conc).forEach(function(r,i){var tag=i===0?"":"c"+(i-1)+".",cell=t.querySelector(".dirCell[data-dtag='"+tag+"']");
       if(cell&&!cell.contains(document.activeElement)&&cell.firstChild.getAttribute("data-sig")!==allowedDirections(r).join("|"))cell.innerHTML=dirSel(inc.id,r,tag);});
     var act0=document.activeElement&&document.activeElement.getAttribute&&document.activeElement.getAttribute("data-r")===inc.id?document.activeElement.getAttribute("data-f"):"";
-    if(act0!=="number")wantCounties(inc.base);
+    if(act0!=="number"){wantCounties(inc.base);[inc.base].concat(inc.base.conc).forEach(wantExits);}
     var csig=countySigRow(inc), cc=t.querySelector(".countyCell"); if(cc&&ui.countySig[inc.id]!==csig&&!cc.contains(document.activeElement)){cc.innerHTML=countyHtml(inc);ui.countySig[inc.id]=csig;}
     var sig=exitSigRow(inc), ec=t.querySelector(".exitCell"); if(ec&&ui.rowSig[inc.id]!==sig&&!ec.contains(document.activeElement)){ec.innerHTML=exitCellHtml(inc);ui.rowSig[inc.id]=sig;}
     var z=zoneIndex(inc), zs=t.querySelector("[data-f='icmZone']"); if(zs){zs.disabled=!!S.autoIcm;zs.value=String(z);}

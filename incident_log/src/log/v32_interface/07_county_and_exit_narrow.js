@@ -19,8 +19,31 @@ function wantCounties(r){
     touch(false); return changed;
   }).catch(function(){delete livePending[k];liveFailed[k]=Date.now();});
 }
+/* ---- exits of US and NC routes, from NCDOT's exit table (18 Dec 2026) ----
+   Asked once per route, kept in this browser (also "no exits listed", so a route without exits is not asked again) and
+   asked again after 30 days. Until NCDOT answers, and where it lists no exit, the exit is typed, as before. */
+var EXITS_KEY="tmcNcdotExits", EXITS_DAYS=30, EXITS_GOT={}, exitsPending={}, exitsFailed={};
+try{EXITS_GOT=JSON.parse(localStorage.getItem(EXITS_KEY))||{};}catch(e){EXITS_GOT={};}
+function useExits(k,rows){
+  rows=(rows||[]).map(function(x){var y=x.slice();y[2]=COUNTY.items[y[2]]||"";return y;});
+  if(rows.length){IDX.routes[k]=rows;IDX.live[k]=true;}else if(IDX.live[k]){delete IDX.routes[k];delete IDX.live[k];}
+}
+Object.keys(EXITS_GOT).forEach(function(k){var g=EXITS_GOT[k];if(g&&Array.isArray(g.rows)&&!(IDX.routes[k]&&!IDX.live[k]))useExits(k,g.rows);});
+function wantExits(r){
+  var k=liveExitKey(r), g=k&&EXITS_GOT[k];
+  if(!k||(IDX.routes[k]&&!IDX.live[k])||exitsPending[k]||(exitsFailed[k]&&Date.now()-exitsFailed[k]<60000))return;
+  if(g&&Date.now()-g.at<EXITS_DAYS*864e5)return;
+  exitsPending[k]=true;
+  NcSnap.exits(r.prefix,r.number,r.suffix).then(function(rows){
+    delete exitsPending[k];
+    EXITS_GOT[k]={at:Date.now(),rows:rows}; try{localStorage.setItem(EXITS_KEY,JSON.stringify(EXITS_GOT));}catch(e){}
+    useExits(k,rows);
+    S.incidents.forEach(function(i){if(keysFor(i).indexOf(k)>=0){ui.rowSig[i.id]="";autofill(i);wordsAfterExits(i);}});
+    touch(false);
+  }).catch(function(){delete exitsPending[k];exitsFailed[k]=Date.now();});
+}
 function routeCounties(r){
-  var k=routeKey(r), lk=liveKeyOf(r), rows=(k&&IDX.routes[k])||[];
+  var k=routeKey(r), lk=liveKeyOf(r), rows=(k&&!IDX.live[k]&&IDX.routes[k])||[];
   var listed=rows.filter(function(x){return !isBadRow(x);}).map(function(x){return x[2];}).filter(function(c){return COUNTY.items.indexOf(c)>0;});
   var live=((lk&&LIVE[lk])||[]).map(function(n){return COUNTY.items[n];});
   var all=uniq(listed.concat(live));
@@ -90,7 +113,7 @@ function autofill(inc,typed){   /* typed: called for a value the operator just e
   var county=b.county&&!b.countyBy?b.county:"";
   if(county&&!b.exit&&!ui.exitCleared[inc.id]&&routePairs(inc).length){
     var items=[],unknown=false;
-    buildExitGroups(inc).groups.forEach(function(g){g.items.forEach(function(it){if(it.hidden)return;if(!it.county)unknown=true;else if(it.county===county)items.push(it);});});
+    buildExitGroups(inc).groups.forEach(function(g){g.items.forEach(function(it){if(it.hidden)return;if(!it.county||IDX.live[it.route])unknown=true;else if(it.county===county)items.push(it);});});
     if(!unknown&&uniq(items.map(function(i){return i.route+"|"+i.exit;})).length===1){var it=items[0];b.exit=it.exit;b.exitKey=it.route+"|"+it.county;b.exitBy="page";changed=true;if(typed)fillCross(inc);}
   }
   return changed;
@@ -108,7 +131,7 @@ function filledNotes(inc){
   if(b.exitBy==="page"&&b.exit)out.push("Exit "+b.exit+" was filled in by the page: it is the only listed exit on this route in "+b.county+" County");
   if(b.exitBy==="cross"&&b.exit)out.push("Exit "+b.exit+" was filled in by the page: it is the only listed exit on this route"+(b.county?" in "+b.county+" County":"")+" for the cross street “"+b.crossStreet+"”");
   if(b.countyBy==="page"&&b.county)out.push(b.county+" County was filled in by the page: it is the only county for this route");
-  return out;
+  return out.concat(wordsNotes(inc));   /* 20 Dec: what the location-in-words box read and filled */
 }
 function countyMismatch(inc){
   var b=inc.base, e=exitCounties(inc);

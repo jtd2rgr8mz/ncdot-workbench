@@ -18,7 +18,7 @@ document.addEventListener("click",function(e){
   else if(act==="nowTime"){var n=nowAt(),p=dtParts(n);$("#evform [name=time]").value=fmtHM(p.h,p.mi,S.fmt24);$("#evform [name=date]").value=n.slice(0,10);}
   else if(act==="toggleHidden"){ui.showHidden=!!t.checked;ui.rowSig={};S.incidents.forEach(function(i){ui.rowSig[i.id]="";});touch(false);}
   else if(act==="exitList"&&inc){ui.exitFree[inc.id]=false;touch(true);}
-  else if(act==="okFilled"&&inc){inc.base.exitBy="";if(inc.base.countyBy==="page")inc.base.countyBy="";touch(false);}
+  else if(act==="okFilled"&&inc){inc.base.exitBy="";delete WORDS[inc.id];if(inc.base.countyBy==="page")inc.base.countyBy="";touch(false);}
   if(!inc)return;
   if(act==="addConc"){inc.base.conc.push(newConc());touch(true);}
   else if(act==="rmConc"){inc.base.conc.splice(+t.getAttribute("data-i"),1);touch(true);}

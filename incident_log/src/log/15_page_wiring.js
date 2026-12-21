@@ -1,5 +1,6 @@
 /* ======================= page wiring ======================= */
 $("#pageControls").insertAdjacentHTML("afterbegin"," "+controlsHtml());
+$("#entries").insertAdjacentHTML("beforebegin",wordsBoxHtml());   /* 20 Dec: location in words, above the log */
 $("#composeButton").addEventListener("click",composeShiftUpdate);
 $("#newInc").addEventListener("click",newIncident);
 /* Clear All is confirmed on the button itself, where the operator is looking; Undo follows in the bar */

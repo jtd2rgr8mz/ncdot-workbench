@@ -7,10 +7,27 @@
 </style></head><body>
 <header><h1>NCDOT Detour Workbench</h1><span>Planning aid, not an official detour plan</span></header>
 <div id="bar">
-  <select id="sc" aria-label="Scenario"></select>
+  <details id="inc"><summary>New incident</summary><div class="menu">
+    <label class="words">Location in words <input id="incwords" type="text" placeholder="e.g. NC-540 at NC-54, I-40 W exit 289, Capital Blvd at Spring Forest Rd"></label>
+    <div class="row"><button id="incwfind">Find</button></div>
+    <div class="or">or route, direction and mile marker</div>
+    <label>Route <select id="incroute"></select></label>
+    <label>Direction <select id="incdir"></select></label>
+    <label>Mile marker <input id="incmm" type="number" step="0.1" min="0" inputmode="decimal" placeholder="e.g. 289.4"></label>
+    <label>What happened <input id="incwhat" type="text" placeholder="e.g. Multi-vehicle crash"></label>
+    <label>Lanes <input id="inclanes" type="text" placeholder="e.g. Left and center closed"></label>
+    <div class="row"><button id="incfind">Find</button><button id="incmap">On the map</button><button id="incgo" class="on" disabled>Load incident</button></div>
+    <div id="incres"></div>
+  </div></details>
+  <select id="sc" aria-label="Incident"></select>
   <button id="bLive" class="on">Load live</button>
   <button id="bOff" hidden>Stored network</button>
   <span id="status"></span>
+  <details id="tools"><summary>Tools</summary><div class="menu">
+    <button data-tool="quick">Shortest routes<small>The shortest ways around the closure by distance, for comparison</small></button>
+    <button data-tool="router">Route between points<small>Trace any route on the loaded roads, with stops</small></button>
+    <button data-tool="data">Network details<small>How each question was answered, the network loaded, the request log</small></button>
+  </div></details>
   <details id="more"><summary>More</summary><div class="menu">
     <div class="row"><button id="bSaved">Saved view</button><button id="bFile">Open network file</button><button id="saveNet" disabled>Save network</button><input type="file" id="file" accept=".json,application/json" hidden></div>
     <label>Background <select id="base"><option value="street">Street map</option><option value="imagery">Imagery</option><option value="none">None</option></select></label>
@@ -28,10 +45,7 @@
   <div id="map"><div id="lmap" aria-label="Map"></div>
     <div id="mapbtn"><button id="fit">Fit</button><button id="fitall">Area</button><button id="sat">Imagery</button></div>
     <div id="pickhint"></div><div id="tilemsg"></div></div>
-  <div id="side"><div id="tabs" role="tablist">
-      <button data-tab="courses" role="tab">Courses</button><button data-tab="plan" role="tab">Plan</button>
-      <button data-tab="router" role="tab">Router</button><button data-tab="data" role="tab">Data</button></div>
-    <div id="out"></div></div>
+  <div id="side"><div id="out"></div></div>
 </div>
 <script>@@include(vendor/leaflet-1.9.4.min.js)@@</script>
 <script>@@include(vendor/html2canvas-1.4.1.min.js)@@</script>
@@ -48,11 +62,14 @@
 @@include(src/app/06_graph_source_1.js)@@
 @@include(src/app/07_graph_source_2.js)@@
 @@include(src/app/07b_stored_network.js)@@
+@@include(src/app/07c_prebuilt_graph.js)@@
+@@include(src/app/07d_incident_entry.js)@@
 @@include(src/app/08_turn_rule.js)@@
 @@include(src/app/09_course_search.js)@@
 @@include(src/app/10_quick_routes.js)@@
 @@include(src/app/11_router.js)@@
 @@include(src/app/12_incident_plan.js)@@
+@@include(src/app/12b_answer_questions.js)@@
 @@include(src/app/13_loading.js)@@
 @@include(src/app/14_map.js)@@
 @@include(src/app/15_results_out.js)@@
