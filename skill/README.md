@@ -12,7 +12,7 @@ This README is outside the skill folders on purpose: a file added inside one wou
 
 | Skill | Build | Package (project path under `knowledge/`) | sha256 | Files, tree | Installed in claude.ai |
 |---|---|---|---|---|---|
-| incident | 19k, 19 Dec (L112) | `proposed/skill_code_first_2026-12-19/for_install/ncdot-traffic-incident-mapper_build_2026-12-19k.skill` | `9345abf9cc7c5cf8…` | 57, `c31b0b9015ae` | not yet: the 19 Dec split package `45262c43…` (tree `29b87cc830e2`) is installed; 19k awaits the user's upload (`handoff/OPEN_ITEMS.md` N19) |
+| incident | 19k, 19 Dec (L112) | `proposed/skill_code_first_2026-12-19/for_install/ncdot-traffic-incident-mapper_build_2026-12-19k.skill` | `9345abf9cc7c5cf8…` | 57, `c31b0b9015ae` | not yet: the 19 Dec split package `45262c43…` (tree `29b87cc830e2`) was installed on 19 Dec; since then a build made outside the project is (read 23 Dec: 73 files, tree `83c6edae8847`, the split package plus a job that checks a drawn detour course). 19k lacks that job, so join the two before uploading (`handoff/OPEN_ITEMS.md` N19, N35) |
 | detour planner | 20a, 20 Dec (L116) | `proposed/skill_clearance_2026-12-20/for_install/ncdot-incident-detour-planner_build_2026-12-20a.skill` | `a567196fdfb1d855…` | 34, `1cf45232361e` | not yet; none of its builds has been installed (N19) |
 
 Both folders here are their packages, unpacked (run, 21 Dec: `python3 scripts/skill_tree_hash.py skill/<folder>` prints the files and tree above). Both builds were run live from the package on the user's Mac against NCDOT (ten runs of 19k, L112; one run of 20a, 20 Dec 8:44 PM ET, L116; read in the builds' READMEs).
@@ -43,10 +43,10 @@ sh skill/ncdot-incident-detour-planner/scripts/run_detours.sh    # fetch.py, pla
 
 ## How they connect to the other tools
 
-- **Detour workbench** (`workbench/`): a separate product covering the same content (the user's rule of 18 Dec). Neither ships, calls or needs the other; a rule change is applied to each in its own code. `detour.js` was generated from the workbench's source modules (L108), so a change to the workbench's search is not in the skill until the skill is rebuilt.
+- **Detour workbench** (`workbench/`): a separate product covering the same content (the user's rule of 18 Dec). Neither ships, calls or needs the other; a rule change is applied to each in its own code. `detour.js` was generated from the workbench's source modules (L108), so a change to the workbench's search is not in the skill until the skill is rebuilt. The ramp wording of workbench 1.9.20 (L134) is such a change (`handoff/OPEN_ITEMS.md` N30).
 - **ICM engine** (`icm_engine/`): the detour planner carries its own copy of the engine (`scripts/icm_matrix.py`) and of five of the six backend tables (`scripts/data/icm/`, byte-identical to `icm_engine/data/`, run; kept `-text` by `.gitattributes`).
 - **Incident log** (`incident_log/`): shares no code with either skill; the incident skill's `logrow` job writes a log row in the log's fields.
-- **Geometry map** (`geometry_map/`): the incident skill ships its own copy as `assets/ncdot_geometry_map_offline.html`, sha256 `2f5e7a02b2b61e76…`, 613,258 bytes. It is not the current page `293cd3d3…`: compared line by line (run, 21 Dec), it lacks L113's step that says, on shared pavement, whose direction NCDOT's `Direction` field gives and which side the asked route is on, and one comment differs (`handoff/OPEN_ITEMS.md` N29).
+- **Geometry map** (`geometry_map/`): the incident skill ships its own copy as `assets/ncdot_geometry_map_offline.html`, sha256 `2f5e7a02b2b61e76…`, 613,258 bytes. It is not the current page (`66633e57…` since 23 Dec, whose GeoJSON download also carries drawing styles, L133): compared line by line with the 19 Dec page `293cd3d3…` (run, 21 Dec), it lacks L113's step that says, on shared pavement, whose direction NCDOT's `Direction` field gives and which side the asked route is on, and one comment differs (`handoff/OPEN_ITEMS.md` N29).
 
 ## Cautions
 

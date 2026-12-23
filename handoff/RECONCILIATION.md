@@ -178,4 +178,39 @@ Paths, project to repository, added by this handoff (sections 4, 6 and 7 still h
 | `proposed/skill_clearance_2026-12-20/for_install/ncdot-incident-detour-planner_build_2026-12-20a.skill` (unpacked) | `skill/ncdot-incident-detour-planner/` |
 | `claude/index.md`, `claude/ncdot_route_data_ways_of_working.md`, `proposed/LEDGER.md`, the 17 to 20 Dec folders and READMEs | `handoff/project_records_2026-12-20/` |
 
+## 9. The fifth handoff, 23 Dec 2026 (D46)
+
+The user started the project thread with "Handoff to repo" (23 Dec, 6:10 PM ET, read), as section 1 provides.
+
+| Project (ledger, L125 to L134) | Repository |
+|---|---|
+| L125, L127: the project's record of the fourth handoff and of its merge | D44 |
+| L126: the joined incident log `c559b3e7…` adopted in the project | D44, N3 closed |
+| L128: the look test's fixed waits | none (the old test stood) |
+| L129 to L131: the repository checked after #23; the operator app's log crash fix | D45, pull request #24 (`605d51a`) |
+| L132 to L134: workbench 1.9.18 to 1.9.20 | none (1.9.17 stood) |
+| L132, L133: incident log builds `ce61a6fe…`, `2d92342b…` | none (`c559b3e7…` stood) |
+| L133: geometry map `66633e57…` | none (`293cd3d3…` stood) |
+| L128, L132 to L134: route-data rules 29 to 33 | none |
+
+How they were joined:
+
+- **Both pages:** on 21 Dec both records held the same source (L129, read), and this repository's `main` has since changed only `app/`, its test and the records (D45, run, `git diff --stat 9438f52 605d51a`). So the project's `workbench/` and `incident_log/` sources were copied whole, with no merge. Before that, the project's source tree was built in a scratch folder and gave exactly its two working copies (run), so no uninstalled change came with it. Both pages build IDENTICAL here to those working copies, which are the new reference pages (run). D37 is part of the project's source since L126, and its test still passes (run).
+- **Geometry map:** the project's working copy replaces the page (`66633e57…`, run). The page it replaces is kept as `tests/reference/earlier_ncdot_geometry_map_offline.html`, because the new style test compares the two exports.
+- **Tests:** `look.test.js` (L128, L133), `operator_flow.test.js` and `shared_sign_names.test.js` (L134) replaced by the project's versions. New: `geojson_workbench`, `ramp_and_lookup`, `incident_log/geojson_log` and `geometry_map/geojson_style`; the first has its one data path changed. `tests/app/engines.test.mjs` expects workbench 1.9.20. The project's other test files differ from this repository's only in comments, paths and the project's own guard in `review_fixes.test.js` (run, `diff`), so this repository's were kept.
+- **Skills and ICM engine:** unchanged in the project since 20 Dec (run, `diff -rq` of the project's reference copies, which hold no fixtures, with the folders here).
+- **Records:** `project_records_2026-12-23/` (its README lists every file; `SHA256SUMS`, run against the project). No file there has a carriage return, so it needs no `-text` line. The earlier records folders stay as they were.
+- **Not taken:** the project's `tool_versions/`, its undo diffs, its dashboard, and the standalone source zip (`943ba93b…`, the same two pages), as before (section 8).
+
+Paths, project to repository, added by this handoff (sections 4 and 6 to 8 still hold for the rest):
+
+| Project path (under `knowledge/`) | Here |
+|---|---|
+| `proposed/modular_restructure_2026-11-28/tests/{geojson_workbench,ramp_and_lookup}.test.js` | `tests/` |
+| `proposed/modular_restructure_2026-11-28/tests/geojson_log.test.js` | `tests/incident_log/` |
+| `proposed/modular_restructure_2026-11-28/tests/inputs/ncdot_2264_to_4326_2026-12-10.json` | `tests/fixtures/roaddata/` |
+| `proposed/geojson_styles_2026-12-22/tests/geometry_map_geojson_style.test.js` | `tests/geometry_map/geojson_style.test.js` (its usage line changed); also unchanged in `project_records_2026-12-23/` |
+| `tool_versions/geometry_map/ncdot_geometry_map_offline_2026-12-19_number_coded.html` | `tests/reference/earlier_ncdot_geometry_map_offline.html` |
+| `claude/index.md`, `claude/ncdot_route_data_ways_of_working.md`, `proposed/LEDGER.md`, the three folders of 21 to 23 Dec | `handoff/project_records_2026-12-23/` |
+
 After this handoff the repository is read-only context again until the user connects a thread or session to it (section 1).

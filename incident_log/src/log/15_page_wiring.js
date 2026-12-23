@@ -27,6 +27,7 @@ $("#exp").addEventListener("click",function(){
   var blob=new Blob([JSON.stringify(S,null,1)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);
   a.download="tmc_incident_log_"+S.shift.date+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},1000);
 });
+$("#expGeo").addEventListener("click",saveLogGeoJSON);
 var importMode="replace";
 $("#impR").addEventListener("click",function(){importMode="replace";$("#file").click();});
 $("#impM").addEventListener("click",function(){importMode="merge";$("#file").click();});

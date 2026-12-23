@@ -28,7 +28,7 @@ const {chromium}=require('playwright');
     ['the I-73 sign counts',by('DMS07-I73').wrong===false&&by('DMS07-I73').side==='affected'],
     ['the I-40 sign on the shared mile counts',by('DMS07-I40').wrong===false&&by('DMS07-I40').side==='affected'],
     ['the I-95 sign is set aside',by('NCDIV04').wrong===true&&by('NCDIV04').side==='other'],
-    ['the page says 1.9.10 or later',/^1\.9\.(1[0-9])$/.test(out.v)],
+    ['the page says 1.9.10 or later',/^1\.9\.([1-9][0-9])$/.test(out.v)],
     ['no page errors',errs.length===0]];
   let n=0; checks.forEach(([name,ok])=>{console.log((ok?'ok   ':'FAIL ')+name);if(ok)n++;});
   if(n!==checks.length)console.log(JSON.stringify({out,errs}).slice(0,2000));

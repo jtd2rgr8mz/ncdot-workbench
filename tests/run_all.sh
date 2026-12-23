@@ -26,6 +26,8 @@ step "workbench is one incident flow with tools on demand: no tabs, turn-by-turn
 step "workbench places and detours an incident on any road, any phrasing: NC-540 to NC-54 (exit 69) (20 Dec, ledger L124)" node "$T/any_route.test.js" "$WC"
 step "workbench looks its questions up before asking: 15 Dec review, incident plan, NCDOT road data (17-18 Dec, ledger L103, L104)" node "$T/question_answers.test.js" "$WC"
 step "workbench truck question checks the clearance under structures over the course (20 Dec, ledger L115)" node "$T/truck_clearance.test.js" "$WC"
+step "workbench GeoJSON export: valid RFC 7946, NCDOT RouteIDs and measures, the same content as its JSON, a drawing style on every feature; Copy, Share and KMZ kept (21-22 Dec, ledger L132, L133)" node "$T/geojson_workbench.test.js" "$WC"
+step "workbench words a ramp by its side of the road, asks again for a failed look-up, keeps failures out of the evidence, names the detours that share a road (23 Dec, ledger L134)" node "$T/ramp_and_lookup.test.js" "$WC"
 step "workbench sign named for an interstate sharing the pavement counts; another interstate's is set aside (19 Dec, ledger L113)" node "$T/shared_sign_names.test.js" "$WC"
 step "workbench carriageway across a stretch recorded under another interstate (14 Dec, ledger L77)" node "$T/concurrency_carriageway.test.js" "$WC"
 step "incident log trial and variants"  sh "$T/incident_log.test.sh" "$LREF" "$LC" "$OUT/incident_log"
@@ -55,6 +57,7 @@ step "incident log shift buttons: Export, Import, New shift, Clear All, Undo (5 
 step "incident log clean-up: numbering from 1, unfilled entries quiet until Compose, snapshot map (10 Dec)" env TZ=America/New_York node "$I/cleanup.test.js" "$LC" "$OUT/snapshot_map_candidate.png"
 step "incident log snapshot map: Esri layers asked for at the scale Esri serves (10 Dec)" env TZ=America/New_York node "$I/basemap_scale.test.js" "$LC"
 step "incident log review of PR #14: two tabs, snapshot number, US 19E/W, inset route, Start, quiet after Undo/Import, fallback (11 Dec)" env TZ=America/New_York node "$I/review_fixes.test.js" "$LC"
+step "incident log GeoJSON export: valid RFC 7946, points from the location snapshots, every value kept; Export and Import unchanged (21-22 Dec, ledger L132, L133)" env TZ=America/New_York node "$I/geojson_log.test.js" "$LC"
 ten() { node "$T/ten_networks.js" "$NETDIR" "$WREF" > "$OUT/ten_reference.json" && node "$T/ten_networks.js" "$NETDIR" "$WC" > "$OUT/ten_candidate.json" && cmp "$OUT/ten_reference.json" "$OUT/ten_candidate.json"; }
 step "workbench on the ten stored networks" ten
 step "site lookup (recorded NCDOT replies)" node "$T/site/site.test.mjs" "$OUT/site"
@@ -67,6 +70,7 @@ step "app: one incident through the one interface, edited on the map, same resul
 # of 15-16 Dec kept in the project's records snapshot (ledger L94 to L97).
 step "geometry map: pin placed on the named road, form filled from the milepost tool, choice lists, Return Route SQL checked (ledger L94-L97)" node "$HERE/handoff/project_records_2026-12-17/proposed/return_route_events_2026-12-15/tests/geometry_map_place.test.js" "$HERE/geometry_map/ncdot_geometry_map_offline.html"
 step "geometry map: an interstate NCDOT codes in part under an NC number (I-74 / NC 74, Forsyth), shared-pavement side (19 Dec, ledger L113)" node "$T/geometry_map/number_coded.test.js" "$HERE/geometry_map/ncdot_geometry_map_offline.html"
+step "geometry map GeoJSON download: a drawing style on every feature, otherwise the export of the 19 Dec page (22 Dec, ledger L133)" node "$T/geometry_map/geojson_style.test.js" "$T/reference/earlier_ncdot_geometry_map_offline.html" "$HERE/geometry_map/ncdot_geometry_map_offline.html"
 # The other tools (since the 10 Dec handoff; see handoff/TOOLS.md). Python 3 standard library only.
 icm() { (cd "$HERE/icm_engine" && for t in test_icm_matrix test_icm_schema_sqlite test_icm_schema_variants test_icm_real_data; do python3 -B -W ignore "$t.py" || exit 1; done); }
 step "ICM engine: 72 tests (11 engine, 35 SQLite schema, 14 schema variants, 12 on the real backend rows)" icm

@@ -1,0 +1,34 @@
+ok   the WGS84 step: within 0.024 ft of NCDOT's own 4326 answer (1 live point) and of the polyline bridge (41 points)
+ok   scenario_1: 50 features (2 detours in 12 road pieces, 4 closure, 18 signs, 4 cameras), valid and the same as the JSON
+ok   scenario_2: 27 features (2 detours in 8 road pieces, 3 closure, 3 signs, 2 cameras), valid and the same as the JSON
+ok   scenario_3: 62 features (4 detours in 35 road pieces, 2 closure, 4 signs, 4 cameras), valid and the same as the JSON
+ok   scenario_4: 78 features (3 detours in 35 road pieces, 5 closure, 5 signs, 11 cameras), valid and the same as the JSON
+ok   scenario_5: 81 features (4 detours in 38 road pieces, 6 closure, 2 signs, 11 cameras), valid and the same as the JSON
+ok   scenario_6: 46 features (2 detours in 14 road pieces, 5 closure, 9 signs, 5 cameras), valid and the same as the JSON
+ok   scenario_7: 37 features (2 detours in 12 road pieces, 2 closure, 6 signs, 4 cameras), valid and the same as the JSON
+ok   scenario_8: 112 features (6 detours in 52 road pieces, 3 closure, 9 signs, 5 cameras), valid and the same as the JSON
+ok   scenario_9: 47 features (3 detours in 18 road pieces, 5 closure, 6 signs, 5 cameras), valid and the same as the JSON
+ok   scenario_10: 121 features (6 detours in 64 road pieces, 4 closure, 2 signs, 4 cameras), valid and the same as the JSON
+ok   nc540_at_nc54: 134 features (5 detours in 66 road pieces, 7 closure, 15 signs, 8 cameras), valid and the same as the JSON
+ok   an operator's incident carries its route, what happened and lanes
+ok   Copy, Share, KMZ and GeoJSON buttons: xCopy, xShare, xKmz, xGeo
+ok   the button saves detour_s11_20261222-0200.geojson
+ok   #xShare still saves detour_s11_20261222-0200.json
+ok   #xKmz still saves detour_s11_20261222-0200.kmz
+ok   a traced route: 1 line, 2 stops, 7 turns
+ok   a saved view exports its incident and shortest routes (3 features)
+ok   no page errors
+all passed
+ok   a valid FeatureCollection: 6 of 7 entries (the blank one left out), plain properties
+ok   #1 at the exit, APPROXIMATE, RouteID 10000040092 measure 9.66 EB
+ok   #2 typed coordinates: at the spot on the road, RouteID 10000040092 measure 9.66
+ok   #3 (location changed), #4 and #5 (no snapshot): no point, and the reason
+ok   #6 typed coordinates off the road: at the typed point, no RouteID or measure; dual route kept
+ok   #1 holds every value filled in (65 properties)
+ok   #4 cleared after 45 minutes with its highest closure; #5 says dismissed report
+ok   the button: tmc_incident_log_2026-12-21.geojson; "Saved tmc_incident_log_2026-12-21.geojson with 6 entries. No point on the map for #3, #4, #5: take a location snapshot of those entries, then export again."
+ok   exporting changed nothing in the log
+ok   Export still saves the log's own JSON, equal to the page's state
+ok   and Import reads it back (7 entries)
+ok   no page errors
+all passed

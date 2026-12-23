@@ -1,14 +1,14 @@
 // ---------- side panel ----------
-const XROW = '<div class="xrow"><button id="xCopy" title="Copy a text summary">Copy</button><button id="xShare" title="Share or save the result as JSON">Share</button><button id="xKmz" title="Save courses, plan and traced routes as one KMZ for Google Earth or a map app">KMZ</button></div>';
+const XROW = '<div class="xrow"><button id="xCopy" title="Copy a text summary">Copy</button><button id="xShare" title="Share or save the result as JSON">Share</button><button id="xKmz" title="Save courses, plan and traced routes as one KMZ for Google Earth or a map app">KMZ</button><button id="xGeo" title="Save the incident, closure, detours, signs, cameras and routes as one standard GeoJSON file for ArcGIS, QGIS or another GIS program">GeoJSON</button></div>';
 // the incident: its card, and the network note where it says something is wrong (all of it in Network details)
 const noteMatters = n => /differs|could not|not checked|NCDOT could not/i.test(n || "");
 function scenBlock(full) { const s = G ? G.scen : SV.s; return `<div class="scen"><b>${esc(s.t.replace(/^\d+\s+/, ""))}</b><br>${esc(s.card)}${s.corrected ? "<br>" + esc(s.corrected) : ""}${s.approx ? `<br><span class="warn">${esc(s.approx)}</span>` : ""}</div>${G && G.note && (full || noteMatters(G.note)) ? `<div class="${noteMatters(G.note) ? "alert" : "note"}">${esc(G.note)}</div>` : ""}`; }
 const status = c => { const dq = c.qs.filter(q => q.dq), open = dq.filter(q => !answerOf(q.id)); return {dq, open, confirmed: open.length === 0}; };
 // what the question look-up (12b_answer_questions.js) settled, in one line above the courses
 function autoLine() { const s = autoSummary(); if (!s.questions) return "";
-  const d = s.data.state === "live" ? "NCDOT road data read live " + timeOf(s.data.taken) : s.data.state === "reading" ? "reading NCDOT road data…" : s.data.state === "failed" ? "NCDOT road data could not be reached; questions that need it stay open until it can" : "";
+  const d = s.data.state === "live" ? "NCDOT road data read live " + timeOf(s.data.taken) : s.data.state === "reading" ? "reading NCDOT road data…" : "";
   const by = [s.byData ? s.byData + " from NCDOT data" : "", s.byReview ? s.byReview + " by Claude's 15 Dec review" : "", s.byPlan ? s.byPlan + " by the incident plan" : "", s.byReviewer ? s.byReviewer + " by you" : ""].filter(Boolean).join(", ");
-  return `<div class="note autoline">Questions looked up before asking: ${s.questions - s.open} of ${s.questions} answered${by ? " (" + by + ")" : ""}; <b>${s.open} left for you</b>${s.decidingOpen ? ", " + s.decidingOpen + " of them deciding" : ""}.${d ? " " + esc(d) + "." : ""}</div>`; }
+  return `<div class="note autoline">Questions looked up before asking: ${s.questions - s.open} of ${s.questions} answered${by ? " (" + by + ")" : ""}; <b>${s.open} left for you</b>${s.decidingOpen ? ", " + s.decidingOpen + " of them deciding" : ""}.${d ? " " + esc(d) + "." : ""}</div>${retryLine()}`; }
 // ---------- the incident flow (1.9.16): one panel, no tabs ----------
 // The detour (the lead course unless another is chosen) as turn-by-turn directions, then only the questions nothing
 // answered (NCDOT data, Claude's 15 Dec review, the incident plan), the other detours folded, the message signs and
@@ -27,11 +27,12 @@ function directions(c) { const rt = incidentRoute(), L = c.legs, out = [], asked
   L.forEach((g, i) => { const s0 = g.steps[0], ramp = link(g.c), to = ramp ? "the ramp" + rampTag(s0.e) : roadLabel(s0.e), last = i === L.length - 1;
     let text, t = null, at = null;
     if (i === 0) text = ramp ? (last ? "Leave " + rt + " by the ramp" + rampTag(s0.e) + " and follow it back onto " + rt : "Leave " + rt + " by the exit ramp" + rampTag(s0.e)) : "Leave " + rt + " onto " + to;
-    else { const pv = L[i - 1].steps[L[i - 1].steps.length - 1]; t = turnAt(pv.e, pv.from, s0.e, s0.from); at = pv.to;
+    else { const pv = L[i - 1].steps[L[i - 1].steps.length - 1]; t = moveAt(pv.e, pv.from, s0.e, s0.from); at = pv.to;
       if (ramp && link(L[i - 1].c) && !t) { const o = out[out.length - 1]; o.mi += g.L; if (last) { if (out.length === 1) o.text = "Leave " + rt + " by the ramp" + rampTag(L[0].steps[0].e) + " and follow it back onto " + rt; else o.text += " back onto " + rt; } return; }   // ramp after ramp, no turn: one step
       if (last && ramp) text = (t ? capFirst(t.dir) + " onto" : "Take") + " the ramp" + rampTag(s0.e) + " back onto " + rt;
       // off a ramp that was entered from a road (not the exit ramp), carrying straight on is a merge
-      else if (t && t.dir === "continue straight" && link(L[i - 1].c)) text = (L.slice(0, i).some(x => !link(x.c)) ? "Merge onto " : "Continue onto ") + to;
+      else if (t && /^(continue|bear)/.test(t.dir) && link(L[i - 1].c) && L.slice(0, i).some(x => !link(x.c))) text = "Merge onto " + to;
+      else if (t && t.dir === "continue straight" && link(L[i - 1].c)) text = "Continue onto " + to;
       else if (t) text = capFirst(t.dir) + " onto " + to;
       else if (ramp) text = "Take " + to;
       else text = (link(L[i - 1].c) && fwy(g.c) ? "Merge onto " : "Continue onto ") + to; }
@@ -40,6 +41,10 @@ function directions(c) { const rt = incidentRoute(), L = c.legs, out = [], asked
   out.push({text: "Rejoin " + rt + " past the closure", mi: null, end: true});
   return out; }
 function dataLine() { const d = G && G.qd; if (!d) return ""; return d.state === "live" ? "NCDOT road data read live " + timeOf(d.taken) : d.state === "reading" ? "Reading NCDOT road data…" : d.state === "failed" ? "NCDOT road data could not be reached" : ""; }
+// 1.9.20: a look-up that failed says so, with a button to try it again
+function retryLine() { if (!G || !qdFailed(G.qd) && !G.lookBusy) return ""; if (G.lookBusy) return G.qd && G.qd.state === "reading" ? "" : '<p class="note">Reading NCDOT data…</p>';
+  const D = G.qd, what = D.state === "failed" ? "NCDOT road data" : [D.nctnState === "failed" ? "NCDOT's truck restriction ordinances" : "", D.lowState === "failed" ? "NCDOT's bridge clearances" : ""].filter(Boolean).join(" and ");
+  return `<p class="note">${esc(what)} could not be reached; questions that need it stay open until it can be read. <button id="again" title="Ask NCDOT again for what could not be read">Try again</button></p>`; }
 function panelFlow() {
   if (!RESULT) return scenBlock() + '<p><button id="find" class="on big">Find the detour</button></p>';
   const r = RESULT, C = r.courses; let h = scenBlock();
@@ -51,17 +56,17 @@ function panelFlow() {
     <ol class="tbt">${directions(c).map(d => `<li class="${d.end ? "end" : d.turn ? "turn" : ""}">${esc(d.text)}${d.mi != null ? ` <span class="d">${mi(d.mi)} mi</span>` : ""}${d.q ? ` <span class="tag dq" title="Question ${d.q} below">?${d.q}</span>` : ""}${d.turn ? `<div class="cam">${d.cam ? "Camera " + esc(d.cam.name) + " · " + d.cam.ft + " ft" : '<span class="warn">No camera within 1,000 ft</span>'}</div>` : ""}</li>`).join("")}</ol>
     ${c.acts.length ? `<ul class="legs">${c.acts.map(a => `<li>${esc(a)}</li>`).join("")}</ul>` : ""}`;
   if (asked.length) { const dl = dataLine();
-    h += `<h3>${open.length ? `Left for you (${open.length})` : "Your answers"}</h3>${open.length && dl ? `<p class="note">${esc(dl)}${G.qd.state === "failed" ? "; questions that need it stay open until it can be read" : "; it does not settle these"}.</p>` : ""}`
+    h += `<h3>${open.length ? `Left for you (${open.length})` : "Your answers"}</h3>${qdFailed(G.qd) || G.lookBusy && G.qd && G.qd.state !== "reading" ? retryLine() : open.length && dl ? `<p class="note">${esc(dl)}; it does not settle these.</p>` : ""}`
       + asked.map((q, n) => { const a = answerOf(q.id), mine = answeredBy(q.id) === "reviewer", note = !a && G.autoNote ? G.autoNote.get(q.id) : null;
         return `<div class="q ${a || ""}" data-id="${esc(q.id)}" title="${esc(q.why)}"><b>${n + 1}.</b> ${esc(q.text)}${q.dq ? ' <span class="tag dq">decides</span>' : ""}
           ${note ? `<div class="how open">${esc(note)}</div>` : ""}<div class="cam">${q.cam ? "Camera " + esc(q.cam.name) + " · " + q.cam.ft + " ft" : q.p ? '<span class="warn">No camera within 1,000 ft</span>' : ""}</div>
           <button data-a="yes" class="${mine && a === "yes" ? "on" : ""}">Yes</button><button data-a="no" class="${mine && a === "no" ? "on" : ""}">No</button></div>`; }).join("");
     if (answers.size) h += '<p><button id="reset">Clear my answers</button></p>'; }
-  else if (G.qd && G.qd.state === "reading") h += `<p class="note">${esc(dataLine())}</p>`;
+  else h += G.qd && G.qd.state === "reading" ? `<p class="note">${esc(dataLine())}</p>` : retryLine();
   h += "</section>";
   if (C.length > 1) h += `<details class="sec"><summary>Other detours (${C.length - 1})</summary>${C.map((x, i) => i === SEL ? "" : `<div class="course" data-i="${i}" tabindex="0"><b>${i + 1}. ${esc(x.mainNames.join(" → ") || "Ramps only")}</b>
       <div class="chips"><span class="chip"><b>${mi(x.len)}</b> mi</span><span class="chip">${x.turns} turns</span><span class="chip ${x.unc ? "w" : ""}">${x.unc} without camera</span><span class="chip ${x.ns ? "w" : "g"}">${x.ns ? "no sign" : "sign"}</span>${i === 0 ? '<span class="chip">lead</span>' : ""}</div></div>`).join("")}</details>`;
-  return h + flowSigns() + `<section class="flow"><h2>For the log</h2><div class="xrow"><button id="xCopy" class="on" title="Copy the detour, signs and cameras as text for the incident log">Copy for the log</button><button id="xShare" title="Share or save the result as JSON">Share</button><button id="xKmz" title="Save the detour, signs and any traced routes as one KMZ for Google Earth or a map app">KMZ</button></div></section>`;
+  return h + flowSigns() + `<section class="flow"><h2>For the log</h2><div class="xrow"><button id="xCopy" class="on" title="Copy the detour, signs and cameras as text for the incident log">Copy for the log</button><button id="xShare" title="Share or save the result as JSON">Share</button><button id="xKmz" title="Save the detour, signs and any traced routes as one KMZ for Google Earth or a map app">KMZ</button><button id="xGeo" title="Save the incident, closure, detours, signs, cameras and routes as one standard GeoJSON file for ArcGIS, QGIS or another GIS program">GeoJSON</button></div></section>`;
 }
 function flowSigns() { const g = G, pl = plan(), rt = g.routeLabel, S = pl.signs, nR = S.filter(x => x.pos === "route").length, Cm = pl.cams;
   const srow = (x, n) => `<tr><td>${n + 1}</td><td><b>${esc(x.d.name)}</b>${x.d.descr ? `<br><span class="note">${esc(x.d.descr)}</span>` : ""}</td><td>${x.pos === "route" ? x.mi.toFixed(1) + " mi before" : esc(x.road) + "<br>" + x.mi.toFixed(1) + " mi to " + rt}${x.unclear ? '<br><span class="warn">facing unclear' + (x.why ? ': ' + esc(x.why) : '') + '</span>' : ""}</td></tr>`;
@@ -149,7 +154,8 @@ function render() {
   document.querySelectorAll(".rDelVia").forEach(b => b.onclick = () => { ROUTE.via.splice(+b.dataset.i, 1); routeAB(); render(); });
   document.querySelectorAll(".rDelKept").forEach(b => b.onclick = () => { ROUTE.kept.splice(+b.dataset.i, 1); render(); });
   if ($("rAvoid")) $("rAvoid").onchange = ev => { ROUTE.avoid = ev.target.checked; routeAB(); render(); };
+  on("again", retryLookups);
   on("wide", () => loadWide(G && G.source === "store" ? STORED : LIVE));
-  on("copyLog", () => copyText(LOG.join("\n"), "Log copied")); on("xCopy", () => copyText(summaryText(), "Copied")); on("xShare", shareResult); on("xKmz", saveKmz);
+  on("copyLog", () => copyText(LOG.join("\n"), "Log copied")); on("xCopy", () => copyText(summaryText(), "Copied")); on("xShare", shareResult); on("xKmz", saveKmz); on("xGeo", saveGeoJSON);
 }
 

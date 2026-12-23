@@ -2,14 +2,14 @@
 
 This is the source of two single-file web pages:
 
-- **NCDOT Detour Workbench** (`ncdot_detour_workbench.html`): finds and ranks detour courses around a closed carriageway on NCDOT road data, with quick routes, a point-to-point router, an incident plan (signs and cameras), map capture, and KMZ export. It loads live NCDOT data or works offline from an embedded scenario network.
-- **TMC Incident Log** (`tmc_incident_log.html`): keeps a shift's incidents as a chronology of events and composes the Shift Update and Mini-Update text from it, with exit lookup and NCDOT location lookups.
+- **NCDOT Detour Workbench** (`ncdot_detour_workbench.html`): finds and ranks detour courses around a closed carriageway on NCDOT road data, with quick routes, a point-to-point router, an incident plan (signs and cameras), map capture, and KMZ and GeoJSON export. It loads live NCDOT data or works offline from an embedded scenario network.
+- **TMC Incident Log** (`tmc_incident_log.html`): keeps a shift's incidents as a chronology of events and composes the Shift Update and Mini-Update text from it, with exit lookup, NCDOT location lookups, and JSON and GeoJSON export.
 
 Each page is self-contained: one HTML file with its styles, scripts, libraries and data inline, opened straight from disk in a browser. The build puts the page back together from the pieces in this folder, and the result is byte-for-byte identical to the reference pages in `tests/reference/`.
 
 ## Where things stand
 
-- **`handoff/`: start here if you are new.** On 10 Dec 2026 the claude.ai project's work was handed off to this repository, and brought up to date on 15, 17 and 21 Dec: what every tool is, which copy is current, how they connect, the user's standing rules, every open item, and how the two records were joined (`handoff/README.md`). It also brought in the ICM engine (`icm_engine/`), the skill (`skill/`) and the geometry map (`geometry_map/`).
+- **`handoff/`: start here if you are new.** On 10 Dec 2026 the claude.ai project's work was handed off to this repository, and brought up to date on 15, 17, 21 and 23 Dec: what every tool is, which copy is current, how they connect, the user's standing rules, every open item, and how the two records were joined (`handoff/README.md`). It also brought in the ICM engine (`icm_engine/`), the skill (`skill/`) and the geometry map (`geometry_map/`).
 - **`AGENDA.md`**: the work decided as next: the workbench answering the Courses tab's questions from road data, and the operator app prototype for supervisors.
 - **`DECISIONS.md`**: every decision about this repository, with who made it and the way back, plus the questions still open.
 - **`CONTRIBUTING.md`**: how changes reach `main`.
@@ -58,6 +58,7 @@ The test run builds both pages into the output folder and compares each one with
 | ICM engine (`icm_engine/test_*.py`) | 72 tests in Python: the engine, the four schema files in SQLite, and the six real backend tables (checksums, no phone numbers, counts, the I-26 numbering jump, engine against the schemas' own view). |
 | incident log checks of 18 to 20 Dec (`incident_log/reopen_clear`, `us_route_exits`, `location_in_words`, `truck_snapshot`, `number_coded_interstate`) | Brought by the fourth handoff (D44): reopen keeps a closed shoulder and Cleared resolves all (L111); US and NC route exits from NCDOT's exit table (L107); a location typed in words fills a new entry (L114); truck restrictions and low clearances near the snapshot (L106, L115); an interstate coded under an NC number, and the side on shared pavement (L113). |
 | workbench checks of 17 to 20 Dec (`question_answers`, `truck_clearance`, `shared_sign_names`, `incident_entry`, `operator_flow`, `any_route`; NCDOT replies recorded 17 to 20 Dec in `fixtures/roaddata/`, read through `roaddata_stub.js`) | Brought by the fourth handoff (D44): questions looked up before they are asked (1.9.8, 1.9.9), clearance under structures (1.9.11), signs on shared pavement (1.9.10), New incident (1.9.15), the one-flow operator app (1.9.16), any road and any phrasing (1.9.17). |
+| checks of 21 to 23 Dec (`geojson_workbench`, `ramp_and_lookup`, `incident_log/geojson_log`, `geometry_map/geojson_style`) | Brought by the fifth handoff (D46): the GeoJSON exports of the workbench and the incident log are valid RFC 7946, hold what the pages' own JSON holds and say how to draw each feature, with the older exports kept (L132, L133); a ramp worded by its side of the road, failed look-ups asked for again and kept out of the evidence, detours that share a road (L134); the geometry map's download differs from the 19 Dec page's (`reference/earlier_ncdot_geometry_map_offline.html`) only by its drawing styles (L133). |
 | geometry map, number-coded interstates (`geometry_map/number_coded.test.js`) | Since D44 (L113): I-74 coded NC 74 in Forsyth, and the side on shared pavement. |
 | skill self-tests (`skill/ncdot-traffic-incident-mapper/scripts/selftest.sh`, `skill/ncdot-incident-detour-planner/scripts/run_detours.sh`) | Since D44, the two skills' own offline self-tests, every job run against a local stand-in for NCDOT answering with saved replies (before D44: `ncdot_tim.py selftest` and `locate.py selftest` of the one skill). |
 | workbench look (`look.test.js`) | Screenshots at 1920×1080, 1366×768 and 1024×768, as loaded and on each tab. They must be pixel-identical to the reference page's. |
@@ -156,7 +157,7 @@ workbench/                and incident_log/ have the same shape:
 icm_engine/               the ICM engine (Python), its schemas and tests, and data/ the six ICM backend tables (handoff/TOOLS.md A4)
 skill/                    the two claude.ai skills: ncdot-traffic-incident-mapper (build 19k) and ncdot-incident-detour-planner (build 20a), and the evals (skill/README.md; handoff/TOOLS.md A5, A7)
 geometry_map/             the offline geometry map page (handoff/TOOLS.md A6)
-handoff/                  start here: the 10, 15, 17 and 21 Dec handoffs from the claude.ai project, and its records in handoff/project_records/ (10 Dec), handoff/project_records_2026-12-15/, _2026-12-17/ and _2026-12-20/
+handoff/                  start here: the 10, 15, 17, 21 and 23 Dec handoffs from the claude.ai project, and its records in handoff/project_records/ (10 Dec), handoff/project_records_2026-12-15/, _2026-12-17/ and _2026-12-20/
 scripts/                  make_network_embed.py: makes workbench/data/network_store.b64 from the project's network store (D42); skill_tree_hash.py: a skill folder's tree checksum (D43); since D44 make_prebuilt_embed.py + prebuild_graph.js (prebuilt_graph.b64), make_mm_signs.py (mm_signs.json), make_route_refs.py (route_refs.json); their inputs are the project folders named in each script's header: the prebuilt graph and the 20 Dec exit and sign pulls are copied in handoff/project_records_2026-12-20/, the 14 Dec mile-marker sign pulls are in the project only
 tests/
   run_all.sh              every test
