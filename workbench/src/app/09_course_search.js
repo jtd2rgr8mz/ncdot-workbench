@@ -69,7 +69,7 @@ function describe(l) {
   const sig = steps[i0].from.k + "|" + main.join(">") + "|" + steps[i1].to.k;
   const qs = [], acts = [];
   // turn questions: the same turns the search counted
-  for (let i = 1; i < steps.length; i++) { const a = steps[i - 1], b = steps[i], t = turnAt(a.e, a.from, b.e, b.from); if (!t) continue;
+  for (let i = 1; i < steps.length; i++) { const a = steps[i - 1], b = steps[i], t = moveAt(a.e, a.from, b.e, b.from); if (!t) continue;
     const node = a.to, cam = camNear(node.p), from = link(a.e.c) ? "the ramp" + (a.e.sn ? " (" + a.e.sn + ")" : "") : (a.e.sn || a.e.rn), to = link(b.e.c) ? "the ramp" + (b.e.sn ? " (" + b.e.sn + ")" : "") : (b.e.sn || b.e.rn);
     qs.push({id: "m:" + node.k + "|" + a.e.i + "|" + b.e.i, dq: true, p: node.p, cam, key: "m:|" + pieceKey(a.e) + "|" + pieceKey(b.e), ctx: {a: a.e, aFrom: a.from, b: b.e, bFrom: b.from, node, dir: t.dir},
       text: `Can traffic on ${from} ${t.dir} onto ${to} here?`, why: link(a.e.c) || link(b.e.c) ? "Ramp terminal: whether this movement is allowed is not in the data." : "The data shows the two roads meeting; it does not say whether they cross at grade or whether this movement is allowed."}); }

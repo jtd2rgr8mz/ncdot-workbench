@@ -6,7 +6,7 @@ window.IncidentLog={
   setState:function(o){S=o;ui.sel=null;ui.outInc=null;initControls();renderRows();renderOutput();}, parseHM:parseHM, zoneIndex:zoneIndex,
   allowedDirections:allowedDirections, exitGroups:buildExitGroups, miniUpdateText:miniUpdateText, noteHides:noteHides,
   describeEvent:describeEvent, describeEventFields:describeEventFields, chronologyTextFields:chronologyTextFields,
-  narrativeText:narrativeText, rowEvent:rowEvent, mergeDuplicates:mergeDuplicates, compose:composeShiftUpdate
+  narrativeText:narrativeText, rowEvent:rowEvent, mergeDuplicates:mergeDuplicates, compose:composeShiftUpdate, geoJSON:logGeoJSON
 };
 
 load(); initControls();

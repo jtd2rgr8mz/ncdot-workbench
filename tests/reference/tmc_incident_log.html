@@ -378,7 +378,7 @@ dialog {
   <p><strong>Lanes over the whole incident.</strong> The Shift Update reports the highest travel-lane closure on record, even after the vehicles are on the shoulder. When a later lanes entry shows no travel lane closed, that time is taken as the lanes reopened time; a time you type there replaces it. An incident that only ever affected a shoulder or ramp is treated as before. If a closure was entered by mistake, edit or delete it in the chronology. <strong>Lanes reopened</strong> opens the travel lanes; a shoulder marked closed on the diagram stays closed until the incident is <strong>Cleared</strong>, which opens everything, shoulders included. Lane counts typed in the line and the diagram drawn afterwards for the same closure are one entry: the diagram fills in which lanes, at the time the counts were logged.</p>
   <p><strong>Later updates.</strong> When the lanes, shoulders or queue change after the first report, the incident’s line ends with “Updates:” and each change with its time, so a closure that opens and closes again shows. Untick “Later updates” on the entry to leave it out.</p>
   <p><strong>Include in Shift Update.</strong> Details on record that the template’s wording leaves out (lane positions, shoulders, weather, road condition, current queue, notes, the snapshot’s reference point) appear as checkboxes on the entry. Apart from “Later updates”, only the ticked ones are added to that incident’s line.</p>
-  <p>Times: type digits (1435, 2:35 PM, 9p), or use − and + (or the up and down arrow keys) to move a minute at a time; on an empty time either button enters the time now. Lanes step by one and the queue by a quarter mile. A typed time is placed on the date nearest the incident’s latest entry. Everything is saved in this browser automatically; use Export to keep a copy or hand the shift over. Every tab or window with this page open shares that one saved log, and a change in one shows in the others. <strong>New shift</strong> removes the cleared entries, keeps the open ones with their history, and sets the shift date to today; <strong>Clear All</strong> removes every entry and also sets today’s date. Those two, and removing or clearing an entry, can be undone for 15 seconds.</p>
+  <p>Times: type digits (1435, 2:35 PM, 9p), or use − and + (or the up and down arrow keys) to move a minute at a time; on an empty time either button enters the time now. Lanes step by one and the queue by a quarter mile. A typed time is placed on the date nearest the incident’s latest entry. Everything is saved in this browser automatically; use Export to keep a copy or hand the shift over. <strong>Export GeoJSON</strong> saves the entries as a standard GeoJSON file for ArcGIS, QGIS or another GIS program: each entry is a point at its location snapshot, marked approximate where that is the exit or crossing, with its details as properties; an entry without a current snapshot is in the file without a point. Import reads the Export file, not the GeoJSON one. Every tab or window with this page open shares that one saved log, and a change in one shows in the others. <strong>New shift</strong> removes the cleared entries, keeps the open ones with their history, and sets the shift date to today; <strong>Clear All</strong> removes every entry and also sets today’s date. Those two, and removing or clearing an entry, can be undone for 15 seconds.</p>
   <p><strong>County and exit.</strong> Once a route is entered, the county list shows that route’s counties (the exit list, plus NCDOT’s road data when it can be reached); “All counties…” shows the rest. A chosen exit narrows the counties to its own and fills the county. A county you choose first narrows the exit list. Where only one value is possible the page fills it, says so under the entry, and you should check it. A county you choose is kept, unless you then pick an exit listed in another county, which sets that exit’s county. A county that disagrees with the exit is flagged. Interstates have a stored exit list. For a US or NC route (US 1, US 64, NC 540 …) the page reads the signed exits from NCDOT’s exit table (2022 data) the first time the route is entered and keeps them in this browser; until NCDOT answers, or where it lists no numbered exit, the exit is typed. That list never narrows the counties and never fills an exit from the county alone, because a US or NC route also runs where it has no exits.</p>
   <p><strong>Location in words.</strong> Type a location the way you would say it in the box above the log, such as “US-1 S at Tryon Road”, “I-40 E approaching Gorman St”, “I40 WB before Lake Wheeler Rd, Wake Co” or “from Ten Ten Rd towards Tryon Rd on US-1”, and press Enter or Fill new entry. A new entry gets the route (a second route after “/” is the dual route), direction, county, exit and cross street the words name; the exit is then found from the cross street exactly as when you type it, so only where one listed exit fits. The page reads a fixed set of words, not free speech: routes (I-40, US 1, NC-54, US 70 BUS, US 19E), directions (N, NB, northbound, Inner Loop, both directions), at, near, approaching, towards, past, between, from … to, Exit 98A, MM 293, and “… County”. What the words leave open stays open: “heading towards Tryon Road” names no direction, so you choose it. On an interstate, “from X towards Y” gives the direction from the order of the two exits. Under the entry the page says how it read the words and what it filled; check it, then press OK.</p>
   <p><strong>Location snapshot</strong> (on each entry) asks NCDOT’s public map services for a reference point at the exit or cross street, then lists coordinates, the road measure, nearby structures, cameras and message signs, the truck restrictions NCDOT records within 3 miles (truck ordinances, light-traffic roads, posted bridges, pipes and culverts: check them before sending trucks on a detour), and draws a map you can download: a transportation map with shaded relief, NCDOT's roads by class (Interstate, US, NC, State road, ramp) with route shields and road names, the entry's route highlighted with its direction of travel, county lines, the cameras, message signs and bridges in view, a pop-up box with the entry's route, place, lanes and detection time, a locator inset about 8 miles across, a scale bar and a legend. The point is the interchange or crossing, not the verified incident position. It is taken from NCDOT’s ramp names where they give the exit number, otherwise from where the cross road crosses the route; where there are several places you pick one, and where there is none you can type coordinates. Where NCDOT codes part of an interstate under an NC or US route of the same number (I-74 in Forsyth is coded NC 74), those pieces are used only when the interstate’s own give no point, and the snapshot says so. The map is framed to the ramps around the point and labels one bridge, camera and message sign as references; set Special location to Bridge before taking it to label the bridges at the point. Once taken, a small view stays on the entry; click it, or Open, to see it in full. The map image is kept in this browser, not in an Export. It needs a connection to gis11.services.ncdot.gov; the shaded relief comes from USGS (elevation.nationalmap.gov) or Esri (services.arcgisonline.com), and local streets and water from Esri, and the map says when they could not be reached. The log itself works without any of them.</p>
@@ -1717,11 +1717,11 @@ async function describe(pt){
   var gs=[{x:pt.x,y:pt.y}].concat(place?[{x:on.x,y:on.y}]:[]);
   var geo=await call("Utilities/Geometry/GeometryServer/project",{inSR:2264,outSR:4326,geometries:JSON.stringify({geometryType:"esriGeometryPoint",geometries:gs})});
   rec.lon=Math.round(geo.geometries[0].x*1e6)/1e6; rec.lat=Math.round(geo.geometries[0].y*1e6)/1e6;
-  if(on.a){rec.offsetFt=Math.round(on.d);rec.lrs=Math.round(on.m*100)/100;rec.carriageway=pt.dir?pt.dir+"B":sideWord(pt.all,on.a);if(on.a._shared)rec.measureRoute=on.a._shared;}
+  if(on.a){rec.offsetFt=Math.round(on.d);if(on.a.RouteID)rec.routeId=String(on.a.RouteID);rec.lrs=Math.round(on.m*100)/100;rec.carriageway=pt.dir?pt.dir+"B":sideWord(pt.all,on.a);if(on.a._shared)rec.measureRoute=on.a._shared;}
   if(place){var g1=geo.geometries[1]||{};
     rec.placed={route:pt.self,routeId:String(on.a.RouteID||""),milepost:Math.round(on.m*1000)/1000,ft:Math.round(on.d),x:Math.round(on.x*10)/10,y:Math.round(on.y*10)/10,
       lat:g1.y==null?null:Math.round(g1.y*1e6)/1e6,lon:g1.x==null?null:Math.round(g1.x*1e6)/1e6};}
-  else if(pt.typed){rec.notPlaced={route:pt.self,ft:on.a?Math.round(on.d):null};delete rec.lrs;}
+  else if(pt.typed){rec.notPlaced={route:pt.self,ft:on.a?Math.round(on.d):null};delete rec.lrs;delete rec.routeId;}
   if(pt.typed)await part("check of the typed coordinates",async function(){rec.coordNote=await coordCheck(pt,on);});
   await part("county",async function(){var j=await call("NCDOT_CountyBdy_Poly/MapServer/0/query",{geometry:pt.x+","+pt.y,geometryType:"esriGeometryPoint",inSR:2264,spatialRel:"esriSpatialRelIntersects",outFields:"CountyName",returnGeometry:false});rec.county=j.features.map(function(f){return f.attributes.CountyName;}).join(" / ");});
   var marks=[];
@@ -3100,7 +3100,7 @@ function controlsHtml(){
     "Show "+[["all","All"],["open","Open"],["cleared","Cleared"]].map(function(f){return "<input type='button' class='controlButton small' data-filter='"+f[0]+"' value='"+f[1]+"'>";}).join(" ")+" </div> </div> "+
     "<div class='pageControls'> <div> Output: "+["update","chronoAll","chronoSel","since","mini"].map(function(k){return "<input type='button' class='controlButton small' data-out='"+k+"' value='"+OUT_LABEL[k]+"'>";}).join(" ")+N+
     "<input type='button' class='controlButton small' id='copyOut' value='Copy'> <input type='button' class='controlButton small' id='markPub' value='Mark update published'> </div> </div> "+
-    "<div class='pageControls'> <div> <input type='button' class='controlButton small' id='exp' value='Export'> <input type='button' class='controlButton small' id='impR' value='Import (replace)'> <input type='button' class='controlButton small' id='impM' value='Import (merge)'> "+
+    "<div class='pageControls'> <div> <input type='button' class='controlButton small' id='exp' value='Export'> <input type='button' class='controlButton small' id='expGeo' value='Export GeoJSON' title='Save the entries as a standard GeoJSON file for ArcGIS, QGIS or another GIS program. Import reads the Export file, not this one.'> <input type='button' class='controlButton small' id='impR' value='Import (replace)'> <input type='button' class='controlButton small' id='impM' value='Import (merge)'> "+
     "<input type='button' class='controlButton small' id='newShift' value='New shift'> <input type='button' class='controlButton small' id='helpBtn' value='Help'>"+N+"<span id='savemsg'></span> </div> </div> "+
     "<div class='hintText' id='pubInfo'></div>";
 }
@@ -3742,6 +3742,60 @@ function wordsBoxHtml(){
 }
 document.addEventListener("click",function(e){if(e.target&&e.target.id==="locWordsGo")fillFromWords();});
 document.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target&&e.target.id==="locWords"){e.preventDefault();fillFromWords();}});
+/* ======================= GeoJSON export (21 Dec 2026, Austin) =======================
+   The log as a standard GeoJSON file (RFC 7946), for ArcGIS, QGIS and other GIS programs. It is an extra export: Export
+   keeps writing the log's own JSON file, the one Import reads. One Point feature per entry (a blank entry is left out), with plain,
+   never nested, properties, because GIS programs make one column of each. Travel lanes are given twice: closed now (0 once
+   the lanes are reopened or the incident is cleared) and the highest closure on record.
+   The point is the entry's location snapshot: typed coordinates placed on the entry's road, else the snapshot's reference
+   point. Its latitude and longitude came from NCDOT's server as WGS84 (4326), which is what GeoJSON uses. An entry with no
+   snapshot, or whose location changed after it was taken, keeps its data with a null geometry, the standard's way of
+   saying a feature has no location; the page never guesses one. */
+/* How the point is drawn (22 Dec 2026, Austin: "advanced features like marker-symbol"): the simplestyle 1.1.0 names that
+   geojson.io and other web viewers read. The icon (Maki names) is the type of incident; color and size are its state: active,
+   lanes reopened, cleared. GIS programs keep these as ordinary columns. */
+function geoLook(st){
+  var L=st.kind==="dismissed_report"||st.status==="cleared"?["small","#6b7280"]:st.status==="reopened"?["medium","#b26a00"]:["large","#de08c2"];
+  return {"marker-symbol":st.kind==="crash"?"road-accident":st.kind==="dismissed_report"?"cross":"caution","marker-size":L[0],"marker-color":L[1]};
+}
+function geoProps(inc){
+  var b=inc.base, st=fold(inc), pk=st.peak, open=!!(st.reopenedAt||st.clearedAt), laned=inc.events.some(function(e){return e.type==="lanes";}), s=b.snap&&b.snap.key===snapKey(b)?b.snap:null, none=function(v){return v===""||v==null?null:v;}, num=function(v){v=parseFloat(v);return isNaN(v)?null:v;};
+  var typed=!!(s&&(s.placed||s.notPlaced||/typed by the operator/.test(s.method||""))), pl=s&&s.placed;
+  var mms=lookupExit(inc).filter(function(m){return !isBadRow(m.row)&&(!m.row[2]||m.row[2]===b.county);}).map(function(m){return m.row[1];}).filter(function(v,i,a){return v&&a.indexOf(v)===i;});
+  var mark=function(k){return !!st.cond[k];}, p={
+    layer:"incident",entry:inc.n,shift_date:S.shift.date,title:chronologyHeading(inc),type:none(st.kind&&typeLabel(st.kind)),status:st.status,summary:chronologyStatus(inc),
+    route:none(routeText(Object.assign({},b,{direction:""}))),direction:none(b.direction),shared_routes:none(b.conc.map(routeText).filter(Boolean).join("; ")),route_label:none(b.routeName),exit:none(b.exit),exit_filled_by_page:b.exitBy==="page"||b.exitBy==="cross",exit_mile_marker:mms.length===1?num(mms[0]):null,
+    cross_street:none(b.crossStreet),county:none(b.county),division:b.county?num(divisionOf(b.county)):null,icm_zone:none(ICMZ.items[zoneIndex(inc)]&&zoneIndex(inc)?ICMZ.items[zoneIndex(inc)]:""),
+    atms_number:none(b.atms),tims_number:none(b.tims),shared_tims_numbers:none(b.conc.map(function(r){return r.tims;}).filter(Boolean).join("; ")),
+    detected_via:none(st.source),started:none(st.startAt),lanes_reopened:none(st.reopenedAt),cleared:none(st.clearedAt),minutes_to_clear:st.startAt&&st.clearedAt?minutesBetween(st.startAt,st.clearedAt):null,
+    closure:laned?none(AFFECT_LABEL[(pk||st).affecting]):null,lanes_closed_now:open?0:num(st.lanesClosed),lanes_closed_highest:num(pk?pk.lanesClosed:st.lanesClosed),lanes_total:num(pk&&open?pk.lanesTotal:st.lanesTotal),highest_closure_at:pk?none(pk.at):null,
+    lanes_blocked:st.layout&&st.blocked.length?blockedText(st.layout,st.blocked,"",""):null,special_location:none(st.special==="Other"&&st.specialOther?st.specialOther:st.special),
+    queue_miles:num(st.queue),max_queue_miles:num(st.maxQueue),weather:none(st.wx.weather),road_condition:none(st.wx.road),
+    imap_responded:mark("imap"),dot_responded:mark("dot"),overturned_commercial_vehicle:mark("overturned"),fatality:mark("fatality"),hazardous_material:mark("hazmat"),
+    icm_in_zone:none(st.icm.inZone),icm_part:none(st.icm.part),icm_queried:!!st.icm.queried,icm_sign_scenario:none(st.icm.sign),icm_sign_deactivated:!!st.icm.signDeact,icm_sign_reason:none(st.icm.signReason),
+    chronology:sortedEvents(inc).map(function(ev){return ev.at.replace("T"," ")+" "+describeEvent(ev);}).join(" | "),
+    location_status:!s?(b.snap?"No point: the entry's location changed after its location snapshot was taken":"No point: no location snapshot has been taken"):pl?"Typed coordinates, placed on the entry's road":typed?"Coordinates typed by the operator, not placed on the entry's road":"APPROXIMATE: the exit or crossing, not the verified position",
+    location_method:s?none(s.method):null,route_id:pl?pl.routeId:s&&s.routeId||null,lrs_measure:pl?pl.milepost:s&&s.lrs!=null?s.lrs:null,carriageway:s?none(s.carriageway):null,measured_along:s?none(s.measureRoute):null,feet_from_road:s&&s.offsetFt!=null?s.offsetFt:null,county_at_point:s?none(s.county):null,
+    reference_latitude:s?s.lat:null,reference_longitude:s?s.lon:null,state_plane_x_ft:s?s.x:null,state_plane_y_ft:s?s.y:null,snapshot_taken:s?none(s.taken):null,location_details:s?snapLines(inc,s).join(" | "):null,
+    update_published:none(S.publishedAt),exported:stamp()
+  };
+  return Object.assign(p,geoLook(st));
+}
+function geoPoint(inc){
+  var s=inc.base.snap; if(!s||s.key!==snapKey(inc.base))return null;
+  var pl=s.placed, lat=pl&&pl.lat!=null?pl.lat:s.lat, lon=pl&&pl.lon!=null?pl.lon:s.lon;
+  return typeof lat==="number"&&typeof lon==="number"&&isFinite(lat)&&isFinite(lon)?{type:"Point",coordinates:[lon,lat]}:null;
+}
+function logGeoJSON(){
+  return {type:"FeatureCollection",features:S.incidents.filter(function(i){return !isBlankIncident(i);}).map(function(i){return {type:"Feature",id:i.id,geometry:geoPoint(i),properties:geoProps(i)};})};
+}
+function saveLogGeoJSON(){
+  var g=logGeoJSON(), n=g.features.length, off=g.features.filter(function(f){return !f.geometry;}).map(function(f){return "#"+f.properties.entry;});
+  if(!n){bar("There are no entries to export.",[],false,6000);return;}
+  var a=document.createElement("a"), name="tmc_incident_log_"+S.shift.date+".geojson";
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(g,null,1)],{type:"application/geo+json"}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},1000);
+  bar("Saved "+name+" with "+n+(n===1?" entry":" entries")+(off.length?". No point on the map for "+off.join(", ")+": take a location snapshot of "+(off.length===1?"that entry":"those entries")+", then export again.":"."),[],false,off.length?15000:6000);
+}
 /* ======================= page wiring ======================= */
 $("#pageControls").insertAdjacentHTML("afterbegin"," "+controlsHtml());
 $("#entries").insertAdjacentHTML("beforebegin",wordsBoxHtml());   /* 20 Dec: location in words, above the log */
@@ -3771,6 +3825,7 @@ $("#exp").addEventListener("click",function(){
   var blob=new Blob([JSON.stringify(S,null,1)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);
   a.download="tmc_incident_log_"+S.shift.date+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},1000);
 });
+$("#expGeo").addEventListener("click",saveLogGeoJSON);
 var importMode="replace";
 $("#impR").addEventListener("click",function(){importMode="replace";$("#file").click();});
 $("#impM").addEventListener("click",function(){importMode="merge";$("#file").click();});
@@ -3810,7 +3865,7 @@ window.IncidentLog={
   setState:function(o){S=o;ui.sel=null;ui.outInc=null;initControls();renderRows();renderOutput();}, parseHM:parseHM, zoneIndex:zoneIndex,
   allowedDirections:allowedDirections, exitGroups:buildExitGroups, miniUpdateText:miniUpdateText, noteHides:noteHides,
   describeEvent:describeEvent, describeEventFields:describeEventFields, chronologyTextFields:chronologyTextFields,
-  narrativeText:narrativeText, rowEvent:rowEvent, mergeDuplicates:mergeDuplicates, compose:composeShiftUpdate
+  narrativeText:narrativeText, rowEvent:rowEvent, mergeDuplicates:mergeDuplicates, compose:composeShiftUpdate, geoJSON:logGeoJSON
 };
 
 load(); initControls();

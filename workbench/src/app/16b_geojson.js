@@ -1,0 +1,67 @@
+
+// ---------- GeoJSON: the same result as one standard file (RFC 7946) for ArcGIS, QGIS and other GIS programs ----------
+// 1.9.18 (Austin, 21 Dec 2026): an extra export beside Copy, Share (the workbench's own JSON) and KMZ, which are unchanged.
+// One FeatureCollection. Every feature's `layer` says what it is: incident, closure, detour (a whole course), detour_road (that
+// course cut by road, each with its NCDOT RouteID and measures), detour_question, message_sign, camera, shortest_route,
+// traced_route, traced_route_stop, traced_route_turn. Properties are plain text, numbers and true/false, never nested, because
+// GIS programs make one column of each. A question's evidence is only what was read; whether its look-up was answered, not settled, failed,
+// in progress or not available is lookup_status, and why it failed lookup_error. Measures: mp_from and mp_to are NCDOT's measure on that RouteID in the order driven,
+// so a road driven against its measure has mp_from above mp_to. A detour's
+// miles are the search's, from the start of the loaded stretch to its end; miles_off_route is the drawn line, exit to rejoin. The numbers are those of resultJSON (15_results_out.js).
+// GeoJSON is WGS84 by its standard. Road data here is NAD83, so points are moved to WGS84 the way NCDOT's own server does it
+// for outSR 4326 (Esri transformation 108190 in reverse, about 2.7 ft), so the file lies on NCDOT's 4326 output.
+const WGS = (() => { const a = 6378137, f = 1 / 298.257222101, e2 = 2 * f - f * f, rad = Math.PI / 180, as = rad / 3600, T = [-0.9956, 1.9013, 0.5215], R = [-0.025915 * as, -0.009426 * as, -0.011599 * as], s = 1 - 0.00062e-6;
+  return (lat, lon) => { const p = lat * rad, l = lon * rad, n = a / Math.sqrt(1 - e2 * Math.sin(p) ** 2), x = n * Math.cos(p) * Math.cos(l), y = n * Math.cos(p) * Math.sin(l), z = n * (1 - e2) * Math.sin(p);
+    const X = T[0] + s * (x + R[2] * y - R[1] * z), Y = T[1] + s * (-R[2] * x + y + R[0] * z), Z = T[2] + s * (R[1] * x - R[0] * y + z), h = Math.hypot(X, Y); let q = Math.atan2(Z, h * (1 - e2));
+    for (let i = 0; i < 8; i++) { const N = a / Math.sqrt(1 - e2 * Math.sin(q) ** 2), H = h / Math.cos(q) - N; q = Math.atan2(Z, h * (1 - e2 * N / (N + H))); }
+    return [q / rad, Math.atan2(Y, X) / rad]; }; })();
+const gjPos = p => { const l = ll(p), w = WGS(l[0], l[1]); return [+w[1].toFixed(7), +w[0].toFixed(7)]; };   // GeoJSON order: longitude, latitude
+// the direction of a road piece from its RouteID: the signed direction of its county route, else its inventory digit or street
+// name; null where the record doesn't give one (ramps, undivided roads)
+const gjDir = e => { if (link(e.c) || !e.one) return null; const i = MM_IDX.get(e.rid), d = i != null && MMS.rids[i][7] !== 1 ? MMS.rids[i][3] : null; return d || DIR_WORD[roadDirs(e)[0]] && capFirst(DIR_WORD[roadDirs(e)[0]]) || null; };
+const gjRoad = e => { const rid = /^\d{11}$/.test(String(e.rid)) ? e.rid : null, also = [...new Set((e.alt || []).filter(x => RT_PRE[x.c]).map(x => rtLabel(x.c, x.num, x.q)))].filter(x => x !== ridRoute(rid));
+  return {route_id: rid, route_name: e.rn || null, street_name: sq(e.sn) || null, road_class: CLASS[e.c0 || e.c] || (e.c === "1s" ? CLASS[String(e.rid)[0]] : null) || null, county: rid ? ridCounty(rid) : null, direction: gjDir(e), shares_road_with: also.join(", ") || null}; };
+const gjMp = (e, from) => { const m = e.mp0 == null || e.mp1 == null ? [null, null] : [+(+e.mp0).toFixed(3), +(+e.mp1).toFixed(3)]; return from === e.v && from !== e.u ? m.reverse() : m; };
+// 1.9.19 (Austin, 22 Dec 2026: "advanced features like marker-symbol ... and stroke colors"): how each feature is drawn, by the simplestyle
+// 1.1.0 names (title, marker-symbol, marker-size, marker-color, stroke, stroke-width, stroke-opacity) that geojson.io and other web viewers
+// read. Symbols are Maki icon names or one digit; colors are #rrggbb, the only form simplestyle allows. Detour and
+// traced-route colors are the KMZ's; shortest routes are gray and come before the detours, so they are drawn under them. GIS
+// programs keep these as ordinary columns. (Maki has no message-sign or road-camera icon: "information" and its camera, "attraction".)
+const gjMark = (title, symbol, size, color) => ({title, "marker-symbol": symbol, "marker-size": size, "marker-color": color});
+const gjStroke = (title, color, width, opacity) => ({title, stroke: color, "stroke-width": width, "stroke-opacity": opacity ?? 1});
+function resultGeoJSON() { if (!(G || SV)) return null;
+  const j = resultJSON(), s = G ? G.scen : SV.s, src = G || SV, out = [], sc = j.scenario;
+  const add = (layer, geometry, props, look) => out.push({type: "Feature", geometry, properties: Object.assign({layer, incident: sc.title}, props, look)});
+  const pt = (layer, p, props, look) => add(layer, {type: "Point", coordinates: gjPos(p)}, props, look);
+  const line = (layer, pts, props, look) => { const c = pts.map(gjPos).filter((x, i, a) => !i || x[0] !== a[i - 1][0] || x[1] !== a[i - 1][1]); if (c.length > 1) add(layer, {type: "LineString", coordinates: c}, props, look); };
+  const legs = L => L.map(l => l.road + " " + l.miles.toFixed(2) + " mi").join("; "), camOf = c => ({camera: c ? c.name : null, camera_feet: c ? c.ft : null});
+  // the incident, with its place in NCDOT's records and by the signed mile marker
+  const ri = MM_IDX.get(s.rid), sm = ri == null ? null : signedAt(ri, sc.lrs), way = G ? incidentRoute() : "", dir = s.dir || (ri != null ? MMS.rids[ri][3] : null) || null;
+  pt("incident", src.P, {scenario_id: s.id, operator_incident: !!s.custom, route: G ? G.routeLabel : ridRoute(s.rid), direction: dir, mile_marker: s.mm != null ? s.mm : sm ? sm.mm : null, mile_marker_source: sm ? sm.how : null, county: s.county || ridCounty(s.rid),
+    route_id: s.rid, lrs_measure: sc.lrs, position_source: sc.position || null, place: s.place || null, description: s.card || null, what: s.what || null, lanes: s.lanes || null, corrected: sc.corrected, approximate: sc.approximate,
+    network_source: {store: "NCDOT network stored in the page", live: "NCDOT, read live", embedded: "scenario 1 network saved in the page"}[j.data.source] || j.data.source, network_taken: j.data.taken || null, area_miles: +j.data.areaMiles.toFixed(2), upstream_miles: j.data.upstreamMiles ?? null, downstream_miles: j.data.downstreamMiles ?? null, bridge_crossings: j.data.bridgeCrossings,
+    search_limit_reached: j.searchLimitReached ?? null, exported: j.exported, app: j.app + " " + j.version}, gjMark(sc.title, "road-accident", "large", "#de08c2"));
+  if (G) G.edges.filter(e => e.closed).forEach(e => { const back = !!s.against && !e.one, m = gjMp(e, back ? e.v : e.u); line("closure", back ? orient(e, e.v) : e.pts, Object.assign(gjRoad(e), {direction: dir || gjDir(e), mp_from: m[0], mp_to: m[1], miles: +mi(e.L), affected: way}), gjStroke("Closed: " + way, "#d01010", 8)); });
+  if (QUICK) [["Shortest", QUICK.primary, "shortest"], ["Second", QUICK.alternate, "second"]].forEach(([n, r, k]) => { if (r) line("shortest_route", r.path.flatMap(e => e.pts), {name: n, miles: j.quick[k].miles, normal_miles: j.quick.normalMiles, road_list: legs(j.quick[k].legs)}, k === "shortest" ? gjStroke("Shortest route, " + j.quick[k].miles.toFixed(2) + " mi", "#546e7a", 5) : gjStroke("Second shortest route, " + j.quick[k].miles.toFixed(2) + " mi", "#90a4ae", 5)); });
+  // a road that several detours drive is drawn once in each of them; also_in_detours (1.9.20) names the others that drive all or part of the piece
+  const drives = G && RESULT ? RESULT.courses.map(c => new Set(c.steps.map(x => x.e))) : [], also = (r, i) => drives.map((S, k) => k !== i && r.some(x => S.has(x.e)) ? k + 1 : 0).filter(Boolean).join(", ") || null;
+  if (G && RESULT) RESULT.courses.forEach((c, i) => { const o = j.courses[i], n = i + 1, hex = KMZ_COLORS[i % KMZ_COLORS.length], on = i === SEL, st = c.steps.filter(x => x.e.rf !== 1), qsay = q => q.text + (q.answer ? " " + q.answer.toUpperCase() + (q.answeredBy === "reviewer" ? " (reviewer)" : BY_TEXT[q.answeredBy] ? " (" + BY_TEXT[q.answeredBy] + ")" : "") + (q.evidence ? ": " + q.evidence : "") : q.lookupStatus === "failed" ? " (look-up failed)" : "");
+    line("detour", st.flatMap(x => orient(x.e, x.from)), {detour: n, shown: on, roads: o.roads.join(" > ") || "ramps only", miles: o.miles, miles_off_route: +mi(st.reduce((t, x) => t + x.e.L, 0)), turns: o.turns, turns_without_camera: o.turnsWithoutCamera, sign_upstream: o.signUpstream, sign: o.sign, exit_by: o.exit, rejoin_by: o.rejoin, secondary_miles: o.secondaryMiles,
+      road_list: legs(o.legs), directions: o.directions.map((d, k) => (k + 1) + ". " + d.step + (d.miles != null ? ", " + d.miles.toFixed(2) + " mi" : "")).join("; "), actions: c.acts.join(" ") || null,
+      open_questions: o.questions.filter(q => !q.answer).map(qsay).join(" | ") || null, answered_questions: o.questions.filter(q => q.answer).map(qsay).join(" | ") || null}, gjStroke("Detour " + n + ": " + (o.roads.join(" > ") || "ramps only") + ", " + o.miles.toFixed(2) + " mi", hex, on ? 9 : 6, on ? 0.6 : 0.35));
+    const runs = []; st.forEach(x => { const r = runs[runs.length - 1], back = x.from !== x.e.u, l = r && r[r.length - 1]; if (l && l.e.rid === x.e.rid && l.e.rid && (l.from !== l.e.u) === back && nm(l.e) === nm(x.e)) r.push(x); else runs.push([x]); });
+    runs.forEach((r, k) => { const a = r[0], b = r[r.length - 1]; line("detour_road", r.flatMap(x => orient(x.e, x.from)), Object.assign({detour: n, order: k + 1}, gjRoad(a.e), {also_in_detours: also(r, i), mp_from: gjMp(a.e, a.from)[0], mp_to: gjMp(b.e, b.from)[1], miles: +mi(r.reduce((t, x) => t + x.e.L, 0))}), gjStroke("Detour " + n + ", road " + (k + 1) + ": " + nm(a.e), hex, on ? 4 : 2)); });
+    c.qs.forEach((q, k) => { if (q.p) pt("detour_question", q.p, Object.assign({detour: n, number: k + 1, question: q.text, why: q.why || null, decides: !!q.dq, answer: answerOf(q.id) || null, answered_by: answeredBy(q.id) || null, evidence: o.questions[k].evidence, lookup_status: o.questions[k].lookupStatus, lookup_error: o.questions[k].lookupError}, camOf(q.cam)), answerOf(q.id) ? gjMark("Detour " + n + ", checked: " + q.text, "circle", "small", "#6b7280") : gjMark("Detour " + n + ", to check: " + q.text, "caution", "medium", "#6a1b9a")); }); });
+  if (G) { const pl = plan(), C = pl.cams, note = "Inventory record, not live status";
+    pl.signs.forEach((x, k) => { const o = j.plan.signs[k]; pt("message_sign", x.d.p, {number: o.n, name: o.name, location: o.location, on: o.on, road: o.road || G.routeLabel, miles_before_incident: o.milesBeforeIncident ?? null, miles_to_route: o.milesToRoute ?? null, joins_miles_before_incident: o.joinsMilesBeforeIncident ?? null, facing_unclear: !!o.facingUnclear, facing_note: o.facingNote, note}, gjMark("Message sign " + o.n + ": " + o.name, "information", "medium", x.pos === "route" ? "#b26a00" : "#d84315")); });
+    const cam = (job, x, p) => x && pt("camera", x.c.p, Object.assign({job, name: x.c.name, location: x.c.descr || null}, p, {note}), gjMark("Camera, " + job + ": " + x.c.name, "attraction", /^Verify/.test(job) ? "large" : "medium", /^Verify/.test(job) ? "#d01010" : "#1479a8"));
+    cam("Verify", C.verify, C.verify && {feet_from_incident: C.verify.ft}); (C.also || []).forEach(x => cam("Verify (equally near)", x, {feet_from_incident: x.ft})); C.queue.forEach((x, k) => cam("Queue " + (k + 1), x, {miles_before_incident: +x.mi.toFixed(2)})); cam("Downstream", C.down, C.down && {miles_past_incident: +C.down.mi.toFixed(2)}); }
+  if (G) ROUTE.kept.concat(ROUTE.res && ROUTE.res.path ? [{name: "Current route", res: ROUTE.res, stops: routeStops()}] : []).forEach(k => { const r = k.res, hex = ROUTE.kept.includes(k) ? "#8e24aa" : "#c2185b";
+    line("traced_route", r.path.flatMap(x => orient(x.e, x.from)), {name: k.name, miles: +mi(r.ft), turns: r.turns.length, through_closure: !!r.usesClosed, road_list: legs(r.legs.map(l => ({road: l.nm, miles: +mi(l.L)})))}, gjStroke(k.name + ", " + mi(r.ft) + " mi", hex, 5));
+    k.stops.forEach(x => pt("traced_route_stop", x.p, {name: k.name, stop: x.label, road: x.road}, gjMark(k.name + ", stop " + x.label, /^[A-Za-z0-9]$/.test(x.label) ? x.label.toLowerCase() : "marker", "medium", hex)));
+    r.turns.forEach((t, n) => pt("traced_route_turn", t.p, Object.assign({name: k.name, number: n + 1, movement: t.from + ": " + t.dir + " onto " + t.to}, camOf(t.cam)), gjMark(k.name + ", turn " + (n + 1) + ": " + t.dir + " onto " + t.to, n < 9 ? String(n + 1) : "circle", "small", hex))); });
+  return {type: "FeatureCollection", features: out}; }
+async function saveGeoJSON() { const g = resultGeoJSON(); if (!g) return; const s = G ? G.scen : SV.s, name = "detour_s" + s.id + "_" + stamp() + ".geojson", text = JSON.stringify(g), type = "application/geo+json";
+  try { const file = new File([text], name, {type}); if (navigator.canShare && navigator.canShare({files: [file]})) { await navigator.share({files: [file], title: name}); return; } } catch (e) { if (e && e.name === "AbortError") return; }
+  try { const a = document.createElement("a"), n = g.features.filter(f => f.geometry.type === "LineString").length; a.href = URL.createObjectURL(new Blob([text], {type})); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+    flash("Saved " + name + " (" + n + " lines, " + (g.features.length - n) + " points)"); } catch (e) { flash("Saving is blocked here"); } }

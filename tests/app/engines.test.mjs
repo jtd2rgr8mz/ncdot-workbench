@@ -18,7 +18,7 @@ const src = await assemble(p => readFile(join(ROOT, p), "utf8"));
 
 // ---- the workbench's logic
 const eng = workbenchEngine(src.wb), g = await eng.graphFromEmbedded(); eng.G = g;
-ok(eng.VERSION === "1.9.17" && eng.SCEN.length === 10, `workbench ${eng.VERSION}, ${eng.SCEN.length} scenarios`);
+ok(eng.VERSION === "1.9.20" && eng.SCEN.length === 10, `workbench ${eng.VERSION}, ${eng.SCEN.length} scenarios`);
 ok(g.edges.length === 863 && g.nodes.length === 739, `the saved scenario 1 network: ${g.edges.length} road pieces, ${g.nodes.length} junctions`);
 const res = eng.search(new Set()), lens = res.courses.map(c => (c.len / 5280).toFixed(2));
 ok(lens.join(",") === "8.70,9.22", "scenario 1 courses, the decided result: " + lens.join(" then ") + " mi");

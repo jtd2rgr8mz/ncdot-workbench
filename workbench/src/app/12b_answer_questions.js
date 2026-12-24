@@ -64,35 +64,46 @@ const timeOf = t => new Date(t).toLocaleTimeString([], {hour: "numeric", minute:
 // every question of every course of the current result
 const allQs = () => RESULT ? RESULT.courses.flatMap(c => c.qs) : [];
 // ---- NCDOT road data for a set of RouteIDs, read live, kept on the graph ----
+// 1.9.20: what could not be read is asked for again on the next search, when the connection returns, or by "Try again". Each of the
+// three sources (road data and structures; bridge clearances; truck ordinances) keeps its own set of the RouteIDs it has answered,
+// and its state is "failed" only while one of them is still missing. A group's rows are kept only when all of it was read, so a
+// second try never doubles them.
+const qdWant = (D, rids) => { const all = new Set([...D.rids, ...rids]), miss = S => [...all].filter(r => !S.has(r)).sort(); return {main: miss(D.rids), low: miss(D.lowRids), nctn: miss(D.nctnRids)}; };
+const newQd = () => ({rids: new Set(), lowRids: new Set(), nctnRids: new Set(), l16: new Map(), l22: new Map(), l23: new Map(), l27: new Map(), l9: new Map(), l13: new Map(), posted: new Map(), low: new Map(), lowState: "none", lowErr: null, nctn: new Map(), nctnState: "none", nctnErr: null, taken: null, state: "none", err: null});
+const qdFailed = D => !!D && [D.state, D.lowState, D.nctnState].includes("failed");
 async function readQuestionData(g, rids) {
-  const D = g.qd || (g.qd = {rids: new Set(), l16: new Map(), l22: new Map(), l23: new Map(), l27: new Map(), l9: new Map(), l13: new Map(), posted: new Map(), low: new Map(), lowState: "none", lowErr: null, nctn: new Map(), nctnState: "none", nctnErr: null, taken: null, state: "none", err: null});
-  if (D.pending) { await D.pending; return readQuestionData(g, rids); }
-  const want = [...rids].filter(r => !D.rids.has(r)).sort(); if (!want.length) return D;
+  const D = g.qd || (g.qd = newQd());
+  if (D.pending) { await D.pending; return D; }
+  const W = qdWant(D, rids); if (!W.main.length && !W.low.length && !W.nctn.length) return D;
   let done; D.pending = new Promise(r => { done = r; });
-  const add = (M, k, row) => (M.get(k) || M.set(k, []).get(k)).push(row);
+  const add = (M, k, row) => (M.get(k) || M.set(k, []).get(k)).push(row), parts = L => { const out = []; for (let i = 0; i < L.length; i += 60) out.push(L.slice(i, i + 60)); return out; }, quoted = part => part.map(r => "'" + r + "'").join(",");
   const layers = [[16, "Direction,TravelDirection", "l16"], [22, "LeftTurnLaneType", "l22"], [23, "MedianType", "l23"], [27, "RightTurnLaneType", "l27"], [9, "PostedRoute", "l9"], [13, "TruckRoute", "l13"]];
-  D.state = "reading";
-  try {
-    for (let i = 0; i < want.length; i += 60) { const part = want.slice(i, i + 60), list = part.map(r => "'" + r + "'").join(",");
-      for (const [L, f, k] of layers) { const fs = await qAll(ROADDATA + L + "/query", {where: "RouteID IN (" + list + ")", outFields: "RouteID,FromMeasure,ToMeasure," + f, returnGeometry: false});
-        fs.forEach(x => { const a = x.attributes; add(D[k], String(a.RouteID), [String(a.RouteID), a.FromMeasure, a.ToMeasure].concat(f.split(",").map(n => a[n]))); }); }
-      for (const [L, kind] of STRUCT_LAYERS) { const bs = await qAll(HOST + "NCDOT_Structures/MapServer/" + L + "/query", {where: "RTE_ID IN (" + list + ") AND (POSTED_TTST<" + POST_TTST + " OR POSTED_SV=0)", outFields: "BRDG_NBR,RTE_ID,MP,POSTED_SV,POSTED_TTST,F_CARRIED,FTR_INTRSC", returnGeometry: false});
-        bs.forEach(x => { const a = Object.assign({kind}, x.attributes); add(D.posted, String(a.RTE_ID), a); }); }
-      try { const fs = await qAll(PIMS, {where: "UNDERRTE_I IN (" + list + ") AND MIN_VERT_UND_CLR>0 AND MIN_VERT_UND_CLR<" + LEGAL_FT, outFields: "BRDG_NBR,F_CARRIED,FTR_INTRSC,UNDERRTE_I,UNDER_MP,MIN_VERT_UND_CLR", returnGeometry: false});
-        fs.forEach(x => { const a = x.attributes; add(D.low, String(a.UNDERRTE_I), a); });
-        if (D.lowState !== "failed") D.lowState = "live"; }
-      catch (e) { D.lowState = "failed"; D.lowErr = e.message; log("ERROR (NCDOT bridge clearances, 2021 routing source) " + e.message); }
-      try { const fs = await qAll(NCTN, {where: "GIS_Rte_Cd IN (" + part.join(",") + ") OR RID IN (" + list + ")", outFields: "GIS_Rte_Cd,HO_MP_BGN,HO_MP_END,RID,FMEAS,TMEAS,ORDINANCE,Effective_,FTR_TXT,DESCRIPTIO,LOC_ERROR", returnGeometry: false});
-        fs.forEach(x => { const a = x.attributes, ho = String(Math.round(a.GIS_Rte_Cd || 0)), rid = String(a.RID || "").trim();
-          if (part.includes(ho)) add(D.nctn, ho, [ho, a.HO_MP_BGN, a.HO_MP_END, a]);
-          if (/^\d{11}$/.test(rid) && part.includes(rid) && a.TMEAS > a.FMEAS) add(D.nctn, rid, [rid, a.FMEAS, a.TMEAS, a]); });
-        if (D.nctnState !== "failed") D.nctnState = "live"; }
-      catch (e) { D.nctnState = "failed"; D.nctnErr = e.message; log("ERROR (NCDOT truck restriction ordinances, NCTN) " + e.message); }
-      part.forEach(r => D.rids.add(r)); }
-    D.taken = new Date().toISOString(); D.state = "live"; D.err = null;
-  } catch (e) { D.state = "failed"; D.err = e.message; log("ERROR (NCDOT road data for the questions) " + e.message); }
+  if (W.main.length) { D.state = "reading";
+    try {
+      for (const part of parts(W.main)) { const list = quoted(part), rows = [];
+        for (const [L, f, k] of layers) { const fs = await qAll(ROADDATA + L + "/query", {where: "RouteID IN (" + list + ")", outFields: "RouteID,FromMeasure,ToMeasure," + f, returnGeometry: false});
+          fs.forEach(x => { const a = x.attributes; rows.push([D[k], String(a.RouteID), [String(a.RouteID), a.FromMeasure, a.ToMeasure].concat(f.split(",").map(n => a[n]))]); }); }
+        for (const [L, kind] of STRUCT_LAYERS) { const bs = await qAll(HOST + "NCDOT_Structures/MapServer/" + L + "/query", {where: "RTE_ID IN (" + list + ") AND (POSTED_TTST<" + POST_TTST + " OR POSTED_SV=0)", outFields: "BRDG_NBR,RTE_ID,MP,POSTED_SV,POSTED_TTST,F_CARRIED,FTR_INTRSC", returnGeometry: false});
+          bs.forEach(x => { const a = Object.assign({kind}, x.attributes); rows.push([D.posted, String(a.RTE_ID), a]); }); }
+        rows.forEach(r => add(...r)); part.forEach(r => D.rids.add(r)); D.taken = new Date().toISOString(); }
+      D.state = "live"; D.err = null;
+    } catch (e) { D.state = "failed"; D.err = e.message; log("ERROR (NCDOT road data for the questions) " + e.message); } }
+  // the two sources beside the road data, for the RouteIDs it has answered
+  const beside = async (want, S, k, what, read) => { let err = null;
+    for (const part of parts(want.filter(r => D.rids.has(r)))) { try { await read(part, quoted(part)); part.forEach(r => S.add(r)); } catch (e) { err = e.message; log("ERROR (" + what + ") " + e.message); break; } }
+    if (D.rids.size) { D[k + "State"] = [...D.rids].every(r => S.has(r)) ? "live" : "failed"; D[k + "Err"] = err; } };
+  const W2 = qdWant(D, rids);
+  await beside(W2.low, D.lowRids, "low", "NCDOT bridge clearances, 2021 routing source", async (part, list) => { const fs = await qAll(PIMS, {where: "UNDERRTE_I IN (" + list + ") AND MIN_VERT_UND_CLR>0 AND MIN_VERT_UND_CLR<" + LEGAL_FT, outFields: "BRDG_NBR,F_CARRIED,FTR_INTRSC,UNDERRTE_I,UNDER_MP,MIN_VERT_UND_CLR", returnGeometry: false});
+    fs.forEach(x => { const a = x.attributes; add(D.low, String(a.UNDERRTE_I), a); }); });
+  await beside(W2.nctn, D.nctnRids, "nctn", "NCDOT truck restriction ordinances, NCTN", async (part, list) => { const fs = await qAll(NCTN, {where: "GIS_Rte_Cd IN (" + part.join(",") + ") OR RID IN (" + list + ")", outFields: "GIS_Rte_Cd,HO_MP_BGN,HO_MP_END,RID,FMEAS,TMEAS,ORDINANCE,Effective_,FTR_TXT,DESCRIPTIO,LOC_ERROR", returnGeometry: false});
+    fs.forEach(x => { const a = x.attributes, ho = String(Math.round(a.GIS_Rte_Cd || 0)), rid = String(a.RID || "").trim();
+      if (part.includes(ho)) add(D.nctn, ho, [ho, a.HO_MP_BGN, a.HO_MP_END, a]);
+      if (/^\d{11}$/.test(rid) && part.includes(rid) && a.TMEAS > a.FMEAS) add(D.nctn, rid, [rid, a.FMEAS, a.TMEAS, a]); }); });
   D.pending = null; done(); return D; }
 // ---- one question, one answer: {a: "yes" | "no", by, how} or {open: note} or null ----
+// An open note is what NCDOT's data does say, unless it carries a look-up state: "failed" (could not be read), "in progress", or
+// "not available" (nothing to look up by). Those three are never given out as evidence (1.9.20).
+const unread = (D, failed, reading) => D && D.state === "failed" ? {open: failed + " (" + D.err + ")", look: "failed"} : {open: reading, look: "in progress"};
 function rampAnswer(q, D) {
   const notes = []; let no = null;
   for (const s of q.ctx.steps) { const e = s.e, fwd = fwdOn(e, s.from);
@@ -105,12 +116,12 @@ function rampAnswer(q, D) {
   const t = notes.join("; "); return {a: "yes", by: "data", how: t[0].toUpperCase() + t.slice(1) + ". NCDOT's one-way pieces run along their own geometry (rule 11)" + (D && D.state === "live" ? "; read live " + timeOf(D.taken) : "; from the network shown, RoadData 16 not read") + "."}; }
 function turnAnswer(q, D) {
   const {a, aFrom, b, bFrom, dir} = q.ctx;
-  if (!ridOk(a) || !ridOk(b)) return {open: "The network shown has no RouteIDs here, so NCDOT's road data can't be looked up."};
-  if (!D || D.state !== "live" || !D.rids.has(a.rid) || !D.rids.has(b.rid)) return {open: D && D.state === "failed" ? "NCDOT's road data could not be reached (" + D.err + "), so this is not looked up yet." : "Looking up NCDOT's road data…"};
-  const mA = fwdOn(a, aFrom) ? a.mp1 : a.mp0, mB = fwdOn(b, bFrom) ? b.mp0 : b.mp1, left = /left|U-turn/.test(dir), right = /right/.test(dir);
+  if (!ridOk(a) || !ridOk(b)) return {open: "The network shown has no RouteIDs here, so NCDOT's road data can't be looked up.", look: "not available"};
+  if (!D || !D.rids.has(a.rid) || !D.rids.has(b.rid)) return unread(D, "NCDOT's road data could not be reached, so this is not looked up yet", "Looking up NCDOT's road data…");
+  const mA = fwdOn(a, aFrom) ? a.mp1 : a.mp0, mB = fwdOn(b, bFrom) ? b.mp0 : b.mp1, left = /(turn|bear) left|from the left|U-turn/.test(dir), right = /(turn|bear) right|from the right/.test(dir);
   const crossed = left ? [[a, mA], [b, mB]].filter(([e]) => !e.one && !link(e.c)) : [];
   for (const [e, m] of crossed) { const bar = (D.l23.get(e.rid) || []).find(r => BARRIERS[r[3]] && r[1] <= m - THROUGH_MI && r[2] >= m + THROUGH_MI);
-    if (bar) return {a: "no", by: "data", how: `NCDOT records a ${BARRIERS[bar[3]]} median on ${roadName(e)} from ${(+bar[1]).toFixed(3)} to ${(+bar[2]).toFixed(3)} (${e.rid}), through this junction at ${(+m).toFixed(3)}: a ${dir.replace("make a ", "")} can't cross it (RoadData 23, read live ${timeOf(D.taken)}).`}; }
+    if (bar) return {a: "no", by: "data", how: `NCDOT records a ${BARRIERS[bar[3]]} median on ${roadName(e)} from ${(+bar[1]).toFixed(3)} to ${(+bar[2]).toFixed(3)} (${e.rid}), through this junction at ${(+m).toFixed(3)}: ${/^turn|U-turn/.test(dir) ? "a " + dir.replace("make a ", "") : "this movement"} can't cross it (RoadData 23, read live ${timeOf(D.taken)}).`}; }
   const lanes = left ? D.l22 : right ? D.l27 : null, lane = lanes ? rowsAt(lanes.get(a.rid), mA, NEAR_MI) : [];
   const noPeak = lane.find(r => r[3] === "No Peak");
   if (noPeak) return {open: `NCDOT records "No turns during peak time" for this ${left ? "left" : "right"} turn on ${roadName(a)} (RoadData ${left ? 22 : 27}, read live ${timeOf(D.taken)}): allowed off-peak only.`};
@@ -121,7 +132,7 @@ function turnAnswer(q, D) {
     `no NCDOT record forbids it (RoadData 16, 22, 23, 27, read live ${timeOf(D.taken)}); turn-prohibition signs are not in NCDOT's data`].filter(Boolean).join("; ") + "."}; }
 function truckAnswer(q, D) {
   const P = q.ctx.pieces.filter(ridOk);
-  if (!D || D.state !== "live" || P.some(e => !D.rids.has(e.rid))) return {open: D && D.state === "failed" ? "NCDOT's structure and road records could not be reached (" + D.err + "), so truck restrictions are not checked yet." : "Looking up NCDOT's truck restrictions and weight postings…"};
+  if (!D || P.some(e => !D.rids.has(e.rid))) return unread(D, "NCDOT's structure and road records could not be reached, so truck restrictions are not checked yet", "Looking up NCDOT's truck restrictions and weight postings…");
   const T = timeOf(D.taken), no = [], seen = new Set(), notes = [], once = (k, t, L) => { if (!seen.has(k)) { seen.add(k); L.push(t); } };
   const span = e => [Math.min(e.mp0, e.mp1), Math.max(e.mp0, e.mp1)];
   const over = (rows, e) => { const [lo, hi] = span(e); return (rows || []).filter(r => Math.min(r[2], hi) - Math.max(r[1], lo) >= OVER_MI - 1e-9); };
@@ -137,15 +148,15 @@ function truckAnswer(q, D) {
   if (no.length) return {a: "no", by: "data", how: no.join("; ") + ` (read live ${T}). Trucks need another course; this one stays for other traffic.`};
   const timed = notes.filter(t => /specific periods/.test(t));
   if (timed.length) return {open: timed.join("; ") + `: allowed outside those periods only (read live ${T}).`};
-  if (D.nctnState !== "live") return {open: `NCDOT's truck restriction ordinances (NCTN, ArcGIS Online) could not be reached${D.nctnErr ? " (" + D.nctnErr + ")" : ""}; no posted structure or light-traffic road on the course's ${P.length} road pieces (read live ${T}).`};
-  if (D.lowState !== "live") return {open: `NCDOT's bridge clearances (2021 routing source) could not be reached${D.lowErr ? " (" + D.lowErr + ")" : ""}; no posted structure, light-traffic road or truck restriction ordinance on the course's ${P.length} road pieces (read live ${T}).`};
+  if (P.some(e => !D.nctnRids.has(e.rid))) return {open: `NCDOT's truck restriction ordinances (NCTN, ArcGIS Online) could not be reached${D.nctnErr ? " (" + D.nctnErr + ")" : ""}; no posted structure or light-traffic road on the course's ${P.length} road pieces (read live ${T}).`, look: "failed"};
+  if (P.some(e => !D.lowRids.has(e.rid))) return {open: `NCDOT's bridge clearances (2021 routing source) could not be reached${D.lowErr ? " (" + D.lowErr + ")" : ""}; no posted structure, light-traffic road or truck restriction ordinance on the course's ${P.length} road pieces (read live ${T}).`, look: "failed"};
   const clr = `, and no structure over them lower than 13 ft 6 in (NCDOT routing source of ${PIMS_DATE})`;
   const sec = q.ctx.secRoads, checked = `no posted bridge, pipe or culvert, no light-traffic road, no truck restriction ordinance on the course's ${P.length} road pieces (NCDOT structures, RoadData 9 and 13, NCTN truck restrictions, read live ${T})` + clr
     + (notes.length ? "; " + [...new Set(notes)].join("; ") : "");
   if (!sec.length) return {a: "yes", by: "data", how: `Ramps and US or NC routes only; ${checked}.` + WZDX_NOTE};
   return {a: "yes", by: "data", how: `No NCDOT record restricts trucks on the secondary roads (${sec.join(", ")}): ${checked}. Turn radii are not in NCDOT's data.` + WZDX_NOTE}; }
 function signAnswer(q) {
-  const g = G; if (!g.wide) return {open: g.wideState === "loading" ? "Checking the incident plan's sign area…" : "The incident plan's " + SIGN_ROUTE_MI + " mi / " + SIGN_ADJ_MI + " mi sign area is not loaded."};
+  const g = G; if (!g.wide) return {open: g.wideState === "loading" ? "Checking the incident plan's sign area…" : "The incident plan's " + SIGN_ROUTE_MI + " mi / " + SIGN_ADJ_MI + " mi sign area is not loaded.", look: g.wideState === "loading" ? "in progress" : g.wideState === "failed" ? "failed" : "not available"};
   const m = q.ctx.exitM, S = plan().signs.filter(x => !x.unclear && (x.pos === "route" ? x.d.m <= m + 1e-6 : -x.joinMi <= m + 1e-6));
   if (!S.length) return {open: `The incident plan lists no message sign upstream of this exit within ${SIGN_ROUTE_MI} mi on the route or ${SIGN_ADJ_MI} mi on feeding roads. Portable signs and live sign status are not in NCDOT's inventory.`};
   const x = S[0]; return {a: "yes", by: "plan", how: `${x.d.name}${x.d.descr ? " (" + x.d.descr + ")" : ""}, ${x.pos === "route" ? (m - x.d.m).toFixed(1) + " mi before the exit on the affected route" : "on " + x.road + ", " + x.mi.toFixed(1) + " mi from where it joins the affected route, " + (x.joinMi + m).toFixed(1) + " mi before the exit"}${S.length > 1 ? "; " + (S.length - 1) + " more in the incident plan" : ""}.`}; }
@@ -157,9 +168,9 @@ function answerOne(q, D) {
   if (q.id.startsWith("c:truck")) return truckAnswer(q, D);
   if (q.id.startsWith("c:sign")) return signAnswer(q);
   return null; }
-function autoSync() { const g = G; if (!g || !RESULT) return false; const A = g.auto || (g.auto = new Map()), N = g.autoNote || (g.autoNote = new Map());
+function autoSync() { const g = G; if (!g || !RESULT) return false; const A = g.auto || (g.auto = new Map()), N = g.autoNote || (g.autoNote = new Map()), S = g.autoLook || (g.autoLook = new Map());
   let newNo = false;
-  allQs().forEach(q => { const r = answerOne(q, g.qd); N.delete(q.id);
+  allQs().forEach(q => { const r = answerOne(q, g.qd); N.delete(q.id); S.set(q.id, r && r.a ? "answered" : r && r.look || (r ? "not settled" : "not available"));
     if (r && r.a) { const was = A.get(q.id); A.set(q.id, r); if (r.a === "no" && q.dq && (!was || was.a !== "no") && !answers.has(q.id)) newNo = true; }
     else { A.delete(q.id); if (r && r.open) N.set(q.id, r.open); } });
   return newNo; }
@@ -167,15 +178,24 @@ async function autoAnswer() { const g = G; if (!g || !RESULT) return;
   if (autoSync()) return rerunFromAuto(g);
   const rids = new Set(); allQs().forEach(q => { const c = q.ctx || {};
     [c.a, c.b].concat(c.steps ? c.steps.map(s => s.e) : [], c.pieces || []).forEach(e => { if (e && ridOk(e)) rids.add(e.rid); }); });
-  if (!rids.size || (g.qd && [...rids].every(r => g.qd.rids.has(r)))) return;
+  if (!rids.size) return;
+  if (g.qd) { const W = qdWant(g.qd, rids); if (!W.main.length && !W.low.length && !W.nctn.length) return; }
+  g.lookBusy = (g.lookBusy || 0) + 1;
   if (G === g && (TAB === "courses" || TAB === "data")) render();
-  await readQuestionData(g, rids); if (G !== g) return;
+  try { await readQuestionData(g, rids); if (g.qd.state !== "failed" && qdWant(g.qd, rids).main.length) await readQuestionData(g, rids); } finally { g.lookBusy--; }   // a read already under way was for an earlier search: then read what this one adds
+  if (G !== g) return;
   log("questions looked up: " + rids.size + " RouteIDs, NCDOT road data " + g.qd.state + (g.qd.state === "live" ? " (" + g.qd.taken + ")" : ""));
   if (autoSync()) return rerunFromAuto(g);
   render(); }
 function rerunFromAuto(g) { g.autoRounds = (g.autoRounds || 0) + 1;
   if (g.autoRounds > AUTO_ROUNDS) { log("questions: " + AUTO_ROUNDS + " searches in a row ruled out movements from data; stopping here"); render(); return; }
   log("questions: NCDOT data rules out a movement on a course; searching again"); runSearch(); vb = null; render(); }
+// the failed look-ups again: by the "Try again" button, and by themselves when the browser says the connection is back
+function retryLookups() { const g = G; if (!g || !RESULT || g.lookBusy || !qdFailed(g.qd)) return; log("questions: trying the failed look-ups again"); autoAnswer().catch(e => log("ERROR (questions) " + e.message)); }
+window.addEventListener("online", retryLookups);
+// each question's look-up for the exports: its state, the reason where it failed, and evidence only where data was read
+function lookOf(id) { const look = G.autoLook && G.autoLook.get(id) || null, note = G.autoNote && G.autoNote.get(id) || null, au = G.auto && G.auto.get(id), read = look === "answered" || look === "not settled";
+  return {status: look, error: look === "failed" ? note : null, evidence: answers.has(id) || !read ? null : au ? au.how : note}; }
 // summary for the panel and the outputs
 function autoSummary() { const Q = allQs(), un = new Set(), out = {questions: 0, byReviewer: 0, byReview: 0, byData: 0, byPlan: 0, open: 0, deciding: 0, decidingOpen: 0};
   Q.forEach(q => { if (un.has(q.id)) return; un.add(q.id); out.questions++; if (q.dq) out.deciding++;

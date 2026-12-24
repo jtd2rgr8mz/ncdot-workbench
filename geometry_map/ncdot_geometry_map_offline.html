@@ -1005,7 +1005,13 @@ function group(name) {
 }
 // Export list. props may be a function so that matches added later (lanes, nodes) are included at export time.
 let exportFeatures = [];
-function keep(layerName, geometry, props) { exportFeatures.push({ layerName, geometry, props }); }
+function keep(layerName, geometry, props, look) { exportFeatures.push({ layerName, geometry, props, look }); }
+// How an exported feature is drawn, in the page's own colors (22 Dec 2026): the simplestyle 1.1.0 names that geojson.io and other web viewers
+// read. Icons are Maki names; Maki's camera is "attraction". GIS programs keep these as ordinary columns.
+const MARK_SYMBOLS = { "Devices: cameras": "attraction", "Devices: message signs": "information" };
+const markLook = (layerName, color, radius) => Object.assign(MARK_SYMBOLS[layerName] ? { "marker-symbol": MARK_SYMBOLS[layerName] } : {}, { "marker-size": radius >= 7 ? "large" : radius >= 5 ? "medium" : "small", "marker-color": color });
+const lineLook = (color, width, opacity = 1) => ({ stroke: color, "stroke-width": width, "stroke-opacity": opacity });
+const areaLook = (color, width, fill) => ({ stroke: color, "stroke-width": width, "stroke-opacity": 1, fill: color, "fill-opacity": fill });
 function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c])); }
 function popupTable(obj) {
   return "<table>" + Object.entries(obj).filter(([, v]) => v !== null && v !== undefined && v !== "")
@@ -1179,7 +1185,7 @@ function dot(latlng, color, radius, layerName, props, withTools = true, exportNa
   const m = L.circleMarker(latlng, { radius, color: "#222", weight: 1, fillColor: color, fillOpacity: .95 })
     .bindPopup(() => popupTable(Object.assign({ Layer: layerName }, resolve(props))) + buttons);
   m.addTo(group(layerName));
-  keep(exportName, { type: "Point", coordinates: [latlng[1], latlng[0]] }, props);
+  keep(exportName, { type: "Point", coordinates: [latlng[1], latlng[0]] }, props, markLook(layerName, color, radius));
   return m;
 }
 // Each route class gets its own map layer, so interstates, US routes, NC routes, secondary roads, ramps and rest areas can be shown or hidden separately.
@@ -1196,7 +1202,7 @@ function drawSegments(features, sr, serverLengths) {
     const buttons = toolButtons("line", g.parts);
     L.polyline(g.parts, { color, weight: a.RouteClass === "80" || a.RouteClass === "81" ? 3 : 5, opacity: .85 })
       .bindPopup(() => popupTable(Object.assign({ Layer: segmentGroupName(a.RouteClass) }, props())) + buttons).addTo(group(segmentGroupName(a.RouteClass)));
-    keep("Road segments", toGeoJSONGeometry(g), props);
+    keep("Road segments", toGeoJSONGeometry(g), props, lineLook(color, a.RouteClass === "80" || a.RouteClass === "81" ? 3 : 5, .85));
     out.push({ props: a, parts: g.parts });
   });
   return out;
@@ -1398,7 +1404,7 @@ async function runTool(tool, target) {
           geometries: JSON.stringify({ geometryType: "esriGeometryPolyline", geometries: [{ paths }] }) });
         const g = esriToLatLngs(d.geometries[0], { wkid: 4326 });
         L.polygon(g.parts, { color: "#0097a7", weight: 1, fillOpacity: .25 }).bindPopup("50 ft buffer around a line").addTo(group("Tool outputs"));
-        keep("Tool outputs", toGeoJSONGeometry(g), { tool: "buffer", distance_ft: 50 });
+        keep("Tool outputs", toGeoJSONGeometry(g), { tool: "buffer", distance_ft: 50 }, areaLook("#0097a7", 1, .25));
         step.done("ok", `polygon with ${g.parts[0].length} vertices`);
         refreshExportButtons();
       } catch (e) { step.done("bad", "failed: " + e.message); }
@@ -1495,7 +1501,7 @@ async function run() {
     const d = await getJSON(step, `${GEOM}/buffer?inSR=2264&geometries=${sp.x},${sp.y}&distances=${radius}&unit=9003&outSR=4326&f=json`);
     const g = esriToLatLngs(d.geometries[0], { wkid: 4326 });
     L.polygon(g.parts, { color: "#ffb300", weight: 2, fillOpacity: .06, dashArray: "6 4" }).bindPopup(`Buffer, ${radius} ft`).addTo(group("Search buffer"));
-    keep("Search buffer", toGeoJSONGeometry(g), { radius_ft: radius });
+    keep("Search buffer", toGeoJSONGeometry(g), { radius_ft: radius }, areaLook("#ffb300", 2, .06));
     step.done("ok", `worked: polygon with ${g.parts[0].length} vertices`);
   } catch (e) { step.done("bad", "failed: " + e.message); }
 
@@ -1593,7 +1599,7 @@ async function run() {
             { RouteName: (f.attributes.RouteName || "").trim(),
               "About Shape_Length": "planar feet of every part, so both carriageways of divided stretches are counted: not the route's length",
               "About this shape": "the route in this county dissolved into one line, including stretches where it shares a road with another route; parts are not in travel order and carry no direction or RouteID, but each vertex carries the LRS measure of the piece it came from" }))).addTo(group(`Whole routes: ${cls}`));
-        keep("Whole routes", toGeoJSONGeometry(g), Object.assign({ request: line, county }, f.attributes));
+        keep("Whole routes", toGeoJSONGeometry(g), Object.assign({ request: line, county }, f.attributes), lineLook("#ff9800", 10, .35));
       });
       routesDrawn += r.value.features.length;
       step.done(r.value.features.length && sq.ok ? "ok" : "warn",
@@ -1664,7 +1670,7 @@ function loadSaved() {
   step.req("GET", S.buffer.url);
   const g = { kind: "poly", parts: [S.buffer.ring.map(p => [p[1], p[0]])] };
   L.polygon(g.parts, { color: "#ffb300", weight: 2, fillOpacity: .06, dashArray: "6 4" }).bindPopup(`Buffer, ${S.buffer.radius_ft} ft`).addTo(group("Search buffer"));
-  keep("Search buffer", toGeoJSONGeometry(g), { radius_ft: S.buffer.radius_ft });
+  keep("Search buffer", toGeoJSONGeometry(g), { radius_ft: S.buffer.radius_ft }, areaLook("#ffb300", 2, .06));
   step.done("ok", `polygon with ${g.parts[0].length} vertices`);
 
   step = logStep(`Saved: road segments within ${S.buffer.radius_ft} ft (${S.date})`);
@@ -1738,7 +1744,7 @@ function clearAll() {
 }
 function geojsonText() {
   return JSON.stringify({ type: "FeatureCollection", features: exportFeatures.map(f => ({
-    type: "Feature", geometry: f.geometry, properties: Object.assign({ layer: f.layerName }, resolve(f.props)) })) });
+    type: "Feature", geometry: f.geometry, properties: Object.assign({ layer: f.layerName }, f.look, resolve(f.props)) })) });
 }
 function drawPasted() {
   const msg = document.getElementById("pastemsg");
@@ -1752,7 +1758,7 @@ function drawPasted() {
     else {
       (g.kind === "line" ? L.polyline(g.parts, { color, weight: 4 }) : L.polygon(g.parts, { color, weight: 2, fillOpacity: .1 }))
         .bindPopup(popupTable(attrs || {})).addTo(group(name));
-      keep(name, toGeoJSONGeometry(g), attrs);
+      keep(name, toGeoJSONGeometry(g), attrs, g.kind === "line" ? lineLook(color, 4) : areaLook(color, 2, .1));
     }
     n++;
   };

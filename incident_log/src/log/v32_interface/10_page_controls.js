@@ -10,7 +10,7 @@ function controlsHtml(){
     "Show "+[["all","All"],["open","Open"],["cleared","Cleared"]].map(function(f){return "<input type='button' class='controlButton small' data-filter='"+f[0]+"' value='"+f[1]+"'>";}).join(" ")+" </div> </div> "+
     "<div class='pageControls'> <div> Output: "+["update","chronoAll","chronoSel","since","mini"].map(function(k){return "<input type='button' class='controlButton small' data-out='"+k+"' value='"+OUT_LABEL[k]+"'>";}).join(" ")+N+
     "<input type='button' class='controlButton small' id='copyOut' value='Copy'> <input type='button' class='controlButton small' id='markPub' value='Mark update published'> </div> </div> "+
-    "<div class='pageControls'> <div> <input type='button' class='controlButton small' id='exp' value='Export'> <input type='button' class='controlButton small' id='impR' value='Import (replace)'> <input type='button' class='controlButton small' id='impM' value='Import (merge)'> "+
+    "<div class='pageControls'> <div> <input type='button' class='controlButton small' id='exp' value='Export'> <input type='button' class='controlButton small' id='expGeo' value='Export GeoJSON' title='Save the entries as a standard GeoJSON file for ArcGIS, QGIS or another GIS program. Import reads the Export file, not this one.'> <input type='button' class='controlButton small' id='impR' value='Import (replace)'> <input type='button' class='controlButton small' id='impM' value='Import (merge)'> "+
     "<input type='button' class='controlButton small' id='newShift' value='New shift'> <input type='button' class='controlButton small' id='helpBtn' value='Help'>"+N+"<span id='savemsg'></span> </div> </div> "+
     "<div class='hintText' id='pubInfo'></div>";
 }

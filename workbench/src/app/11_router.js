@@ -20,7 +20,7 @@ function routeAB() {
   if (!r) { ROUTE.res = {none: true}; return; } path.push(...r.path);
   const a = A.e.one ? A.e.v : (A.nearU ? A.e.u : A.e.v);
   const legs = []; path.forEach(s => { const n = nm(s.e), g = legs[legs.length - 1]; if (g && g.nm === n) g.L += s.e.L; else legs.push({nm: n, L: s.e.L}); });
-  const turns = []; for (let i = 1; i < path.length; i++) { const x = path[i - 1], y = path[i], t = turnAt(x.e, x.from, y.e, y.from); if (t) turns.push({p: x.to.p, dir: t.dir, from: nm(x.e), to: nm(y.e), cam: camNear(x.to.p)}); }
+  const turns = []; for (let i = 1; i < path.length; i++) { const x = path[i - 1], y = path[i], t = moveAt(x.e, x.from, y.e, y.from); if (t) turns.push({p: x.to.p, dir: t.dir, from: nm(x.e), to: nm(y.e), cam: camNear(x.to.p)}); }
   ROUTE.res = {ft: path.reduce((s, x) => s + x.e.L, 0), path, legs, turns, a, b, usesClosed: path.some(s => s.e.closed)};
 }
 
